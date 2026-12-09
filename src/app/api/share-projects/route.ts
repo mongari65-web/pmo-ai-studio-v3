@@ -1,3 +1,4 @@
+import { requireUser } from "@/lib/auth/require-user"
 import { NextRequest, NextResponse } from "next/server"
 import { createClient } from "@supabase/supabase-js"
 
@@ -7,6 +8,8 @@ const supabaseAdmin = createClient(
 )
 
 export async function GET() {
+  const guard = await requireUser()
+  if (!guard.ok) return guard.response
   // Retourner la liste des membres inscrits + leurs projets
   try {
     const { data: profiles } = await supabaseAdmin
@@ -20,8 +23,10 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  const guard = await requireUser()
+  if (!guard.ok) return guard.response
   try {
-    const { targetUserId, projectIds, role, invitedBy } = await req.json()
+    const { targetUserId, projectIds, role } = await req.json()
     if (!targetUserId || !projectIds?.length || !role)
       return NextResponse.json({ error: "Paramètres manquants" }, { status: 400 })
 
@@ -35,8 +40,13 @@ export async function POST(req: NextRequest) {
     // Récupérer infos des projets
     const { data: projects } = await supabaseAdmin
       .from("projects")
-      .select("id, name")
+      .select("id, name, user_id")
       .in("id", projectIds)
+
+    // Sécurité : on ne partage que ses propres projets
+    const notOwned = projectIds.filter((pid: string) => !projects?.some((p: any) => p.id === pid && p.user_id === guard.userId))
+    if (notOwned.length > 0)
+      return NextResponse.json({ error: "Projet non autorisé" }, { status: 403 })
 
     // Insérer dans project_members (upsert pour éviter doublons)
     const inserts = projectIds.map((pid: string) => ({
@@ -44,7 +54,7 @@ export async function POST(req: NextRequest) {
       email: targetProfile?.email,
       role,
       status: "accepted",
-      invited_by: invitedBy,
+      invited_by: guard.userId,
     }))
 
     // Supprimer les entrées existantes puis réinsérer
@@ -65,7 +75,7 @@ export async function POST(req: NextRequest) {
       const projectNames = projects?.map((p: any) => p.name).join(", ") ?? ""
       await fetch(`${process.env.NEXT_PUBLIC_APP_URL}/api/email/send-export`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "x-internal-secret": process.env.INTERNAL_API_SECRET ?? "" },
         body: JSON.stringify({
           to: targetProfile.email,
           subject: `Projets partagés avec vous | PMO AI Studio`,

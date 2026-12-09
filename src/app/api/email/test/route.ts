@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
       .single()
 
     const p = profile as { is_admin?: boolean; plan?: string } | null
-    const isAdmin = p?.is_admin === true || ['premium', 'pro'].includes(p?.plan ?? '')
+    const isAdmin = p?.is_admin === true
 
     console.log('[Email Test] user:', user.email, '| is_admin:', p?.is_admin, '| plan:', p?.plan, '| isAdmin:', isAdmin)
 

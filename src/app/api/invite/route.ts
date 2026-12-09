@@ -1,9 +1,12 @@
+import { requireUser } from "@/lib/auth/require-user"
 import { NextRequest, NextResponse } from "next/server"
 import { createAdminClient } from "@/lib/supabase/admin"
 import { projectSharedEmail } from "@/lib/email/templates"
 import { sendEmail } from "@/lib/email/send"
 
 export async function POST(req: NextRequest) {
+  const guard = await requireUser()
+  if (!guard.ok) return guard.response
   try {
     const supabase = createAdminClient()
     const { email, role, projectId, projectName, senderName } = await req.json()

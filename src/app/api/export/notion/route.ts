@@ -1,5 +1,8 @@
+import { requireUser } from "@/lib/auth/require-user"
 import { NextRequest, NextResponse } from "next/server"
 export async function POST(req: NextRequest) {
+  const guard = await requireUser()
+  if (!guard.ok) return guard.response
   const { title, content } = await req.json()
   try {
     const res = await fetch("https://api.anthropic.com/v1/messages", {

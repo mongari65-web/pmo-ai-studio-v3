@@ -1,3 +1,4 @@
+import { requireUser } from "@/lib/auth/require-user"
 import { NextRequest, NextResponse } from "next/server"
 
 const PHASE_COLORS = ["6366f1","7c3aed","059669","d97706","dc2626","0891b2","db2777"]
@@ -30,6 +31,8 @@ function phaseColor(phase: string, wpColor?: string): string {
 }
 
 export async function POST(req: NextRequest) {
+  const guard = await requireUser()
+  if (!guard.ok) return guard.response
   try {
     const { slides: rawSlides, filename: rawFilename, title: rawTitle, projectName: rawProject } = await req.json()
     const PptxGenJS = (await import("pptxgenjs")).default

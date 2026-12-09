@@ -50,7 +50,7 @@ export async function proxy(request: NextRequest) {
       .select("is_admin, plan")
       .eq("id", user.id)
       .single()
-    const isAdminUser = adminProfile?.is_admin === true || ['premium','pro'].includes(adminProfile?.plan ?? '')
+    const isAdminUser = adminProfile?.is_admin === true
     if (!isAdminUser) {
       return NextResponse.redirect(new URL('/maintenance', request.url))
     }
@@ -95,7 +95,7 @@ export async function proxy(request: NextRequest) {
       .select("is_admin, plan")
       .eq("id", user.id)
       .single()
-    const isAdminUser = !!adminUser || profileAdmin?.is_admin === true || ['premium','pro'].includes(profileAdmin?.plan ?? '')
+    const isAdminUser = !!adminUser || profileAdmin?.is_admin === true
     if (!isAdminUser) {
       const url = request.nextUrl.clone()
       url.pathname = "/dashboard"

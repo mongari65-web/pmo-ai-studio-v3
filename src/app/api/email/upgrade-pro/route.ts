@@ -1,9 +1,12 @@
 import { NextRequest, NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
+import { hasInternalSecret } from "@/lib/auth/require-user"
 import { sendEmail, logEmailEvent } from "@/lib/email/send"
 import { upgradeProEmail } from "@/lib/email/templates"
 
 export async function POST(req: NextRequest) {
+  // Réservé aux appels serveur (webhook Stripe) signés par INTERNAL_API_SECRET
+  if (!hasInternalSecret(req)) return NextResponse.json({ error: "Non autorisé" }, { status: 401 })
   try {
     const supabase = await createClient()
     const body = await req.json() as { userId: string; email: string; name?: string; plan: "starter" | "pro" | "premium"; amount: number; invoiceUrl?: string }

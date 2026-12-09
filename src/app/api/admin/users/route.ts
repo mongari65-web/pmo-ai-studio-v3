@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth/require-admin"
 import { createClient } from "@supabase/supabase-js"
 import { NextResponse } from "next/server"
 
@@ -7,6 +8,8 @@ const supabaseAdmin = createClient(
 )
 
 export async function GET() {
+  const guard = await requireAdmin()
+  if (!guard.ok) return guard.response
   try {
     const { data: profiles, error } = await supabaseAdmin
       .from("profiles")
