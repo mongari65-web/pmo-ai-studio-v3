@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth/require-admin"
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 
@@ -7,6 +8,8 @@ const supabaseAdmin = createClient(
 )
 
 export async function POST(req: NextRequest) {
+  const guard = await requireAdmin()
+  if (!guard.ok) return guard.response
   try {
     const body = await req.json() as {
       action: 'ban' | 'unban' | 'upgrade' | 'downgrade' | 'reset_quota' | 'delete'

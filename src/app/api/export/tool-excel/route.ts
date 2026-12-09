@@ -1,3 +1,4 @@
+import { requireUser } from "@/lib/auth/require-user"
 import { NextRequest, NextResponse } from "next/server"
 import ExcelJS from "exceljs"
 import { createAdminClient } from "@/lib/supabase/admin"
@@ -53,6 +54,8 @@ function rag(val: number, good = 1): string {
 }
 
 export async function POST(req: NextRequest) {
+  const guard = await requireUser()
+  if (!guard.ok) return guard.response
   try {
     const { projectId, toolType, projectName } = await req.json()
     if (!projectId || !toolType) return NextResponse.json({ error: "projectId et toolType requis" }, { status: 400 })

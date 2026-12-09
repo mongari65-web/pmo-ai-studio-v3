@@ -39,7 +39,7 @@ export async function GET(request: NextRequest) {
                        user.email?.split("@")[0] || "Utilisateur"
           await fetch(`${origin}/api/email/welcome`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json", "x-internal-secret": process.env.INTERNAL_API_SECRET ?? "" },
             body: JSON.stringify({ userId: user.id, email: user.email, name }),
           })
         } catch (e) {

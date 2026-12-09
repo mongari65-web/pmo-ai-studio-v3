@@ -1,9 +1,12 @@
+import { requireAdmin } from "@/lib/auth/require-admin"
 import { NextResponse } from 'next/server'
 import Stripe from 'stripe'
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: '2026-04-22.dahlia' as const })
 
 export async function GET() {
+  const guard = await requireAdmin()
+  if (!guard.ok) return guard.response
   try {
     if (!process.env.STRIPE_SECRET_KEY) {
       return NextResponse.json({ error: 'STRIPE_SECRET_KEY manquante' }, { status: 500 })

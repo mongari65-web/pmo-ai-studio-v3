@@ -1,8 +1,11 @@
+import { requireUser } from "@/lib/auth/require-user"
 import { NextRequest, NextResponse } from 'next/server'
 import { alertEmail } from '@/lib/email/templates'
 import { sendEmail } from '@/lib/email/send'
 
 export async function POST(req: NextRequest) {
+  const guard = await requireUser()
+  if (!guard.ok) return guard.response
   try {
     const body = await req.json() as {
       email: string

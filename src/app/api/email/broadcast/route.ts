@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
 
     const { data: profile } = await supabase.from('profiles').select('is_admin, plan').eq('id', user.id).single()
     const p = profile as { is_admin?: boolean; plan?: string } | null
-    const isAdmin = p?.is_admin === true || ['premium', 'pro'].includes(p?.plan ?? '')
+    const isAdmin = p?.is_admin === true
     if (!isAdmin) return NextResponse.json({ error: 'Accès admin requis' }, { status: 403 })
 
     const body = await req.json() as {

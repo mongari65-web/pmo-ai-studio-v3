@@ -1,3 +1,4 @@
+import { requireUser } from "@/lib/auth/require-user"
 import { NextRequest, NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 
@@ -5,6 +6,8 @@ export async function POST(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const guard = await requireUser()
+  if (!guard.ok) return guard.response
   try {
     const supabase = await createClient()
     const { sections } = await req.json()

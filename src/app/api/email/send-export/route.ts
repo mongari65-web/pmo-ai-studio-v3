@@ -1,9 +1,12 @@
+import { requireUserOrInternal } from "@/lib/auth/require-user"
 import { NextRequest, NextResponse } from "next/server"
 import { Resend } from "resend"
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
 export async function POST(req: NextRequest) {
+  const guard = await requireUserOrInternal(req)
+  if (!guard.ok) return guard.response
   try {
     const { to, subject, message, filename, fileBase64, mimeType } = await req.json()
 

@@ -20,9 +20,9 @@ export default function ProGate({ feature, featureLabel, children, requiredPlan 
   useEffect(() => {
     supabase.auth.getUser().then(({ data: { user } }) => {
       if (!user) { setLoading(false); return }
-      supabase.from("profiles").select("plan").eq("id", user.id).single()
+      supabase.from("profiles").select("plan_id").eq("id", user.id).single()
         .then(({ data }) => {
-          setPlan(data?.plan ?? "free")
+          setPlan(data?.plan_id ?? "free")
           setLoading(false)
         })
     })

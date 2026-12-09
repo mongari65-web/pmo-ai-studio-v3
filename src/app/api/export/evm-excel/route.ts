@@ -1,3 +1,4 @@
+import { requireUser } from "@/lib/auth/require-user"
 import { NextRequest, NextResponse } from "next/server"
 import ExcelJS from "exceljs"
 import sharp from "sharp"
@@ -70,6 +71,8 @@ function addSheetTitle(ws: ExcelJS.Worksheet, title: string, subtitle: string, c
 }
 
 export async function POST(req: NextRequest) {
+  const guard = await requireUser()
+  if (!guard.ok) return guard.response
   try {
     const body = await req.json()
     let { tasks = [], currentPeriod = 0, projectName = "Projet", cpName = "Chef de Projet" } = body
