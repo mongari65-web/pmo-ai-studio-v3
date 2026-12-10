@@ -6,6 +6,7 @@ import ToolLayout from "@/components/tools/ToolLayout"
 import { useProject, useToolData } from "@/hooks/useProject"
 import { toast } from "sonner"
 import { Plus, Trash2, Pencil, Check, X } from "lucide-react"
+import EmojiIcon, { Emo, EText } from "@/components/ui/EmojiIcon"
 
 interface CommLine {
   id: string; stakeholder: string; role: string; influence: "Élevée"|"Moyenne"|"Faible"
@@ -117,7 +118,7 @@ export default function CommunicationPage() {
           {([["matrix","🗺️ Matrice Influence/Intérêt"],["list","📋 Plan détaillé"]] as const).map(([v,l]) => (
             <button key={v} onClick={() => setTab(v)}
               style={{ padding:"6px 16px", borderRadius:7, fontSize:12, fontWeight:500, cursor:"pointer", border:"none", background:tab===v?"var(--primary-bg)":"transparent", color:tab===v?"var(--primary-light)":"var(--text-2)" }}>
-              {l}
+              <EText>{l}</EText>
             </button>
           ))}
         </div>
@@ -140,9 +141,9 @@ export default function CommunicationPage() {
                     <div key={item.id} style={{ padding:"6px 10px", background:"var(--bg-card)", borderRadius:7, marginBottom:5, border:"1px solid var(--border)" }}>
                       <div style={{ fontSize:11, fontWeight:600, color:"var(--text-1)" }}>{item.stakeholder}</div>
                       <div style={{ display:"flex", gap:8, marginTop:3, fontSize:10, color:"var(--text-3)" }}>
-                        <span>{CHAN_ICONS[item.channel]||"📧"} {item.channel}</span>
-                        <span style={{ color:FREQ_COLORS[item.frequency]||"#64748b" }}>🔄 {item.frequency}</span>
-                        {item.owner && <span>👤 {item.owner}</span>}
+                        <span><EText>{CHAN_ICONS[item.channel]||"📧"}</EText> {item.channel}</span>
+                        <span style={{ color:FREQ_COLORS[item.frequency]||"#64748b" }}><Emo e="🔄"/> {item.frequency}</span>
+                        {item.owner && <span><Emo e="👤"/> {item.owner}</span>}
                       </div>
                     </div>
                   ))}
@@ -198,7 +199,7 @@ export default function CommunicationPage() {
                             <span style={{ fontSize:10, padding:"1px 7px", borderRadius:6, background:"rgba(59,130,246,0.1)", color:"#3b82f6", fontWeight:600 }}>{item.interest}</span>
                           </td>
                           <td style={{ padding:"8px 12px", fontSize:11, color:"var(--text-2)", maxWidth:160, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{item.message||"—"}</td>
-                          <td style={{ padding:"8px 12px", fontSize:11, color:"var(--text-2)" }}>{CHAN_ICONS[item.channel]||"📧"} {item.channel}</td>
+                          <td style={{ padding:"8px 12px", fontSize:11, color:"var(--text-2)" }}><EText>{CHAN_ICONS[item.channel]||"📧"}</EText> {item.channel}</td>
                           <td style={{ padding:"8px 12px" }}>
                             <span style={{ fontSize:10, padding:"1px 7px", borderRadius:6, background:freqColor+"15", color:freqColor, fontWeight:600 }}>{item.frequency}</span>
                           </td>
@@ -224,7 +225,7 @@ export default function CommunicationPage() {
 
         {items.length === 0 && !loading && (
           <div style={{ textAlign:"center", padding:"50px 20px" }}>
-            <div style={{ fontSize:40, marginBottom:12 }}>📣</div>
+            <div style={{ fontSize:40, marginBottom:12 }}><EmojiIcon emoji="📣" size={50}/></div>
             <p style={{ color:"var(--text-2)", fontSize:14 }}>Aucune partie prenante</p>
             <p style={{ color:"var(--text-3)", fontSize:12 }}>Générez ou ajoutez votre plan de communication</p>
           </div>

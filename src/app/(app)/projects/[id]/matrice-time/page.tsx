@@ -5,6 +5,7 @@ import AppLayout from "@/components/layout/AppLayout"
 import ToolLayout from "@/components/tools/ToolLayout"
 import { useProject, useToolData } from "@/hooks/useProject"
 import { toast } from "sonner"
+import EmojiIcon from "@/components/ui/EmojiIcon"
 
 interface TimeApp { id:string; nom:string; fitTechnique:number; fitFonctionnel:number; quadrant:"Tolerate"|"Invest"|"Migrate"|"Eliminate"; recommandation:string; echeance:string }
 
@@ -88,7 +89,7 @@ export default function MatriceTimePage() {
 
         {apps.length === 0 && !loading && (
           <div style={{ textAlign:"center", padding:"50px 20px" }}>
-            <div style={{ fontSize:40, marginBottom:12 }}>🎯</div>
+            <div style={{ fontSize:40, marginBottom:12 }}><EmojiIcon emoji="🎯" size={50}/></div>
             <p style={{ color:"var(--text-2)", fontSize:14 }}>Matrice TIME vide</p>
             <p style={{ color:"var(--text-3)", fontSize:12 }}>Générez la classification à partir de votre cartographie</p>
           </div>

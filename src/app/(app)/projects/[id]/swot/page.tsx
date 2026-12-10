@@ -6,6 +6,7 @@ import ToolLayout from "@/components/tools/ToolLayout"
 import { useProject, useToolData } from "@/hooks/useProject"
 import { toast } from "sonner"
 import { Plus, Trash2, Zap } from "lucide-react"
+import EmojiIcon, { EText } from "@/components/ui/EmojiIcon"
 
 interface SWOTItem { id:string; text:string; score:number; category:"S"|"W"|"O"|"T" }
 interface SWOTData { items:SWOTItem[]; strategic:string[] }
@@ -98,7 +99,7 @@ export default function SWOTPage() {
           <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:10, marginBottom:16 }}>
             {globalScores.map(q => (
               <div key={q.cat} style={{ background:q.bg, border:"1px solid "+q.border, borderRadius:10, padding:"12px 14px", textAlign:"center" }}>
-                <div style={{ fontSize:18, marginBottom:4 }}>{q.emoji}</div>
+                <div style={{ fontSize:18, marginBottom:4 }}><EText size={22}>{q.emoji}</EText></div>
                 <div style={{ fontSize:11, fontWeight:700, color:q.color, marginBottom:2 }}>{q.label}</div>
                 <div style={{ fontSize:20, fontWeight:900, color:q.color }}>{q.count} items</div>
                 <div style={{ fontSize:10, color:"var(--text-3)" }}>Score moy: {q.count>0?(q.total/q.count).toFixed(1):"-"}/5</div>
@@ -117,7 +118,7 @@ export default function SWOTPage() {
               <div key={cat} style={{ background:q.bg, border:"2px solid "+(isActive?q.color:q.border), borderRadius:12, padding:"14px 16px", transition:"border-color 0.15s" }}>
                 {/* Header */}
                 <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:10 }}>
-                  <span style={{ fontSize:20 }}>{q.emoji}</span>
+                  <span style={{ fontSize:20 }}><EText size={24}>{q.emoji}</EText></span>
                   <div>
                     <h3 style={{ fontSize:13, fontWeight:800, color:q.color, margin:0 }}>{q.label}</h3>
                     <p style={{ fontSize:10, color:"var(--text-3)", margin:0 }}>{q.desc}</p>
@@ -178,7 +179,7 @@ export default function SWOTPage() {
 
         {items.length === 0 && !loading && (
           <div style={{ textAlign:"center", padding:"50px 20px" }}>
-            <div style={{ fontSize:40, marginBottom:12 }}>🔍</div>
+            <div style={{ fontSize:40, marginBottom:12 }}><EmojiIcon emoji="🔍" size={50}/></div>
             <p style={{ color:"var(--text-2)", fontSize:14 }}>Matrice SWOT vide</p>
             <p style={{ color:"var(--text-3)", fontSize:12 }}>Générez ou saisissez vos forces, faiblesses, opportunités et menaces</p>
           </div>
