@@ -257,6 +257,13 @@ function buildPrompt(tool: string, name: string, desc: string, extra: any): stri
       " wsjf = costOfDelay / jobSize (jobSize en 1-13 Fibonacci). Trier par wsjf décroissant." +
       ' JSON: {"items":[{"id":"BL1","titre":"[TITRE]","description":"[DESC]","type":"[Rationalisation|Nouveau besoin]","businessValue":8,"timeCriticality":5,"riskReduction":3,"jobSize":5,"wsjf":3.2,"statut":"[À faire|En cours|Fait]"}]}',
 
+    "roadmap-global": "Génère une feuille de route (roadmap) trimestrielle." +
+      " Sujet / objectif: " + n + ". Contexte: " + d + "." +
+      " Trimestres à utiliser (exactement ces libellés): " + (Array.isArray(extra.quarters) ? extra.quarters.join(", ") : "Q1 2027, Q2 2027, Q3 2027") + "." +
+      " CONTRAINTES: 8 à 14 éléments répartis sur les trimestres (plus de détail sur les premiers trimestres), cohérents et réalistes, formulés comme des livrables concrets." +
+      " category parmi: Feature, Amélioration, Bug, Infrastructure, Sécurité, Performance, UX, API. priority parmi: high, medium, low. status parmi: planned, in-progress, done (les premiers éléments peuvent être in-progress)." +
+      ' JSON: {"items":[{"title":"[TITRE COURT]","description":"[1 à 2 phrases: quoi et pourquoi]","category":"Feature","quarter":"[un des trimestres donnés]","priority":"medium","status":"planned","tags":["[mot-clé]"]}]}',
+
     "roadmap-nnl": "Génère une roadmap Now/Next/Later trimestrielle pour ce projet de rationalisation SI." +
       " Nom: " + n + ". Description: " + d + ". Période: " + s + " → " + e + "." +
       " CONTRAINTES: 3 à 5 initiatives par colonne (Now/Next/Later), cohérentes avec une trajectoire de rationalisation + développement." +
