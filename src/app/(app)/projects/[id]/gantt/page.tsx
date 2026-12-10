@@ -7,6 +7,7 @@ import ToolLayout from "@/components/tools/ToolLayout"
 import { useProject, useToolData } from "@/hooks/useProject"
 import { toast } from "sonner"
 import { Plus, Pencil, Trash2, Check, X, Diamond } from "lucide-react"
+import EmojiIcon, { Emo, EText } from "@/components/ui/EmojiIcon"
 
 interface GanttTask {
   id: string; wbs: string; name: string; phase: string
@@ -216,7 +217,7 @@ export default function GanttPage() {
               style={{ padding:"7px 14px", borderRadius:8, border:"1px solid", fontSize:12, fontWeight:600, cursor:"pointer",
                 borderColor:viewMode===k?"var(--primary)":"#1e293b", background:viewMode===k?"#1e3a5f":"#0f172a",
                 color:viewMode===k?"#60a5fa":"#64748b" }}>
-              {l}
+              <EText>{l}</EText>
             </button>
           ))}
         </div>
@@ -267,7 +268,7 @@ export default function GanttPage() {
 
         {tasks.length === 0 && !loading && (
           <div style={{ background:"#0f172a", border:"1px dashed #1e293b", borderRadius:12, padding:48, textAlign:"center" }}>
-            <div style={{ fontSize:48, marginBottom:12 }}>📅</div>
+            <div style={{ fontSize:48, marginBottom:12 }}><EmojiIcon emoji="📅" size={58}/></div>
             <p style={{ fontSize:16, fontWeight:600, color:"var(--text-3)" }}>Aucun planning Gantt</p>
             <p style={{ fontSize:13, color:"var(--text-2)", marginTop:8 }}>Générez automatiquement ou ajoutez des tâches manuellement</p>
           </div>
@@ -430,9 +431,9 @@ export default function GanttPage() {
               return (
                 <div style={{ padding:"12px 16px", borderTop:"1px solid #1e293b", background:"#0a0f1a", display:"flex", gap:16, flexWrap:"wrap", alignItems:"center" }}>
                   <span style={{ fontSize:12, fontWeight:600, color:"#f1f5f9" }}>{t.name}</span>
-                  <span style={{ fontSize:11, color:"var(--text-3)" }}>📅 {t.start} → {t.end} ({t.duration}j)</span>
-                  <span style={{ fontSize:11, color:"#60a5fa" }}>👤 {t.responsible}</span>
-                  <span style={{ fontSize:11, color:t.critical?"#ef4444":"#22c55e" }}>{t.critical?"⚠️ Critique":"✅ Normal"}</span>
+                  <span style={{ fontSize:11, color:"var(--text-3)" }}><Emo e="📅"/> {t.start} → {t.end} ({t.duration}j)</span>
+                  <span style={{ fontSize:11, color:"#60a5fa" }}><Emo e="👤"/> {t.responsible}</span>
+                  <span style={{ fontSize:11, color:t.critical?"#ef4444":"#22c55e" }}><EText>{t.critical?"⚠️ Critique":"✅ Normal"}</EText></span>
                   {t.dependencies && <span style={{ fontSize:11, color:"#f59e0b" }}>→ Dép: {t.dependencies}</span>}
                   <button onClick={() => deleteTask(t.id)}
                     style={{ marginLeft:"auto", padding:"4px 10px", background:"#7f1d1d", color:"#fca5a5", border:"none", borderRadius:6, fontSize:11, cursor:"pointer" }}>
@@ -524,9 +525,9 @@ export default function GanttPage() {
                         <td style={{ padding:"7px 10px" }}>
                           <div style={{ display:"flex", gap:4 }}>
                             <button onClick={()=>{setEditId(task.id);setEditRow({...task})}}
-                              style={{ padding:"3px 7px", background:"#1e293b", border:"none", borderRadius:4, color:"#60a5fa", cursor:"pointer", fontSize:10 }}>✏️</button>
+                              style={{ padding:"3px 7px", background:"#1e293b", border:"none", borderRadius:4, color:"#60a5fa", cursor:"pointer", fontSize:10 }}><Emo e="✏️" size={14}/></button>
                             <button onClick={()=>deleteTask(task.id)}
-                              style={{ padding:"3px 7px", background:"#1e293b", border:"none", borderRadius:4, color:"#ef4444", cursor:"pointer", fontSize:10 }}>🗑️</button>
+                              style={{ padding:"3px 7px", background:"#1e293b", border:"none", borderRadius:4, color:"#ef4444", cursor:"pointer", fontSize:10 }}><Emo e="🗑️" size={14}/></button>
                           </div>
                         </td>
                       </>

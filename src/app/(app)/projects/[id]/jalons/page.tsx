@@ -6,6 +6,7 @@ import ToolLayout from "@/components/tools/ToolLayout"
 import { useProject, useToolData } from "@/hooks/useProject"
 import { toast } from "sonner"
 import { Pencil, Check, X } from "lucide-react"
+import EmojiIcon, { Emo, EText } from "@/components/ui/EmojiIcon"
 
 interface Jalon {
   id?: string; code: string; name: string; date: string
@@ -81,7 +82,7 @@ export default function JalonsPage() {
 
         {items.length === 0 && !loading && (
           <div style={{ textAlign:"center", padding:"60px 20px" }}>
-            <div style={{ fontSize:40, marginBottom:12 }}>🏁</div>
+            <div style={{ fontSize:40, marginBottom:12 }}><EmojiIcon emoji="🏁" size={50}/></div>
             <p style={{ color:"var(--text-2)", fontSize:15 }}>Aucun jalon</p>
             <p style={{ color:"var(--text-3)", fontSize:13 }}>Cliquez sur "Générer Jalons"</p>
           </div>
@@ -110,7 +111,7 @@ export default function JalonsPage() {
               {([["timeline","🗓️ Timeline"],["table","📊 Tableau"]] as const).map(([v,l]) => (
                 <button key={v} onClick={() => setView(v)}
                   style={{ padding:"5px 14px", borderRadius:7, fontSize:12, fontWeight:500, cursor:"pointer", border:"none", background:view===v?"var(--primary-bg)":"transparent", color:view===v?"var(--primary-light)":"var(--text-2)" }}>
-                  {l}
+                  <EText>{l}</EText>
                 </button>
               ))}
             </div>
@@ -186,9 +187,9 @@ export default function JalonsPage() {
                                 <div style={{ flex:1 }}>
                                   <div style={{ fontSize:14, fontWeight:700, color:"var(--text-1)", marginBottom:3 }}>{item.name}</div>
                                   <div style={{ display:"flex", alignItems:"center", gap:8, flexWrap:"wrap" }}>
-                                    <span style={{ fontSize:11, padding:"2px 8px", borderRadius:8, background:cfg.bg, color:cfg.color, fontWeight:600 }}>{cfg.icon} {item.status}</span>
-                                    <span style={{ fontSize:11, color:"var(--text-3)" }}>📅 {item.date}</span>
-                                    <span style={{ fontSize:11, color:"var(--text-3)" }}>👤 {item.responsible}</span>
+                                    <span style={{ fontSize:11, padding:"2px 8px", borderRadius:8, background:cfg.bg, color:cfg.color, fontWeight:600 }}><EText>{cfg.icon}</EText> {item.status}</span>
+                                    <span style={{ fontSize:11, color:"var(--text-3)" }}><Emo e="📅"/> {item.date}</span>
+                                    <span style={{ fontSize:11, color:"var(--text-3)" }}><Emo e="👤"/> {item.responsible}</span>
                                   </div>
                                 </div>
                               </div>
@@ -201,7 +202,7 @@ export default function JalonsPage() {
                             )}
                             {item.deliverables && (
                               <div style={{ fontSize:11, color:"var(--text-2)", padding:"5px 10px", background:lineColor+"12", borderRadius:6, borderLeft:"2px solid "+lineColor }}>
-                                📄 {item.deliverables}
+                                <Emo e="📄"/> {item.deliverables}
                               </div>
                             )}
                           </div>
@@ -233,11 +234,11 @@ export default function JalonsPage() {
                         <tr key={item.code} style={{ borderBottom:"1px solid var(--border)", background:idx%2===0?"var(--bg-card)":"var(--bg)", borderLeft:"3px solid "+lc }}>
                           <td style={{ padding:"10px 12px", fontWeight:700, color:lc }}>{item.code}</td>
                           <td style={{ padding:"10px 12px", fontWeight:600, color:"var(--text-1)", maxWidth:200 }}>{item.name}</td>
-                          <td style={{ padding:"10px 12px", color:"var(--text-3)", whiteSpace:"nowrap" }}>📅 {item.date}</td>
+                          <td style={{ padding:"10px 12px", color:"var(--text-3)", whiteSpace:"nowrap" }}><Emo e="📅"/> {item.date}</td>
                           <td style={{ padding:"10px 12px" }}>
-                            <span style={{ fontSize:11, padding:"2px 10px", borderRadius:20, background:cfg.bg, color:cfg.color, fontWeight:600 }}>{cfg.icon} {item.status}</span>
+                            <span style={{ fontSize:11, padding:"2px 10px", borderRadius:20, background:cfg.bg, color:cfg.color, fontWeight:600 }}><EText>{cfg.icon}</EText> {item.status}</span>
                           </td>
-                          <td style={{ padding:"10px 12px", color:"var(--text-2)" }}>👤 {item.responsible}</td>
+                          <td style={{ padding:"10px 12px", color:"var(--text-2)" }}><Emo e="👤"/> {item.responsible}</td>
                           <td style={{ padding:"10px 12px", color:"var(--text-2)", maxWidth:260, fontSize:11 }}>{item.deliverables}</td>
                           <td style={{ padding:"10px 10px" }}>
                             <button onClick={() => startEdit(item)} style={{ padding:"3px 8px", background:"transparent", border:"1px solid var(--border)", borderRadius:5, cursor:"pointer", color:"var(--text-3)" }}><Pencil size={11}/></button>

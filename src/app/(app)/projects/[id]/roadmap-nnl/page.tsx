@@ -6,6 +6,7 @@ import ToolLayout from "@/components/tools/ToolLayout"
 import { useProject, useToolData } from "@/hooks/useProject"
 import { toast } from "sonner"
 import { Trash2 } from "lucide-react"
+import EmojiIcon from "@/components/ui/EmojiIcon"
 
 interface Initiative { id:string; titre:string; description:string; type:"Rationalisation"|"Développement"|"Migration" }
 interface RoadmapData { now:Initiative[]; next:Initiative[]; later:Initiative[] }
@@ -84,7 +85,7 @@ export default function RoadmapNNLPage() {
           </div>
         ) : !loading && (
           <div style={{ textAlign:"center", padding:"50px 20px" }}>
-            <div style={{ fontSize:40, marginBottom:12 }}>🗓️</div>
+            <div style={{ fontSize:40, marginBottom:12 }}><EmojiIcon emoji="🗓️" size={50}/></div>
             <p style={{ color:"var(--text-2)", fontSize:14 }}>Roadmap vide</p>
             <p style={{ color:"var(--text-3)", fontSize:12 }}>Générez la trajectoire à partir de la matrice TIME et du backlog</p>
           </div>
