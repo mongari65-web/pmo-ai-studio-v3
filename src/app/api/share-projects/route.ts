@@ -7,15 +7,53 @@ const supabaseAdmin = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY!
 )
 
-export async function GET() {
+// Anti-énumération : 20 recherches par minute et par utilisateur (mémoire d'instance)
+const lookups = new Map<string, number[]>()
+function tooManyLookups(userId: string) {
+  const now = Date.now()
+  const recent = (lookups.get(userId) ?? []).filter(t => now - t < 60_000)
+  recent.push(now)
+  lookups.set(userId, recent)
+  return recent.length > 20
+}
+
+// GET /api/share-projects?email=xxx : recherche par e-mail EXACT (id, e-mail, nom uniquement)
+// GET /api/share-projects           : membres avec qui j'ai déjà partagé (admin : tous les inscrits)
+export async function GET(req: NextRequest) {
   const guard = await requireUser()
   if (!guard.ok) return guard.response
-  // Retourner la liste des membres inscrits + leurs projets
   try {
+    const email = new URL(req.url).searchParams.get("email")?.trim().toLowerCase()
+    if (email) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+        return NextResponse.json({ error: "E-mail invalide" }, { status: 400 })
+      if (tooManyLookups(guard.userId))
+        return NextResponse.json({ error: "Trop de recherches, réessayez dans une minute" }, { status: 429 })
+      const { data } = await supabaseAdmin
+        .from("profiles").select("id, email, full_name")
+        .ilike("email", email).neq("id", guard.userId).limit(1)
+      const m = data?.[0]
+      if (!m || m.email?.toLowerCase() !== email)
+        return NextResponse.json({ member: null })
+      return NextResponse.json({ member: { id: m.id, email: m.email, full_name: m.full_name } })
+    }
+
+    const { data: me } = await supabaseAdmin.from("profiles").select("is_admin").eq("id", guard.userId).single()
+    if (me?.is_admin === true) {
+      const { data: profiles } = await supabaseAdmin
+        .from("profiles").select("id, email, full_name, plan_id, created_at").order("full_name")
+      return NextResponse.json({ members: (profiles ?? []).map((p: any) => ({ ...p, plan: p.plan_id })) })
+    }
+
+    // Utilisateur standard : uniquement les personnes avec qui il a déjà partagé un de ses projets
+    const { data: mine } = await supabaseAdmin.from("projects").select("id").eq("user_id", guard.userId)
+    const ids = (mine ?? []).map((p: any) => p.id)
+    if (!ids.length) return NextResponse.json({ members: [] })
+    const { data: pm } = await supabaseAdmin.from("project_members").select("email").in("project_id", ids)
+    const emails = Array.from(new Set((pm ?? []).map((r: any) => String(r.email).toLowerCase())))
+    if (!emails.length) return NextResponse.json({ members: [] })
     const { data: profiles } = await supabaseAdmin
-      .from("profiles")
-      .select("id, email, full_name, plan, created_at")
-      .order("full_name")
+      .from("profiles").select("id, email, full_name, created_at").in("email", emails).neq("id", guard.userId)
     return NextResponse.json({ members: profiles ?? [] })
   } catch (e: any) {
     return NextResponse.json({ error: e.message }, { status: 500 })

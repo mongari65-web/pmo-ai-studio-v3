@@ -48,16 +48,16 @@ export default function MembersPage() {
         <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between" }}>
           <div>
             <p style={{ fontSize:10, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// GESTION</p>
-            <h1 style={{ fontSize:22, fontWeight:800, color:"var(--text-1)", margin:0 }}>Membres inscrits</h1>
-            <p style={{ fontSize:13, color:"var(--text-3)", margin:"4px 0 0" }}>Gérez les accès et les partages de projets</p>
+            <h1 style={{ fontSize:22, fontWeight:800, color:"var(--text-1)", margin:0 }}>Mes collaborateurs</h1>
+            <p style={{ fontSize:13, color:"var(--text-3)", margin:"4px 0 0" }}>Les personnes avec qui vous partagez vos projets</p>
           </div>
           <Link href="/share" style={{ display:"flex", alignItems:"center", gap:6, padding:"9px 18px", borderRadius:10, background:"linear-gradient(135deg,#1e40af,#3b82f6)", color:"#fff", textDecoration:"none", fontSize:13, fontWeight:700 }}>
             <Share2 size={14}/> Partager des projets
           </Link>
         </div>
 
-        <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:12 }}>
-          {[["Total",members.length,"var(--primary)"],["Premium",members.filter(m=>m.plan==="premium").length,"#f59e0b"],["Gratuit",members.filter(m=>!m.plan||m.plan==="free").length,"#64748b"]].map(([l,v,c]:any,i)=>(
+        <div style={{ display:"grid", gridTemplateColumns:"repeat(1,1fr)", gap:12 }}>
+          {[["Collaborateurs",members.length,"var(--primary)"]].map(([l,v,c]:any,i)=>(
             <div key={i} style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px", textAlign:"center" }}>
               <div style={{ fontSize:28, fontWeight:900, color:c }}>{v}</div>
               <div style={{ fontSize:11, color:"var(--text-3)", marginTop:2 }}>{l}</div>
@@ -69,7 +69,7 @@ export default function MembersPage() {
           <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:14, padding:"18px 20px" }}>
             <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:14 }}>
               <Users size={16} color="var(--primary-light)"/>
-              <h3 style={{ fontSize:14, fontWeight:700, color:"var(--text-1)", margin:0 }}>{filtered.length} membre(s)</h3>
+              <h3 style={{ fontSize:14, fontWeight:700, color:"var(--text-1)", margin:0 }}>{filtered.length} collaborateur(s)</h3>
             </div>
             <div style={{ position:"relative", marginBottom:12 }}>
               <Search size={13} style={{ position:"absolute", left:10, top:"50%", transform:"translateY(-50%)", color:"var(--text-3)" }}/>
@@ -88,9 +88,6 @@ export default function MembersPage() {
                     <div style={{ fontSize:13, fontWeight:600, color:"var(--text-1)", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{m.full_name??m.email}</div>
                     <div style={{ fontSize:11, color:"var(--text-3)" }}>{m.email}</div>
                   </div>
-                  <span style={{ fontSize:10, padding:"2px 7px", borderRadius:5, background:(planColor[m.plan??"free"]??"#64748b")+"22", color:planColor[m.plan??"free"]??"#64748b", fontWeight:600, flexShrink:0 }}>
-                    {m.plan??"free"}
-                  </span>
                 </button>
               ))}
             </div>
@@ -100,10 +97,10 @@ export default function MembersPage() {
             <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:14 }}>
               <FolderOpen size={16} color="var(--primary-light)"/>
               <h3 style={{ fontSize:14, fontWeight:700, color:"var(--text-1)", margin:0 }}>
-                {sel ? `Projets — ${sel.full_name??sel.email}` : "Sélectionnez un membre"}
+                {sel ? `Projets — ${sel.full_name??sel.email}` : "Sélectionnez un collaborateur"}
               </h3>
             </div>
-            {!sel && <div style={{ textAlign:"center", padding:"40px 20px", color:"var(--text-3)" }}><Users size={40} style={{ marginBottom:12, opacity:0.3 }}/><p style={{ fontSize:13 }}>Cliquez sur un membre</p></div>}
+            {!sel && <div style={{ textAlign:"center", padding:"40px 20px", color:"var(--text-3)" }}><Users size={40} style={{ marginBottom:12, opacity:0.3 }}/><p style={{ fontSize:13 }}>Cliquez sur un collaborateur</p></div>}
             {sel && loadSps && <p style={{ fontSize:12, color:"var(--text-3)", textAlign:"center", padding:"20px 0" }}>Chargement...</p>}
             {sel && !loadSps && sps.length===0 && (
               <div style={{ textAlign:"center", padding:"40px 20px", color:"var(--text-3)" }}>
