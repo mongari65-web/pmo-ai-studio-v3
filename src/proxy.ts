@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr"
 import { NextResponse, type NextRequest } from "next/server"
+import { BETA_MODE, PAID_PLANS, closedFeatureForPath } from "@/lib/beta"
 
 // Routes réservées aux plans payants (starter / pro / premium)
 const PRO_ROUTES = ["/portfolio", "/ressources", "/templates", "/propale"]
@@ -104,20 +105,28 @@ export async function proxy(request: NextRequest) {
     }
   }
 
-  // ── ProGate : routes réservées aux plans payants ─────────────
-  if (user && PRO_ROUTES.some(r => path.startsWith(r))) {
+  // ── Accès : bêta (fonctions fermées) ou plans payants (hors bêta) ─────
+  const closedFeature = BETA_MODE ? closedFeatureForPath(path) : null
+  const proRoute = !BETA_MODE && PRO_ROUTES.some(r => path.startsWith(r))
+  if (user && (closedFeature || proRoute)) {
     const { data: profile } = await supabase
       .from("profiles")
-      .select("plan_id")
+      .select("plan_id, is_admin")
       .eq("id", user.id)
       .single()
     const plan = profile?.plan_id ?? "free"
-    const hasPaidPlan = ["starter", "pro", "premium"].includes(plan)
+    const hasFullAccess = profile?.is_admin === true || PAID_PLANS.includes(plan)
 
-    if (!hasPaidPlan) {
+    if (!hasFullAccess) {
       const url = request.nextUrl.clone()
-      url.pathname = "/pricing"
-      url.searchParams.set("locked", "true")
+      if (closedFeature) {
+        url.pathname = "/beta"
+        url.search = ""
+        url.searchParams.set("feature", closedFeature)
+      } else {
+        url.pathname = "/pricing"
+        url.searchParams.set("locked", "true")
+      }
       return NextResponse.redirect(url)
     }
   }

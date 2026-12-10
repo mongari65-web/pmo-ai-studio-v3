@@ -2,6 +2,8 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { createClient } from "@/lib/supabase/client"
+import { useAccess } from "@/hooks/useAccess"
+import { BETA_MODE, closedFeatureForPath } from "@/lib/beta"
 import { useRouter } from "next/navigation"
 import { useState, useEffect } from "react"
 import { LayoutDashboard, FolderKanban, Wand2, BarChart3, Bell, CreditCard, Settings, LogOut, ChevronLeft, ChevronRight, ArrowLeft, GraduationCap, Package, Lock, Brain, Users, FileText, Briefcase, Building2, Settings2, CalendarRange, Target, Map, Zap, BookOpen, Share2} from "lucide-react"
@@ -100,6 +102,8 @@ export default function Sidebar() {
       .then(({count})=>setUnread(count??0))
   }, [pathname])
 
+  const { full, loading: accessLoading } = useAccess()
+  const betaRestricted = BETA_MODE && !accessLoading && !full
   const isActive = (href: string) => pathname===href||(href!=="/dashboard"&&pathname.startsWith(href+"/"))
   const logout = async () => { await supabase.auth.signOut(); router.push("/auth/login") }
   const goBack = () => router.back()
@@ -140,7 +144,7 @@ export default function Sidebar() {
             {group.label && !col && <div style={{ height:1, background:"var(--border)", margin:"0 4px 4px" }}/>}
             {group.items.map(({href,icon,label,hl,pro}:any)=>(
               <LI key={href} href={href} icon={icon} label={label} active={isActive(href)} collapsed={col}
-                extra={!col ? (hl ? <span style={{ marginLeft:"auto", fontSize:9, padding:"1px 6px", background:"var(--warning-bg)", color:"var(--warning)", borderRadius:10, fontWeight:700 }}>IA</span> : pro ? <Lock size={11} style={{ marginLeft:"auto", color:"var(--text-3)", flexShrink:0 }}/> : null) : null}/>
+                extra={!col ? (betaRestricted && closedFeatureForPath(href) ? <span style={{ marginLeft:"auto", fontSize:9, padding:"1px 6px", background:"var(--primary-bg)", color:"var(--primary-t)", borderRadius:10, fontWeight:700 }}>Bientôt</span> : hl ? <span style={{ marginLeft:"auto", fontSize:9, padding:"1px 6px", background:"var(--warning-bg)", color:"var(--warning)", borderRadius:10, fontWeight:700 }}>IA</span> : (pro && !BETA_MODE) ? <Lock size={11} style={{ marginLeft:"auto", color:"var(--text-3)", flexShrink:0 }}/> : null) : null}/>
             ))}
           </div>
         ))}

@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server"
 import crypto from "crypto"
+import { BETA_MODE, BETA_AI_CALLS } from "@/lib/beta"
 
 export const PLAN_LIMITS = {
   free:    { ai_calls: 5,   label: "Gratuit" },
@@ -51,9 +52,9 @@ export async function checkQuota(userId: string): Promise<{
     }
 
     const plan = (profile.plan_id ?? "free") as keyof typeof PLAN_LIMITS
-    const limit = PLAN_LIMITS[plan]?.ai_calls ?? 20
+    const limit = (BETA_MODE && plan === "free") ? BETA_AI_CALLS : (PLAN_LIMITS[plan]?.ai_calls ?? 20)
     if (callsCount >= limit) {
-      const upgrade = plan === "free" ? "Starter (20/mois)" : plan === "starter" ? "Pro (200/mois)" : plan === "pro" ? "Premium (300/mois)" : null
+      const upgrade = (BETA_MODE && plan === "free") ? null : plan === "free" ? "Starter (20/mois)" : plan === "starter" ? "Pro (200/mois)" : plan === "pro" ? "Premium (300/mois)" : null
       return {
         allowed: false, current: callsCount, limit, plan,
         message: upgrade

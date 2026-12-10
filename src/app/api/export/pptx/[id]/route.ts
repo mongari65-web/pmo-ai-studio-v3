@@ -1,7 +1,10 @@
+import { requireFeature } from "@/lib/auth/access"
 import { NextRequest, NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 
 export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const feat = await requireFeature("export-pptx")
+  if (!feat.ok) return feat.response
   try {
     const supabase = await createClient()
     const { data: { user } } = await supabase.auth.getUser()

@@ -1,3 +1,4 @@
+import { requireFeature } from "@/lib/auth/access"
 import { requireUser } from "@/lib/auth/require-user"
 import { NextRequest, NextResponse } from "next/server"
 
@@ -33,6 +34,8 @@ function phaseColor(phase: string, wpColor?: string): string {
 export async function POST(req: NextRequest) {
   const guard = await requireUser()
   if (!guard.ok) return guard.response
+  const feat = await requireFeature("export-pptx")
+  if (!feat.ok) return feat.response
   try {
     const { slides: rawSlides, filename: rawFilename, title: rawTitle, projectName: rawProject } = await req.json()
     const PptxGenJS = (await import("pptxgenjs")).default

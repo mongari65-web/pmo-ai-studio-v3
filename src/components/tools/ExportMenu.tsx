@@ -1,5 +1,7 @@
 "use client"
 import { useState, useRef, useEffect } from "react"
+import { useAccess } from "@/hooks/useAccess"
+import { BETA_MODE } from "@/lib/beta"
 import {
   Download, FileSpreadsheet, FileText, MonitorPlay,
   Mail, HardDrive, Bookmark, Image, FileJson,
@@ -361,6 +363,7 @@ function SendModal({ isOpen, onClose, config }: SendModalProps) {
 // ─── ExportMenu principal ───────────────────────────────────────────────────
 
 export default function ExportMenu({ config }: ExportMenuProps) {
+  const { full: accessFull } = useAccess()
   const [open, setOpen]               = useState(false)
   const [loading, setLoading]         = useState<string|null>(null)
   const [sendModalOpen, setSendModalOpen] = useState(false)
@@ -484,6 +487,9 @@ export default function ExportMenu({ config }: ExportMenuProps) {
     }
   ]
 
+  const BETA_HIDDEN = ["pdf", "gmail", "pptx", "drive", "notion"]
+  const VISIBLE_ACTIONS = ACTIONS.map(g => ({ ...g, items: g.items.filter(i => !(BETA_MODE && !accessFull && BETA_HIDDEN.includes(i.key))) }))
+
   return (
     <>
       <SendModal isOpen={sendModalOpen} onClose={()=>setSendModalOpen(false)} config={config}/>
@@ -501,7 +507,7 @@ export default function ExportMenu({ config }: ExportMenuProps) {
               <span style={{ fontSize:10, fontWeight:700, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:1 }}>Exporter</span>
               <button onClick={()=>setOpen(false)} style={{ background:"none", border:"none", cursor:"pointer", color:"var(--text-3)", padding:2 }}><X size={12}/></button>
             </div>
-            {ACTIONS.map(group => (
+            {VISIBLE_ACTIONS.map(group => (
               <div key={group.group}>
                 <div style={{ padding:"6px 14px 4px", fontSize:10, fontWeight:700, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:1, background:"var(--bg)" }}>
                   {group.group}

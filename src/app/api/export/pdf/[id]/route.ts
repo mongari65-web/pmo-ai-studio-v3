@@ -1,3 +1,4 @@
+import { requireFeature } from "@/lib/auth/access"
 import { requireUser } from "@/lib/auth/require-user"
 import { NextRequest, NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
@@ -8,6 +9,8 @@ export async function POST(
 ) {
   const guard = await requireUser()
   if (!guard.ok) return guard.response
+  const feat = await requireFeature("export-pdf")
+  if (!feat.ok) return feat.response
   try {
     const supabase = await createClient()
     const { sections } = await req.json()

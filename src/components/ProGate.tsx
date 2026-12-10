@@ -3,6 +3,7 @@ import { useEffect, useState } from "react"
 import { createClient } from "@/lib/supabase/client"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
+import { BETA_MODE, isOpenInBeta } from "@/lib/beta"
 import { Lock, Crown, Zap, ArrowRight } from "lucide-react"
 
 interface ProGateProps {
@@ -37,7 +38,7 @@ export default function ProGate({ feature, featureLabel, children, requiredPlan 
   )
 
   // Accès autorisé si Pro ou Team (Team inclut tout)
-  const hasAccess = plan === "pro" || plan === "team" || plan === "premium"
+  const hasAccess = plan === "pro" || plan === "team" || plan === "premium" || plan === "starter" || (BETA_MODE && isOpenInBeta(feature))
   if (hasAccess) return <>{children}</>
 
   // Mur d'accès Pro

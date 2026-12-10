@@ -3,6 +3,8 @@ import { useEffect, useState, useMemo } from "react"
 import { exportPDF } from "@/lib/exportAll"
 import EmailCaptureButton from "@/components/ui/EmailCaptureButton"
 import { Download } from "lucide-react"
+import { useAccess } from "@/hooks/useAccess"
+import { BETA_MODE } from "@/lib/beta"
 import { createClient } from "@/lib/supabase/client"
 import AppLayout from "@/components/layout/AppLayout"
 import Link from "next/link"
@@ -27,6 +29,7 @@ function getEVMTasks(data: any, cp: number) {
 }
 
 export default function DashboardPage() {
+  const { full: accessFull } = useAccess()
   const [projects, setProjects]     = useState<any[]>([])
   const [user, setUser]             = useState<any>(null)
   const [selectedId, setSelectedId] = useState<string>("all")
@@ -164,10 +167,12 @@ export default function DashboardPage() {
               </p>
             </div>
             <EmailCaptureButton captureId="dashboard-content" title="Dashboard PMO" projectName={selectedProject?.name}/>
+            {(!BETA_MODE || accessFull) && (
             <button onClick={()=>window.print()}
               style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:8, fontSize:12, color:"var(--primary-light)", cursor:"pointer", whiteSpace:"nowrap" }}>
               <Download size={13}/> Exporter PDF
             </button>
+            )}
           </div>
           <div style={{ display:"flex", gap:8 }}>
             <Link href="/guide" style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 12px", background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:8, fontSize:12, fontWeight:500, color:"var(--text-2)", textDecoration:"none" }}>
