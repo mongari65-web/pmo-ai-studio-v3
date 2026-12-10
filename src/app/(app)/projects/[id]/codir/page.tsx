@@ -7,6 +7,7 @@ import { useProject, useToolData } from "@/hooks/useProject"
 import { toast } from "sonner"
 import { Printer, RefreshCw, Eye, EyeOff, Download } from "lucide-react"
 import GammaExport from "@/components/ui/GammaExport"
+import { Emo } from "@/components/ui/EmojiIcon"
 
 const MONTHS = ["Jan","Fév","Mar","Avr","Mai","Jun","Jul","Aoû","Sep","Oct","Nov","Déc"]
 
@@ -132,7 +133,7 @@ export default function CODIRPage() {
         {/* Édition commentaires */}
         {!preview && (
           <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px", marginBottom:16, display:"flex", flexDirection:"column", gap:10 }}>
-            <h4 style={{ fontSize:12, fontWeight:700, color:"var(--text-1)", margin:0 }}>✏️ Commentaires manuels</h4>
+            <h4 style={{ fontSize:12, fontWeight:700, color:"var(--text-1)", margin:0 }}><Emo e="✏️"/> Commentaires manuels</h4>
             <div>
               <div style={{ fontSize:10, color:"var(--text-3)", marginBottom:3, textTransform:"uppercase", fontWeight:600 }}>Synthèse / Faits marquants</div>
               <textarea value={commentary} onChange={e=>setCommentary(e.target.value)} rows={4} placeholder="Résumé de la période, faits marquants..."
@@ -191,7 +192,7 @@ export default function CODIRPage() {
             <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:16, marginBottom:16 }}>
               {/* EVM détail */}
               <div style={{ border:"1px solid #e2e8f0", borderRadius:8, overflow:"hidden" }}>
-                <div style={{ background:"#1e3a5f", color:"#fff", padding:"7px 12px", fontSize:10, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}>📊 Indicateurs EVM — {MONTHS[cp]}</div>
+                <div style={{ background:"#1e3a5f", color:"#fff", padding:"7px 12px", fontSize:10, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}><Emo e="📊"/> Indicateurs EVM — {MONTHS[cp]}</div>
                 <div style={{ padding:"10px 12px" }}>
                   {evmTasks.length > 0 ? (
                     <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:6 }}>
@@ -217,7 +218,7 @@ export default function CODIRPage() {
 
               {/* RAID résumé */}
               <div style={{ border:"1px solid #e2e8f0", borderRadius:8, overflow:"hidden" }}>
-                <div style={{ background:"#7f1d1d", color:"#fff", padding:"7px 12px", fontSize:10, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}>⚠️ RAID — Risques & Actions</div>
+                <div style={{ background:"#7f1d1d", color:"#fff", padding:"7px 12px", fontSize:10, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}><Emo e="⚠️"/> RAID — Risques & Actions</div>
                 <div style={{ padding:"10px 12px" }}>
                   <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:6, marginBottom:10 }}>
                     {[
@@ -237,18 +238,18 @@ export default function CODIRPage() {
                       {r.owner && <span style={{ color:"#64748b" }}> — {r.owner}</span>}
                     </div>
                   ))}
-                  {raidCrit.length===0 && <p style={{ fontSize:11, color:"#22c55e", textAlign:"center", margin:0 }}>✅ Aucun risque critique</p>}
+                  {raidCrit.length===0 && <p style={{ fontSize:11, color:"#22c55e", textAlign:"center", margin:0 }}><Emo e="✅"/> Aucun risque critique</p>}
                 </div>
               </div>
             </div>
 
             {/* Jalons */}
             <div style={{ border:"1px solid #e2e8f0", borderRadius:8, overflow:"hidden", marginBottom:16 }}>
-              <div style={{ background:"#065f46", color:"#fff", padding:"7px 12px", fontSize:10, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}>🏁 Jalons — Prochaines échéances</div>
+              <div style={{ background:"#065f46", color:"#fff", padding:"7px 12px", fontSize:10, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}><Emo e="🏁"/> Jalons — Prochaines échéances</div>
               <div style={{ padding:"10px 12px" }}>
                 {jalonsRetard.length>0 && (
                   <div style={{ padding:"5px 10px", background:"#fef2f2", borderRadius:5, borderLeft:"3px solid #ef4444", marginBottom:8, fontSize:10, color:"#ef4444", fontWeight:700 }}>
-                    ⚠️ {jalonsRetard.length} jalon(s) en retard
+                    <Emo e="⚠️"/> {jalonsRetard.length} jalon(s) en retard
                   </div>
                 )}
                 {jalonsNext.length>0 ? (
@@ -272,7 +273,7 @@ export default function CODIRPage() {
             {/* Commentaires */}
             {commentary && (
               <div style={{ border:"1px solid #e2e8f0", borderRadius:8, overflow:"hidden", marginBottom:16 }}>
-                <div style={{ background:"#312e81", color:"#fff", padding:"7px 12px", fontSize:10, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}>💬 Synthèse — Faits marquants</div>
+                <div style={{ background:"#312e81", color:"#fff", padding:"7px 12px", fontSize:10, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}><Emo e="💬"/> Synthèse — Faits marquants</div>
                 <div style={{ padding:"10px 12px", fontSize:11, lineHeight:1.6, color:"#374151", whiteSpace:"pre-line" }}>{commentary}</div>
               </div>
             )}
@@ -285,7 +286,7 @@ export default function CODIRPage() {
             <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:16 }}>
               {/* Décisions demandées */}
               <div style={{ border:"1px solid #e2e8f0", borderRadius:8, overflow:"hidden" }}>
-                <div style={{ background:"#1e3a5f", color:"#fff", padding:"7px 12px", fontSize:10, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}>📌 Décisions demandées</div>
+                <div style={{ background:"#1e3a5f", color:"#fff", padding:"7px 12px", fontSize:10, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}><Emo e="📌"/> Décisions demandées</div>
                 <div style={{ padding:"12px" }}>
                   {decisions ? decisions.split("\n").filter(Boolean).map((d,i) => (
                     <div key={i} style={{ display:"flex", gap:8, marginBottom:6, padding:"5px 8px", background:"#eff6ff", borderRadius:5, borderLeft:"3px solid #3b82f6", fontSize:11 }}>
@@ -302,7 +303,7 @@ export default function CODIRPage() {
 
               {/* Prochaines étapes */}
               <div style={{ border:"1px solid #e2e8f0", borderRadius:8, overflow:"hidden" }}>
-                <div style={{ background:"#065f46", color:"#fff", padding:"7px 12px", fontSize:10, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}>🎯 Prochaines étapes</div>
+                <div style={{ background:"#065f46", color:"#fff", padding:"7px 12px", fontSize:10, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}><Emo e="🎯"/> Prochaines étapes</div>
                 <div style={{ padding:"12px" }}>
                   {nextSteps ? nextSteps.split("\n").filter(Boolean).map((s,i) => (
                     <div key={i} style={{ display:"flex", gap:8, marginBottom:6, padding:"5px 8px", background:"#f0fdf4", borderRadius:5, borderLeft:"3px solid #22c55e", fontSize:11 }}>
@@ -320,7 +321,7 @@ export default function CODIRPage() {
 
             {/* Tableau de bord visuel */}
             <div style={{ marginTop:16, border:"1px solid #e2e8f0", borderRadius:8, overflow:"hidden" }}>
-              <div style={{ background:"#374151", color:"#fff", padding:"7px 12px", fontSize:10, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}>📈 Tableau de bord synthétique</div>
+              <div style={{ background:"#374151", color:"#fff", padding:"7px 12px", fontSize:10, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}><Emo e="📈"/> Tableau de bord synthétique</div>
               <div style={{ padding:"12px", display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:10 }}>
                 {[
                   { label:"Avancement projet",     value:(project?.completion??0)+"%",        bar:project?.completion??0,         color:"var(--primary)" },

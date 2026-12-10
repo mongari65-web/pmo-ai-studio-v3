@@ -8,6 +8,7 @@ import { useProject, useToolData } from "@/hooks/useProject"
 import { toast } from "sonner"
 import { Plus, Trash2, Target, Zap, BarChart2, FlaskConical, ListChecks, Kanban } from "lucide-react"
 import StoryWizard, { WizardStory } from "./StoryWizard"
+import EmojiIcon, { Emo, EText } from "@/components/ui/EmojiIcon"
 
 // ── Types ────────────────────────────────────────────────────────────────────
 interface UserStory {
@@ -84,7 +85,7 @@ function VelocityChart({ sprints, avgVel }: { sprints: SprintReview[]; avgVel: n
 
   return (
     <div style={{background:"var(--bg-card)",border:"1px solid var(--border)",borderRadius:12,padding:"16px 20px",marginBottom:16,position:"relative"}}>
-      <div style={{fontSize:12,fontWeight:700,color:"var(--text-2)",marginBottom:12}}>📈 Courbe de vélocité — Story Points par sprint</div>
+      <div style={{fontSize:12,fontWeight:700,color:"var(--text-2)",marginBottom:12}}><Emo e="📈"/> Courbe de vélocité — Story Points par sprint</div>
       <div style={{position:"relative"}}>
         <svg viewBox={`0 0 ${W} ${H}`} style={{width:"100%",display:"block",overflow:"visible"}}>
           {/* Grille */}
@@ -144,13 +145,13 @@ function VelocityChart({ sprints, avgVel }: { sprints: SprintReview[]; avgVel: n
           <div style={{position:"absolute",left:tooltip.x,top:tooltip.y,background:"#0F172A",border:"1px solid rgba(47,111,237,0.4)",borderRadius:10,padding:"10px 14px",minWidth:200,zIndex:100,boxShadow:"0 8px 32px rgba(0,0,0,0.5)",pointerEvents:"none"}}>
             <div style={{fontSize:12,fontWeight:800,color:"var(--primary-light)",marginBottom:6}}>Sprint {tooltip.sprint.num} — {tooltip.sprint.goal.slice(0,30)}{tooltip.sprint.goal.length>30?"...":""}</div>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6}}>
-              <div style={{fontSize:11,color:"#3b82f6"}}>📋 Planifiés<br/><strong style={{fontSize:16}}>{tooltip.sprint.plannedPoints}</strong> pts</div>
-              <div style={{fontSize:11,color:tooltip.sprint.completedPoints>=tooltip.sprint.plannedPoints?"#22c55e":"#f59e0b"}}>✅ Livrés<br/><strong style={{fontSize:16}}>{tooltip.sprint.completedPoints}</strong> pts</div>
-              <div style={{fontSize:11,color:"var(--text-3)"}}>📊 Stories<br/><strong style={{fontSize:14,color:"var(--text-1)"}}>{tooltip.sprint.stories.length}</strong></div>
+              <div style={{fontSize:11,color:"#3b82f6"}}><Emo e="📋"/> Planifiés<br/><strong style={{fontSize:16}}>{tooltip.sprint.plannedPoints}</strong> pts</div>
+              <div style={{fontSize:11,color:tooltip.sprint.completedPoints>=tooltip.sprint.plannedPoints?"#22c55e":"#f59e0b"}}><Emo e="✅"/> Livrés<br/><strong style={{fontSize:16}}>{tooltip.sprint.completedPoints}</strong> pts</div>
+              <div style={{fontSize:11,color:"var(--text-3)"}}><Emo e="📊"/> Stories<br/><strong style={{fontSize:14,color:"var(--text-1)"}}>{tooltip.sprint.stories.length}</strong></div>
               <div style={{fontSize:11,color:"var(--text-3)"}}>✓ Terminées<br/><strong style={{fontSize:14,color:"#22c55e"}}>{tooltip.sprint.stories.filter(s=>s.status==="Terminé").length}</strong></div>
-              <div style={{fontSize:11,color:"var(--text-3)"}}>📅 Dates<br/><span style={{fontSize:10,color:"var(--text-3)"}}>{tooltip.sprint.startDate?.slice(5)} → {tooltip.sprint.endDate?.slice(5)}</span></div>
+              <div style={{fontSize:11,color:"var(--text-3)"}}><Emo e="📅"/> Dates<br/><span style={{fontSize:10,color:"var(--text-3)"}}>{tooltip.sprint.startDate?.slice(5)} → {tooltip.sprint.endDate?.slice(5)}</span></div>
               <div style={{fontSize:11,color:tooltip.sprint.completedPoints>=tooltip.sprint.plannedPoints?"#22c55e":"#f59e0b"}}>
-                🎯 Ratio<br/><strong style={{fontSize:14}}>{tooltip.sprint.plannedPoints>0?Math.round(tooltip.sprint.completedPoints/tooltip.sprint.plannedPoints*100):0}%</strong>
+                <Emo e="🎯"/> Ratio<br/><strong style={{fontSize:14}}>{tooltip.sprint.plannedPoints>0?Math.round(tooltip.sprint.completedPoints/tooltip.sprint.plannedPoints*100):0}%</strong>
               </div>
             </div>
           </div>
@@ -315,7 +316,7 @@ export default function SprintPage() {
           {TABS.map(tab => (
             <button key={tab.id} onClick={()=>setActiveTab(tab.id)}
               style={{display:"flex",alignItems:"center",gap:6,padding:"8px 16px",border:"none",borderBottom:activeTab===tab.id?`2px solid ${tab.color}`:"2px solid transparent",background:"transparent",cursor:"pointer",fontSize:12,fontWeight:activeTab===tab.id?700:400,color:activeTab===tab.id?tab.color:"var(--text-3)",whiteSpace:"nowrap",transition:"all 0.15s",marginBottom:-1}}>
-              {tab.icon} {tab.label}
+              <EText>{tab.icon}</EText> {tab.label}
             </button>
           ))}
         </div>
@@ -324,7 +325,7 @@ export default function SprintPage() {
         {activeTab==="backlog" && (
           <div>
             <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:12}}>
-              <div style={{fontSize:13,fontWeight:700,color:"var(--text-1)"}}>📋 Product Backlog — {backlog.length} items</div>
+              <div style={{fontSize:13,fontWeight:700,color:"var(--text-1)"}}><Emo e="📋"/> Product Backlog — {backlog.length} items</div>
               <button onClick={()=>setWizard({ story:null, from:"backlog" })}
                 style={{display:"flex",alignItems:"center",gap:5,padding:"6px 14px",background:"var(--primary)",color:"#fff",border:"none",borderRadius:7,fontSize:12,fontWeight:600,cursor:"pointer"}}>
                 <Plus size={12}/> Ajouter Story
@@ -332,7 +333,7 @@ export default function SprintPage() {
             </div>
             {backlog.length===0 && (
               <div style={{textAlign:"center",padding:"40px",color:"var(--text-3)",fontSize:13}}>
-                <div style={{fontSize:40,marginBottom:12}}>📋</div>
+                <div style={{fontSize:40,marginBottom:12}}><EmojiIcon emoji="📋" size={50}/></div>
                 Backlog vide — Générez avec l'IA ou ajoutez manuellement
               </div>
             )}
@@ -341,7 +342,7 @@ export default function SprintPage() {
                 <div key={story.id} style={{background:"var(--bg-card)",border:"1px solid var(--border)",borderRadius:10,padding:"10px 14px",display:"flex",alignItems:"flex-start",gap:10}}>
                   <div style={{flex:1}}>
                                           <div onClick={()=>setWizard({ story, from:"backlog" })} style={{cursor:"pointer"}}>
-                        {story.epic && <div style={{fontSize:9,fontWeight:700,color:"var(--primary-light)",marginBottom:2}}>📌 {story.epic}</div>}
+                        {story.epic && <div style={{fontSize:9,fontWeight:700,color:"var(--primary-light)",marginBottom:2}}><Emo e="📌"/> {story.epic}</div>}
                         <div style={{fontSize:12,fontWeight:600,color:"var(--text-1)",marginBottom:4}}>{story.title||"(Cliquez pour éditer)"}</div>
                         {story.acceptanceCriteria && <div style={{fontSize:10,color:"var(--text-3)",fontStyle:"italic",marginBottom:4}}>{story.acceptanceCriteria.slice(0,80)}...</div>}
                         <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
@@ -484,7 +485,7 @@ export default function SprintPage() {
           return (
           <div>
             <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:6,flexWrap:"wrap"}}>
-              <span style={{fontSize:13,fontWeight:700,color:"var(--text-1)"}}>🗂️ Kanban Board</span>
+              <span style={{fontSize:13,fontWeight:700,color:"var(--text-1)"}}><Emo e="🗂️"/> Kanban Board</span>
               <select value={scope} onChange={e=>setKScope(e.target.value)}
                 style={{fontSize:11,border:"1px solid var(--border)",borderRadius:6,padding:"4px 8px",background:"var(--bg)",color:"var(--text-1)"}}>
                 <option value="backlog">Backlog produit ({backlog.length})</option>
@@ -531,7 +532,7 @@ export default function SprintPage() {
                             <span style={{fontSize:8,padding:"1px 5px",borderRadius:4,background:"rgba(47,111,237,0.1)",color:"var(--primary-light)"}}>{st.points}pts</span>
                             {st.testType && <span style={{fontSize:8,padding:"1px 5px",borderRadius:4,background:TEST_CFG[st.testType]?.bg,color:TEST_CFG[st.testType]?.color,fontWeight:700}}>{st.testType}</span>}
                           </div>
-                          {st.assignee && <div style={{fontSize:9,color:"var(--text-3)",marginTop:4}}>👤 {st.assignee}</div>}
+                          {st.assignee && <div style={{fontSize:9,color:"var(--text-3)",marginTop:4}}><Emo e="👤"/> {st.assignee}</div>}
                           <button onClick={()=>setWizard({ story:st, from:isBacklog?"backlog":scope })} style={{fontSize:9,marginTop:5,background:"transparent",border:"none",color:"var(--primary-light)",cursor:"pointer",padding:0}}>✎ Modifier</button>
                           <select value={st.status} onChange={e=>setStatus(st.id, e.target.value as UserStory["status"])}
                             style={{width:"100%",fontSize:9,marginTop:6,border:"1px solid var(--border)",borderRadius:4,padding:"2px 4px",background:"var(--bg)",color:cfg.color,fontWeight:600}}>
@@ -553,7 +554,7 @@ export default function SprintPage() {
         {activeTab==="retro" && (
           <div>
             <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:14}}>
-              <span style={{fontSize:13,fontWeight:700,color:"var(--text-1)"}}>🔄 Rétrospective</span>
+              <span style={{fontSize:13,fontWeight:700,color:"var(--text-1)"}}><Emo e="🔄"/> Rétrospective</span>
               <select value={activeSprint??""} onChange={e=>setActive(e.target.value)}
                 style={{fontSize:11,border:"1px solid var(--border)",borderRadius:6,padding:"4px 8px",background:"var(--bg)",color:"var(--text-1)"}}>
                 {sprints.map(sp=><option key={sp.id} value={sp.id}>Sprint {sp.num} — {sp.goal}</option>)}
@@ -567,7 +568,7 @@ export default function SprintPage() {
                   {key:"actions",   label:"🎯 Actions sprint suivant",     color:"#3b82f6", placeholder:"Ex: faire du mob programming"},
                 ].map(col => (
                   <div key={col.key} style={{background:"var(--bg-card)",border:`1px solid ${col.color}33`,borderRadius:12,padding:"14px 16px"}}>
-                    <div style={{fontSize:13,fontWeight:700,color:col.color,marginBottom:12}}>{col.label}</div>
+                    <div style={{fontSize:13,fontWeight:700,color:col.color,marginBottom:12}}><EText>{col.label}</EText></div>
                     {(current.retro[col.key as keyof typeof current.retro] as string[]).map((item,i) => (
                       <div key={i} style={{display:"flex",gap:5,marginBottom:6}}>
                         <input value={item}
@@ -598,7 +599,7 @@ export default function SprintPage() {
         {/* ── TAB 5 : VÉLOCITÉ ── */}
         {activeTab==="velocity" && (
           <div>
-            <div style={{fontSize:13,fontWeight:700,color:"var(--text-1)",marginBottom:14}}>📈 Vélocité & Burndown</div>
+            <div style={{fontSize:13,fontWeight:700,color:"var(--text-1)",marginBottom:14}}><Emo e="📈"/> Vélocité & Burndown</div>
             <VelocityChart sprints={sprints} avgVel={avgVel}/>
             {sprints.length===0 ? (
               <div style={{textAlign:"center",padding:40,color:"var(--text-3)"}}>Aucun sprint disponible</div>
@@ -656,7 +657,7 @@ export default function SprintPage() {
         {/* ── TAB 6 : TESTS BDD/TDD ── */}
         {activeTab==="tests" && (
           <div>
-            <div style={{fontSize:13,fontWeight:700,color:"var(--text-1)",marginBottom:14}}>🧪 Plan de Tests — BDD / TDD / Manuel</div>
+            <div style={{fontSize:13,fontWeight:700,color:"var(--text-1)",marginBottom:14}}><Emo e="🧪"/> Plan de Tests — BDD / TDD / Manuel</div>
             <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:10,marginBottom:16}}>
               {["BDD","TDD","Manuel"].map(type => {
                 const stories = [...backlog,...allStories].filter(s=>s.testType===type)
@@ -691,7 +692,7 @@ export default function SprintPage() {
               ))}
               {[...backlog,...allStories].filter(s=>s.acceptanceCriteria||s.testType).length===0 && (
                 <div style={{textAlign:"center",padding:40,color:"var(--text-3)"}}>
-                  <div style={{fontSize:36,marginBottom:10}}>🧪</div>
+                  <div style={{fontSize:36,marginBottom:10}}><EmojiIcon emoji="🧪" size={46}/></div>
                   Ajoutez des critères d'acceptation dans le Backlog pour les voir ici
                 </div>
               )}

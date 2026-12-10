@@ -11,6 +11,7 @@ import {
   CartesianGrid, Tooltip, Legend, ResponsiveContainer, ReferenceLine
 } from "recharts"
 import { TrendingUp, TrendingDown, Minus, Info } from "lucide-react"
+import EmojiIcon, { EText } from "@/components/ui/EmojiIcon"
 
 const MONTHS = ["Jan","Fév","Mar","Avr","Mai","Jun","Jul","Aoû","Sep","Oct","Nov","Déc"]
 
@@ -323,7 +324,7 @@ export default function BudgetEVMPage() {
                 color: tab===t.key ? "#60a5fa" : "#64748b",
                 transition:"all 0.15s"
               }}>
-              {t.label}
+              <EText>{t.label}</EText>
             </button>
           ))}
         </div>
@@ -331,7 +332,7 @@ export default function BudgetEVMPage() {
         {/* Contenu par onglet */}
         {evm.tasks.length === 0 && !loading && (
           <div style={{ background:"#0f172a", border:"1px dashed #1e293b", borderRadius:12, padding:48, textAlign:"center" }}>
-            <div style={{ fontSize:48, marginBottom:12 }}>💰</div>
+            <div style={{ fontSize:48, marginBottom:12 }}><EmojiIcon emoji="💰" size={58}/></div>
             <p style={{ fontSize:16, fontWeight:600, color:"var(--text-3)" }}>Aucun budget EVM</p>
             <p style={{ fontSize:13, color:"var(--text-2)", marginTop:8 }}>Cliquez sur "Générer depuis WBS" pour démarrer</p>
           </div>
