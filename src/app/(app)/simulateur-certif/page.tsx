@@ -315,7 +315,7 @@ export default function PMPSimulatorPage() {
                         borderRadius:"var(--r8)", cursor:done?"default":"pointer", textAlign:"left", transition:"all 0.12s" }}
                       onMouseEnter={e=>{ if(!done)(e.currentTarget as any).style.borderColor=levelCfg?.color }}
                       onMouseLeave={e=>{ if(!done)(e.currentTarget as any).style.borderColor="var(--border)" }}>
-                      <div style={{ width:24, height:24, borderRadius:"50%", border:"2px solid currentColor", display:"flex", alignItems:"center", justifyContent:"center", fontSize:11, fontWeight:700, flexShrink:0, color:done?(ok?"#4ade80":sel?"#f87171":"var(--text-3)"):"var(--text-3)" }}>
+                      <div style={{ width:24, height:24, borderRadius:"50%", border:"2px solid currentColor", display:"flex", alignItems:"center", justifyContent:"center", fontSize:11, fontWeight:700, flexShrink:0, color:done?(ok?"var(--c-green)":sel?"var(--c-red)":"var(--text-3)"):"var(--text-3)" }}>
                         {done&&ok?"✓":done&&sel?"✗":String.fromCharCode(65+i)}
                       </div>
                       <span style={{ fontSize:13, lineHeight:1.5, color:done?(ok?"#7EE0A8":sel?"#FFB4AB":"var(--text-2)"):"var(--text-1)" }}>{opt}</span>

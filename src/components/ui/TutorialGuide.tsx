@@ -111,7 +111,7 @@ export default function TutorialGuide({ onApplyExample, onClose }: TutorialProps
 
   if (!open) return (
     <button onClick={() => setOpen(true)}
-      style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"rgba(245,158,11,0.1)", border:"1px solid rgba(245,158,11,0.3)", borderRadius:8, fontSize:12, fontWeight:600, color:"#f59e0b", cursor:"pointer", marginBottom:16 }}>
+      style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"rgba(245,158,11,0.1)", border:"1px solid rgba(245,158,11,0.3)", borderRadius:8, fontSize:12, fontWeight:600, color:"var(--c-amber)", cursor:"pointer", marginBottom:16 }}>
       <Lightbulb size={13}/> Afficher le guide d'utilisation
     </button>
   )
@@ -124,9 +124,9 @@ export default function TutorialGuide({ onApplyExample, onClose }: TutorialProps
         {/* Barre titre */}
         <div style={{ padding:"14px 18px", display:"flex", alignItems:"center", justifyContent:"space-between", borderBottom:"1px solid rgba(47,111,237,0.15)" }}>
           <div style={{ display:"flex", alignItems:"center", gap:8 }}>
-            <Lightbulb size={16} style={{ color:"#f59e0b" }}/>
+            <Lightbulb size={16} style={{ color:"var(--c-amber)" }}/>
             <span style={{ fontSize:14, fontWeight:700, color:"var(--text-1)" }}>Guide d'utilisation — Comment créer votre projet</span>
-            <span style={{ fontSize:10, padding:"2px 8px", borderRadius:20, background:"rgba(245,158,11,0.15)", color:"#f59e0b", fontWeight:700 }}>
+            <span style={{ fontSize:10, padding:"2px 8px", borderRadius:20, background:"rgba(245,158,11,0.15)", color:"var(--c-amber)", fontWeight:700 }}>
               Étape {step+1}/{STEPS.length}
             </span>
           </div>
@@ -145,11 +145,11 @@ export default function TutorialGuide({ onApplyExample, onClose }: TutorialProps
               <h3 style={{ fontSize:15, fontWeight:700, color:"var(--text-1)", margin:"0 0 8px" }}>{STEPS[step].title}</h3>
               <p style={{ fontSize:12, color:"var(--text-2)", margin:"0 0 10px", lineHeight:1.6 }}>{STEPS[step].desc}</p>
               <div style={{ padding:"8px 12px", background:"rgba(245,158,11,0.08)", borderRadius:8, borderLeft:"3px solid #f59e0b", marginBottom:10 }}>
-                <div style={{ fontSize:10, fontWeight:700, color:"#f59e0b", marginBottom:3 }}>💡 CONSEIL</div>
+                <div style={{ fontSize:10, fontWeight:700, color:"var(--c-amber)", marginBottom:3 }}>💡 CONSEIL</div>
                 <p style={{ fontSize:11, color:"var(--text-2)", margin:0, lineHeight:1.5 }}>{STEPS[step].tip}</p>
               </div>
               <div style={{ padding:"8px 12px", background:"rgba(34,197,94,0.06)", borderRadius:8, borderLeft:"3px solid #22c55e" }}>
-                <div style={{ fontSize:10, fontWeight:700, color:"#22c55e", marginBottom:3 }}>📌 EXEMPLE</div>
+                <div style={{ fontSize:10, fontWeight:700, color:"var(--c-green)", marginBottom:3 }}>📌 EXEMPLE</div>
                 <p style={{ fontSize:11, color:"var(--text-2)", margin:0, lineHeight:1.5 }}>{STEPS[step].example}</p>
               </div>
             </div>
@@ -180,16 +180,16 @@ export default function TutorialGuide({ onApplyExample, onClose }: TutorialProps
                     </div>
                     <div style={{ display:"flex", gap:5 }}>
                       <span style={{ fontSize:9, padding:"1px 6px", borderRadius:4, background:"rgba(47,111,237,0.15)", color:"var(--primary-light)" }}>{ex.methodology}</span>
-                      <span style={{ fontSize:9, padding:"1px 6px", borderRadius:4, background:"rgba(34,197,94,0.1)", color:"#22c55e" }}>{ex.sector}</span>
-                      <span style={{ fontSize:9, padding:"1px 6px", borderRadius:4, background:"rgba(245,158,11,0.1)", color:"#f59e0b" }}>{(+ex.budget/1000).toFixed(0)}k€</span>
+                      <span style={{ fontSize:9, padding:"1px 6px", borderRadius:4, background:"rgba(34,197,94,0.1)", color:"var(--c-green)" }}>{ex.sector}</span>
+                      <span style={{ fontSize:9, padding:"1px 6px", borderRadius:4, background:"rgba(245,158,11,0.1)", color:"var(--c-amber)" }}>{(+ex.budget/1000).toFixed(0)}k€</span>
                     </div>
                     {/* Preview résultat attendu */}
                     {preview === key && (
                       <div style={{ marginTop:8, padding:"8px 10px", background:"rgba(34,197,94,0.06)", borderRadius:7, borderLeft:"2px solid #22c55e" }}>
-                        <div style={{ fontSize:9, fontWeight:700, color:"#22c55e", marginBottom:4 }}>✅ RÉSULTAT ATTENDU :</div>
+                        <div style={{ fontSize:9, fontWeight:700, color:"var(--c-green)", marginBottom:4 }}>✅ RÉSULTAT ATTENDU :</div>
                         {ex.result.map((r,i) => (
                           <div key={i} style={{ fontSize:10, color:"var(--text-2)", display:"flex", gap:5, marginBottom:2 }}>
-                            <CheckCircle2 size={9} style={{ color:"#22c55e", flexShrink:0, marginTop:1 }}/>
+                            <CheckCircle2 size={9} style={{ color:"var(--c-green)", flexShrink:0, marginTop:1 }}/>
                             {r}
                           </div>
                         ))}

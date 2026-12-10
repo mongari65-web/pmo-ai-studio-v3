@@ -26,7 +26,7 @@ function InspirePhrase() {
   }, [])
   return (
     <div style={{ display:"inline-flex", alignItems:"center", gap:6, background:"rgba(255,255,255,0.06)", border:"0.5px solid rgba(255,255,255,0.12)", borderRadius:20, padding:"3px 12px" }}>
-      <span style={{ color:"var(--primary)", fontSize:12 }}>✦</span>
+      <span style={{ color:"#2F6FED", fontSize:12 }}>✦</span>
       <span style={{ fontSize:11, color:"rgba(255,255,255,0.7)", fontStyle:"italic", opacity:vis?1:0, transition:"opacity 0.5s" }}>{INSPIRE[idx]}</span>
     </div>
   )
@@ -69,10 +69,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               <div>
                 <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:4 }}>
                   <div style={{ fontSize:20, fontWeight:700, color:"#fff" }}>PMO AI Studio</div>
-                  <div style={{ background:"rgba(47,111,237,0.25)", border:"1px solid rgba(47,111,237,0.5)", borderRadius:4, padding:"1px 7px", fontSize:10, color:"var(--primary-light)" }}>standards de gestion de projet</div>
+                  <div style={{ background:"rgba(47,111,237,0.25)", border:"1px solid rgba(47,111,237,0.5)", borderRadius:4, padding:"1px 7px", fontSize:10, color:"#A9C8FF" }}>standards de gestion de projet</div>
                 </div>
                 <div style={{ fontSize:15, fontWeight:500, color:"#E0DEFF", letterSpacing:"0.3px", marginBottom:6 }}>
-                  {"Pilotez"}<span style={{ color:"var(--primary)" }}>.</span>{" Apprenez"}<span style={{ color:"var(--primary)" }}>.</span>{" Excellez"}<span style={{ color:"var(--primary)" }}>.</span>
+                  {"Pilotez"}<span style={{ color:"#2F6FED" }}>.</span>{" Apprenez"}<span style={{ color:"#2F6FED" }}>.</span>{" Excellez"}<span style={{ color:"#2F6FED" }}>.</span>
                 </div>
                 <InspirePhrase/>
               </div>
@@ -80,7 +80,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             <div style={{ display:"flex", flexDirection:"column", alignItems:"flex-end", gap:8 }}>
               <div style={{ display:"flex", alignItems:"center", gap:10 }}>
                 <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:2 }}>
-                  <svg width="28" height="20" viewBox="0 0 28 20" fill="none"><path d="M2 3 L8 13 L14 17 L20 13 L26 3" stroke="var(--primary-light)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><circle cx="14" cy="17" r="2" fill="var(--primary-light)"/><circle cx="2" cy="3" r="1.5" fill="var(--primary)"/><circle cx="26" cy="3" r="1.5" fill="var(--primary)"/></svg>
+                  <svg width="28" height="20" viewBox="0 0 28 20" fill="none"><path d="M2 3 L8 13 L14 17 L20 13 L26 3" stroke="#A9C8FF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><circle cx="14" cy="17" r="2" fill="#A9C8FF"/><circle cx="2" cy="3" r="1.5" fill="#2F6FED"/><circle cx="26" cy="3" r="1.5" fill="#2F6FED"/></svg>
                   <span style={{ fontSize:8, color:"rgba(255,255,255,0.45)" }}>Cycle V</span>
                 </div>
                 <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:2 }}>
@@ -100,7 +100,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   <span style={{ fontSize:8, color:"rgba(255,255,255,0.45)" }}>Kanban</span>
                 </div>
                 <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:2 }}>
-                  <svg width="28" height="20" viewBox="0 0 28 20" fill="none"><polygon points="14,1 27,7 27,15 14,19 1,15 1,7" fill="rgba(47,111,237,0.15)" stroke="var(--primary)" strokeWidth="1.5"/><circle cx="14" cy="10" r="2.5" fill="var(--primary)"/></svg>
+                  <svg width="28" height="20" viewBox="0 0 28 20" fill="none"><polygon points="14,1 27,7 27,15 14,19 1,15 1,7" fill="rgba(47,111,237,0.15)" stroke="#2F6FED" strokeWidth="1.5"/><circle cx="14" cy="10" r="2.5" fill="#2F6FED"/></svg>
                   <span style={{ fontSize:8, color:"rgba(255,255,255,0.45)" }}>PRINCE2</span>
                 </div>
               </div>

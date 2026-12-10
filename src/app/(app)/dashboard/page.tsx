@@ -13,6 +13,9 @@ import Link from "next/link"
 import { Plus, FolderKanban, Target, DollarSign, Bell, AlertTriangle, Clock, CheckCircle2, Wand2, ArrowRight, TrendingUp, Activity, Calendar, ChevronDown } from "lucide-react"
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, ReferenceLine } from "recharts"
 
+// Couleur de texte lisible dans les deux thèmes pour les alertes
+const statusText = (c: string) => c === "#f59e0b" ? "var(--c-amber)" : c === "#ef4444" ? "var(--c-red)" : c
+
 const MONTHS = ["Jan","Fév","Mar","Avr","Mai","Jun","Jul","Aoû","Sep","Oct","Nov","Déc"]
 
 function getEVMTasks(data: any, cp: number) {
@@ -320,7 +323,7 @@ export default function DashboardPage() {
                     </div>
                     {raidCrit.slice(0,3).map((r:any, i:number) => (
                       <div key={i} style={{ padding:"7px 10px", background:"rgba(239,68,68,0.06)", borderRadius:7, borderLeft:"3px solid #ef4444", marginBottom:6 }}>
-                        <div style={{ fontSize:11, fontWeight:600, color:"#ef4444" }}>{r.title}</div>
+                        <div style={{ fontSize:11, fontWeight:600, color:"var(--c-red)" }}>{r.title}</div>
                         <div style={{ fontSize:10, color:"var(--text-3)" }}><Emo e="👤" size={12}/> {r.owner} · <Emo e="📅" size={12}/> {r.due_date}</div>
                       </div>
                     ))}
@@ -335,7 +338,7 @@ export default function DashboardPage() {
                   <Link href={`/projects/${selectedProject.id}/jalons`} style={{ fontSize:11, color:"var(--primary-light)", textDecoration:"none" }}>Voir tout →</Link>
                 </div>
                 {jalonsRetard.length > 0 && (
-                  <div style={{ padding:"6px 10px", background:"rgba(239,68,68,0.08)", borderRadius:7, borderLeft:"3px solid #ef4444", marginBottom:10, fontSize:11, color:"#ef4444", fontWeight:600 }}>
+                  <div style={{ padding:"6px 10px", background:"rgba(239,68,68,0.08)", borderRadius:7, borderLeft:"3px solid #ef4444", marginBottom:10, fontSize:11, color:"var(--c-red)", fontWeight:600 }}>
                     <Warning size={20} weight="duotone" color="#E5604F" style={{verticalAlign:"middle",marginRight:6}}/>{jalonsRetard.length} jalon(s) en retard
                   </div>
                 )}
@@ -350,7 +353,7 @@ export default function DashboardPage() {
                       <div style={{ fontSize:10, color:"var(--text-3)" }}><Emo e="📅" size={12}/> {j.date} · {j.status}</div>
                     </div>
                     <div style={{ textAlign:"right", flexShrink:0 }}>
-                      <div style={{ fontSize:14, fontWeight:700, fontFamily:"var(--font-mono)", color:j.daysLeft<=3?"#ef4444":j.daysLeft<=7?"#f59e0b":"#3b82f6" }}>{j.daysLeft}j</div>
+                      <div style={{ fontSize:14, fontWeight:700, fontFamily:"var(--font-mono)", color:j.daysLeft<=3?"var(--c-red)":j.daysLeft<=7?"var(--c-amber)":"var(--c-blue)" }}>{j.daysLeft}j</div>
                     </div>
                   </div>
                 ))}
@@ -365,16 +368,16 @@ export default function DashboardPage() {
           <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:14, padding:"14px 16px" }}>
             <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:12 }}>
               <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:0 }}><PhBell size={26} weight="duotone" color="#F3C969" style={{verticalAlign:"middle",marginRight:8}}/>Alertes globales</h3>
-              <span style={{ fontSize:11, padding:"1px 8px", borderRadius:8, background:alerts.length>0?"rgba(239,68,68,0.1)":"rgba(34,197,94,0.1)", color:alerts.length>0?"#ef4444":"#22c55e", fontWeight:600 }}>{alerts.length}</span>
+              <span style={{ fontSize:11, padding:"1px 8px", borderRadius:8, background:alerts.length>0?"rgba(239,68,68,0.1)":"rgba(34,197,94,0.1)", color:alerts.length>0?"var(--c-red)":"var(--c-green)", fontWeight:600 }}>{alerts.length}</span>
             </div>
             {alerts.length === 0 ? (
               <div style={{ textAlign:"center", padding:"16px 0" }}>
-                <CheckCircle2 size={24} style={{ color:"#22c55e", margin:"0 auto 6px", display:"block" }}/>
+                <CheckCircle2 size={24} style={{ color:"var(--c-green)", margin:"0 auto 6px", display:"block" }}/>
                 <p style={{ fontSize:12, color:"var(--text-2)", margin:0 }}>Tous les projets sont sains</p>
               </div>
             ) : alerts.map((a,i) => (
               <Link key={i} href={a.href} style={{ display:"block", textDecoration:"none", padding:"7px 10px", borderRadius:7, background:a.bg, borderLeft:"3px solid "+a.color, marginBottom:6 }}>
-                <div style={{ fontSize:11, fontWeight:600, color:a.color }}>{a.project}</div>
+                <div style={{ fontSize:11, fontWeight:600, color:statusText(a.color) }}>{a.project}</div>
                 <div style={{ fontSize:10, color:"var(--text-2)" }}>{a.message}</div>
               </Link>
             ))}

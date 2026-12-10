@@ -140,7 +140,7 @@ export default function AdminSubscriptionsPage() {
                   </td>
                   <td style={{ padding: "10px 12px" }}>
                     {sub.cancel_at_period_end
-                      ? <span style={{ fontSize: 10, padding: "1px 7px", borderRadius: 6, background: "rgba(249,115,22,0.1)", color: "#f97316", fontWeight: 600 }}>⚠️ En cours</span>
+                      ? <span style={{ fontSize: 10, padding: "1px 7px", borderRadius: 6, background: "rgba(249,115,22,0.1)", color: "var(--c-amber)", fontWeight: 600 }}>⚠️ En cours</span>
                       : <span style={{ fontSize: 10, color: "var(--text-3)" }}>—</span>
                     }
                   </td>

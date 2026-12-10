@@ -74,7 +74,7 @@ export default function CartographieSIPage() {
               <div style={{ fontSize:11, color:"var(--text-3)" }}>Coût annuel cumulé</div>
             </div>
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:10, padding:"12px 14px" }}>
-              <div style={{ fontSize:20, fontWeight:900, color:"#ef4444" }}>{apps.filter(a=>a.criticite==="Critique").length}</div>
+              <div style={{ fontSize:20, fontWeight:900, color:"var(--c-red)" }}>{apps.filter(a=>a.criticite==="Critique").length}</div>
               <div style={{ fontSize:11, color:"var(--text-3)" }}>Applications critiques</div>
             </div>
           </div>

@@ -39,11 +39,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <aside style={{ width:200, flexShrink:0, background:"var(--bg-card)", borderRight:"1px solid var(--border)", display:"flex", flexDirection:"column" }}>
         <div style={{ display:"flex", alignItems:"center", gap:10, padding:"14px", borderBottom:"1px solid var(--border)" }}>
           <div style={{ width:32, height:32, borderRadius:8, background:"rgba(239,68,68,0.15)", border:"1px solid rgba(239,68,68,0.3)", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
-            <Shield size={15} style={{ color:"#ef4444" }}/>
+            <Shield size={15} style={{ color:"var(--c-red)" }}/>
           </div>
           <div>
             <p style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:0 }}>Admin Panel</p>
-            <p style={{ fontSize:10, color:"#ef4444", margin:0 }}>Accès restreint</p>
+            <p style={{ fontSize:10, color:"var(--c-red)", margin:0 }}>Accès restreint</p>
           </div>
         </div>
 

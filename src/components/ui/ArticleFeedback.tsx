@@ -40,10 +40,10 @@ export default function ArticleFeedback({ slug }: { slug: string }) {
   if (sent) return (
     <div style={{ marginTop:24, padding:"24px", background:"rgba(34,197,94,0.08)", border:"1px solid rgba(34,197,94,0.3)", borderRadius:14, textAlign:"center" }}>
       <div style={{ fontSize:40, marginBottom:8 }}>🎉</div>
-      <div style={{ fontSize:16, fontWeight:700, color:"#22c55e", marginBottom:4 }}>Merci pour votre feedback !</div>
+      <div style={{ fontSize:16, fontWeight:700, color:"var(--c-green)", marginBottom:4 }}>Merci pour votre feedback !</div>
       <div style={{ fontSize:12, color:"var(--text-3)" }}>Votre avis nous aide à améliorer nos articles.</div>
       <div style={{ marginTop:12, display:"flex", justifyContent:"center", gap:4 }}>
-        {[1,2,3,4,5].map(i => <span key={i} style={{ fontSize:24, color:i<=rating?"#f59e0b":"#334155" }}>★</span>)}
+        {[1,2,3,4,5].map(i => <span key={i} style={{ fontSize:24, color:i<=rating?"var(--c-amber)":"#334155" }}>★</span>)}
       </div>
     </div>
   )
@@ -68,7 +68,7 @@ export default function ArticleFeedback({ slug }: { slug: string }) {
       {/* Email non vérifié */}
       {user && !emailVerified && (
         <div style={{ padding:"14px 16px", background:"rgba(245,158,11,0.08)", border:"1px solid rgba(245,158,11,0.3)", borderRadius:10 }}>
-          <div style={{ fontSize:12, fontWeight:600, color:"#f59e0b", marginBottom:4 }}>📧 Vérifiez votre email pour laisser un avis</div>
+          <div style={{ fontSize:12, fontWeight:600, color:"var(--c-amber)", marginBottom:4 }}>📧 Vérifiez votre email pour laisser un avis</div>
           <div style={{ fontSize:11, color:"var(--text-3)" }}>Un email de confirmation vous a été envoyé. Cliquez sur le lien pour activer votre compte.</div>
         </div>
       )}
@@ -80,7 +80,7 @@ export default function ArticleFeedback({ slug }: { slug: string }) {
             {[1,2,3,4,5].map(i => (
               <button key={i} onClick={() => setRating(i)} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(0)}
                 style={{ background:"none", border:"none", cursor:"pointer", padding:2, transition:"transform 0.1s", transform:(hover||rating)>=i?"scale(1.2)":"scale(1)" }}>
-                <span style={{ fontSize:32, color:(hover||rating)>=i?"#f59e0b":"#334155", transition:"color 0.15s" }}>★</span>
+                <span style={{ fontSize:32, color:(hover||rating)>=i?"var(--c-amber)":"#334155", transition:"color 0.15s" }}>★</span>
               </button>
             ))}
             {(hover||rating) > 0 && (

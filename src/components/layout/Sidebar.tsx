@@ -7,6 +7,8 @@ import { useAccess } from "@/hooks/useAccess"
 import { BETA_MODE, closedFeatureForPath } from "@/lib/beta"
 import { useRouter } from "next/navigation"
 import { useState, useEffect } from "react"
+import { Sun as PhSun, Moon as PhMoon } from "@phosphor-icons/react"
+import { useTheme } from "@/hooks/useTheme"
 import { LayoutDashboard, FolderKanban, Wand2, BarChart3, Bell, CreditCard, Settings, LogOut, ChevronLeft, ChevronRight, ArrowLeft, GraduationCap, Package, Lock, Brain, Users, FileText, Briefcase, Building2, Settings2, CalendarRange, Target, Map, Zap, BookOpen, Share2} from "lucide-react"
 
 // Groupes sidebar avec séparateurs
@@ -108,10 +110,11 @@ export default function Sidebar() {
   const isActive = (href: string) => pathname===href||(href!=="/dashboard"&&pathname.startsWith(href+"/"))
   const logout = async () => { await supabase.auth.signOut(); router.push("/auth/login") }
   const goBack = () => router.back()
+  const { theme, toggle: toggleTheme } = useTheme()
 
   return (
     <aside style={{ width:col?60:220, flexShrink:0, background:"var(--sidebar)", borderRight:"1px solid rgba(255,255,255,0.06)", display:"flex", flexDirection:"column", height:"100vh", position:"sticky", top:0, transition:"width 0.2s ease" }}>
-      <div style={{ display:"flex", alignItems:"center", gap:10, padding:"14px 14px 12px", borderBottom:"1px solid var(--border)" }}>
+      <div style={{ display:"flex", alignItems:"center", gap:10, padding:"14px 14px 12px", borderBottom:"1px solid rgba(255,255,255,0.08)" }}>
         <div style={{ width:36, height:36, flexShrink:0 }}><LogoIcon size={36}/></div>
         {!col && <div style={{ flex:1 }}><div style={{ fontFamily:"var(--font-display)", fontSize:16, fontWeight:700, color:"#fff", lineHeight:1.1 }}>PMO AI Studio</div><div style={{ fontSize:11, color:"var(--side-muted)" }}>Pilotez. Apprenez. Excellez.</div></div>}
         <button onClick={()=>setCol(!col)} style={{ background:"none", border:"none", cursor:"pointer", color:"var(--side-muted)", padding:4, marginLeft:col?"auto":0, display:"flex", alignItems:"center" }}>
@@ -135,14 +138,20 @@ export default function Sidebar() {
         ))}
       </nav>
 
-      <div style={{ height:1, background:"var(--border)", margin:"0 8px" }}/>
+      <div style={{ height:1, background:"rgba(255,255,255,0.08)", margin:"0 8px" }}/>
 
       <div style={{ padding:"10px 8px", display:"flex", flexDirection:"column", gap:1 }}>
         {BOT.map(({href,icon,label,badge})=>(
           <LI key={href} href={href} icon={icon} label={label} active={isActive(href)} collapsed={col}
             extra={badge && unread>0 && !col ? <span style={{ marginLeft:"auto", background:"var(--danger-b)", color:"#fff", borderRadius:10, fontSize:9, padding:"1px 5px", fontWeight:700 }}>{unread>9?"9+":unread}</span> : null}/>
         ))}
-        <button onClick={goBack} style={{ display:"flex", alignItems:"center", gap:10, padding:col?"9px 0":"8px 10px", justifyContent:col?"center":"flex-start", borderRadius:"var(--r8)", border:"1px solid var(--border)", background:"transparent", cursor:"pointer", fontSize:13, color:"var(--primary-light)", width:"100%", marginBottom:4 }} title="Page précédente">
+        <button onClick={toggleTheme} title={theme==="light"?"Passer en thème sombre":"Passer en thème clair"} style={{ display:"flex", alignItems:"center", gap:10, padding:col?"9px 0":"8px 10px", justifyContent:col?"center":"flex-start", borderRadius:"var(--r8)", border:"none", background:"transparent", color:"var(--side-text)", fontSize:13, cursor:"pointer", width:"100%", fontFamily:"inherit" }}
+          onMouseEnter={e=>(e.currentTarget as any).style.background="rgba(255,255,255,0.06)"}
+          onMouseLeave={e=>(e.currentTarget as any).style.background="transparent"}>
+          {theme==="light" ? <PhMoon size={18} weight="duotone" color="#B9A8FF" style={{ flexShrink:0 }}/> : <PhSun size={18} weight="duotone" color="#F3C969" style={{ flexShrink:0 }}/>}
+          {!col && <span>{theme==="light"?"Thème sombre":"Thème clair"}</span>}
+        </button>
+        <button onClick={goBack} style={{ display:"flex", alignItems:"center", gap:10, padding:col?"9px 0":"8px 10px", justifyContent:col?"center":"flex-start", borderRadius:"var(--r8)", border:"1px solid rgba(255,255,255,0.08)", background:"transparent", cursor:"pointer", fontSize:13, color:"var(--primary-light)", width:"100%", marginBottom:4 }} title="Page précédente">
           <ArrowLeft size={16}/>
           {!col && <span>Retour</span>}
         </button>

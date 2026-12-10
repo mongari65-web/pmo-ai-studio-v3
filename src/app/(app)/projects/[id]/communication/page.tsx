@@ -193,10 +193,10 @@ export default function CommunicationPage() {
                           <td style={{ padding:"8px 12px", fontWeight:600, color:"var(--text-1)" }}>{item.stakeholder}</td>
                           <td style={{ padding:"8px 12px", fontSize:11, color:"var(--text-2)" }}>{item.role||"—"}</td>
                           <td style={{ padding:"8px 12px" }}>
-                            <span style={{ fontSize:10, padding:"1px 7px", borderRadius:6, background:item.influence==="Élevée"?"rgba(239,68,68,0.1)":item.influence==="Moyenne"?"rgba(245,158,11,0.1)":"rgba(34,197,94,0.1)", color:item.influence==="Élevée"?"#ef4444":item.influence==="Moyenne"?"#f59e0b":"#22c55e", fontWeight:600 }}>{item.influence}</span>
+                            <span style={{ fontSize:10, padding:"1px 7px", borderRadius:6, background:item.influence==="Élevée"?"rgba(239,68,68,0.1)":item.influence==="Moyenne"?"rgba(245,158,11,0.1)":"rgba(34,197,94,0.1)", color:item.influence==="Élevée"?"var(--c-red)":item.influence==="Moyenne"?"var(--c-amber)":"var(--c-green)", fontWeight:600 }}>{item.influence}</span>
                           </td>
                           <td style={{ padding:"8px 12px" }}>
-                            <span style={{ fontSize:10, padding:"1px 7px", borderRadius:6, background:"rgba(59,130,246,0.1)", color:"#3b82f6", fontWeight:600 }}>{item.interest}</span>
+                            <span style={{ fontSize:10, padding:"1px 7px", borderRadius:6, background:"rgba(59,130,246,0.1)", color:"var(--c-blue)", fontWeight:600 }}>{item.interest}</span>
                           </td>
                           <td style={{ padding:"8px 12px", fontSize:11, color:"var(--text-2)", maxWidth:160, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{item.message||"—"}</td>
                           <td style={{ padding:"8px 12px", fontSize:11, color:"var(--text-2)" }}><EText>{CHAN_ICONS[item.channel]||"📧"}</EText> {item.channel}</td>
@@ -205,12 +205,12 @@ export default function CommunicationPage() {
                           </td>
                           <td style={{ padding:"8px 12px", fontSize:11, color:"var(--text-2)" }}>{item.owner||"—"}</td>
                           <td style={{ padding:"8px 12px" }}>
-                            <span style={{ fontSize:10, padding:"1px 7px", borderRadius:6, background:item.status==="Actif"?"rgba(34,197,94,0.1)":"rgba(100,116,139,0.1)", color:item.status==="Actif"?"#22c55e":"#64748b", fontWeight:600 }}>{item.status}</span>
+                            <span style={{ fontSize:10, padding:"1px 7px", borderRadius:6, background:item.status==="Actif"?"rgba(34,197,94,0.1)":"rgba(100,116,139,0.1)", color:item.status==="Actif"?"var(--c-green)":"#64748b", fontWeight:600 }}>{item.status}</span>
                           </td>
                           <td style={{ padding:"8px 12px" }}>
                             <div style={{ display:"flex", gap:4 }}>
                               <button onClick={() => { setEditId(item.id); setEditBuf({...item}) }} style={{ padding:"3px 6px", background:"transparent", border:"1px solid var(--border)", borderRadius:5, cursor:"pointer", color:"var(--text-3)" }}><Pencil size={11}/></button>
-                              <button onClick={() => saveItems(items.filter(i=>i.id!==item.id))} style={{ padding:"3px 6px", background:"transparent", border:"1px solid rgba(239,68,68,0.3)", borderRadius:5, cursor:"pointer", color:"#ef4444" }}><Trash2 size={11}/></button>
+                              <button onClick={() => saveItems(items.filter(i=>i.id!==item.id))} style={{ padding:"3px 6px", background:"transparent", border:"1px solid rgba(239,68,68,0.3)", borderRadius:5, cursor:"pointer", color:"var(--c-red)" }}><Trash2 size={11}/></button>
                             </div>
                           </td>
                         </>

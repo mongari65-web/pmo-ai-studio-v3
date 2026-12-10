@@ -87,17 +87,17 @@ export default function ProGate({ feature, featureLabel, children, requiredPlan 
             {/* Plan Starter */}
             <div style={{ background:"var(--card)", border:"1px solid var(--border)", borderRadius:"var(--r12)", padding:16, textAlign:"left" }}>
               <div style={{ display:"flex", alignItems:"center", gap:6, marginBottom:8 }}>
-                <Zap size={16} style={{ color:"#60a5fa" }}/>
+                <Zap size={16} style={{ color:"var(--c-blue)" }}/>
                 <span style={{ fontSize:13, fontWeight:700, color:"var(--text-1)" }}>Starter</span>
               </div>
               <p style={{ fontSize:20, fontWeight:700, color:"var(--text-1)", margin:"0 0 10px" }}>9<span style={{ fontSize:12 }}>/mois</span></p>
               {["3 projets","20 req IA/mois","WBS + RAID + Gantt"].map(f => (
                 <div key={f} style={{ display:"flex", alignItems:"center", gap:5, marginBottom:4 }}>
-                  <span style={{ fontSize:11, color:"#60a5fa" }}>v</span>
+                  <span style={{ fontSize:11, color:"var(--c-blue)" }}>v</span>
                   <span style={{ fontSize:11, color:"var(--text-2)" }}>{f}</span>
                 </div>
               ))}
-              <a href="/pricing" style={{ display:"flex", alignItems:"center", justifyContent:"center", marginTop:12, padding:"7px 0", background:"rgba(96,165,250,0.15)", color:"#60a5fa", borderRadius:"var(--r8)", fontSize:12, fontWeight:600, textDecoration:"none" }}>Choisir Starter</a>
+              <a href="/pricing" style={{ display:"flex", alignItems:"center", justifyContent:"center", marginTop:12, padding:"7px 0", background:"rgba(96,165,250,0.15)", color:"var(--c-blue)", borderRadius:"var(--r8)", fontSize:12, fontWeight:600, textDecoration:"none" }}>Choisir Starter</a>
             </div>
 
             {/* Plan Pro */}
@@ -125,17 +125,17 @@ export default function ProGate({ feature, featureLabel, children, requiredPlan 
             {/* Plan Premium */}
             <div style={{ background:"rgba(234,179,8,0.08)", border:"1px solid rgba(234,179,8,0.35)", borderRadius:"var(--r12)", padding:16, textAlign:"left" }}>
               <div style={{ display:"flex", alignItems:"center", gap:6, marginBottom:8 }}>
-                <Crown size={16} style={{ color:"#f59e0b" }}/>
-                <span style={{ fontSize:13, fontWeight:700, color:"#f59e0b" }}>Premium</span>
+                <Crown size={16} style={{ color:"var(--c-amber)" }}/>
+                <span style={{ fontSize:13, fontWeight:700, color:"var(--c-amber)" }}>Premium</span>
               </div>
-              <p style={{ fontSize:20, fontWeight:700, color:"#f59e0b", margin:"0 0 10px" }}>23<span style={{ fontSize:12 }}>/mois</span></p>
+              <p style={{ fontSize:20, fontWeight:700, color:"var(--c-amber)", margin:"0 0 10px" }}>23<span style={{ fontSize:12 }}>/mois</span></p>
               {["20 projets","300 req IA/mois","PMP 45 questions"].map(f => (
                 <div key={f} style={{ display:"flex", alignItems:"center", gap:5, marginBottom:4 }}>
-                  <span style={{ fontSize:11, color:"#f59e0b" }}>v</span>
+                  <span style={{ fontSize:11, color:"var(--c-amber)" }}>v</span>
                   <span style={{ fontSize:11, color:"var(--text-2)" }}>{f}</span>
                 </div>
               ))}
-              <a href="/pricing" style={{ display:"flex", alignItems:"center", justifyContent:"center", marginTop:12, padding:"7px 0", background:"rgba(245,158,11,0.15)", color:"#f59e0b", borderRadius:"var(--r8)", fontSize:12, fontWeight:600, textDecoration:"none" }}>Choisir Premium</a>
+              <a href="/pricing" style={{ display:"flex", alignItems:"center", justifyContent:"center", marginTop:12, padding:"7px 0", background:"rgba(245,158,11,0.15)", color:"var(--c-amber)", borderRadius:"var(--r8)", fontSize:12, fontWeight:600, textDecoration:"none" }}>Choisir Premium</a>
             </div>
           </div>
 

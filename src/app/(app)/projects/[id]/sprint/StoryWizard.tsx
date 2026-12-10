@@ -165,7 +165,7 @@ export default function StoryWizard({ initial, defaultSprintId, sprints, knownEp
             <Field q="Précisions et contexte (facultatif)" h={isEpic ? "Périmètre inclus, exclu, hypothèses." : "Règles de gestion, contraintes, dépendances."}>
               <textarea rows={3} value={description} onChange={e => setDescription(e.target.value)} style={{ ...box, resize: "vertical" }} />
             </Field>
-            {error && <div style={{ color: "#ef4444", fontSize: 12 }}>{error}</div>}
+            {error && <div style={{ color: "var(--c-red)", fontSize: 12 }}>{error}</div>}
           </div>
         )}
 
@@ -182,7 +182,7 @@ export default function StoryWizard({ initial, defaultSprintId, sprints, knownEp
                   <div key={i} style={{ border: "1px solid var(--border)", borderRadius: 10, padding: 10, marginBottom: 8 }}>
                     <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
                       <span style={{ fontSize: 12, fontWeight: 700, color: "var(--text-1)" }}>Scénario {i + 1}</span>
-                      {criteria.length > 1 && <button type="button" onClick={() => setCriteria(criteria.filter((_, j) => j !== i))} style={{ background: "transparent", border: "none", color: "#ef4444", cursor: "pointer", fontSize: 11 }}>Retirer</button>}
+                      {criteria.length > 1 && <button type="button" onClick={() => setCriteria(criteria.filter((_, j) => j !== i))} style={{ background: "transparent", border: "none", color: "var(--c-red)", cursor: "pointer", fontSize: 11 }}>Retirer</button>}
                     </div>
                     {(["given", "when", "then"] as const).map(k => (
                       <div key={k} style={{ marginBottom: 6 }}>
@@ -214,7 +214,7 @@ export default function StoryWizard({ initial, defaultSprintId, sprints, knownEp
                       style={{ width: 44, height: 40, borderRadius: 8, fontWeight: 800, cursor: "pointer", border: points === n ? "2px solid var(--primary)" : "1px solid var(--border)", background: points === n ? "rgba(47,111,237,0.15)" : "var(--bg)", color: "var(--text-1)" }}>{n}</button>
                   ))}
                 </div>
-                {points >= 13 && <div style={{ fontSize: 11, color: "#f59e0b", marginTop: 6 }}>Cette story est grosse : envisagez de la découper en plusieurs stories plus petites.</div>}
+                {points >= 13 && <div style={{ fontSize: 11, color: "var(--c-amber)", marginTop: 6 }}>Cette story est grosse : envisagez de la découper en plusieurs stories plus petites.</div>}
               </Field>
             )}
             <Field q="Contrôle SMART : cochez ce qui est vrai" h="Plus il y a de cases cochées, plus la carte est prête à être planifiée.">
@@ -224,7 +224,7 @@ export default function StoryWizard({ initial, defaultSprintId, sprints, knownEp
                   {q}
                 </label>
               ))}
-              <div style={{ fontSize: 12, fontWeight: 700, color: smartScore >= 4 ? "#22c55e" : smartScore >= 2 ? "#f59e0b" : "#ef4444" }}>Score SMART : {smartScore} sur 5</div>
+              <div style={{ fontSize: 12, fontWeight: 700, color: smartScore >= 4 ? "var(--c-green)" : smartScore >= 2 ? "var(--c-amber)" : "var(--c-red)" }}>Score SMART : {smartScore} sur 5</div>
             </Field>
             <Field q="Quelle est la priorité ?">
               <select value={priority} onChange={e => setPriority(e.target.value as WizardStory["priority"])} style={box}>

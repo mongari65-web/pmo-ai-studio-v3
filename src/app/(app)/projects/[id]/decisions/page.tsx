@@ -212,7 +212,7 @@ export default function DecisionsPage() {
                           <td style={{ padding:"8px 12px" }}>
                             <div style={{ display:"flex", gap:4 }}>
                               <button onClick={() => { setEditId(item.id); setEditBuf({...item}) }} style={{ padding:"3px 6px", background:"transparent", border:"1px solid var(--border)", borderRadius:5, cursor:"pointer", color:"var(--text-3)" }}><Pencil size={11}/></button>
-                              <button onClick={() => saveItems(items.filter(i=>i.id!==item.id))} style={{ padding:"3px 6px", background:"transparent", border:"1px solid rgba(239,68,68,0.3)", borderRadius:5, cursor:"pointer", color:"#ef4444" }}><Trash2 size={11}/></button>
+                              <button onClick={() => saveItems(items.filter(i=>i.id!==item.id))} style={{ padding:"3px 6px", background:"transparent", border:"1px solid rgba(239,68,68,0.3)", borderRadius:5, cursor:"pointer", color:"var(--c-red)" }}><Trash2 size={11}/></button>
                             </div>
                           </td>
                         </>

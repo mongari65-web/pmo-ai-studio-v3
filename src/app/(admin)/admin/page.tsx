@@ -114,9 +114,9 @@ export default function AdminDashboard() {
       {/* Alertes */}
       {stats.bannedUsers > 0 && (
         <div style={{ background:"rgba(239,68,68,0.08)", border:"1px solid rgba(239,68,68,0.3)", borderRadius:10, padding:"12px 16px", display:"flex", alignItems:"center", gap:10 }}>
-          <Users size={16} style={{ color:"#ef4444" }}/>
-          <span style={{ fontSize:13, color:"#ef4444", fontWeight:600 }}>{stats.bannedUsers} compte(s) banni(s)</span>
-          <a href="/admin/security" style={{ marginLeft:"auto", fontSize:12, color:"#ef4444", textDecoration:"underline" }}>Voir →</a>
+          <Users size={16} style={{ color:"var(--c-red)" }}/>
+          <span style={{ fontSize:13, color:"var(--c-red)", fontWeight:600 }}>{stats.bannedUsers} compte(s) banni(s)</span>
+          <a href="/admin/security" style={{ marginLeft:"auto", fontSize:12, color:"var(--c-red)", textDecoration:"underline" }}>Voir →</a>
         </div>
       )}
     </div>

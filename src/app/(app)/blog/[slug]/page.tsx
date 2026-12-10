@@ -63,7 +63,7 @@ function ShareButtons({ title, slug }: { title: string; slug: string }) {
           </a>
         ))}
         <button onClick={copy}
-          style={{ display:"flex", alignItems:"center", gap:8, padding:"7px 10px", background:copied?"rgba(34,197,94,0.1)":"var(--bg)", border:`1px solid ${copied?"#22c55e":"var(--border)"}`, borderRadius:8, fontSize:12, fontWeight:600, color:copied?"#22c55e":"var(--text-2)", cursor:"pointer", transition:"all 0.15s" }}>
+          style={{ display:"flex", alignItems:"center", gap:8, padding:"7px 10px", background:copied?"rgba(34,197,94,0.1)":"var(--bg)", border:`1px solid ${copied?"#22c55e":"var(--border)"}`, borderRadius:8, fontSize:12, fontWeight:600, color:copied?"var(--c-green)":"var(--text-2)", cursor:"pointer", transition:"all 0.15s" }}>
           {copied ? <><Check size={13}/> Lien copié !</> : <><Copy size={13}/> Copier le lien</>}
         </button>
       </div>
@@ -95,7 +95,7 @@ function AuthorCard() {
           𝕏 Twitter
         </a>
         <a href={AUTHOR_PROFILE.youtube} target="_blank" rel="noopener noreferrer"
-          style={{ display:"flex", alignItems:"center", gap:4, padding:"4px 10px", background:"rgba(239,68,68,0.1)", border:"1px solid rgba(239,68,68,0.25)", borderRadius:6, fontSize:10, fontWeight:600, color:"#ef4444", textDecoration:"none" }}>
+          style={{ display:"flex", alignItems:"center", gap:4, padding:"4px 10px", background:"rgba(239,68,68,0.1)", border:"1px solid rgba(239,68,68,0.25)", borderRadius:6, fontSize:10, fontWeight:600, color:"var(--c-red)", textDecoration:"none" }}>
           ▶️ YouTube
         </a>
       </div>
@@ -292,7 +292,7 @@ function ArticleEVM({ editMode, images, onImageUpdate }: any) {
       <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:20, margin:"16px 0 24px", overflow:"auto" }}>
         <svg viewBox="0 0 600 180" style={{ width:"100%", maxWidth:600, display:"block", margin:"0 auto" }}>
           <text x="300" y="20" textAnchor="middle" fontFamily="Arial" fontSize="13" fontWeight="700" fill="#f1f5f9">Diagnostic EVM — Mai 2026 · Hôtel Atlantis 2.5M€</text>
-          <line x1="60" y1="140" x2="560" y2="140" stroke="#1e293b" strokeWidth="1"/>
+          <line x1="60" y1="140" x2="560" y2="140" stroke="var(--border)" strokeWidth="1"/>
           {[
             { label:"BAC", val:2500000, max:2700000, color:"#64748b", x:80 },
             { label:"PV", val:1200000, max:2700000, color:"#3b82f6", x:180 },
@@ -485,8 +485,8 @@ function ArticleDevOps({ editMode, images, onImageUpdate }: any) {
       ].map(([tens,prob,sol],i) => (
         <div key={i} style={{background:"var(--bg-card)",border:"1px solid var(--border)",borderRadius:10,padding:"14px 16px",marginBottom:12}}>
           <p style={{...P,margin:"0 0 6px",fontWeight:800,color:"var(--primary-light)"}}>{tens}</p>
-          <p style={{...P,margin:"0 0 4px",fontSize:12}}><strong style={{color:"#ef4444"}}>Tension :</strong> {prob}</p>
-          <p style={{...P,margin:0,fontSize:12}}><strong style={{color:"#22c55e"}}>Solution :</strong> {sol}</p>
+          <p style={{...P,margin:"0 0 4px",fontSize:12}}><strong style={{color:"var(--c-red)"}}>Tension :</strong> {prob}</p>
+          <p style={{...P,margin:0,fontSize:12}}><strong style={{color:"var(--c-green)"}}>Solution :</strong> {sol}</p>
         </div>
       ))}
       <h2 style={H2}>📊 Les 4 métriques DORA — le pont entre DevOps et PMO</h2>
@@ -501,7 +501,7 @@ function ArticleDevOps({ editMode, images, onImageUpdate }: any) {
         ].map(([met,mes,eli,pmo],i) => (
           <tr key={i} style={{background:i%2===0?"var(--bg-card)":"var(--bg)",borderBottom:"1px solid var(--border)"}}>
             <td style={TD}><strong style={{color:"var(--primary-light)"}}>{met}</strong></td>
-            <td style={TD}>{mes}</td><td style={TD}><strong style={{color:"#22c55e"}}>{eli}</strong></td><td style={TD}>{pmo}</td>
+            <td style={TD}>{mes}</td><td style={TD}><strong style={{color:"var(--c-green)"}}>{eli}</strong></td><td style={TD}>{pmo}</td>
           </tr>
         ))}
       </tbody></table></div>
@@ -526,7 +526,7 @@ function ArticlePMP({ editMode, images, onImageUpdate }: any) {
         ].map(([dom,poi,impl],i) => (
           <tr key={i} style={{background:i%2===0?"var(--bg-card)":"var(--bg)",borderBottom:"1px solid var(--border)"}}>
             <td style={TD}><strong style={{color:"var(--primary-light)"}}>{dom}</strong></td>
-            <td style={TD}><strong style={{color:"#f59e0b"}}>{poi}</strong></td><td style={TD}>{impl}</td>
+            <td style={TD}><strong style={{color:"var(--c-amber)"}}>{poi}</strong></td><td style={TD}>{impl}</td>
           </tr>
         ))}
       </tbody></table></div>
@@ -566,8 +566,8 @@ function ArticleConflits({ editMode, images, onImageUpdate }: any) {
         ].map(([sty,ass,coo,qu],i) => (
           <tr key={i} style={{background:i%2===0?"var(--bg-card)":"var(--bg)",borderBottom:"1px solid var(--border)"}}>
             <td style={TD}><strong>{sty}</strong></td>
-            <td style={TD}><strong style={{color:ass==="Haute"?"#22c55e":ass==="Faible"?"#ef4444":"#f59e0b"}}>{ass}</strong></td>
-            <td style={TD}><strong style={{color:coo==="Haute"?"#22c55e":coo==="Faible"?"#ef4444":"#f59e0b"}}>{coo}</strong></td>
+            <td style={TD}><strong style={{color:ass==="Haute"?"var(--c-green)":ass==="Faible"?"var(--c-red)":"var(--c-amber)"}}>{ass}</strong></td>
+            <td style={TD}><strong style={{color:coo==="Haute"?"var(--c-green)":coo==="Faible"?"var(--c-red)":"var(--c-amber)"}}>{coo}</strong></td>
             <td style={TD}>{qu}</td>
           </tr>
         ))}
@@ -683,7 +683,7 @@ function ArticleOKR({ editMode, images, onImageUpdate }: any) {
           <tr key={i} style={{background:i%2===0?"var(--bg-card)":"var(--bg)",borderBottom:"1px solid var(--border)"}}>
             <td style={TD}><strong>{crit}</strong></td>
             <td style={TD}><strong style={{color:"var(--primary)"}}>{okr}</strong></td>
-            <td style={TD}><strong style={{color:"#3b82f6"}}>{kpi}</strong></td>
+            <td style={TD}><strong style={{color:"var(--c-blue)"}}>{kpi}</strong></td>
           </tr>
         ))}
       </tbody></table></div>
@@ -833,12 +833,12 @@ export default function ArticlePage() {
               <span style={{ fontSize:10, padding:"3px 10px", borderRadius:20, background:article.color, color:"#fff", fontWeight:700 }}>
                 {cat?.emoji} {cat?.label}
               </span>
-              {article.featured && <span style={{ fontSize:10, padding:"3px 10px", borderRadius:20, background:"rgba(245,158,11,0.2)", color:"#f59e0b", fontWeight:700 }}>⭐ À la une</span>}
+              {article.featured && <span style={{ fontSize:10, padding:"3px 10px", borderRadius:20, background:"rgba(245,158,11,0.2)", color:"var(--c-amber)", fontWeight:700 }}>⭐ À la une</span>}
               <span style={{ fontSize:10, padding:"3px 10px", borderRadius:20, background:"var(--bg-card)", color:"var(--text-3)", border:"1px solid var(--border)", display:"flex", alignItems:"center", gap:4 }}>
                 <Clock size={10}/> {article.readTime} min
               </span>
               {/* Étoiles moyennes visibles */}
-              <span style={{ display:"flex", alignItems:"center", gap:3, fontSize:10, padding:"3px 10px", borderRadius:20, background:"rgba(245,158,11,0.1)", border:"1px solid rgba(245,158,11,0.3)", color:"#f59e0b", fontWeight:600 }}>
+              <span style={{ display:"flex", alignItems:"center", gap:3, fontSize:10, padding:"3px 10px", borderRadius:20, background:"rgba(245,158,11,0.1)", border:"1px solid rgba(245,158,11,0.3)", color:"var(--c-amber)", fontWeight:600 }}>
                 {"★★★★☆"} <span style={{ color:"var(--text-3)", marginLeft:2 }}>4.2/5</span>
               </span>
             </div>

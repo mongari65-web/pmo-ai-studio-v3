@@ -185,14 +185,14 @@ export default function MembersPage() {
 
               {/* Owner (toi) */}
               <div style={{ display:"flex", alignItems:"center", gap:12, padding:"12px 16px", borderBottom:"1px solid var(--border)", background:"rgba(245,158,11,0.04)" }}>
-                <div style={{ width:38, height:38, borderRadius:"50%", background:"rgba(245,158,11,0.2)", border:"2px solid #f59e0b", display:"flex", alignItems:"center", justifyContent:"center", fontSize:14, fontWeight:700, color:"#f59e0b", flexShrink:0 }}>
+                <div style={{ width:38, height:38, borderRadius:"50%", background:"rgba(245,158,11,0.2)", border:"2px solid #f59e0b", display:"flex", alignItems:"center", justifyContent:"center", fontSize:14, fontWeight:700, color:"var(--c-amber)", flexShrink:0 }}>
                   {(project?.name||"P").charAt(0).toUpperCase()}
                 </div>
                 <div style={{ flex:1, minWidth:0 }}>
                   <div style={{ fontSize:12, fontWeight:700, color:"var(--text-1)" }}>Vous (propriétaire)</div>
                   <div style={{ fontSize:10, color:"var(--text-3)" }}>Accès complet</div>
                 </div>
-                <span style={{ fontSize:10, padding:"2px 10px", borderRadius:20, background:"rgba(245,158,11,0.12)", color:"#f59e0b", fontWeight:700 }}>
+                <span style={{ fontSize:10, padding:"2px 10px", borderRadius:20, background:"rgba(245,158,11,0.12)", color:"var(--c-amber)", fontWeight:700 }}>
                   <Crown size={10} style={{ display:"inline", marginRight:3 }}/>Propriétaire
                 </span>
               </div>
@@ -215,7 +215,7 @@ export default function MembersPage() {
                     <div style={{ flex:1, minWidth:0 }}>
                       <div style={{ fontSize:12, fontWeight:600, color:"var(--text-1)", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{member.email}</div>
                       <div style={{ display:"flex", gap:6, marginTop:2 }}>
-                        <span style={{ fontSize:10, padding:"1px 7px", borderRadius:8, background:isPending?"rgba(245,158,11,0.1)":"rgba(34,197,94,0.1)", color:isPending?"#f59e0b":"#22c55e", fontWeight:600 }}>
+                        <span style={{ fontSize:10, padding:"1px 7px", borderRadius:8, background:isPending?"rgba(245,158,11,0.1)":"rgba(34,197,94,0.1)", color:isPending?"var(--c-amber)":"var(--c-green)", fontWeight:600 }}>
                           <EText>{isPending?"⏳ En attente":"✅ Accepté"}</EText>
                         </span>
                         <span style={{ fontSize:10, color:"var(--text-3)" }}>Invité le {member.created_at ? new Date(member.created_at).toLocaleDateString("fr-FR") : "—"}</span>
@@ -227,7 +227,7 @@ export default function MembersPage() {
                       <option value="viewer">Lecteur</option>
                     </select>
                     <button onClick={() => removeMember(member.id)}
-                      style={{ padding:"5px 8px", background:"transparent", border:"1px solid rgba(239,68,68,0.3)", borderRadius:7, cursor:"pointer", color:"#ef4444" }}>
+                      style={{ padding:"5px 8px", background:"transparent", border:"1px solid rgba(239,68,68,0.3)", borderRadius:7, cursor:"pointer", color:"var(--c-red)" }}>
                       <Trash2 size={12}/>
                     </button>
                   </div>
@@ -260,13 +260,13 @@ export default function MembersPage() {
                   <tr key={p.tool} style={{ borderBottom:"1px solid var(--border)", background:idx%2===0?"var(--bg-card)":"var(--bg)" }}>
                     <td style={{ padding:"10px 16px", fontWeight:500, color:"var(--text-1)" }}>{p.tool}</td>
                     <td style={{ padding:"10px 16px", textAlign:"center" }}>
-                      <span style={{ color:"#22c55e", fontSize:16 }}><Emo e="✅" size={14}/></span>
+                      <span style={{ color:"var(--c-green)", fontSize:16 }}><Emo e="✅" size={14}/></span>
                     </td>
                     <td style={{ padding:"10px 16px", textAlign:"center" }}>
-                      <span style={{ color:p.editor?"#22c55e":"#ef4444", fontSize:16 }}><EText size={18}>{p.editor?"✅":"❌"}</EText></span>
+                      <span style={{ color:p.editor?"var(--c-green)":"var(--c-red)", fontSize:16 }}><EText size={18}>{p.editor?"✅":"❌"}</EText></span>
                     </td>
                     <td style={{ padding:"10px 16px", textAlign:"center" }}>
-                      <span style={{ color:p.viewer?"#3b82f6":"#ef4444", fontSize:16 }}><EText size={18}>{p.viewer?"👁️":"❌"}</EText></span>
+                      <span style={{ color:p.viewer?"var(--c-blue)":"var(--c-red)", fontSize:16 }}><EText size={18}>{p.viewer?"👁️":"❌"}</EText></span>
                     </td>
                   </tr>
                 ))}
@@ -299,7 +299,7 @@ export default function MembersPage() {
             </div>
 
             <div style={{ background:"rgba(245,158,11,0.08)", border:"1px solid rgba(245,158,11,0.3)", borderRadius:10, padding:"12px 16px" }}>
-              <p style={{ fontSize:12, fontWeight:600, color:"#f59e0b", margin:"0 0 4px" }}><Emo e="⚠️"/> Note importante</p>
+              <p style={{ fontSize:12, fontWeight:600, color:"var(--c-amber)", margin:"0 0 4px" }}><Emo e="⚠️"/> Note importante</p>
               <p style={{ fontSize:11, color:"var(--text-2)", margin:0, lineHeight:1.5 }}>
                 Le lien seul ne donne pas accès au projet. Les collaborateurs doivent être <strong>invités explicitement</strong> via l'onglet Membres avec leur email.
               </p>

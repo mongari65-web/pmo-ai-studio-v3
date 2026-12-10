@@ -52,7 +52,7 @@ export default function BlogPage() {
           {!search && cat === "all" && (
             <div style={{ marginBottom:40 }}>
               <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:20 }}>
-                <Star size={16} style={{ color:"#f59e0b" }}/>
+                <Star size={16} style={{ color:"var(--c-amber)" }}/>
                 <h2 style={{ fontSize:18, fontWeight:800, color:"var(--text-1)", margin:0 }}>À la une</h2>
               </div>
               <div style={{ display:"grid", gridTemplateColumns:"2fr 1fr 1fr", gap:16 }}>

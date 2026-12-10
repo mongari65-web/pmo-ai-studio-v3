@@ -30,8 +30,9 @@ export const metadata: Metadata = {
 }
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className="dark">
+    <html lang="fr" className="dark" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: `(function(){try{if(localStorage.getItem("pmo-theme")!=="light")return;var f=location.pathname.split("/")[1];if(["beta", "blog", "clients", "configuration", "conseils-management", "dashboard", "disc", "documents-pmi", "guide", "members", "notifications", "nouveau-pm", "okr-global", "onboarding", "pmp-conseils", "pmp-simulator", "portfolio", "projects", "propale", "quiz-certif", "quiz-pmi", "ressources", "roadmap", "scrum-guide", "settings", "share", "simulateur-certif", "templates", "timeline"].indexOf(f)>-1)document.documentElement.setAttribute("data-theme","light")}catch(e){}})()` }} />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
         <link rel="shortcut icon" href="/favicon.svg"/>
         <link rel="apple-touch-icon" href="/favicon.svg"/>
