@@ -5,6 +5,7 @@ import AppLayout from "@/components/layout/AppLayout"
 import Link from "next/link"
 import { ArrowLeft, Users, Calendar, DollarSign, Tag, UserPlus, FileText } from "lucide-react"
 
+import { projectColor } from "@/lib/projectColor"
 import { ArrowCounterClockwise, ArrowsClockwise, BookOpenText, Brain, CalendarBlank, CalendarCheck, ChartBar, ClipboardText, Coins, Database, FileText as PhFileText, Flag, Flask, FrameCorners, GearSix, GitBranch, GridFour, Kanban, LinkSimple, ListChecks, MagnifyingGlass, MapTrifold, Megaphone, Notepad, Package, PresentationChart, PushPin, Rainbow, Robot, ShareNetwork, Target, TreeStructure, TrendUp, Users as PhUsers, UsersThree, Warning, WarningOctagon } from "@phosphor-icons/react"
 
 const TOOL_ICONS: Record<string,[any,string]> = {
@@ -102,16 +103,16 @@ export default function ProjectPage() {
   if (loading) return <AppLayout><div style={{ padding:40, color:"var(--text-3)", textAlign:"center" }}>Chargement...</div></AppLayout>
   if (!project) return <AppLayout><div style={{ padding:40, color:"var(--text-2)" }}>Projet introuvable.</div></AppLayout>
 
-  const color = project.color ?? "var(--primary-light)"
+  const color = projectColor(project)
 
   return (
     <AppLayout>
       <div style={{ background:"var(--bg)", minHeight:"100%" }}>
 
         {/* Bannière projet */}
-        <div style={{ position:"relative", background:`linear-gradient(135deg, ${color}22 0%, ${color}10 100%)`, borderBottom:"1px solid var(--border)", padding:"20px 28px 16px", overflow:"hidden" }}>
-          <div style={{ position:"absolute", right:-20, top:-20, width:120, height:120, borderRadius:"50%", background:`${color}08` }}/>
-          <div style={{ position:"absolute", right:80, bottom:-40, width:80, height:80, borderRadius:"50%", background:`${color}06` }}/>
+        <div style={{ position:"relative", background:`linear-gradient(135deg, ${color}40 0%, ${color}12 100%)`, borderBottom:`2px solid ${color}66`, borderLeft:`6px solid ${color}`, padding:"20px 28px 16px", overflow:"hidden" }}>
+          <div style={{ position:"absolute", right:-20, top:-20, width:120, height:120, borderRadius:"50%", background:`${color}18` }}/>
+          <div style={{ position:"absolute", right:80, bottom:-40, width:80, height:80, borderRadius:"50%", background:`${color}12` }}/>
 
           <Link href="/dashboard" style={{ display:"inline-flex", alignItems:"center", gap:6, fontSize:12.5, color:"var(--text-2)", textDecoration:"none", marginBottom:12 }}>
             <ArrowLeft size={12}/> Tableau de bord
@@ -120,7 +121,7 @@ export default function ProjectPage() {
           <div style={{ display:"flex", alignItems:"flex-start", justifyContent:"space-between" }}>
             <div style={{ display:"flex", alignItems:"center", gap:14 }}>
               {/* Icône projet */}
-              <div style={{ width:52, height:52, borderRadius:12, background:`${color}22`, border:`1.5px solid ${color}44`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:26, flexShrink:0 }}>
+              <div style={{ width:52, height:52, borderRadius:12, background:`${color}33`, border:`1.5px solid ${color}88`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:26, flexShrink:0 }}>
                 {project.icon ?? "📋"}
               </div>
               <div>
