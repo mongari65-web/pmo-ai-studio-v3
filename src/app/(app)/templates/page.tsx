@@ -7,6 +7,19 @@ import { Download, Eye, Search, CheckCircle2, Clock, Star, Filter } from "lucide
 const ALL_TEMPLATES = [
   // ── Pack Suivi Opérationnel ──────────────────────────────────
   {
+    id: "backlog-kanban", pack: "Suivi Opérationnel", packColor: "#006644", packBg: "#E3FCEF",
+    icon: "🗃️", iconBg: "#3b2f8f",
+    title: "Backlog Kanban (Epics, US, Bugs)",
+    desc: "Suivi du backlog par statut : Kanban qui se met à jour tout seul depuis le Backlog, filtre par sprint, tableau de bord et points restants.",
+    tags: ["Agile", "Backlog", "Kanban", "Sprint"],
+    status: "ready", rating: 5, downloads: 0,
+    file: "/templates/08_Backlog_Kanban.xlsx",
+    filename: "08_Backlog_Kanban.xlsx",
+    onglets: ["📖 Tuto", "🗃️ Backlog", "📌 Kanban", "📊 Dashboard"],
+    highlight: "Statuts · Sprints · Points · Bloqués",
+    type: "Excel",
+  },
+  {
     id: "dashboard-hebdo", pack: "Suivi Opérationnel", packColor: "#006644", packBg: "#E3FCEF",
     icon: "📊", iconBg: "#064e3b",
     title: "Dashboard Hebdomadaire",
@@ -92,8 +105,8 @@ const ALL_TEMPLATES = [
     desc: "Structure de découpage complète sur 3 niveaux avec dictionnaire WBS intégré (responsable, durée, budget, livrables).",
     tags: ["WBS", "standards de gestion de projet", "Livrables"],
     status: "ready", rating: 5, downloads: 89,
-    file: "/templates/06_WBS_Dictionnaire.xlsx",
-    filename: "06_WBS_Dictionnaire.xlsx",
+    file: "/templates/04_WBS_Dictionnaire.xlsx",
+    filename: "04_WBS_Dictionnaire.xlsx",
     onglets: ["🗂️ WBS", "📖 Dictionnaire", "📊 Synthèse", "📖 Tuto"],
     highlight: "3 niveaux · Dictionnaire auto · Synthèse budget",
     type: "Excel",
@@ -294,7 +307,7 @@ export default function TemplatesPage() {
                   </div>
 
                   {/* Downloads count */}
-                  {isReady && t.downloads > 0 && (
+                  {false && isReady && t.downloads > 0 && (
                     <div style={{ textAlign:"center", flexShrink:0, minWidth:50 }}>
                       <div style={{ fontSize:14, fontWeight:700, color:"var(--text-1)" }}>{t.downloads}</div>
                       <div style={{ fontSize:9, color:"var(--text-3)" }}>télécharg.</div>
