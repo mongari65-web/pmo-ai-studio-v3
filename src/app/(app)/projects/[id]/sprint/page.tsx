@@ -27,7 +27,7 @@ interface SprintReview {
 }
 
 const STA_CFG: Record<string,{color:string;bg:string}> = {
-  "À faire": {color:"#64748b",bg:"rgba(100,116,139,0.1)"},
+  "À faire": {color:"var(--text-3)",bg:"rgba(100,116,139,0.1)"},
   "En cours":{color:"#f59e0b",bg:"rgba(245,158,11,0.12)"},
   "Terminé": {color:"#22c55e",bg:"rgba(34,197,94,0.12)"},
   "Bloqué":  {color:"#ef4444",bg:"rgba(239,68,68,0.12)"},
@@ -39,7 +39,7 @@ const TEST_CFG: Record<string,{color:string;bg:string}> = {
   "BDD":    {color:"#22c55e",bg:"rgba(34,197,94,0.12)"},
   "TDD":    {color:"#3b82f6",bg:"rgba(59,130,246,0.12)"},
   "Manuel": {color:"#f59e0b",bg:"rgba(245,158,11,0.12)"},
-  "":       {color:"#64748b",bg:"rgba(100,116,139,0.08)"},
+  "":       {color:"var(--text-3)",bg:"rgba(100,116,139,0.08)"},
 }
 
 const emptyStory = (sprintId:string="backlog"):UserStory => ({
@@ -94,15 +94,15 @@ function VelocityChart({ sprints, avgVel }: { sprints: SprintReview[]; avgVel: n
             return (
               <g key={pct}>
                 <line x1={PAD} y1={y} x2={W-PAD} y2={y} stroke="rgba(255,255,255,0.05)" strokeWidth="1"/>
-                <text x={PAD-6} y={y+4} textAnchor="end" fontSize="9" fill="#475569">{Math.round(maxPts*pct/100)}</text>
+                <text x={PAD-6} y={y+4} textAnchor="end" fontSize="9" fill="var(--text-3)">{Math.round(maxPts*pct/100)}</text>
               </g>
             )
           })}
           {/* Axe X */}
-          <line x1={PAD} y1={H-PAD} x2={W-PAD} y2={H-PAD} stroke="#334155" strokeWidth="1"/>
+          <line x1={PAD} y1={H-PAD} x2={W-PAD} y2={H-PAD} stroke="var(--border)" strokeWidth="1"/>
           {/* Labels sprints */}
           {sprints.map((sp,i) => (
-            <text key={sp.id} x={PAD+i*xStep} y={H-PAD+14} textAnchor="middle" fontSize="10" fill="#64748b">S{sp.num}</text>
+            <text key={sp.id} x={PAD+i*xStep} y={H-PAD+14} textAnchor="middle" fontSize="10" fill="var(--text-3)">S{sp.num}</text>
           ))}
           {/* Aire livrés */}
           <polygon points={areaDone} fill="rgba(34,197,94,0.08)"/>
@@ -142,7 +142,7 @@ function VelocityChart({ sprints, avgVel }: { sprints: SprintReview[]; avgVel: n
 
         {/* Tooltip */}
         {tooltip && (
-          <div style={{position:"absolute",left:tooltip.x,top:tooltip.y,background:"#0F172A",border:"1px solid rgba(47,111,237,0.4)",borderRadius:10,padding:"10px 14px",minWidth:200,zIndex:100,boxShadow:"0 8px 32px rgba(0,0,0,0.5)",pointerEvents:"none"}}>
+          <div style={{position:"absolute",left:tooltip.x,top:tooltip.y,background:"var(--bg-card)",border:"1px solid rgba(47,111,237,0.4)",borderRadius:10,padding:"10px 14px",minWidth:200,zIndex:100,boxShadow:"0 8px 32px rgba(0,0,0,0.5)",pointerEvents:"none"}}>
             <div style={{fontSize:12,fontWeight:800,color:"var(--primary-light)",marginBottom:6}}>Sprint {tooltip.sprint.num} — {tooltip.sprint.goal.slice(0,30)}{tooltip.sprint.goal.length>30?"...":""}</div>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6}}>
               <div style={{fontSize:11,color:"#3b82f6"}}><Emo e="📋"/> Planifiés<br/><strong style={{fontSize:16}}>{tooltip.sprint.plannedPoints}</strong> pts</div>
