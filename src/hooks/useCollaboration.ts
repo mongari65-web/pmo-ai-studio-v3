@@ -37,6 +37,9 @@ const USER_COLORS = [
   "#dc2626","#0891b2","#7c3aed","#be185d"
 ]
 
+// Fermeture du canal précédent (évite de réutiliser un canal encore abonné en mode Strict)
+let pendingRemoval: Promise<unknown> | null = null
+
 export function useCollaboration(projectId: string, toolType: string) {
   const supabase = createClient()
   const [onlineUsers, setOnlineUsers] = useState<PresenceUser[]>([])
@@ -69,21 +72,26 @@ export function useCollaboration(projectId: string, toolType: string) {
 
   useEffect(() => {
     if (!projectId) return
+    let cancelled = false
+    let channel: ReturnType<typeof supabase.channel> | null = null
 
     const setupRealtime = async () => {
+      // Attend la fermeture du canal précédent (évite de réutiliser un canal déjà abonné)
+      if (pendingRemoval) await pendingRemoval
       const { data: { user } } = await supabase.auth.getUser()
-      if (!user) return
+      if (!user || cancelled) return
 
       const userName = user.user_metadata?.full_name ?? user.email?.split("@")[0] ?? "Utilisateur"
 
       // Channel Realtime avec présence
-      const channel = supabase.channel(`project:${projectId}`, {
+      channel = supabase.channel(`project:${projectId}`, {
         config: { presence: { key: user.id } }
       })
 
       // Présence — qui est en ligne
-      channel.on("presence", { event: "sync" }, () => {
-        const state = channel.presenceState()
+      const ch = channel
+      ch.on("presence", { event: "sync" }, () => {
+        const state = ch.presenceState()
         const users: PresenceUser[] = Object.values(state).flat().map((u: any) => ({
           user_id: u.user_id,
           user_name: u.user_name,
@@ -95,7 +103,7 @@ export function useCollaboration(projectId: string, toolType: string) {
       })
 
       // Nouveaux commentaires temps réel
-      channel.on("postgres_changes", {
+      ch.on("postgres_changes", {
         event: "INSERT", schema: "public", table: "tool_comments",
         filter: `project_id=eq.${projectId}`
       }, (payload) => {
@@ -103,7 +111,7 @@ export function useCollaboration(projectId: string, toolType: string) {
       })
 
       // Nouvelles activités temps réel
-      channel.on("postgres_changes", {
+      ch.on("postgres_changes", {
         event: "INSERT", schema: "public", table: "project_activity",
         filter: `project_id=eq.${projectId}`
       }, (payload) => {
@@ -111,7 +119,7 @@ export function useCollaboration(projectId: string, toolType: string) {
       })
 
       // Sync données outils temps réel
-      channel.on("postgres_changes", {
+      ch.on("postgres_changes", {
         event: "UPDATE", schema: "public", table: "project_tools",
         filter: `project_id=eq.${projectId}`
       }, (payload) => {
@@ -121,9 +129,9 @@ export function useCollaboration(projectId: string, toolType: string) {
         }
       })
 
-      await channel.subscribe(async (status) => {
+      await ch.subscribe(async (status) => {
         if (status === "SUBSCRIBED") {
-          await channel.track({
+          await ch.track({
             user_id: user.id,
             user_name: userName,
             color: userColorRef.current,
@@ -133,15 +141,18 @@ export function useCollaboration(projectId: string, toolType: string) {
         }
       })
 
-      channelRef.current = channel
+      channelRef.current = ch
     }
 
     setupRealtime()
 
     return () => {
-      if (channelRef.current) {
-        supabase.removeChannel(channelRef.current)
+      cancelled = true
+      if (channel) {
+        pendingRemoval = supabase.removeChannel(channel)
+        channel = null
       }
+      channelRef.current = null
     }
   }, [projectId, toolType])
 
