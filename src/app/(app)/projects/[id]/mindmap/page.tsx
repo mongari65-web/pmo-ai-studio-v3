@@ -8,6 +8,7 @@ import { useProject, useToolData } from "@/hooks/useProject"
 import { toast } from "sonner"
 import { ZoomIn, ZoomOut, Maximize2, RotateCcw } from "lucide-react"
 import { exportSVGasPNG } from "@/lib/exportAll"
+import EmojiIcon, { Emo } from "@/components/ui/EmojiIcon"
 
 interface Branch { id: string; label: string; color: string; children: { id: string; label: string }[] }
 interface MindMapData { center: string; branches: Branch[] }
@@ -198,7 +199,7 @@ export default function MindMapPage() {
 
         {!mmData && !loading && (
           <div style={{border:"1px solid var(--border)"}}>
-            <div className="text-5xl mb-3">🧠</div>
+            <div className="text-5xl mb-3"><EmojiIcon emoji="🧠" size={56}/></div>
             <p className="font-semibold text-foreground mb-1">Aucun Mind Map</p>
             <p className="text-sm text-muted-foreground">Cliquez sur "Générer Mind Map"</p>
           </div>
@@ -206,7 +207,7 @@ export default function MindMapPage() {
 
         {loading && (
           <div style={{border:"1px solid var(--border)"}}>
-            <div className="text-5xl mb-3 animate-pulse">🧠</div>
+            <div className="text-5xl mb-3 animate-pulse"><EmojiIcon emoji="🧠" size={56}/></div>
             <p>Génération du Mind Map...</p>
           </div>
         )}
@@ -221,7 +222,7 @@ export default function MindMapPage() {
               ))}
               <button onClick={() => { if (svgRef.current) exportSVGasPNG(svgRef.current as any, `MindMap_${project?.name ?? "projet"}`) }}
                 style={{display:"flex"}}>
-                📸 Export PNG
+                <Emo e="📸"/> Export PNG
               </button>
             </div>
             <MindMapSVG data={mmData} svgRef={svgRef as any}/>

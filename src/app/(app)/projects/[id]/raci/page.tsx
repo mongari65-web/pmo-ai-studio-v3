@@ -6,6 +6,7 @@ import ToolLayout from "@/components/tools/ToolLayout"
 import { useProject, useToolData } from "@/hooks/useProject"
 import { toast } from "sonner"
 import { Plus, Trash2, Pencil, Check, X, Download } from "lucide-react"
+import EmojiIcon, { Emo } from "@/components/ui/EmojiIcon"
 
 interface RACIRow {
   id:string; activity:string; phase:string
@@ -242,7 +243,7 @@ export default function RACIPage() {
         {/* Gestion acteurs */}
         <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:10, padding:"10px 14px", marginBottom:14 }}>
           <div style={{ display:"flex", alignItems:"center", gap:8, flexWrap:"wrap" }}>
-            <span style={{ fontSize:11, fontWeight:600, color:"var(--text-2)" }}>👥 Acteurs :</span>
+            <span style={{ fontSize:11, fontWeight:600, color:"var(--text-2)" }}><Emo e="👥"/> Acteurs :</span>
             {actors.map((a,i) => (
               <div key={a} style={{ display:"flex", alignItems:"center", gap:4, padding:"3px 10px", background:"var(--bg)", border:"1px solid var(--border)", borderRadius:20, fontSize:11, color:"var(--text-1)" }}>
                 {a}
@@ -359,7 +360,7 @@ export default function RACIPage() {
 
         {rows.length === 0 && !loading && (
           <div style={{ textAlign:"center", padding:"50px 20px" }}>
-            <div style={{ fontSize:40, marginBottom:12 }}>👥</div>
+            <div style={{ fontSize:40, marginBottom:12 }}><EmojiIcon emoji="👥" size={50}/></div>
             <p style={{ color:"var(--text-2)", fontSize:14 }}>Matrice RACI vide</p>
             <p style={{ color:"var(--text-3)", fontSize:12 }}>Générez ou ajoutez vos activités</p>
           </div>

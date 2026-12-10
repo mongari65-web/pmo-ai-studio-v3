@@ -6,6 +6,7 @@ import AppLayout from "@/components/layout/AppLayout"
 import { useProject } from "@/hooks/useProject"
 import { toast } from "sonner"
 import { UserPlus, Trash2, Crown, Eye, Edit3, Copy, Link2, Shield, Users, Check } from "lucide-react"
+import { Emo, EText } from "@/components/ui/EmojiIcon"
 
 interface Member {
   id:string; email:string; role:string; status:string; created_at:string; full_name?:string
@@ -124,7 +125,7 @@ export default function MembersPage() {
           {([["members","👥 Membres"],["permissions","🔐 Permissions"],["link","🔗 Lien de partage"]] as const).map(([v,l]) => (
             <button key={v} onClick={() => setTab(v)}
               style={{ padding:"6px 16px", borderRadius:7, fontSize:12, fontWeight:500, cursor:"pointer", border:"none", background:tab===v?"var(--primary-bg)":"transparent", color:tab===v?"var(--primary-light)":"var(--text-2)" }}>
-              {l}
+              <EText>{l}</EText>
             </button>
           ))}
         </div>
@@ -215,7 +216,7 @@ export default function MembersPage() {
                       <div style={{ fontSize:12, fontWeight:600, color:"var(--text-1)", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{member.email}</div>
                       <div style={{ display:"flex", gap:6, marginTop:2 }}>
                         <span style={{ fontSize:10, padding:"1px 7px", borderRadius:8, background:isPending?"rgba(245,158,11,0.1)":"rgba(34,197,94,0.1)", color:isPending?"#f59e0b":"#22c55e", fontWeight:600 }}>
-                          {isPending?"⏳ En attente":"✅ Accepté"}
+                          <EText>{isPending?"⏳ En attente":"✅ Accepté"}</EText>
                         </span>
                         <span style={{ fontSize:10, color:"var(--text-3)" }}>Invité le {member.created_at ? new Date(member.created_at).toLocaleDateString("fr-FR") : "—"}</span>
                       </div>
@@ -259,20 +260,20 @@ export default function MembersPage() {
                   <tr key={p.tool} style={{ borderBottom:"1px solid var(--border)", background:idx%2===0?"var(--bg-card)":"var(--bg)" }}>
                     <td style={{ padding:"10px 16px", fontWeight:500, color:"var(--text-1)" }}>{p.tool}</td>
                     <td style={{ padding:"10px 16px", textAlign:"center" }}>
-                      <span style={{ color:"#22c55e", fontSize:16 }}>✅</span>
+                      <span style={{ color:"#22c55e", fontSize:16 }}><Emo e="✅" size={14}/></span>
                     </td>
                     <td style={{ padding:"10px 16px", textAlign:"center" }}>
-                      <span style={{ color:p.editor?"#22c55e":"#ef4444", fontSize:16 }}>{p.editor?"✅":"❌"}</span>
+                      <span style={{ color:p.editor?"#22c55e":"#ef4444", fontSize:16 }}><EText size={18}>{p.editor?"✅":"❌"}</EText></span>
                     </td>
                     <td style={{ padding:"10px 16px", textAlign:"center" }}>
-                      <span style={{ color:p.viewer?"#3b82f6":"#ef4444", fontSize:16 }}>{p.viewer?"👁️":"❌"}</span>
+                      <span style={{ color:p.viewer?"#3b82f6":"#ef4444", fontSize:16 }}><EText size={18}>{p.viewer?"👁️":"❌"}</EText></span>
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
             <div style={{ padding:"10px 16px", background:"var(--bg)", fontSize:11, color:"var(--text-3)", display:"flex", gap:16 }}>
-              <span>✅ Modifier</span><span>👁️ Lecture seule</span><span>❌ Accès refusé</span>
+              <span><Emo e="✅"/> Modifier</span><span><Emo e="👁️"/> Lecture seule</span><span><Emo e="❌"/> Accès refusé</span>
             </div>
           </div>
         )}
@@ -298,7 +299,7 @@ export default function MembersPage() {
             </div>
 
             <div style={{ background:"rgba(245,158,11,0.08)", border:"1px solid rgba(245,158,11,0.3)", borderRadius:10, padding:"12px 16px" }}>
-              <p style={{ fontSize:12, fontWeight:600, color:"#f59e0b", margin:"0 0 4px" }}>⚠️ Note importante</p>
+              <p style={{ fontSize:12, fontWeight:600, color:"#f59e0b", margin:"0 0 4px" }}><Emo e="⚠️"/> Note importante</p>
               <p style={{ fontSize:11, color:"var(--text-2)", margin:0, lineHeight:1.5 }}>
                 Le lien seul ne donne pas accès au projet. Les collaborateurs doivent être <strong>invités explicitement</strong> via l'onglet Membres avec leur email.
               </p>

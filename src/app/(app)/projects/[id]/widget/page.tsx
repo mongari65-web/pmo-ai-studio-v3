@@ -6,6 +6,7 @@ import ToolLayout from "@/components/tools/ToolLayout"
 import { useProject, useToolData } from "@/hooks/useProject"
 import { Copy, Check, Code, Monitor, ExternalLink } from "lucide-react"
 import { toast } from "sonner"
+import { Emo } from "@/components/ui/EmojiIcon"
 
 export default function WidgetPage() {
   const { id } = useParams<{ id:string }>()
@@ -73,7 +74,7 @@ export default function WidgetPage() {
         <div style={{ display:"flex", flexDirection:"column", gap:16 }}>
           {/* Taille widget */}
           <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-            <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:"0 0 12px" }}>📐 Taille du widget</h3>
+            <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:"0 0 12px" }}><Emo e="📐"/> Taille du widget</h3>
             <div style={{ display:"flex", gap:8, flexWrap:"wrap" }}>
               {SIZES.map(s => (
                 <button key={s.label} onClick={() => setSize({ w:s.w, h:s.h })}
@@ -94,7 +95,7 @@ export default function WidgetPage() {
           {/* Aperçu */}
           <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
             <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:12 }}>
-              <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:0 }}>👁️ Aperçu du widget</h3>
+              <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:0 }}><Emo e="👁️"/> Aperçu du widget</h3>
               <div style={{ display:"flex", gap:6 }}>
                 <a href={embedUrl} target="_blank" rel="noopener noreferrer"
                   style={{ display:"flex", alignItems:"center", gap:5, padding:"5px 10px", border:"1px solid var(--border)", borderRadius:7, fontSize:11, color:"var(--text-2)", textDecoration:"none" }}>
@@ -129,15 +130,15 @@ export default function WidgetPage() {
             </h3>
             <div style={{ display:"flex", flexDirection:"column", gap:14 }}>
               <div>
-                <div style={{ fontSize:11, fontWeight:600, color:"var(--text-2)", marginBottom:6 }}>📄 HTML / SharePoint / Site web</div>
+                <div style={{ fontSize:11, fontWeight:600, color:"var(--text-2)", marginBottom:6 }}><Emo e="📄"/> HTML / SharePoint / Site web</div>
                 <CodeBlock code={htmlCode} id="html" lang="html"/>
               </div>
               <div>
-                <div style={{ fontSize:11, fontWeight:600, color:"var(--text-2)", marginBottom:6 }}>🔗 URL directe (PowerPoint / Teams)</div>
+                <div style={{ fontSize:11, fontWeight:600, color:"var(--text-2)", marginBottom:6 }}><Emo e="🔗"/> URL directe (PowerPoint / Teams)</div>
                 <CodeBlock code={embedUrl} id="url" lang="url"/>
               </div>
               <div>
-                <div style={{ fontSize:11, fontWeight:600, color:"var(--text-2)", marginBottom:6 }}>📝 Markdown (Notion / GitHub)</div>
+                <div style={{ fontSize:11, fontWeight:600, color:"var(--text-2)", marginBottom:6 }}><Emo e="📝"/> Markdown (Notion / GitHub)</div>
                 <CodeBlock code={markdownCode} id="md" lang="markdown"/>
               </div>
             </div>
@@ -145,7 +146,7 @@ export default function WidgetPage() {
 
           {/* Guide */}
           <div style={{ background:"rgba(59,130,246,0.06)", border:"1px solid rgba(59,130,246,0.2)", borderRadius:10, padding:"12px 16px" }}>
-            <p style={{ fontSize:12, fontWeight:700, color:"#3b82f6", margin:"0 0 8px" }}>📋 Comment l'utiliser ?</p>
+            <p style={{ fontSize:12, fontWeight:700, color:"#3b82f6", margin:"0 0 8px" }}><Emo e="📋"/> Comment l'utiliser ?</p>
             <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:10 }}>
               {[
                 { title:"PowerPoint / Teams", desc:"Collez l'URL dans Insertion → Contenu Web (Teams) ou comme lien dans un slide" },

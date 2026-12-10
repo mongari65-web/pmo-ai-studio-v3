@@ -6,6 +6,7 @@ import ToolLayout from "@/components/tools/ToolLayout"
 import { useProject, useToolData } from "@/hooks/useProject"
 import { toast } from "sonner"
 import { Upload, Link2, FileText, Check, ArrowRight, Zap } from "lucide-react"
+import { Emo, EText } from "@/components/ui/EmojiIcon"
 
 const SOURCES = [
   {
@@ -127,10 +128,10 @@ export default function IntegrationsPage() {
                 <div key={src.id} style={{ background:src.bg, border:"2px solid "+(isActive?src.color:src.border), borderRadius:12, padding:"16px", transition:"border-color 0.15s", cursor:"pointer" }}
                   onClick={() => setActiveSource(isActive?null:src.id)}>
                   <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:10 }}>
-                    <span style={{ fontSize:24 }}>{src.icon}</span>
+                    <span style={{ fontSize:24 }}><EText size={26}>{src.icon}</EText></span>
                     <div>
                       <div style={{ fontSize:13, fontWeight:800, color:"var(--text-1)" }}>{src.name}</div>
-                      {imp && <div style={{ fontSize:9, color:"#22c55e", fontWeight:600 }}>✅ Importé le {imp.date?.split("T")[0]}</div>}
+                      {imp && <div style={{ fontSize:9, color:"#22c55e", fontWeight:600 }}><Emo e="✅"/> Importé le {imp.date?.split("T")[0]}</div>}
                     </div>
                     {imp && <Check size={14} style={{ color:"#22c55e", marginLeft:"auto" }}/>}
                   </div>
@@ -153,7 +154,7 @@ export default function IntegrationsPage() {
                 return (
                   <>
                     <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:"0 0 14px", display:"flex", alignItems:"center", gap:8 }}>
-                      <span>{src.icon}</span> Configurer l'import {src.name}
+                      <span><EText size={26}>{src.icon}</EText></span> Configurer l'import {src.name}
                     </h3>
 
                     {src.id === "csv" ? (
@@ -168,7 +169,7 @@ export default function IntegrationsPage() {
                         </div>
                         {csvFile && (
                           <div style={{ marginTop:8, padding:"6px 10px", background:"rgba(34,197,94,0.08)", borderRadius:6, fontSize:11, color:"#22c55e" }}>
-                            ✅ {csvFile.name} sélectionné ({(csvFile.size/1024).toFixed(1)} KB)
+                            <Emo e="✅"/> {csvFile.name} sélectionné ({(csvFile.size/1024).toFixed(1)} KB)
                           </div>
                         )}
                       </div>
@@ -199,7 +200,7 @@ export default function IntegrationsPage() {
                     {/* Guide */}
                     {src.id !== "csv" && (
                       <div style={{ marginTop:12, padding:"10px 12px", background:"rgba(245,158,11,0.06)", borderRadius:7, border:"1px solid rgba(245,158,11,0.2)" }}>
-                        <p style={{ fontSize:11, fontWeight:600, color:"#f59e0b", margin:"0 0 4px" }}>📋 Comment obtenir les credentials ?</p>
+                        <p style={{ fontSize:11, fontWeight:600, color:"#f59e0b", margin:"0 0 4px" }}><Emo e="📋"/> Comment obtenir les credentials ?</p>
                         <p style={{ fontSize:11, color:"var(--text-2)", margin:0, lineHeight:1.5 }}>
                           {src.id==="jira"
                             ? "Jira → Paramètres compte → Sécurité → Créer un token d'API"
@@ -216,13 +217,13 @@ export default function IntegrationsPage() {
           {/* Historique imports */}
           {Object.keys(imported).length > 0 && (
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-              <h4 style={{ fontSize:12, fontWeight:700, color:"var(--text-1)", margin:"0 0 10px" }}>📋 Historique des imports</h4>
+              <h4 style={{ fontSize:12, fontWeight:700, color:"var(--text-1)", margin:"0 0 10px" }}><Emo e="📋"/> Historique des imports</h4>
               {Object.entries(imported).map(([src, result]:any) => (
                 <div key={src} style={{ display:"flex", alignItems:"center", gap:10, padding:"7px 0", borderBottom:"1px solid var(--border)", fontSize:11 }}>
-                  <span>{SOURCES.find(s=>s.id===src)?.icon}</span>
+                  <span><EText>{SOURCES.find(s=>s.id===src)?.icon}</EText></span>
                   <span style={{ fontWeight:600, color:"var(--text-1)", textTransform:"capitalize" }}>{src}</span>
                   <span style={{ color:"var(--text-3)" }}>{result.date?.split("T")[0]}</span>
-                  <span style={{ marginLeft:"auto", color:"#22c55e", fontWeight:600 }}>✅ Importé</span>
+                  <span style={{ marginLeft:"auto", color:"#22c55e", fontWeight:600 }}><Emo e="✅"/> Importé</span>
                   <Link2 size={11} style={{ color:"var(--text-3)" }}/>
                 </div>
               ))}
@@ -231,7 +232,7 @@ export default function IntegrationsPage() {
 
           {/* Guide global */}
           <div style={{ background:"rgba(47,111,237,0.06)", border:"1px solid rgba(47,111,237,0.2)", borderRadius:10, padding:"12px 16px" }}>
-            <p style={{ fontSize:12, fontWeight:700, color:"var(--primary-light)", margin:"0 0 8px" }}>🔗 Sources supportées</p>
+            <p style={{ fontSize:12, fontWeight:700, color:"var(--primary-light)", margin:"0 0 8px" }}><Emo e="🔗"/> Sources supportées</p>
             <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:10 }}>
               {[
                 { src:"Jira Cloud", out:"Issues → Gantt + RAID", note:"Token API requis" },

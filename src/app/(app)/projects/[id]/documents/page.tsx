@@ -5,6 +5,7 @@ import AppLayout from "@/components/layout/AppLayout"
 import ToolLayout from "@/components/tools/ToolLayout"
 import { useProject, useToolData } from "@/hooks/useProject"
 import { toast } from "sonner"
+import EmojiIcon, { Emo } from "@/components/ui/EmojiIcon"
 
 export default function DocumentsPage() {
   const { id } = useParams<{ id: string }>()
@@ -70,7 +71,7 @@ export default function DocumentsPage() {
 
         {items.length === 0 && !loading && (
           <div className="bg-card border border-dashed border-border rounded-xl p-16 text-center">
-            <div className="text-5xl mb-3">📄</div>
+            <div className="text-5xl mb-3"><EmojiIcon emoji="📄" size={56}/></div>
             <p className="font-semibold text-foreground mb-1">Aucun contenu</p>
             <p className="text-sm text-muted-foreground">
               Cliquez sur "Générer Documents" pour démarrer
@@ -80,7 +81,7 @@ export default function DocumentsPage() {
 
         {loading && (
           <div className="bg-card border border-border rounded-xl p-16 text-center text-primary">
-            <div className="text-4xl mb-3 animate-pulse">⏳</div>
+            <div className="text-4xl mb-3 animate-pulse"><Emo e="⏳" size={14}/></div>
             <p>Génération IA en cours...</p>
           </div>
         )}

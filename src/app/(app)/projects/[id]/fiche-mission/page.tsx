@@ -7,6 +7,7 @@ import { useProject, useToolData } from "@/hooks/useProject"
 import { toast } from "sonner"
 import { Printer, Copy } from "lucide-react"
 import GammaExport from "@/components/ui/GammaExport"
+import { Emo, EText } from "@/components/ui/EmojiIcon"
 
 interface FicheMission {
   // Identification
@@ -150,7 +151,7 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
         {/* Actions */}
         <div style={{ display:"flex", gap:8, marginBottom:16, justifyContent:"flex-end" }}>
           <button onClick={() => setPreview(!preview)} style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 14px", border:"1px solid var(--border)", borderRadius:8, background:preview?"var(--primary-bg)":"transparent", color:preview?"var(--primary-light)":"var(--text-2)", fontSize:12, cursor:"pointer", fontWeight:500 }}>
-            {preview ? "✏️ Éditer" : "👁️ Aperçu"}
+            <EText>{preview ? "✏️ Éditer" : "👁️ Aperçu"}</EText>
           </button>
           <GammaExport type="fiche-mission" projectName={project?.name??""} data={{ fiche, description:project?.description }}/>
           <button onClick={copyText} style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 14px", border:"1px solid var(--border)", borderRadius:8, background:"transparent", color:"var(--text-2)", fontSize:12, cursor:"pointer" }}>
@@ -231,7 +232,7 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
 
             {/* Contexte */}
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-              <h3 style={{ fontSize:12, fontWeight:700, color:"#3b82f6", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}>🌍 Contexte</h3>
+              <h3 style={{ fontSize:12, fontWeight:700, color:"#3b82f6", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="🌍"/> Contexte</h3>
               <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10, marginBottom:10 }}>
                 <div>{lbl("Client")}<input value={fiche.client} onChange={e=>upd("client",e.target.value)} style={inp}/></div>
                 <div>{lbl("Direction / BU")}<input value={fiche.direction} onChange={e=>upd("direction",e.target.value)} style={inp}/></div>
@@ -242,7 +243,7 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
 
             {/* Mission */}
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-              <h3 style={{ fontSize:12, fontWeight:700, color:"var(--primary)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}>🎯 Mission</h3>
+              <h3 style={{ fontSize:12, fontWeight:700, color:"var(--primary)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="🎯"/> Mission</h3>
               <div style={{ display:"grid", gridTemplateColumns:"2fr 1fr", gap:10, marginBottom:10 }}>
                 <div>{lbl("Intitulé de la mission")}<input value={fiche.intitule} onChange={e=>upd("intitule",e.target.value)} placeholder="Ex: Refonte SI RH — Phase 1" style={inp}/></div>
                 <div>{lbl("Type")}<select value={fiche.type} onChange={e=>upd("type",e.target.value)} style={inp}>{["Projet","Programme","PMO","Conseil","Audit","Transformation"].map(t=><option key={t}>{t}</option>)}</select></div>
@@ -253,7 +254,7 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
 
             {/* Objectifs */}
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-              <h3 style={{ fontSize:12, fontWeight:700, color:"#22c55e", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}>✅ Objectifs</h3>
+              <h3 style={{ fontSize:12, fontWeight:700, color:"#22c55e", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="✅"/> Objectifs</h3>
               <div style={{ marginBottom:10 }}>{lbl("Objectif principal")}<textarea value={fiche.objectifPrincipal} onChange={e=>upd("objectifPrincipal",e.target.value)} rows={2} style={textarea}/></div>
               <div>{lbl("Objectifs secondaires")}</div>
               {fiche.objectifsSecondaires.map((o,i) => (
@@ -263,7 +264,7 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
 
             {/* Livrables */}
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-              <h3 style={{ fontSize:12, fontWeight:700, color:"#f59e0b", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}>📦 Livrables</h3>
+              <h3 style={{ fontSize:12, fontWeight:700, color:"#f59e0b", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="📦"/> Livrables</h3>
               {fiche.livrables.map((l,i) => (
                 <div key={i} style={{ display:"grid", gridTemplateColumns:"2fr 1fr 1fr auto", gap:8, marginBottom:8, alignItems:"flex-end" }}>
                   <div>{i===0&&lbl("Titre")}<input value={l.titre} onChange={e=>{ const arr=[...fiche.livrables]; arr[i]={...arr[i],titre:e.target.value}; upd("livrables",arr) }} placeholder="Nom du livrable" style={inp}/></div>
@@ -277,7 +278,7 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
 
             {/* Ressources */}
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-              <h3 style={{ fontSize:12, fontWeight:700, color:"#ef4444", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}>👥 Ressources & Budget</h3>
+              <h3 style={{ fontSize:12, fontWeight:700, color:"#ef4444", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="👥"/> Ressources & Budget</h3>
               <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr 1fr", gap:10 }}>
                 {[["chefProjet","Chef de Projet"],["equipe","Équipe"],["budget","Budget"],["duree","Durée"]].map(([k,l]) => (
                   <div key={k}>{lbl(l)}<input value={(fiche as any)[k]} onChange={e=>upd(k as keyof FicheMission,e.target.value)} style={inp}/></div>
@@ -288,13 +289,13 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
             {/* Gouvernance + Contraintes */}
             <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:14 }}>
               <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-                <h3 style={{ fontSize:12, fontWeight:700, color:"#64748b", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}>🏛️ Gouvernance</h3>
+                <h3 style={{ fontSize:12, fontWeight:700, color:"#64748b", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="🏛️"/> Gouvernance</h3>
                 {[["instances","Instances","CODIR, COPIL..."],["frequence","Fréquence","Hebdo, mensuel..."],["escalade","Escalade","Processus escalade"]].map(([k,l,ph]) => (
                   <div key={k} style={{ marginBottom:8 }}>{lbl(l)}<input value={(fiche as any)[k]} onChange={e=>upd(k as keyof FicheMission,e.target.value)} placeholder={ph} style={inp}/></div>
                 ))}
               </div>
               <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-                <h3 style={{ fontSize:12, fontWeight:700, color:"#f97316", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}>⚠️ Contraintes & Risques</h3>
+                <h3 style={{ fontSize:12, fontWeight:700, color:"#f97316", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="⚠️"/> Contraintes & Risques</h3>
                 <div style={{ marginBottom:8 }}>{lbl("Contraintes")}<textarea value={fiche.contraintes} onChange={e=>upd("contraintes",e.target.value)} rows={2} style={textarea}/></div>
                 <div style={{ marginBottom:8 }}>{lbl("Risques principaux")}<textarea value={fiche.risquesPrincipaux} onChange={e=>upd("risquesPrincipaux",e.target.value)} rows={2} style={textarea}/></div>
                 <div>{lbl("Hypothèses")}<input value={fiche.hypotheses} onChange={e=>upd("hypotheses",e.target.value)} style={inp}/></div>
@@ -311,7 +312,7 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
             </div>
 
             <button onClick={() => saveFiche(fiche)} style={{ padding:"10px", background:"var(--primary)", color:"#fff", border:"none", borderRadius:9, fontSize:12, fontWeight:600, cursor:"pointer" }}>
-              💾 Sauvegarder la fiche
+              <Emo e="💾"/> Sauvegarder la fiche
             </button>
           </div>
         )}
