@@ -3,7 +3,7 @@ export default function CGUPage() {
   return (
     <PublicLayout>
     <div style={{ maxWidth:800, margin:"0 auto", padding:"40px 24px", fontFamily:"Arial, sans-serif", color:"#f1f5f9", background:"#0f172a", minHeight:"100vh" }}>
-      <a href="/" style={{ fontSize:12, color:"#7B5EFF", textDecoration:"none" }}>← Retour</a>
+      <a href="/" style={{ fontSize:12, color:"var(--primary)", textDecoration:"none" }}>← Retour</a>
       <h1 style={{ fontSize:28, fontWeight:800, margin:"20px 0 8px" }}>Conditions Générales d'Utilisation</h1>
       <p style={{ fontSize:12, color:"#64748b", marginBottom:32 }}>Dernière mise à jour : Mai 2026</p>
 

@@ -12,7 +12,7 @@ interface Q {
 }
 
 const DOMAINS = [
-  { key:"Personnes",     color:"#7B5EFF", bg:"rgba(123,94,255,0.1)",  emoji:"👥" },
+  { key:"Personnes",     color:"var(--primary)", bg:"rgba(123,94,255,0.1)",  emoji:"👥" },
   { key:"Processus",     color:"#3b82f6", bg:"rgba(59,130,246,0.1)",  emoji:"⚙️" },
   { key:"Environnement", color:"#22c55e", bg:"rgba(34,197,94,0.1)",   emoji:"🌍" },
   { key:"Agile/Hybride", color:"#f59e0b", bg:"rgba(245,158,11,0.1)", emoji:"🔄" },

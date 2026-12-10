@@ -109,27 +109,27 @@ Génère un document complet, professionnel, directement utilisable. Format Mark
               🎯 Paramètres
             </h3>
             <div style={{display:"flex",flexDirection:"column",gap:14}}>
-              <div>{lbl("Client")}<input value={form.client} onChange={e=>upd("client",e.target.value)} placeholder="Nom du client..." style={inp} onFocus={e=>e.target.style.borderColor="#7B5EFF"} onBlur={e=>e.target.style.borderColor="var(--border)"}/></div>
-              <div>{lbl("Consultant")}<input value={form.consultant} onChange={e=>upd("consultant",e.target.value)} placeholder="Votre nom..." style={inp} onFocus={e=>e.target.style.borderColor="#7B5EFF"} onBlur={e=>e.target.style.borderColor="var(--border)"}/></div>
+              <div>{lbl("Client")}<input value={form.client} onChange={e=>upd("client",e.target.value)} placeholder="Nom du client..." style={inp} onFocus={e=>e.target.style.borderColor="var(--primary)"} onBlur={e=>e.target.style.borderColor="var(--border)"}/></div>
+              <div>{lbl("Consultant")}<input value={form.consultant} onChange={e=>upd("consultant",e.target.value)} placeholder="Votre nom..." style={inp} onFocus={e=>e.target.style.borderColor="var(--primary)"} onBlur={e=>e.target.style.borderColor="var(--border)"}/></div>
               <div>{lbl("Type de mission")}
                 <select value={form.mission} onChange={e=>upd("mission",e.target.value)} style={inp}>
                   {MISSION_TYPES.map(m=><option key={m}>{m}</option>)}
                 </select>
               </div>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
-                <div>{lbl("TJM (€/jour)")} <input type="number" value={form.tjm} onChange={e=>upd("tjm",e.target.value)} style={inp} onFocus={e=>e.target.style.borderColor="#7B5EFF"} onBlur={e=>e.target.style.borderColor="var(--border)"}/></div>
+                <div>{lbl("TJM (€/jour)")} <input type="number" value={form.tjm} onChange={e=>upd("tjm",e.target.value)} style={inp} onFocus={e=>e.target.style.borderColor="var(--primary)"} onBlur={e=>e.target.style.borderColor="var(--border)"}/></div>
                 <div>{lbl("Durée")}
                   <select value={form.duration} onChange={e=>upd("duration",e.target.value)} style={inp}>
                     {DURATIONS.map(d=><option key={d}>{d}</option>)}
                   </select>
                 </div>
               </div>
-              <div>{lbl("Certifications")}<input value={form.certifications} onChange={e=>upd("certifications",e.target.value)} placeholder="PMP, Framework Agile Scalable..." style={inp} onFocus={e=>e.target.style.borderColor="#7B5EFF"} onBlur={e=>e.target.style.borderColor="var(--border)"}/></div>
+              <div>{lbl("Certifications")}<input value={form.certifications} onChange={e=>upd("certifications",e.target.value)} placeholder="PMP, Framework Agile Scalable..." style={inp} onFocus={e=>e.target.style.borderColor="var(--primary)"} onBlur={e=>e.target.style.borderColor="var(--border)"}/></div>
               <div>{lbl("Contexte de la mission")}
                 <textarea value={form.context} onChange={e=>upd("context",e.target.value)}
                   placeholder="Décrire le contexte, les enjeux, les objectifs..."
                   rows={4} style={{...inp,resize:"vertical"}}
-                  onFocus={e=>(e.target as any).style.borderColor="#7B5EFF"}
+                  onFocus={e=>(e.target as any).style.borderColor="var(--primary)"}
                   onBlur={e=>(e.target as any).style.borderColor="var(--border)"}/>
               </div>
               <button onClick={generate} disabled={loading}

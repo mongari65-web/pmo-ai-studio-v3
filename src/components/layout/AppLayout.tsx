@@ -1,6 +1,5 @@
 "use client"
 import React, { useState, useEffect } from "react"
-import { LogoIcon } from "@/components/ui/LogoSVG"
 import Sidebar from "@/components/layout/Sidebar"
 
 const INSPIRE = [
@@ -25,9 +24,9 @@ function InspirePhrase() {
     return () => clearInterval(t)
   }, [])
   return (
-    <div style={{ display:"inline-flex", alignItems:"center", gap:6, background:"rgba(255,255,255,0.06)", border:"0.5px solid rgba(255,255,255,0.12)", borderRadius:20, padding:"3px 12px" }}>
-      <span style={{ color:"#7B5EFF", fontSize:12 }}>✦</span>
-      <span style={{ fontSize:11, color:"rgba(255,255,255,0.7)", fontStyle:"italic", opacity:vis?1:0, transition:"opacity 0.5s" }}>{INSPIRE[idx]}</span>
+    <div style={{ display:"inline-flex", alignItems:"center", gap:6, background:"var(--accent-bg)", border:"1px solid var(--border)", borderRadius:20, padding:"4px 14px" }}>
+      <span style={{ color:"var(--primary)", fontSize:12 }}>✦</span>
+      <span style={{ fontSize:12, color:"var(--text-2)", fontStyle:"italic", opacity:vis?1:0, transition:"opacity 0.5s" }}>{INSPIRE[idx]}</span>
     </div>
   )
 }
@@ -41,82 +40,22 @@ const SOCIALS = [
   { label:"Gmail",    href:"https://mail.google.com/mail/?view=cm&to=contact@pmoai.studio", svg:'<svg viewBox="0 0 24 24" width="14" height="14"><path fill="#EA4335" d="M6 18V9.5L12 14l6-4.5V18H6z"/><path fill="#34A853" d="M18 9.5V18h2V8l-2 1.5z"/><path fill="#4285F4" d="M6 9.5V18H4V8l2 1.5z"/><path fill="#FBBC05" d="M4 8l8 6 8-6H4z"/></svg>' },
 ]
 
-const S: Record<string,string> = {
-  wrap:"display:flex;height:100vh;background:var(--bg);overflow:hidden",
-  main:"flex:1;display:flex;flex-direction:column;overflow:hidden",
-  banner:"position:relative;width:100%;height:130px;flex-shrink:0;overflow:hidden",
-  img:"position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;filter:brightness(0.58) saturate(1.1)",
-  overlay:"position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,68,124,0.90) 0%,rgba(12,68,124,0.42) 45%,rgba(24,95,165,0.68) 100%)",
-  inner:"position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 28px",
-  logoBox:"width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,0.18);border:1.5px solid rgba(255,255,255,0.38);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff;flex-shrink:0",
-  title:"font-size:19px;font-weight:700;color:#fff;letter-spacing:-0.3px;line-height:1.1",
-  sub:"font-size:11px;color:rgba(255,255,255,0.78);margin-top:4px",
-  dot:"display:inline-flex;align-items:center;gap:5px;margin-top:6px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.28);border-radius:20px;padding:2px 10px",
-  socialBtn:"width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.85);text-decoration:none;cursor:pointer;transition:all 0.15s",
-}
-
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <div style={{ display:"flex", height:"100vh", background:"var(--bg)", overflow:"hidden" }}>
       <div className="no-print"><Sidebar/></div>
-      <div style={{ flex:1, display:"flex", flexDirection:"column", overflow:"hidden" }}>
-        <div className="no-print" style={{ position:"relative", width:"100%", height:130, flexShrink:0, overflow:"hidden" }}>
-          <img src="/banner.jpg" alt="" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", objectPosition:"center 35%", filter:"brightness(0.58) saturate(1.1)" }}/>
-          <div style={{ position:"absolute", inset:0, background:"linear-gradient(90deg,rgba(12,68,124,0.90) 0%,rgba(12,68,124,0.42) 45%,rgba(24,95,165,0.68) 100%)" }}/>
-          <div style={{ position:"absolute", inset:0, display:"flex", alignItems:"center", justifyContent:"space-between", padding:"0 28px" }}>
-            <div style={{ display:"flex", alignItems:"center", gap:14 }}>
-              <div style={{ width:46, height:46, flexShrink:0 }}><LogoIcon size={46}/></div>
-              <div>
-                <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:4 }}>
-                  <div style={{ fontSize:20, fontWeight:700, color:"#fff" }}>PMO AI Studio</div>
-                  <div style={{ background:"rgba(123,94,255,0.25)", border:"1px solid rgba(123,94,255,0.5)", borderRadius:4, padding:"1px 7px", fontSize:10, color:"#B8A4FF" }}>standards de gestion de projet</div>
-                </div>
-                <div style={{ fontSize:15, fontWeight:500, color:"#E0DEFF", letterSpacing:"0.3px", marginBottom:6 }}>
-                  {"Pilotez"}<span style={{ color:"#7B5EFF" }}>.</span>{" Apprenez"}<span style={{ color:"#7B5EFF" }}>.</span>{" Excellez"}<span style={{ color:"#7B5EFF" }}>.</span>
-                </div>
-                <InspirePhrase/>
-              </div>
-            </div>
-            <div style={{ display:"flex", flexDirection:"column", alignItems:"flex-end", gap:8 }}>
-              <div style={{ display:"flex", alignItems:"center", gap:10 }}>
-                <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:2 }}>
-                  <svg width="28" height="20" viewBox="0 0 28 20" fill="none"><path d="M2 3 L8 13 L14 17 L20 13 L26 3" stroke="#9B84FF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><circle cx="14" cy="17" r="2" fill="#9B84FF"/><circle cx="2" cy="3" r="1.5" fill="#7B5EFF"/><circle cx="26" cy="3" r="1.5" fill="#7B5EFF"/></svg>
-                  <span style={{ fontSize:8, color:"rgba(255,255,255,0.45)" }}>Cycle V</span>
-                </div>
-                <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:2 }}>
-                  <svg width="28" height="20" viewBox="0 0 28 20" fill="none"><rect x="1" y="1" width="10" height="4" rx="1" fill="#5B8DD9" opacity="0.85"/><rect x="5" y="7" width="10" height="4" rx="1" fill="#5B8DD9" opacity="0.7"/><rect x="9" y="13" width="10" height="4" rx="1" fill="#5B8DD9" opacity="0.55"/></svg>
-                  <span style={{ fontSize:8, color:"rgba(255,255,255,0.45)" }}>Waterfall</span>
-                </div>
-                <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:2 }}>
-                  <svg width="28" height="20" viewBox="0 0 28 20" fill="none"><path d="M3 10 C3 5 9 1 14 1 C19 1 25 5 25 10 C25 15 19 19 14 19 C9 19 3 15 3 10" stroke="#22c55e" strokeWidth="1.5" fill="none"/><path d="M10 1.5 C7 5 7 15 10 18.5" stroke="#22c55e" strokeWidth="1" fill="none" opacity="0.5"/><path d="M3 10 L25 10" stroke="#22c55e" strokeWidth="1" opacity="0.4"/></svg>
-                  <span style={{ fontSize:8, color:"rgba(255,255,255,0.45)" }}>Agile</span>
-                </div>
-                <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:2 }}>
-                  <svg width="28" height="20" viewBox="0 0 28 20" fill="none"><path d="M3 18 C3 10 8 2 14 2 C20 2 25 10 25 18" stroke="#f59e0b" strokeWidth="1.5" fill="none" strokeLinecap="round"/><rect x="10" y="13" width="8" height="5" rx="1" fill="rgba(245,158,11,0.2)" stroke="#f59e0b" strokeWidth="1"/><circle cx="14" cy="2" r="1.5" fill="#f59e0b"/></svg>
-                  <span style={{ fontSize:8, color:"rgba(255,255,255,0.45)" }}>Scrum</span>
-                </div>
-                <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:2 }}>
-                  <svg width="28" height="20" viewBox="0 0 28 20" fill="none"><rect x="1" y="1" width="7" height="18" rx="1.5" fill="rgba(239,68,68,0.15)" stroke="#ef4444" strokeWidth="1"/><rect x="10" y="1" width="7" height="13" rx="1.5" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" strokeWidth="1"/><rect x="19" y="1" width="7" height="9" rx="1.5" fill="rgba(34,197,94,0.15)" stroke="#22c55e" strokeWidth="1"/></svg>
-                  <span style={{ fontSize:8, color:"rgba(255,255,255,0.45)" }}>Kanban</span>
-                </div>
-                <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:2 }}>
-                  <svg width="28" height="20" viewBox="0 0 28 20" fill="none"><polygon points="14,1 27,7 27,15 14,19 1,15 1,7" fill="rgba(123,94,255,0.15)" stroke="#7B5EFF" strokeWidth="1.5"/><circle cx="14" cy="10" r="2.5" fill="#7B5EFF"/></svg>
-                  <span style={{ fontSize:8, color:"rgba(255,255,255,0.45)" }}>PRINCE2</span>
-                </div>
-              </div>
-              <div style={{ display:"flex", gap:6 }}>
-              {SOCIALS.map(s => (
-                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" title={s.label}
-                  style={{ width:34, height:34, borderRadius:8, background:"rgba(255,255,255,0.12)", border:"1px solid rgba(255,255,255,0.25)", display:"flex", alignItems:"center", justifyContent:"center", color:"rgba(255,255,255,0.85)", textDecoration:"none", transition:"all 0.15s" }}
-                  onMouseEnter={e=>{const el=e.currentTarget as HTMLAnchorElement;el.style.background="rgba(255,255,255,0.25)";el.style.transform="translateY(-2px)"}}
-                  onMouseLeave={e=>{const el=e.currentTarget as HTMLAnchorElement;el.style.background="rgba(255,255,255,0.12)";el.style.transform="translateY(0)"}}>
-                  <span dangerouslySetInnerHTML={{ __html: s.svg }}/>
-                </a>
-              ))}
-              </div>
-            </div>
+      <div style={{ flex:1, display:"flex", flexDirection:"column", overflow:"hidden", minWidth:0 }}>
+        <header className="no-print" style={{ flexShrink:0, height:56, display:"flex", alignItems:"center", justifyContent:"space-between", gap:16, padding:"0 28px", background:"var(--bg-card)", borderBottom:"1px solid var(--border)" }}>
+          <InspirePhrase/>
+          <div style={{ display:"flex", gap:6 }}>
+            {SOCIALS.map(s => (
+              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" title={s.label} aria-label={s.label}
+                style={{ width:32, height:32, borderRadius:10, background:"var(--bg-card2)", border:"1px solid var(--border)", display:"flex", alignItems:"center", justifyContent:"center", color:"var(--text-2)", textDecoration:"none" }}>
+                <span dangerouslySetInnerHTML={{ __html: s.svg }}/>
+              </a>
+            ))}
           </div>
-        </div>
+        </header>
         <main style={{ flex:1, overflowY:"auto", background:"var(--bg)" }}>{children}</main>
       </div>
     </div>

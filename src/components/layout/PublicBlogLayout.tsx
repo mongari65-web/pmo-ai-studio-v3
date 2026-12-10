@@ -18,7 +18,7 @@ export default function PublicBlogLayout({ children }: { children: React.ReactNo
         <Link href="/" style={{ display:"flex", alignItems:"center", gap:10, textDecoration:"none" }}>
           <svg viewBox="0 0 32 32" width="32" height="32">
             <rect width="32" height="32" rx="7" fill="#0F172A"/>
-            <circle cx="16" cy="13" r="6" fill="#7B5EFF"/>
+            <circle cx="16" cy="13" r="6" fill="var(--primary)"/>
             <text x="16" y="15.5" textAnchor="middle" fontFamily="Arial" fontSize="5" fontWeight="900" fill="#fff">PMO</text>
             <circle cx="7" cy="6" r="3" fill="#1e40af"/>
             <circle cx="25" cy="6" r="3" fill="#166534"/>

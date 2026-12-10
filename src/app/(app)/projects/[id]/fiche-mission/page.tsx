@@ -242,7 +242,7 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
 
             {/* Mission */}
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-              <h3 style={{ fontSize:12, fontWeight:700, color:"#7B5EFF", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}>🎯 Mission</h3>
+              <h3 style={{ fontSize:12, fontWeight:700, color:"var(--primary)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}>🎯 Mission</h3>
               <div style={{ display:"grid", gridTemplateColumns:"2fr 1fr", gap:10, marginBottom:10 }}>
                 <div>{lbl("Intitulé de la mission")}<input value={fiche.intitule} onChange={e=>upd("intitule",e.target.value)} placeholder="Ex: Refonte SI RH — Phase 1" style={inp}/></div>
                 <div>{lbl("Type")}<select value={fiche.type} onChange={e=>upd("type",e.target.value)} style={inp}>{["Projet","Programme","PMO","Conseil","Audit","Transformation"].map(t=><option key={t}>{t}</option>)}</select></div>

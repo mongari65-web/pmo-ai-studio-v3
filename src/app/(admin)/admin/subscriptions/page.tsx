@@ -14,7 +14,7 @@ interface Sub {
 
 const PLAN_CFG: Record<string, { color: string; bg: string; amount: number }> = {
   starter: { color: "#36B37E", bg: "rgba(54,179,126,0.1)", amount: 9 },
-  pro:     { color: "#7B5EFF", bg: "rgba(123,94,255,0.12)", amount: 17 },
+  pro:     { color: "var(--primary)", bg: "rgba(123,94,255,0.12)", amount: 17 },
   premium: { color: "#FF8C00", bg: "rgba(255,140,0,0.1)", amount: 23 },
 }
 
@@ -76,7 +76,7 @@ export default function AdminSubscriptionsPage() {
           { label: "Actifs",          value: active.length,     color: "#22c55e" },
           { label: "En essai",        value: trialing.length,   color: "#f59e0b" },
           { label: "Impayés",         value: pastDue.length,    color: "#ef4444" },
-          { label: "MRR estimé",      value: mrr + "€",         color: "#7B5EFF" },
+          { label: "MRR estimé",      value: mrr + "€",         color: "var(--primary)" },
           { label: "Risque churn",    value: churnRisk,         color: "#f97316" },
         ].map(k => (
           <div key={k.label} style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 10, padding: "12px 14px", textAlign: "center" }}>

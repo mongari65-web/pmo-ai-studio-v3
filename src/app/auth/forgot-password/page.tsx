@@ -77,7 +77,7 @@ export default function ForgotPasswordPage() {
             <p style={{ fontSize: 14, color: "#9499C0", margin: "0 0 24px", lineHeight: 1.6 }}>
               Consultez votre boîte mail et cliquez sur le lien pour réinitialiser votre mot de passe.
             </p>
-            <Link href="/auth/login" style={{ color: "#9B84FF", fontSize: 13, fontWeight: 600, textDecoration: "none" }}>
+            <Link href="/auth/login" style={{ color: "var(--primary-light)", fontSize: 13, fontWeight: 600, textDecoration: "none" }}>
               ← Retour à la connexion
             </Link>
           </div>
@@ -109,7 +109,7 @@ export default function ForgotPasswordPage() {
                   required
                   placeholder="votre@email.com"
                   style={fieldStyle}
-                  onFocus={e => (e.target.style.borderColor = "#7B5EFF")}
+                  onFocus={e => (e.target.style.borderColor = "var(--primary)")}
                   onBlur={e => (e.target.style.borderColor = "rgba(255,255,255,0.12)")}
                 />
               </div>
@@ -152,7 +152,7 @@ export default function ForgotPasswordPage() {
               fontSize: 13,
               color: "#5A5F80",
             }}>
-              <Link href="/auth/login" style={{ color: "#9B84FF", fontWeight: 600, textDecoration: "none" }}>
+              <Link href="/auth/login" style={{ color: "var(--primary-light)", fontWeight: 600, textDecoration: "none" }}>
                 ← Retour à la connexion
               </Link>
             </p>

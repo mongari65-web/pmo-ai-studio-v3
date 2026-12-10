@@ -10,11 +10,11 @@ import { Trash2 } from "lucide-react"
 interface Initiative { id:string; titre:string; description:string; type:"Rationalisation"|"Développement"|"Migration" }
 interface RoadmapData { now:Initiative[]; next:Initiative[]; later:Initiative[] }
 
-const TYPE_COLOR: Record<string,string> = { "Rationalisation":"#0d9488", "Développement":"#7B5EFF", "Migration":"#3b82f6" }
+const TYPE_COLOR: Record<string,string> = { "Rationalisation":"#0d9488", "Développement":"var(--primary)", "Migration":"#3b82f6" }
 const COLS: { key:"now"|"next"|"later", label:string, sub:string, color:string }[] = [
   { key:"now",   label:"Now",   sub:"T1 — En cours",       color:"#22c55e" },
   { key:"next",  label:"Next",  sub:"T2-T3 — À planifier", color:"#f59e0b" },
-  { key:"later", label:"Later", sub:"T4+ — Vision",        color:"#7B5EFF" },
+  { key:"later", label:"Later", sub:"T4+ — Vision",        color:"var(--primary)" },
 ]
 
 export default function RoadmapNNLPage() {

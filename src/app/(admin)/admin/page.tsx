@@ -35,7 +35,7 @@ export default function AdminDashboard() {
     { label:"Utilisateurs total", value:stats.totalUsers,  color:"#3b82f6", bg:"rgba(59,130,246,0.08)",   border:"rgba(59,130,246,0.2)",  Icon:Users },
     { label:"Plan Gratuit",       value:stats.freeUsers,   color:"#64748b", bg:"var(--bg-card)",          border:"var(--border)",         Icon:Zap },
     { label:"Plan Starter",       value:stats.starterUsers,color:"#36B37E", bg:"rgba(54,179,126,0.08)",   border:"rgba(54,179,126,0.2)",  Icon:Zap },
-    { label:"Plan Pro",           value:stats.proUsers,    color:"#7B5EFF", bg:"rgba(123,94,255,0.08)",   border:"rgba(123,94,255,0.2)",  Icon:Crown },
+    { label:"Plan Pro",           value:stats.proUsers,    color:"var(--primary)", bg:"rgba(123,94,255,0.08)",   border:"rgba(123,94,255,0.2)",  Icon:Crown },
     { label:"Plan Premium",       value:stats.premiumUsers,color:"#FF8C00", bg:"rgba(255,140,0,0.08)",    border:"rgba(255,140,0,0.2)",   Icon:Crown },
     { label:"Projets créés",      value:stats.totalProjects,color:"#22c55e",bg:"rgba(34,197,94,0.08)",   border:"rgba(34,197,94,0.2)",   Icon:FolderKanban },
     { label:"Appels IA total",    value:stats.totalAICalls, color:"#f59e0b",bg:"rgba(245,158,11,0.08)",   border:"rgba(245,158,11,0.2)",  Icon:Activity },
@@ -93,7 +93,7 @@ export default function AdminDashboard() {
           {[
             { label:"Gratuit",  value:stats.freeUsers,    color:"#64748b" },
             { label:"Starter",  value:stats.starterUsers, color:"#36B37E" },
-            { label:"Pro",      value:stats.proUsers,     color:"#7B5EFF" },
+            { label:"Pro",      value:stats.proUsers,     color:"var(--primary)" },
             { label:"Premium",  value:stats.premiumUsers, color:"#FF8C00" },
           ].map(p => (
             <div key={p.label}>

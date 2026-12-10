@@ -173,7 +173,7 @@ export default function CODIRPage() {
             {/* Bandeau KPIs */}
             <div style={{ display:"grid", gridTemplateColumns:"repeat(6,1fr)", gap:8, marginBottom:20 }}>
               {[
-                { label:"Avancement",  value:(project?.completion??0)+"%",     color:"#7B5EFF" },
+                { label:"Avancement",  value:(project?.completion??0)+"%",     color:"var(--primary)" },
                 { label:"Budget BAC",  value:bac>0?fmt(bac):"—",              color:"#f59e0b" },
                 { label:"CPI",         value:cpi?cpi.toFixed(2):"—",           color:cpi===null?"#64748b":cpi>=1?"#22c55e":"#ef4444" },
                 { label:"SPI",         value:spi?spi.toFixed(2):"—",           color:spi===null?"#64748b":spi>=1?"#22c55e":"#ef4444" },
@@ -197,7 +197,7 @@ export default function CODIRPage() {
                     <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:6 }}>
                       {[
                         { label:"PV — Valeur planifiée", value:fmt(pv),       color:"#3b82f6" },
-                        { label:"EV — Valeur acquise",   value:fmt(ev),       color:"#7B5EFF" },
+                        { label:"EV — Valeur acquise",   value:fmt(ev),       color:"var(--primary)" },
                         { label:"AC — Coût réel",        value:fmt(ac),       color:"#f59e0b" },
                         { label:"CV — Écart coût",       value:fmtSign(cv),   color:cv>=0?"#22c55e":"#ef4444" },
                         { label:"SV — Écart délai",      value:fmtSign(sv),   color:sv>=0?"#22c55e":"#ef4444" },
@@ -323,7 +323,7 @@ export default function CODIRPage() {
               <div style={{ background:"#374151", color:"#fff", padding:"7px 12px", fontSize:10, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}>📈 Tableau de bord synthétique</div>
               <div style={{ padding:"12px", display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:10 }}>
                 {[
-                  { label:"Avancement projet",     value:(project?.completion??0)+"%",        bar:project?.completion??0,         color:"#7B5EFF" },
+                  { label:"Avancement projet",     value:(project?.completion??0)+"%",        bar:project?.completion??0,         color:"var(--primary)" },
                   { label:"Performance budget",     value:cpi?cpi.toFixed(2):"N/A",            bar:cpi?Math.min(100,cpi*100):50,  color:cpi===null?"#64748b":cpi>=1?"#22c55e":"#ef4444" },
                   { label:"Performance délais",     value:spi?spi.toFixed(2):"N/A",            bar:spi?Math.min(100,spi*100):50,  color:spi===null?"#64748b":spi>=1?"#22c55e":"#ef4444" },
                   { label:"Score santé global",     value:ragScore+"/100",                     bar:ragScore,                       color:RAGc },

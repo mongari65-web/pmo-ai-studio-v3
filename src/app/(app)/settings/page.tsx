@@ -9,7 +9,7 @@ import { User, Bell, Shield, CreditCard, Save, ExternalLink, ToggleLeft, ToggleR
 const PLAN_CFG: Record<string, { label:string; color:string; bg:string; border:string }> = {
   free:    { label:"Gratuit",  color:"#64748b", bg:"rgba(100,116,139,0.08)", border:"rgba(100,116,139,0.2)" },
   starter: { label:"Starter", color:"#36B37E", bg:"rgba(54,179,126,0.08)",  border:"rgba(54,179,126,0.2)"  },
-  pro:     { label:"Pro",     color:"#7B5EFF", bg:"rgba(123,94,255,0.08)",  border:"rgba(123,94,255,0.2)"  },
+  pro:     { label:"Pro",     color:"var(--primary)", bg:"rgba(123,94,255,0.08)",  border:"rgba(123,94,255,0.2)"  },
   premium: { label:"Premium", color:"#FF8C00", bg:"rgba(255,140,0,0.08)",   border:"rgba(255,140,0,0.2)"   },
 }
 

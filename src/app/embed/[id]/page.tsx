@@ -56,7 +56,7 @@ export default async function EmbedPage({ params }: { params: { id: string } }) 
   const ragLabel = rag==="G"?"🟢 VERT":rag==="A"?"🟡 AMBRE":"🔴 ROUGE"
 
   const kpis = [
-    { label:"Avancement",  value:(project.completion??0)+"%",       color:"#7B5EFF" },
+    { label:"Avancement",  value:(project.completion??0)+"%",       color:"var(--primary)" },
     { label:"CPI",          value:cpi?cpi.toFixed(2):"N/A",          color:cpi===null?"#64748b":cpi>=1?"#22c55e":"#ef4444" },
     { label:"SPI",          value:spi?spi.toFixed(2):"N/A",          color:spi===null?"#64748b":spi>=1?"#22c55e":"#ef4444" },
     { label:"Budget BAC",   value:bac>0?fmt(bac):"N/A",              color:"#f59e0b" },
@@ -105,7 +105,7 @@ export default async function EmbedPage({ params }: { params: { id: string } }) 
         {/* Barre avancement */}
         <div className="section-title">Avancement projet</div>
         <div className="progress-bar">
-          <div className="progress-fill" style={{ width:(project.completion??0)+"%", background:"#7B5EFF" }}/>
+          <div className="progress-fill" style={{ width:(project.completion??0)+"%", background:"var(--primary)" }}/>
         </div>
 
         {/* KPIs */}

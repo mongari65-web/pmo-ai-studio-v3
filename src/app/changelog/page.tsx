@@ -50,7 +50,7 @@ export default function ChangelogPage() {
   return (
     <PublicLayout>
     <div style={{ maxWidth:800, margin:"0 auto", padding:"40px 24px", fontFamily:"Arial, sans-serif", color:"#f1f5f9", background:"#0f172a", minHeight:"100vh" }}>
-      <a href="/" style={{ fontSize:12, color:"#7B5EFF", textDecoration:"none" }}>← Retour</a>
+      <a href="/" style={{ fontSize:12, color:"var(--primary)", textDecoration:"none" }}>← Retour</a>
       <h1 style={{ fontSize:28, fontWeight:800, margin:"20px 0 4px" }}>Changelog</h1>
       <p style={{ fontSize:14, color:"#64748b", marginBottom:40 }}>Historique des versions et nouvelles fonctionnalités</p>
 
@@ -58,7 +58,7 @@ export default function ChangelogPage() {
         <div style={{ position:"absolute", left:16, top:0, bottom:0, width:2, background:"#1e293b" }}/>
         {releases.map((r,ri) => (
           <div key={r.version} style={{ marginBottom:40, paddingLeft:48, position:"relative" }}>
-            <div style={{ position:"absolute", left:8, top:4, width:18, height:18, borderRadius:"50%", background:ri===0?"#7B5EFF":"#1e293b", border:"2px solid "+(ri===0?"#7B5EFF":"#334155") }}/>
+            <div style={{ position:"absolute", left:8, top:4, width:18, height:18, borderRadius:"50%", background:ri===0?"var(--primary)":"#1e293b", border:"2px solid "+(ri===0?"var(--primary)":"#334155") }}/>
             <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:12 }}>
               <span style={{ fontSize:18, fontWeight:800, color:"#f1f5f9" }}>{r.version}</span>
               <span style={{ fontSize:11, padding:"2px 8px", borderRadius:20, background:"#1e293b", color:"#64748b" }}>{r.date}</span>

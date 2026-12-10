@@ -13,7 +13,7 @@ interface Item {
   wsjf:number; statut:"À faire"|"En cours"|"Fait"
 }
 
-const TYPE_COLOR: Record<string,string> = { "Rationalisation":"#0d9488", "Nouveau besoin":"#7B5EFF" }
+const TYPE_COLOR: Record<string,string> = { "Rationalisation":"#0d9488", "Nouveau besoin":"var(--primary)" }
 const STATUT_COLOR: Record<string,string> = { "À faire":"var(--text-3)", "En cours":"#f59e0b", "Fait":"#22c55e" }
 
 export default function BacklogWsjfPage() {

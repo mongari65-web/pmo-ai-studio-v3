@@ -2,7 +2,7 @@ export function LogoIcon({ size = 56 }: { size?: number }) {
   return (
     <svg viewBox="0 0 32 32" width={size} height={size}>
       <rect width="32" height="32" rx="7" fill="#0F172A"/>
-      <circle cx="16" cy="13" r="6" fill="#7B5EFF"/>
+      <circle cx="16" cy="13" r="6" fill="var(--primary)"/>
       <text x="16" y="15.5" textAnchor="middle" fontFamily="Arial" fontSize="5" fontWeight="900" fill="#fff">PMO</text>
       <circle cx="7" cy="6" r="3" fill="#1e40af"/>
       <circle cx="25" cy="6" r="3" fill="#166534"/>
@@ -14,7 +14,7 @@ export function LogoIcon({ size = 56 }: { size?: number }) {
       <line x1="11" y1="17" x2="8" y2="19" stroke="#f59e0b" strokeWidth="1"/>
       <line x1="21" y1="17" x2="24" y2="19" stroke="#ef4444" strokeWidth="1"/>
       <line x1="16" y1="19" x2="16" y2="23" stroke="#8b5cf6" strokeWidth="1"/>
-      <circle cx="16" cy="13" r="8" fill="none" stroke="#7B5EFF" strokeWidth="0.5" opacity="0.3"/>
+      <circle cx="16" cy="13" r="8" fill="none" stroke="var(--primary)" strokeWidth="0.5" opacity="0.3"/>
     </svg>
   )
 }
