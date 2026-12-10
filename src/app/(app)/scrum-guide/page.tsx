@@ -8,7 +8,7 @@ import Link from "next/link"
 const STEPS = [
   {
     id:"overview", label:"Vue d'ensemble", icon:"🗺️",
-    color:"var(--primary)", bg:"rgba(123,94,255,0.1)",
+    color:"var(--primary)", bg:"rgba(47,111,237,0.1)",
   },
   {
     id:"backlog", label:"Product Backlog", icon:"📋",
@@ -222,20 +222,20 @@ function ScrumGuideContent() {
                 </marker>
               </defs>
               {/* Zone Product Backlog */}
-              <rect x="10" y="50" width="110" height="280" rx="12" fill="rgba(123,94,255,0.1)" stroke="rgba(123,94,255,0.4)" strokeWidth="0.5"/>
+              <rect x="10" y="50" width="110" height="280" rx="12" fill="rgba(47,111,237,0.1)" stroke="rgba(47,111,237,0.4)" strokeWidth="0.5"/>
               <text x="65" y="78" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--primary-light)">📋 Product</text>
               <text x="65" y="96" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--primary-light)">Backlog</text>
-              {[["⭐⭐⭐ Story 1","rgba(123,94,255,0.3)"],["⭐⭐ Story 2","rgba(123,94,255,0.2)"],["⭐ Story 3","rgba(123,94,255,0.1)"],["Story 4","rgba(123,94,255,0.08)"],["Story 5","rgba(123,94,255,0.06)"]].map(([label,fill],i) => (
+              {[["⭐⭐⭐ Story 1","rgba(47,111,237,0.3)"],["⭐⭐ Story 2","rgba(47,111,237,0.2)"],["⭐ Story 3","rgba(47,111,237,0.1)"],["Story 4","rgba(47,111,237,0.08)"],["Story 5","rgba(47,111,237,0.06)"]].map(([label,fill],i) => (
                 <g key={i} onClick={() => setActiveStep("backlog")} style={{ cursor:"pointer" }}>
-                  <rect x="20" y={110+i*28} width="90" height="22" rx="5" fill={fill} stroke="rgba(123,94,255,0.3)" strokeWidth="0.5"/>
+                  <rect x="20" y={110+i*28} width="90" height="22" rx="5" fill={fill} stroke="rgba(47,111,237,0.3)" strokeWidth="0.5"/>
                   <text x="65" y={125+i*28} textAnchor="middle" fontSize="10" fill="var(--primary-light)">{label}</text>
                 </g>
               ))}
-              <circle cx="65" cy="295" r="18" fill="rgba(123,94,255,0.3)" stroke="rgba(123,94,255,0.5)" strokeWidth="1"/>
+              <circle cx="65" cy="295" r="18" fill="rgba(47,111,237,0.3)" stroke="rgba(47,111,237,0.5)" strokeWidth="1"/>
               <text x="65" y="291" textAnchor="middle" fontSize="16">👤</text>
               <text x="65" y="320" textAnchor="middle" fontSize="10" fill="var(--primary-light)">Product Owner</text>
               {/* Flèche → Sprint */}
-              <line x1="122" y1="190" x2="148" y2="190" stroke="rgba(123,94,255,0.6)" strokeWidth="2" markerEnd="url(#sarr)"/>
+              <line x1="122" y1="190" x2="148" y2="190" stroke="rgba(47,111,237,0.6)" strokeWidth="2" markerEnd="url(#sarr)"/>
               {/* Zone Sprint */}
               <rect x="150" y="30" width="340" height="320" rx="14" fill="rgba(34,197,94,0.06)" stroke="rgba(34,197,94,0.3)" strokeWidth="1"/>
               <text x="320" y="22" textAnchor="middle" fontSize="11" fontWeight="600" fill="#22c55e">🔁 Sprint — 1 à 4 semaines</text>
@@ -297,10 +297,10 @@ function ScrumGuideContent() {
                 </g>
               ))}
               {/* Boucle retour */}
-              <path d="M 594 336 Q 594 360 320 368 Q 120 368 65 336" stroke="rgba(123,94,255,0.4)" strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#sarr)" fill="none"/>
-              <text x="320" y="378" textAnchor="middle" fontSize="10" fill="rgba(123,94,255,0.7)">🔁 Amélioration continue — le backlog évolue à chaque Sprint</text>
+              <path d="M 594 336 Q 594 360 320 368 Q 120 368 65 336" stroke="rgba(47,111,237,0.4)" strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#sarr)" fill="none"/>
+              <text x="320" y="378" textAnchor="middle" fontSize="10" fill="rgba(47,111,237,0.7)">🔁 Amélioration continue — le backlog évolue à chaque Sprint</text>
               {/* Légende */}
-              <rect x="150" y="350" width="340" height="20" rx="5" fill="rgba(123,94,255,0.06)" stroke="rgba(123,94,255,0.2)" strokeWidth="0.5"/>
+              <rect x="150" y="350" width="340" height="20" rx="5" fill="rgba(47,111,237,0.06)" stroke="rgba(47,111,237,0.2)" strokeWidth="0.5"/>
               <text x="320" y="364" textAnchor="middle" fontSize="10" fill="var(--primary-light)">👆 Cliquez sur chaque zone pour explorer la cérémonie</text>
             </svg>
             {/* Fallback si pas d'image */}
@@ -311,8 +311,8 @@ function ScrumGuideContent() {
                   onMouseLeave={() => setHoveredHotspot(null)}
                   style={{
                     position:"absolute", left:h.x+"%", top:h.y+"%", width:h.w+"%", height:h.h+"%",
-                    background:activeStep===h.id?"rgba(123,94,255,0.25)":hoveredHotspot===h.id?"rgba(123,94,255,0.15)":"rgba(255,255,255,0.01)",
-                    border:"2px solid "+(activeStep===h.id?"var(--primary)":hoveredHotspot===h.id?"rgba(123,94,255,0.5)":"transparent"),
+                    background:activeStep===h.id?"rgba(47,111,237,0.25)":hoveredHotspot===h.id?"rgba(47,111,237,0.15)":"rgba(255,255,255,0.01)",
+                    border:"2px solid "+(activeStep===h.id?"var(--primary)":hoveredHotspot===h.id?"rgba(47,111,237,0.5)":"transparent"),
                     borderRadius:8, cursor:"pointer", transition:"all 0.2s",
                     display:"flex", alignItems:"center", justifyContent:"center",
                   }}>
@@ -478,7 +478,7 @@ function ScrumGuideContent() {
                 <p style={{ fontSize:12, color:step.color, margin:0, lineHeight:1.5 }}>{content.tip}</p>
               </div>
               {content.pmbok && (
-                <div style={{ padding:"6px 10px", background:"rgba(123,94,255,0.06)", borderRadius:6, border:"1px solid rgba(123,94,255,0.15)" }}>
+                <div style={{ padding:"6px 10px", background:"rgba(47,111,237,0.06)", borderRadius:6, border:"1px solid rgba(47,111,237,0.15)" }}>
                   <p style={{ fontSize:10, color:"var(--primary-light)", margin:0, fontWeight:600 }}>📚 {content.pmbok}</p>
                 </div>
               )}

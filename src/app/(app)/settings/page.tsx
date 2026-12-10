@@ -9,7 +9,7 @@ import { User, Bell, Shield, CreditCard, Save, ExternalLink, ToggleLeft, ToggleR
 const PLAN_CFG: Record<string, { label:string; color:string; bg:string; border:string }> = {
   free:    { label:"Gratuit",  color:"#64748b", bg:"rgba(100,116,139,0.08)", border:"rgba(100,116,139,0.2)" },
   starter: { label:"Starter", color:"#36B37E", bg:"rgba(54,179,126,0.08)",  border:"rgba(54,179,126,0.2)"  },
-  pro:     { label:"Pro",     color:"var(--primary)", bg:"rgba(123,94,255,0.08)",  border:"rgba(123,94,255,0.2)"  },
+  pro:     { label:"Pro",     color:"var(--primary)", bg:"rgba(47,111,237,0.08)",  border:"rgba(47,111,237,0.2)"  },
   premium: { label:"Premium", color:"#FF8C00", bg:"rgba(255,140,0,0.08)",   border:"rgba(255,140,0,0.2)"   },
 }
 
@@ -93,7 +93,7 @@ export default function SettingsPage() {
 
         {/* Avatar card */}
         <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:14, padding:"18px 20px", display:"flex", alignItems:"center", gap:16 }}>
-          <div style={{ width:56, height:56, borderRadius:"50%", background:"var(--primary-bg)", border:"2px solid rgba(123,94,255,0.4)", display:"flex", alignItems:"center", justifyContent:"center", fontSize:22, fontWeight:800, color:"var(--primary-light)", flexShrink:0 }}>
+          <div style={{ width:56, height:56, borderRadius:"50%", background:"var(--primary-bg)", border:"2px solid rgba(47,111,237,0.4)", display:"flex", alignItems:"center", justifyContent:"center", fontSize:22, fontWeight:800, color:"var(--primary-light)", flexShrink:0 }}>
             {initials}
           </div>
           <div style={{ flex:1 }}>
@@ -267,7 +267,7 @@ export default function SettingsPage() {
             </div>
 
             {planId==="free" && (
-              <div style={{ background:"rgba(123,94,255,0.06)", border:"1px solid rgba(123,94,255,0.2)", borderRadius:10, padding:"12px 16px", textAlign:"center" }}>
+              <div style={{ background:"rgba(47,111,237,0.06)", border:"1px solid rgba(47,111,237,0.2)", borderRadius:10, padding:"12px 16px", textAlign:"center" }}>
                 <p style={{ fontSize:12, color:"var(--primary-light)", margin:"0 0 8px", fontWeight:600 }}>🚀 Passez au plan Pro</p>
                 <p style={{ fontSize:11, color:"var(--text-3)", margin:"0 0 10px" }}>150 générations IA/mois · 20 projets · Tous les outils PMO · Export PDF/Word</p>
                 <a href="/pricing" style={{ fontSize:12, color:"var(--primary-light)", textDecoration:"none", fontWeight:600 }}>Voir les plans →</a>

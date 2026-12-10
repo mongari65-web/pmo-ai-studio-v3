@@ -173,7 +173,7 @@ export default function BudgetEVMPage() {
     const totals = MONTHS.map((_,i) => evm.tasks.reduce((s,t) => s + (t[type][i]??0), 0))
     const grandTotal = evm.tasks.reduce((s,t) => s + t.bac, 0)
     const typeLabel = type === "pv" ? "PV (Planned Value)" : type === "ev" ? "EV (Earned Value)" : "AC (Actual Cost)"
-    const typeColor = type === "pv" ? "#3b82f6" : type === "ev" ? "#a78bfa" : "#f59e0b"
+    const typeColor = type === "pv" ? "#3b82f6" : type === "ev" ? "var(--primary-light)" : "#f59e0b"
     return (
       <div>
         <div style={{ background:"#0f172a", border:`1px solid ${typeColor}33`, borderRadius:8, padding:"10px 14px", marginBottom:12 }}>
@@ -302,7 +302,7 @@ export default function BudgetEVMPage() {
           </div>
           <div style={{ display:"grid", gridTemplateColumns:"repeat(8,1fr)", gap:8 }}>
             <KPIBadge label="PV" value={fmt(totalPV)} sub="Planifié" color="#3b82f6" good={null}/>
-            <KPIBadge label="EV" value={fmt(totalEV)} sub="Acquis" color="#a78bfa" good={null}/>
+            <KPIBadge label="EV" value={fmt(totalEV)} sub="Acquis" color="var(--primary-light)" good={null}/>
             <KPIBadge label="AC" value={fmt(totalAC)} sub="Réel" color="#f59e0b" good={null}/>
             <KPIBadge label="CV" value={fmt(CV)} sub={CV>=0?"OK":"Dépassement"} color={CV>=0?"#22c55e":"#ef4444"} good={CV>=0}/>
             <KPIBadge label="SV" value={fmt(SV)} sub={SV>=0?"En avance":"Retard"} color={SV>=0?"#22c55e":"#ef4444"} good={SV>=0}/>
@@ -369,7 +369,7 @@ export default function BudgetEVMPage() {
                       <td style={{ padding:"7px 10px", color:"var(--text-1)", fontWeight:500 }}>{t.name}</td>
                       <td style={{ padding:"7px 10px", color:"#f59e0b", fontWeight:700 }}>{t.bac.toLocaleString("fr-FR")}</td>
                       <td style={{ padding:"7px 10px", color:"#3b82f6" }}>{pv.toLocaleString("fr-FR")}</td>
-                      <td style={{ padding:"7px 10px", color:"#a78bfa" }}>{ev.toLocaleString("fr-FR")}</td>
+                      <td style={{ padding:"7px 10px", color:"var(--primary-light)" }}>{ev.toLocaleString("fr-FR")}</td>
                       <td style={{ padding:"7px 10px", color:"#f59e0b" }}>{ac.toLocaleString("fr-FR")}</td>
                       <td style={{ padding:"7px 10px", color:cv>=0?"#22c55e":"#ef4444", fontWeight:600 }}>{cv.toLocaleString("fr-FR")}</td>
                       <td style={{ padding:"7px 10px", color:cpi>=1?"#22c55e":"#ef4444", fontWeight:700 }}>{cpi.toFixed(2)}</td>
@@ -384,7 +384,7 @@ export default function BudgetEVMPage() {
                   <td colSpan={2} style={{ padding:"8px 10px", color:"#60a5fa", fontSize:13 }}>TOTAL</td>
                   <td style={{ padding:"8px 10px", color:"#f59e0b" }}>{totalBAC.toLocaleString("fr-FR")}</td>
                   <td style={{ padding:"8px 10px", color:"#3b82f6" }}>{totalPV.toLocaleString("fr-FR")}</td>
-                  <td style={{ padding:"8px 10px", color:"#a78bfa" }}>{totalEV.toLocaleString("fr-FR")}</td>
+                  <td style={{ padding:"8px 10px", color:"var(--primary-light)" }}>{totalEV.toLocaleString("fr-FR")}</td>
                   <td style={{ padding:"8px 10px", color:"#f59e0b" }}>{totalAC.toLocaleString("fr-FR")}</td>
                   <td style={{ padding:"8px 10px", color:CV>=0?"#22c55e":"#ef4444" }}>{CV.toLocaleString("fr-FR")}</td>
                   <td style={{ padding:"8px 10px", color:CPI>=1?"#22c55e":"#ef4444" }}>{CPI.toFixed(2)}</td>
@@ -424,8 +424,8 @@ export default function BudgetEVMPage() {
                     <stop offset="95%" stopColor="#3b82f6" stopOpacity={0}/>
                   </linearGradient>
                   <linearGradient id="evG" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#a78bfa" stopOpacity={0.15}/>
-                    <stop offset="95%" stopColor="#a78bfa" stopOpacity={0}/>
+                    <stop offset="5%" stopColor="var(--primary-light)" stopOpacity={0.15}/>
+                    <stop offset="95%" stopColor="var(--primary-light)" stopOpacity={0}/>
                   </linearGradient>
                   <linearGradient id="acG" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#f59e0b" stopOpacity={0.15}/>
@@ -442,11 +442,11 @@ export default function BudgetEVMPage() {
                 />
                 <Legend wrapperStyle={{ fontSize:12 }}/>
                 <ReferenceLine y={totalBAC} stroke="#475569" strokeDasharray="6 3" label={{ value:`BAC ${fmt(totalBAC)}`, position:"right", fill:"#64748b", fontSize:10 }}/>
-                <ReferenceLine y={EAC} stroke="#7c3aed" strokeDasharray="4 2" label={{ value:`EAC ${fmt(EAC)}`, position:"right", fill:"#7c3aed", fontSize:10 }}/>
+                <ReferenceLine y={EAC} stroke="var(--primary-dark)" strokeDasharray="4 2" label={{ value:`EAC ${fmt(EAC)}`, position:"right", fill:"var(--primary-dark)", fontSize:10 }}/>
                 <ReferenceLine x={MONTHS[cp]} stroke="var(--primary)" strokeWidth={2} label={{ value:"Auj.", position:"top", fill:"#60a5fa", fontSize:10 }}/>
                 <Area type="monotone" dataKey="BAC" stroke="#475569" strokeDasharray="4 4" strokeWidth={1} fill="none" name="BAC (Baseline)"/>
                 <Area type="monotone" dataKey="PV" stroke="#3b82f6" strokeWidth={2.5} fill="url(#pvG)" name="PV Planifié" dot={false}/>
-                <Area type="monotone" dataKey="EV" stroke="#a78bfa" strokeWidth={2.5} fill="url(#evG)" name="EV Acquis" connectNulls={false} dot={{ r:4, fill:"#a78bfa" }}/>
+                <Area type="monotone" dataKey="EV" stroke="var(--primary-light)" strokeWidth={2.5} fill="url(#evG)" name="EV Acquis" connectNulls={false} dot={{ r:4, fill:"var(--primary-light)" }}/>
                 <Area type="monotone" dataKey="AC" stroke="#f59e0b" strokeWidth={2.5} fill="url(#acG)" name="AC Réel" connectNulls={false} dot={{ r:4, fill:"#f59e0b" }}/>
               </AreaChart>
             </ResponsiveContainer>
@@ -474,7 +474,7 @@ export default function BudgetEVMPage() {
           <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:12 }}>
             {[
               { term:"PV — Planned Value", def:"Budget cumulatif prévu à chaque période, calculé automatiquement depuis le BAC et les dates du WBS. Ne pas modifier — c'est la référence de base du projet.", color:"#3b82f6" },
-              { term:"EV — Earned Value", def:"Valeur monétaire du travail réellement accompli. EV = BAC × % d'avancement. Mesure ce qu'on a réellement produit.", color:"#a78bfa" },
+              { term:"EV — Earned Value", def:"Valeur monétaire du travail réellement accompli. EV = BAC × % d'avancement. Mesure ce qu'on a réellement produit.", color:"var(--primary-light)" },
               { term:"AC — Actual Cost", def:"Coût réel engagé pour réaliser le travail. Saisissez les coûts réels chaque mois dans la Feuille AC.", color:"#f59e0b" },
               { term:"CV — Cost Variance", def:"CV = EV – AC. Positif = sous budget. Négatif = dépassement budgétaire.", color:"#22c55e" },
               { term:"SV — Schedule Variance", def:"SV = EV – PV. Positif = en avance. Négatif = en retard sur le planning.", color:"#22c55e" },

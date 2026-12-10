@@ -135,7 +135,7 @@ export default function RoadmapPage() {
 
         {/* Formulaire */}
         {showForm && (
-          <div style={{ background:"var(--bg-card)", border:"1px solid rgba(123,94,255,0.3)", borderRadius:12, padding:"16px" }}>
+          <div style={{ background:"var(--bg-card)", border:"1px solid rgba(47,111,237,0.3)", borderRadius:12, padding:"16px" }}>
             <h4 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:"0 0 12px" }}>+ Nouvel élément de roadmap</h4>
             <div style={{ display:"grid", gridTemplateColumns:"2fr 1fr 1fr 1fr 1fr", gap:8, marginBottom:8 }}>
               <div><div style={{ fontSize:10, color:"var(--text-3)", marginBottom:3 }}>Titre *</div>
@@ -200,7 +200,7 @@ export default function RoadmapPage() {
             {activeQuarters.filter(q=>byQuarter[q]?.length>0).map(quarter => (
               <div key={quarter} style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, overflow:"hidden" }}>
                 {/* Header trimestre */}
-                <div style={{ padding:"10px 14px", borderBottom:"1px solid var(--border)", background:"rgba(123,94,255,0.06)", display:"flex", alignItems:"center", justifyContent:"space-between" }}>
+                <div style={{ padding:"10px 14px", borderBottom:"1px solid var(--border)", background:"rgba(47,111,237,0.06)", display:"flex", alignItems:"center", justifyContent:"space-between" }}>
                   <span style={{ fontSize:13, fontWeight:800, color:"var(--primary-light)" }}>{quarter}</span>
                   <span style={{ fontSize:10, padding:"1px 8px", borderRadius:8, background:"var(--primary-bg)", color:"var(--primary-light)", fontWeight:600 }}>{byQuarter[quarter].length}</span>
                 </div>

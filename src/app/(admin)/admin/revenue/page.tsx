@@ -32,7 +32,7 @@ interface SubData {
 
 const PLAN_CFG: Record<string, { color: string; bg: string; border: string }> = {
   starter: { color: '#36B37E', bg: 'rgba(54,179,126,0.12)',  border: 'rgba(54,179,126,0.3)' },
-  pro:     { color: '#7B5EFF', bg: 'rgba(123,94,255,0.12)', border: 'rgba(123,94,255,0.3)' },
+  pro:     { color: 'var(--primary)', bg: 'rgba(47,111,237,0.12)', border: 'rgba(47,111,237,0.3)' },
   premium: { color: '#FF8C00', bg: 'rgba(255,140,0,0.12)',   border: 'rgba(255,140,0,0.3)' },
 }
 
@@ -75,7 +75,7 @@ export default function AdminRevenuePage() {
   const kpis = [
     { label: 'MRR',          value: `${displayMrr}€`,                  color: '#22c55e', bg: 'rgba(34,197,94,0.12)',   bl: '#22c55e', icon: '💰', sub: source === 'stripe' ? 'Stripe réel' : 'Estimé' },
     { label: 'ARR',          value: `${displayArr}€`,                  color: '#3b82f6', bg: 'rgba(59,130,246,0.12)',  bl: '#3b82f6', icon: '📈', sub: 'Projection annuelle' },
-    { label: 'Abonnés actifs', value: displayActive,                   color: '#7B5EFF', bg: 'rgba(123,94,255,0.12)', bl: '#7B5EFF', icon: '👥', sub: `${mrr?.trialing ?? 0} en essai` },
+    { label: 'Abonnés actifs', value: displayActive,                   color: 'var(--primary)', bg: 'rgba(47,111,237,0.12)', bl: 'var(--primary)', icon: '👥', sub: `${mrr?.trialing ?? 0} en essai` },
     { label: 'Churn',        value: `${mrr?.churnRate ?? 0}%`,         color: '#ef4444', bg: 'rgba(239,68,68,0.12)',   bl: '#ef4444', icon: '📉', sub: `${mrr?.canceled ?? 0} annulés/30j` },
     { label: 'LTV estimé',   value: `${mrr?.ltv ?? 0}€`,              color: '#f59e0b', bg: 'rgba(245,158,11,0.12)',  bl: '#f59e0b', icon: '🏆', sub: 'Valeur client vie' },
     { label: 'Échecs paiement', value: mrr?.failedPayments ?? 0,      color: '#ef4444', bg: 'rgba(239,68,68,0.12)',   bl: '#ef4444', icon: '⚠️', sub: 'Relances nécessaires' },

@@ -48,7 +48,7 @@ const Field = ({ q, h, children }: { q: string; h?: string; children: React.Reac
 )
 const Choice = ({ on, onClick, title: t, sub }: { on: boolean; onClick: () => void; title: string; sub: string }) => (
   <button type="button" onClick={onClick}
-    style={{ textAlign: "left", flex: 1, minWidth: 150, padding: "10px 12px", borderRadius: 10, cursor: "pointer", background: on ? "rgba(123,94,255,0.12)" : "var(--bg)", border: on ? "2px solid var(--primary)" : "1px solid var(--border)", color: "var(--text-1)" }}>
+    style={{ textAlign: "left", flex: 1, minWidth: 150, padding: "10px 12px", borderRadius: 10, cursor: "pointer", background: on ? "rgba(47,111,237,0.12)" : "var(--bg)", border: on ? "2px solid var(--primary)" : "1px solid var(--border)", color: "var(--text-1)" }}>
     <div style={{ fontSize: 13, fontWeight: 700 }}>{t}</div>
     <div style={{ fontSize: 11, color: "var(--text-3)", marginTop: 3 }}>{sub}</div>
   </button>
@@ -211,7 +211,7 @@ export default function StoryWizard({ initial, defaultSprintId, sprints, knownEp
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                   {FIB.map(n => (
                     <button key={n} type="button" onClick={() => setPoints(n)}
-                      style={{ width: 44, height: 40, borderRadius: 8, fontWeight: 800, cursor: "pointer", border: points === n ? "2px solid var(--primary)" : "1px solid var(--border)", background: points === n ? "rgba(123,94,255,0.15)" : "var(--bg)", color: "var(--text-1)" }}>{n}</button>
+                      style={{ width: 44, height: 40, borderRadius: 8, fontWeight: 800, cursor: "pointer", border: points === n ? "2px solid var(--primary)" : "1px solid var(--border)", background: points === n ? "rgba(47,111,237,0.15)" : "var(--bg)", color: "var(--text-1)" }}>{n}</button>
                   ))}
                 </div>
                 {points >= 13 && <div style={{ fontSize: 11, color: "#f59e0b", marginTop: 6 }}>Cette story est grosse : envisagez de la découper en plusieurs stories plus petites.</div>}

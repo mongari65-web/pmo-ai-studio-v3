@@ -15,7 +15,7 @@ interface GanttTask {
   dependencies: string; critical: boolean; type?: "task"|"milestone"
 }
 
-const PHASE_COLORS = ["var(--primary)","#7c3aed","#059669","#d97706","#dc2626","#0891b2"]
+const PHASE_COLORS = ["var(--primary)","var(--primary-dark)","#059669","#d97706","#dc2626","#0891b2"]
 const TODAY = new Date().toISOString().split("T")[0]
 
 function daysBetween(a: string, b: string) {

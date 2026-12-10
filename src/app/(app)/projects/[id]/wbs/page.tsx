@@ -18,7 +18,7 @@ interface WBSItem {
 }
 
 const LEVEL_COLORS: Record<number, string> = {
-  1: "#1e40af", 2: "#7c3aed", 3: "#059669", 4: "#d97706"
+  1: "#1e40af", 2: "var(--primary-dark)", 3: "#059669", 4: "#d97706"
 }
 const LEVEL_BG: Record<number, string> = {
   1: "rgba(30,64,175,0.08)", 2: "rgba(124,58,237,0.06)", 3: "rgba(5,150,105,0.05)", 4: "rgba(217,119,6,0.05)"
@@ -151,7 +151,7 @@ export default function WBSPage() {
             </tr>
           ))}
           {adding && (
-            <tr style={{ borderBottom:"1px solid var(--border)", background:"rgba(123,94,255,0.05)", borderLeft:"3px solid var(--primary)" }}>
+            <tr style={{ borderBottom:"1px solid var(--border)", background:"rgba(47,111,237,0.05)", borderLeft:"3px solid var(--primary)" }}>
               <td style={{ padding:"6px 8px" }}><input value={newRow.code} onChange={e=>setNewRow({...newRow,code:e.target.value})} placeholder="1.1" style={inputStyle("70px")}/></td>
               <td style={{ padding:"6px 8px" }}><input value={newRow.name} onChange={e=>setNewRow({...newRow,name:e.target.value})} placeholder="Nom du livrable" style={inputStyle()}/></td>
               <td style={{ padding:"6px 8px" }}>
@@ -203,7 +203,7 @@ export default function WBSPage() {
             ) : null)}
           </div>
           {item.notes && (
-            <div style={{ marginTop:8, background:"rgba(123,94,255,0.06)", borderRadius:7, padding:"8px 10px" }}>
+            <div style={{ marginTop:8, background:"rgba(47,111,237,0.06)", borderRadius:7, padding:"8px 10px" }}>
               <div style={{ fontSize:10, fontWeight:600, color:"var(--text-3)", marginBottom:2 }}>📝 Notes</div>
               <div style={{ fontSize:12, color:"var(--text-2)" }}>{item.notes}</div>
             </div>

@@ -270,7 +270,7 @@ export default function TemplatesPage() {
 
               return (
                 <div key={t.id} style={{ display:"flex", alignItems:"center", gap:14, padding:"14px 16px", background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, transition:"border-color 0.15s" }}
-                  onMouseEnter={e => (e.currentTarget as any).style.borderColor = "rgba(123,94,255,0.4)"}
+                  onMouseEnter={e => (e.currentTarget as any).style.borderColor = "rgba(47,111,237,0.4)"}
                   onMouseLeave={e => (e.currentTarget as any).style.borderColor = "var(--border)"}>
 
                   {/* Icône app */}
@@ -347,7 +347,7 @@ export default function TemplatesPage() {
           )}
 
           {/* Guide utilisation */}
-          <div style={{ marginTop:20, background:"var(--primary-bg)", border:"1px solid rgba(123,94,255,0.2)", borderRadius:12, padding:"14px 18px" }}>
+          <div style={{ marginTop:20, background:"var(--primary-bg)", border:"1px solid rgba(47,111,237,0.2)", borderRadius:12, padding:"14px 18px" }}>
             <p style={{ fontSize:12, fontWeight:700, color:"var(--primary-light)", margin:"0 0 10px" }}>📖 Comment utiliser les templates</p>
             <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:10 }}>
               {[
@@ -356,7 +356,7 @@ export default function TemplatesPage() {
                 ["3️⃣ Lire le tuto","Consultez l'onglet '📖 Tuto' intégré dans chaque fichier"],
                 ["4️⃣ Exporter","Ctrl+P → PDF pour distribuer ou imprimer votre rapport"],
               ].map(([title, desc]) => (
-                <div key={title} style={{ background:"rgba(123,94,255,0.06)", borderRadius:8, padding:"10px 12px" }}>
+                <div key={title} style={{ background:"rgba(47,111,237,0.06)", borderRadius:8, padding:"10px 12px" }}>
                   <p style={{ fontSize:11, fontWeight:600, color:"var(--primary-light)", margin:"0 0 3px" }}>{title}</p>
                   <p style={{ fontSize:11, color:"var(--text-2)", margin:0, lineHeight:1.5 }}>{desc}</p>
                 </div>

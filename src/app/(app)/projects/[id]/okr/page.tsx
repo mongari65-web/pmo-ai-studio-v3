@@ -141,7 +141,7 @@ export default function OKRPage() {
 
         {/* Formulaire */}
         {showForm && (
-          <div style={{ background:"var(--bg-card)", border:"1px solid rgba(123,94,255,0.3)", borderRadius:12, padding:"16px", marginBottom:16 }}>
+          <div style={{ background:"var(--bg-card)", border:"1px solid rgba(47,111,237,0.3)", borderRadius:12, padding:"16px", marginBottom:16 }}>
             <h4 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:"0 0 12px" }}>Nouvel objectif</h4>
             <div style={{ display:"grid", gridTemplateColumns:"2fr 1fr 1fr 1fr", gap:8, marginBottom:10 }}>
               {[
@@ -185,7 +185,7 @@ export default function OKRPage() {
                   <button onClick={()=>setNewObj(p=>({...p,keyResults:p.keyResults.filter(k=>k.id!==kr.id)}))} style={{ background:"transparent", border:"1px solid rgba(239,68,68,0.3)", borderRadius:5, padding:"4px 6px", cursor:"pointer", color:"#ef4444" }}><Trash2 size={10}/></button>
                 </div>
               ))}
-              <button onClick={()=>setNewObj(p=>({...p,keyResults:[...p.keyResults,emptyKR()]}))} style={{ fontSize:11, color:"var(--primary-light)", background:"transparent", border:"1px dashed rgba(123,94,255,0.3)", borderRadius:6, padding:"4px 12px", cursor:"pointer" }}>
+              <button onClick={()=>setNewObj(p=>({...p,keyResults:[...p.keyResults,emptyKR()]}))} style={{ fontSize:11, color:"var(--primary-light)", background:"transparent", border:"1px dashed rgba(47,111,237,0.3)", borderRadius:6, padding:"4px 12px", cursor:"pointer" }}>
                 + Ajouter un KR
               </button>
             </div>

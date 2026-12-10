@@ -93,7 +93,7 @@ export default function ToolLayout({
 
       {/* Glow ambiance */}
       <div style={{ position:"fixed", top:"15%", right:"25%", width:500, height:350,
-        background:"radial-gradient(ellipse,rgba(123,94,255,0.05),transparent 70%)",
+        background:"radial-gradient(ellipse,rgba(47,111,237,0.05),transparent 70%)",
         pointerEvents:"none", zIndex:0 }}/>
 
       {/* ── HEADER ── */}

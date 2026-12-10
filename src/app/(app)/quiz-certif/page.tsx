@@ -12,7 +12,7 @@ interface Q {
 }
 
 const DOMAINS = [
-  { key:"Personnes",     color:"var(--primary)", bg:"rgba(123,94,255,0.1)",  emoji:"👥" },
+  { key:"Personnes",     color:"var(--primary)", bg:"rgba(47,111,237,0.1)",  emoji:"👥" },
   { key:"Processus",     color:"#3b82f6", bg:"rgba(59,130,246,0.1)",  emoji:"⚙️" },
   { key:"Environnement", color:"#22c55e", bg:"rgba(34,197,94,0.1)",   emoji:"🌍" },
   { key:"Agile/Hybride", color:"#f59e0b", bg:"rgba(245,158,11,0.1)", emoji:"🔄" },
@@ -135,7 +135,7 @@ export default function QuizPMIPage() {
                   <div style={{ fontSize:10, color:"var(--text-3)", marginTop:4 }}>{QUIZ_SIZE} questions</div>
                 </button>
               ))}
-              <Link href="/pmp-simulator" style={{ display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", padding:"20px 16px", background:"rgba(123,94,255,0.06)", border:"2px dashed rgba(123,94,255,0.3)", borderRadius:12, textDecoration:"none", textAlign:"center" }}>
+              <Link href="/pmp-simulator" style={{ display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", padding:"20px 16px", background:"rgba(47,111,237,0.06)", border:"2px dashed rgba(47,111,237,0.3)", borderRadius:12, textDecoration:"none", textAlign:"center" }}>
                 <BookOpen size={28} style={{ color:"var(--primary-light)", marginBottom:8 }}/>
                 <div style={{ fontSize:14, fontWeight:800, color:"var(--primary-light)" }}>Simulateur PMP</div>
                 <div style={{ fontSize:10, color:"var(--text-3)", marginTop:4 }}>Examen complet</div>
@@ -194,7 +194,7 @@ export default function QuizPMIPage() {
             {/* Question */}
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"18px 20px" }}>
               <div style={{ display:"flex", gap:8, marginBottom:12 }}>
-                <span style={{ fontSize:9, padding:"2px 8px", borderRadius:6, background:"rgba(123,94,255,0.1)", color:"var(--primary-light)", fontWeight:600 }}>{q.domain}</span>
+                <span style={{ fontSize:9, padding:"2px 8px", borderRadius:6, background:"rgba(47,111,237,0.1)", color:"var(--primary-light)", fontWeight:600 }}>{q.domain}</span>
                 <span style={{ fontSize:9, padding:"2px 8px", borderRadius:6, background:"rgba(59,130,246,0.1)", color:"#3b82f6", fontWeight:600 }}>{q.pmbok}</span>
                 <span style={{ fontSize:9, padding:"2px 8px", borderRadius:6, background:"rgba(245,158,11,0.1)", color:"#f59e0b", fontWeight:600 }}>{q.level}</span>
               </div>

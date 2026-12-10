@@ -190,11 +190,11 @@ export default function GuidePage() {
               </div>
             ))}
           </div>
-          <div style={{ marginTop:24, padding:14, background:"rgba(123,94,255,0.08)", border:"1px solid rgba(123,94,255,0.2)", borderRadius:10 }}>
+          <div style={{ marginTop:24, padding:14, background:"rgba(47,111,237,0.08)", border:"1px solid rgba(47,111,237,0.2)", borderRadius:10 }}>
             <p style={{ fontSize:12, color:"var(--text-2)", margin:"0 0 6px", fontWeight:600 }}>Outils générés :</p>
             <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
               {scenario.outils.map(o => (
-                <span key={o} style={{ background:"rgba(123,94,255,0.15)", border:"1px solid rgba(123,94,255,0.3)", borderRadius:6, padding:"2px 10px", fontSize:11, color:"var(--primary-light)", textTransform:"uppercase", fontWeight:600 }}>{o}</span>
+                <span key={o} style={{ background:"rgba(47,111,237,0.15)", border:"1px solid rgba(47,111,237,0.3)", borderRadius:6, padding:"2px 10px", fontSize:11, color:"var(--primary-light)", textTransform:"uppercase", fontWeight:600 }}>{o}</span>
               ))}
             </div>
           </div>

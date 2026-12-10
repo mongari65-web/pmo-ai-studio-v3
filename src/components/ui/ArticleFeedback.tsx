@@ -55,7 +55,7 @@ export default function ArticleFeedback({ slug }: { slug: string }) {
 
       {/* Non connecté */}
       {!user && (
-        <div style={{ padding:"14px 16px", background:"rgba(123,94,255,0.06)", border:"1px solid rgba(123,94,255,0.2)", borderRadius:10 }}>
+        <div style={{ padding:"14px 16px", background:"rgba(47,111,237,0.06)", border:"1px solid rgba(47,111,237,0.2)", borderRadius:10 }}>
           <div style={{ fontSize:12, fontWeight:600, color:"var(--text-1)", marginBottom:6 }}>🔒 Connectez-vous pour laisser un avis</div>
           <div style={{ fontSize:11, color:"var(--text-3)", marginBottom:10 }}>Créez un compte gratuit — aucune carte bancaire requise.</div>
           <div style={{ display:"flex", gap:8 }}>

@@ -62,7 +62,7 @@ export default function ChangelogPage() {
             <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:12 }}>
               <span style={{ fontSize:18, fontWeight:800, color:"#f1f5f9" }}>{r.version}</span>
               <span style={{ fontSize:11, padding:"2px 8px", borderRadius:20, background:"#1e293b", color:"#64748b" }}>{r.date}</span>
-              {r.tag && <span style={{ fontSize:11, padding:"2px 10px", borderRadius:20, background:"rgba(123,94,255,0.2)", color:"#a78bfa", fontWeight:600 }}>{r.tag}</span>}
+              {r.tag && <span style={{ fontSize:11, padding:"2px 10px", borderRadius:20, background:"rgba(47,111,237,0.2)", color:"var(--primary-light)", fontWeight:600 }}>{r.tag}</span>}
             </div>
             <div style={{ background:"#1e293b", borderRadius:10, padding:"14px 16px" }}>
               {r.items.map((item,i) => (

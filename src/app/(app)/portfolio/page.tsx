@@ -172,7 +172,7 @@ export default function PortfolioPage() {
             { label:"🟢 Verts",      value:stats.green,           color:"#22c55e",          bg:"rgba(34,197,94,0.08)" },
             { label:"🟡 Ambre",      value:stats.amber,           color:"#f59e0b",          bg:"rgba(245,158,11,0.08)" },
             { label:"🔴 Rouges",     value:stats.red,             color:"#ef4444",          bg:"rgba(239,68,68,0.08)" },
-            { label:"Score moyen",   value:stats.avgScore,         color:"var(--primary)",          bg:"rgba(123,94,255,0.08)" },
+            { label:"Score moyen",   value:stats.avgScore,         color:"var(--primary)",          bg:"rgba(47,111,237,0.08)" },
             { label:"Avt. moyen",    value:stats.avgCompletion+"%",color:"#3b82f6",          bg:"rgba(59,130,246,0.08)" },
             { label:"Budget total",  value:fmt(stats.totalBudget), color:"#f59e0b",         bg:"rgba(245,158,11,0.08)" },
           ].map(k => (

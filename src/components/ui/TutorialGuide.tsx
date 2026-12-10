@@ -119,10 +119,10 @@ export default function TutorialGuide({ onApplyExample, onClose }: TutorialProps
   return (
     <div style={{ marginBottom:20 }}>
       {/* Header */}
-      <div style={{ background:"linear-gradient(135deg,rgba(123,94,255,0.12),rgba(245,158,11,0.08))", border:"1px solid rgba(123,94,255,0.25)", borderRadius:14, overflow:"hidden" }}>
+      <div style={{ background:"linear-gradient(135deg,rgba(47,111,237,0.12),rgba(245,158,11,0.08))", border:"1px solid rgba(47,111,237,0.25)", borderRadius:14, overflow:"hidden" }}>
 
         {/* Barre titre */}
-        <div style={{ padding:"14px 18px", display:"flex", alignItems:"center", justifyContent:"space-between", borderBottom:"1px solid rgba(123,94,255,0.15)" }}>
+        <div style={{ padding:"14px 18px", display:"flex", alignItems:"center", justifyContent:"space-between", borderBottom:"1px solid rgba(47,111,237,0.15)" }}>
           <div style={{ display:"flex", alignItems:"center", gap:8 }}>
             <Lightbulb size={16} style={{ color:"#f59e0b" }}/>
             <span style={{ fontSize:14, fontWeight:700, color:"var(--text-1)" }}>Guide d'utilisation — Comment créer votre projet</span>
@@ -163,7 +163,7 @@ export default function TutorialGuide({ onApplyExample, onClose }: TutorialProps
                 {Object.entries(EXAMPLES).map(([key, ex]) => (
                   <div key={key}
                     style={{ padding:"10px 12px", background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:9, cursor:"pointer", transition:"all 0.15s" }}
-                    onMouseEnter={e => { (e.currentTarget as any).style.borderColor="var(--primary)"; (e.currentTarget as any).style.background="rgba(123,94,255,0.06)" }}
+                    onMouseEnter={e => { (e.currentTarget as any).style.borderColor="var(--primary)"; (e.currentTarget as any).style.background="rgba(47,111,237,0.06)" }}
                     onMouseLeave={e => { (e.currentTarget as any).style.borderColor="var(--border)"; (e.currentTarget as any).style.background="var(--bg-card)" }}>
                     <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:4 }}>
                       <div style={{ fontSize:12, fontWeight:700, color:"var(--text-1)" }}>{ex.name.slice(0,35)}...</div>
@@ -179,7 +179,7 @@ export default function TutorialGuide({ onApplyExample, onClose }: TutorialProps
                       </div>
                     </div>
                     <div style={{ display:"flex", gap:5 }}>
-                      <span style={{ fontSize:9, padding:"1px 6px", borderRadius:4, background:"rgba(123,94,255,0.15)", color:"var(--primary-light)" }}>{ex.methodology}</span>
+                      <span style={{ fontSize:9, padding:"1px 6px", borderRadius:4, background:"rgba(47,111,237,0.15)", color:"var(--primary-light)" }}>{ex.methodology}</span>
                       <span style={{ fontSize:9, padding:"1px 6px", borderRadius:4, background:"rgba(34,197,94,0.1)", color:"#22c55e" }}>{ex.sector}</span>
                       <span style={{ fontSize:9, padding:"1px 6px", borderRadius:4, background:"rgba(245,158,11,0.1)", color:"#f59e0b" }}>{(+ex.budget/1000).toFixed(0)}k€</span>
                     </div>
@@ -202,12 +202,12 @@ export default function TutorialGuide({ onApplyExample, onClose }: TutorialProps
           </div>
 
           {/* Navigation étapes */}
-          <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginTop:14, paddingTop:12, borderTop:"1px solid rgba(123,94,255,0.15)" }}>
+          <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginTop:14, paddingTop:12, borderTop:"1px solid rgba(47,111,237,0.15)" }}>
             {/* Points de progression */}
             <div style={{ display:"flex", gap:6 }}>
               {STEPS.map((_, i) => (
                 <button key={i} onClick={() => setStep(i)}
-                  style={{ width:i===step?20:8, height:8, borderRadius:4, background:i===step?"var(--primary)":i<step?"rgba(123,94,255,0.4)":"var(--border)", border:"none", cursor:"pointer", transition:"all 0.2s" }}/>
+                  style={{ width:i===step?20:8, height:8, borderRadius:4, background:i===step?"var(--primary)":i<step?"rgba(47,111,237,0.4)":"var(--border)", border:"none", cursor:"pointer", transition:"all 0.2s" }}/>
               ))}
             </div>
             <div style={{ display:"flex", gap:8 }}>

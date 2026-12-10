@@ -28,7 +28,7 @@ export function NavButtons({ backHref, backLabel = "Retour", nextHref, nextLabel
       </button>
       {nextHref && (
         <button onClick={() => router.push(nextHref)}
-          style={{ ...btnBase, background:"var(--primary-bg)", color:"var(--primary-light)", borderColor:"rgba(123,94,255,0.3)" }}
+          style={{ ...btnBase, background:"var(--primary-bg)", color:"var(--primary-light)", borderColor:"rgba(47,111,237,0.3)" }}
           onMouseEnter={e=>{ (e.currentTarget as any).style.background="var(--primary)"; (e.currentTarget as any).style.color="#fff" }}
           onMouseLeave={e=>{ (e.currentTarget as any).style.background="var(--primary-bg)"; (e.currentTarget as any).style.color="var(--primary-light)" }}>
           {nextLabel} <ArrowRight size={14}/>

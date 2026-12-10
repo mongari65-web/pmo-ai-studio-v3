@@ -12,7 +12,7 @@ const TYPE_CFG: Record<string, { color:string; bg:string; emoji:string }> = {
   info:    { color:"#3b82f6", bg:"rgba(59,130,246,0.1)",  emoji:"ℹ️" },
   success: { color:"#22c55e", bg:"rgba(34,197,94,0.1)",   emoji:"✅" },
   warning: { color:"#f59e0b", bg:"rgba(245,158,11,0.1)",  emoji:"⚠️" },
-  promo:   { color:"var(--primary)", bg:"rgba(123,94,255,0.1)",  emoji:"🎁" },
+  promo:   { color:"var(--primary)", bg:"rgba(47,111,237,0.1)",  emoji:"🎁" },
   error:   { color:"#ef4444", bg:"rgba(239,68,68,0.1)",   emoji:"🔴" },
 }
 
@@ -173,7 +173,7 @@ export default function NotificationsPage() {
             <div style={{ padding:"10px 16px", borderBottom:"1px solid var(--border)", display:"flex", alignItems:"center", justifyContent:"space-between" }}>
               <span style={{ fontSize:13, fontWeight:700, color:"var(--text-1)" }}>Notifications</span>
               {unread > 0 && (
-                <button onClick={markAllRead} style={{ fontSize:11, color:"var(--primary-light)", background:"transparent", border:"1px solid rgba(123,94,255,0.3)", borderRadius:6, padding:"3px 10px", cursor:"pointer" }}>
+                <button onClick={markAllRead} style={{ fontSize:11, color:"var(--primary-light)", background:"transparent", border:"1px solid rgba(47,111,237,0.3)", borderRadius:6, padding:"3px 10px", cursor:"pointer" }}>
                   Tout marquer lu
                 </button>
               )}
@@ -189,7 +189,7 @@ export default function NotificationsPage() {
               const cfg = TYPE_CFG[n.type] ?? TYPE_CFG.info
               return (
                 <div key={n.id} onClick={() => !n.read && markRead(n.id)}
-                  style={{ display:"flex", alignItems:"flex-start", gap:12, padding:"12px 16px", borderBottom:idx<notifs.length-1?"1px solid var(--border)":"none", background:n.read?"transparent":"rgba(123,94,255,0.04)", cursor:n.read?"default":"pointer", transition:"background 0.15s" }}>
+                  style={{ display:"flex", alignItems:"flex-start", gap:12, padding:"12px 16px", borderBottom:idx<notifs.length-1?"1px solid var(--border)":"none", background:n.read?"transparent":"rgba(47,111,237,0.04)", cursor:n.read?"default":"pointer", transition:"background 0.15s" }}>
                   <div style={{ width:36, height:36, borderRadius:10, background:cfg.bg, display:"flex", alignItems:"center", justifyContent:"center", fontSize:16, flexShrink:0 }}>
                     {cfg.emoji}
                   </div>

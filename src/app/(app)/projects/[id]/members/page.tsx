@@ -133,7 +133,7 @@ export default function MembersPage() {
         {tab === "members" && (
           <div style={{ display:"flex", flexDirection:"column", gap:14 }}>
             {/* Formulaire invitation */}
-            <div style={{ background:"var(--bg-card)", border:"1px solid rgba(123,94,255,0.3)", borderRadius:12, padding:"16px" }}>
+            <div style={{ background:"var(--bg-card)", border:"1px solid rgba(47,111,237,0.3)", borderRadius:12, padding:"16px" }}>
               <h3 style={{ fontSize:13, fontWeight:700, color:"var(--primary-light)", margin:"0 0 12px", display:"flex", alignItems:"center", gap:6 }}>
                 <UserPlus size={14}/> Inviter un collaborateur
               </h3>

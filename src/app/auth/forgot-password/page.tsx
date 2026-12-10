@@ -132,7 +132,7 @@ export default function ForgotPasswordPage() {
                 style={{
                   width: "100%",
                   padding: "12px",
-                  background: "linear-gradient(135deg,#7B5EFF,#5B3EDF)",
+                  background: "linear-gradient(135deg,var(--primary),#5B3EDF)",
                   color: "#fff",
                   border: "none",
                   borderRadius: 8,

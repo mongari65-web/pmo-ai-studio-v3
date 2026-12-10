@@ -78,9 +78,9 @@ export default function CollabBar({ projectId, toolType, projectName }: CollabBa
         style={{
           display: "flex", alignItems: "center", gap: 6,
           padding: "6px 12px", borderRadius: 8,
-          border: `1px solid ${panel === "activity" ? "#7c3aed" : "#1e293b"}`,
+          border: `1px solid ${panel === "activity" ? "var(--primary-dark)" : "#1e293b"}`,
           background: panel === "activity" ? "rgba(124,58,237,0.1)" : "transparent",
-          color: panel === "activity" ? "#a78bfa" : "#64748b",
+          color: panel === "activity" ? "var(--primary-light)" : "#64748b",
           cursor: "pointer", fontSize: 12
         }}>
         <Activity size={13}/>
