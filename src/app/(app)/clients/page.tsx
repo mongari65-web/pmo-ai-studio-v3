@@ -137,12 +137,12 @@ export default function ClientsPage() {
                 <button onClick={()=>setShowModal(false)} style={{background:"none",border:"none",color:"var(--text-3)",cursor:"pointer"}}><X size={18}/></button>
               </div>
               <div style={{display:"flex",flexDirection:"column",gap:13}}>
-                <div>{lbl("Nom du client *")}<input value={form.nom??""} onChange={e=>setForm(p=>({...p,nom:e.target.value}))} placeholder="Acme Corp" style={inp} onFocus={e=>e.target.style.borderColor="#7B5EFF"} onBlur={e=>e.target.style.borderColor="var(--border)"}/></div>
+                <div>{lbl("Nom du client *")}<input value={form.nom??""} onChange={e=>setForm(p=>({...p,nom:e.target.value}))} placeholder="Acme Corp" style={inp} onFocus={e=>e.target.style.borderColor="var(--primary)"} onBlur={e=>e.target.style.borderColor="var(--border)"}/></div>
                 <div>{lbl("Secteur")}<select value={form.secteur??""} onChange={e=>setForm(p=>({...p,secteur:e.target.value}))} style={inp}><option value="">Sélectionner...</option>{SECTEURS.map(s=><option key={s}>{s}</option>)}</select></div>
-                <div>{lbl("Contact principal")}<input value={form.contact??""} onChange={e=>setForm(p=>({...p,contact:e.target.value}))} placeholder="Prénom Nom" style={inp} onFocus={e=>e.target.style.borderColor="#7B5EFF"} onBlur={e=>e.target.style.borderColor="var(--border)"}/></div>
+                <div>{lbl("Contact principal")}<input value={form.contact??""} onChange={e=>setForm(p=>({...p,contact:e.target.value}))} placeholder="Prénom Nom" style={inp} onFocus={e=>e.target.style.borderColor="var(--primary)"} onBlur={e=>e.target.style.borderColor="var(--border)"}/></div>
                 <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
-                  <div>{lbl("Email")}<input type="email" value={form.email??""} onChange={e=>setForm(p=>({...p,email:e.target.value}))} style={inp} onFocus={e=>e.target.style.borderColor="#7B5EFF"} onBlur={e=>e.target.style.borderColor="var(--border)"}/></div>
-                  <div>{lbl("Téléphone")}<input value={form.telephone??""} onChange={e=>setForm(p=>({...p,telephone:e.target.value}))} style={inp} onFocus={e=>e.target.style.borderColor="#7B5EFF"} onBlur={e=>e.target.style.borderColor="var(--border)"}/></div>
+                  <div>{lbl("Email")}<input type="email" value={form.email??""} onChange={e=>setForm(p=>({...p,email:e.target.value}))} style={inp} onFocus={e=>e.target.style.borderColor="var(--primary)"} onBlur={e=>e.target.style.borderColor="var(--border)"}/></div>
+                  <div>{lbl("Téléphone")}<input value={form.telephone??""} onChange={e=>setForm(p=>({...p,telephone:e.target.value}))} style={inp} onFocus={e=>e.target.style.borderColor="var(--primary)"} onBlur={e=>e.target.style.borderColor="var(--border)"}/></div>
                 </div>
                 <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
                   <div>{lbl("Nb projets")}<input type="number" value={form.projets??0} onChange={e=>setForm(p=>({...p,projets:+e.target.value}))} style={inp}/></div>

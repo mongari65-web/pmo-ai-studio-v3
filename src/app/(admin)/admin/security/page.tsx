@@ -97,7 +97,7 @@ export default function AdminSecurityPage() {
               {loading ? (
                 <tr><td colSpan={5} style={{ padding: "40px", textAlign: "center", color: "var(--text-3)" }}>Chargement...</td></tr>
               ) : events.map((e, idx) => {
-                const planColors: Record<string, string> = { free:"#64748b", starter:"#36B37E", pro:"#7B5EFF", premium:"#FF8C00" }
+                const planColors: Record<string, string> = { free:"#64748b", starter:"#36B37E", pro:"var(--primary)", premium:"#FF8C00" }
                 return (
                   <tr key={e.user_id} style={{ borderBottom: "1px solid var(--border)", background: idx%2===0?"var(--bg-card)":"var(--bg)" }}>
                     <td style={{ padding: "10px 12px", fontWeight: 600, color: "var(--text-1)" }}>{e.full_name || "—"}</td>

@@ -210,7 +210,7 @@ export default function DashboardPage() {
           <>
             {/* KPIs projet */}
             <div style={{ display:"grid", gridTemplateColumns:"repeat(7,1fr)", gap:8 }}>
-              <Metric label="Avancement" value={(selectedProject.completion??0)+"%"} color="#7B5EFF" sub="du projet"/>
+              <Metric label="Avancement" value={(selectedProject.completion??0)+"%"} color="var(--primary)" sub="du projet"/>
               <Metric label="Budget BAC"  value={fmt(selectedProject.budget??0)}      color="#f59e0b" sub="alloué"/>
               <Metric label="CPI"         value={cpi??"-"}   color={cpi===null?"#64748b":cpi>=1?"#22c55e":"#ef4444"} sub={cpi===null?"N/A":cpi>=1?"✅ OK":"⚠️ Dépassement"}/>
               <Metric label="SPI"         value={spi??"-"}   color={spi===null?"#64748b":spi>=1?"#22c55e":"#ef4444"} sub={spi===null?"N/A":spi>=1?"✅ Avance":"⚠️ Retard"}/>
@@ -240,7 +240,7 @@ export default function DashboardPage() {
                       <XAxis dataKey="month" tick={{ fontSize:9, fill:"#64748b" }} axisLine={false} tickLine={false}/>
                       <YAxis tick={{ fontSize:9, fill:"#64748b" }} axisLine={false} tickLine={false} tickFormatter={v=>v>=1000?(v/1000).toFixed(0)+"k":v}/>
                       <Tooltip contentStyle={{ background:"#1e293b", border:"1px solid #334155", borderRadius:8, fontSize:11 }} formatter={(v:any)=>fmt(v)}/>
-                      <ReferenceLine x={MONTHS[cp]} stroke="#7B5EFF" strokeDasharray="4 2"/>
+                      <ReferenceLine x={MONTHS[cp]} stroke="var(--primary)" strokeDasharray="4 2"/>
                       <Line type="monotone" dataKey="PV" stroke="#3b82f6" strokeWidth={2.5} dot={false}/>
                       <Line type="monotone" dataKey="EV" stroke="#a78bfa" strokeWidth={2.5} dot={false}/>
                       <Line type="monotone" dataKey="AC" stroke="#f59e0b" strokeWidth={2} dot={false} strokeDasharray="5 2"/>
@@ -250,7 +250,7 @@ export default function DashboardPage() {
                   <div style={{ height:180, display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", gap:8 }}>
                     <span style={{ fontSize:28 }}>💰</span>
                     <p style={{ fontSize:12, color:"#475569", margin:0 }}>Aucune donnée EVM</p>
-                    <Link href={`/projects/${selectedProject.id}/budget`} style={{ fontSize:11, color:"#7B5EFF", textDecoration:"none", padding:"4px 12px", border:"1px solid rgba(123,94,255,0.3)", borderRadius:6 }}>
+                    <Link href={`/projects/${selectedProject.id}/budget`} style={{ fontSize:11, color:"var(--primary)", textDecoration:"none", padding:"4px 12px", border:"1px solid rgba(123,94,255,0.3)", borderRadius:6 }}>
                       Générer Budget EVM →
                     </Link>
                   </div>

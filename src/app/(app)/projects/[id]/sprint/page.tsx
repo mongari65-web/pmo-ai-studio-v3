@@ -54,7 +54,7 @@ const emptySprint = (num:number):SprintReview => ({
 
 // ── Tabs ─────────────────────────────────────────────────────────────────────
 const TABS = [
-  { id:"backlog",   icon:<ListChecks size={14}/>, label:"Product Backlog",   color:"#7B5EFF" },
+  { id:"backlog",   icon:<ListChecks size={14}/>, label:"Product Backlog",   color:"var(--primary)" },
   { id:"planning",  icon:<Target size={14}/>,     label:"Sprint Planning",   color:"#22c55e" },
   { id:"kanban",    icon:<Kanban size={14}/>,      label:"Kanban Board",      color:"#06b6d4" },
   { id:"retro",     icon:<Zap size={14}/>,         label:"Rétrospective",     color:"#ef4444" },
@@ -107,7 +107,7 @@ function VelocityChart({ sprints, avgVel }: { sprints: SprintReview[]; avgVel: n
           <polygon points={areaDone} fill="rgba(34,197,94,0.08)"/>
           {/* Ligne moyenne */}
           <line x1={PAD} y1={avgY} x2={W-PAD} y2={avgY} stroke="rgba(123,94,255,0.4)" strokeWidth="1.5" strokeDasharray="5 3"/>
-          <text x={W-PAD+5} y={avgY+4} fontSize="9" fill="#7B5EFF" fontWeight="600">moy.{avgVel}</text>
+          <text x={W-PAD+5} y={avgY+4} fontSize="9" fill="var(--primary)" fontWeight="600">moy.{avgVel}</text>
           {/* Courbe planifiés */}
           <polyline points={polyPlan} fill="none" stroke="#3b82f6" strokeWidth="2" strokeDasharray="5 3"/>
           {ptsPlan.map((p,i) => (
@@ -164,7 +164,7 @@ function VelocityChart({ sprints, avgVel }: { sprints: SprintReview[]; avgVel: n
           <svg width="20" height="4"><line x1="0" y1="2" x2="20" y2="2" stroke="#22c55e" strokeWidth="2.5"/></svg> Livrés
         </div>
         <div style={{display:"flex",alignItems:"center",gap:5,fontSize:10,color:"var(--text-3)"}}>
-          <svg width="20" height="4"><line x1="0" y1="2" x2="20" y2="2" stroke="#7B5EFF" strokeWidth="1.5" strokeDasharray="4 2"/></svg> Vélocité moy.
+          <svg width="20" height="4"><line x1="0" y1="2" x2="20" y2="2" stroke="var(--primary)" strokeWidth="1.5" strokeDasharray="4 2"/></svg> Vélocité moy.
         </div>
       </div>
     </div>
@@ -270,7 +270,7 @@ export default function SprintPage() {
   // ── KPIs globaux ───────────────────────────────────────────────────────────
   const KPIs = [
     {label:"Sprints",       value:sprints.length,                                                           color:"var(--primary)"},
-    {label:"Backlog",       value:backlog.length,                                                           color:"#7B5EFF"},
+    {label:"Backlog",       value:backlog.length,                                                           color:"var(--primary)"},
     {label:"Stories total", value:allStories.length,                                                        color:"#3b82f6"},
     {label:"Terminées",     value:allStories.filter(s=>s.status==="Terminé").length,                       color:"#22c55e"},
     {label:"Bloquées",      value:allStories.filter(s=>s.status==="Bloqué").length,                        color:"#ef4444"},

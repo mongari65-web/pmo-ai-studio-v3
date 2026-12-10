@@ -95,7 +95,7 @@ function PERTCircle({ task, selected, onSelect, onDrag, dragging }: any) {
       <circle r={R+2} fill="rgba(0,0,0,0.08)" transform="translate(2,2)"/>
       <circle r={R} fill={fillColor} stroke={strokeColor} strokeWidth={strokeW}/>
       {task.critical && <circle r={R+6} fill="none" stroke={critColor} strokeWidth={1} strokeDasharray="4,3" opacity={0.5}/>}
-      {selected && <circle r={R+8} fill="none" stroke="#7B5EFF" strokeWidth={2} strokeDasharray="4,3"/>}
+      {selected && <circle r={R+8} fill="none" stroke="var(--primary)" strokeWidth={2} strokeDasharray="4,3"/>}
 
       {/* Quadrants */}
       <line x1={-R} y1="0" x2={R} y2="0" stroke={strokeColor} strokeWidth={0.8} opacity={0.6}/>

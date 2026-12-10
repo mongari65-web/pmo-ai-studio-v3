@@ -58,7 +58,7 @@ const SCENARIOS = [
       {id:"issues",label:"Problèmes critiques actifs",type:"textarea",placeholder:"Décrivez les blocages...",required:true,aide:"Listez tout — un problème non documenté ne peut pas être résolu."},
     ]
   },
-  { id:"audit", icon:"🔍", label:"Audit / Étude", subtitle:"Business Case PRINCE2", color:"#7B5EFF",
+  { id:"audit", icon:"🔍", label:"Audit / Étude", subtitle:"Business Case PRINCE2", color:"var(--primary)",
     principe:"PRINCE2 exige une justification continue. L'audit vérifie que le Business Case est valide et les bénéfices atteignables.",
     message:"Cadre d'audit avec 7 principes PRINCE2, grille Business Case et template de rapport.",
     outils:["raid","wbs","budget","gantt"],
@@ -194,7 +194,7 @@ export default function GuidePage() {
             <p style={{ fontSize:12, color:"var(--text-2)", margin:"0 0 6px", fontWeight:600 }}>Outils générés :</p>
             <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
               {scenario.outils.map(o => (
-                <span key={o} style={{ background:"rgba(123,94,255,0.15)", border:"1px solid rgba(123,94,255,0.3)", borderRadius:6, padding:"2px 10px", fontSize:11, color:"#9B84FF", textTransform:"uppercase", fontWeight:600 }}>{o}</span>
+                <span key={o} style={{ background:"rgba(123,94,255,0.15)", border:"1px solid rgba(123,94,255,0.3)", borderRadius:6, padding:"2px 10px", fontSize:11, color:"var(--primary-light)", textTransform:"uppercase", fontWeight:600 }}>{o}</span>
               ))}
             </div>
           </div>

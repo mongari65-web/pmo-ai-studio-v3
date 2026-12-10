@@ -18,7 +18,7 @@ interface Q {
 
 // Lots organisés par domaine (structure 2026 : Personnes / Processus / Environnement métier)
 const LEVELS = [
-  { key:"personnes",     label:"Personnes",            icon:"👥", color:"#a5b4fc", bg:"#EEEDFE", border:"#7B5EFF", lots:[1, 4] },
+  { key:"personnes",     label:"Personnes",            icon:"👥", color:"#a5b4fc", bg:"#EEEDFE", border:"var(--primary)", lots:[1, 4] },
   { key:"processus",     label:"Processus",            icon:"⚙️", color:"#fcd34d", bg:"#FAEEDA", border:"#EF9F27", lots:[2, 5] },
   { key:"environnement", label:"Environnement métier", icon:"🏢", color:"#6ee7b7", bg:"#EAF3DE", border:"#639922", lots:[3, 6] },
 ]

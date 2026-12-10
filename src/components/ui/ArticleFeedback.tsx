@@ -35,7 +35,7 @@ export default function ArticleFeedback({ slug }: { slug: string }) {
   }
 
   const LABELS = ["","Décevant","Peut mieux faire","Bien","Très bien","Excellent !"]
-  const COLORS = ["","#ef4444","#f97316","#f59e0b","#22c55e","#7B5EFF"]
+  const COLORS = ["","#ef4444","#f97316","#f59e0b","#22c55e","var(--primary)"]
 
   if (sent) return (
     <div style={{ marginTop:24, padding:"24px", background:"rgba(34,197,94,0.08)", border:"1px solid rgba(34,197,94,0.3)", borderRadius:14, textAlign:"center" }}>

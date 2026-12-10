@@ -75,14 +75,14 @@ const LI = ({ href, icon:Icon, label, active, collapsed, extra, pro }: any) => (
     display:"flex", alignItems:"center", gap:10,
     padding: collapsed ? "9px 0" : "8px 10px",
     justifyContent: collapsed ? "center" : "flex-start",
-    borderRadius:"var(--r8)", textDecoration:"none", fontSize:13,
+    borderRadius:10, textDecoration:"none", fontSize:13.5,
     fontWeight: active ? 600 : 400,
-    color: active ? "var(--primary)" : "var(--text-2)",
-    background: active ? "var(--primary-bg)" : "transparent",
-    borderLeft: active ? "2px solid var(--primary)" : "2px solid transparent",
+    color: active ? "#FFFFFF" : "var(--side-text)",
+    background: active ? "var(--side-active)" : "transparent",
+    borderLeft: active ? "2px solid var(--accent)" : "2px solid transparent",
     transition:"all 0.12s", position:"relative"
   }}
-  onMouseEnter={e=>{if(!active)(e.currentTarget as any).style.background="#f1f5f9"}}
+  onMouseEnter={e=>{if(!active)(e.currentTarget as any).style.background="rgba(255,255,255,0.06)"}}
   onMouseLeave={e=>{if(!active)(e.currentTarget as any).style.background="transparent"}}>
     <Icon size={15} style={{ flexShrink:0 }}/>
     {!collapsed && <span>{label}</span>}
@@ -109,26 +109,13 @@ export default function Sidebar() {
   const goBack = () => router.back()
 
   return (
-    <aside style={{ width:col?60:220, flexShrink:0, background:"var(--sidebar)", borderRight:"1px solid var(--border)", display:"flex", flexDirection:"column", height:"100vh", position:"sticky", top:0, transition:"width 0.2s ease" }}>
+    <aside style={{ width:col?60:220, flexShrink:0, background:"var(--sidebar)", borderRight:"1px solid rgba(255,255,255,0.06)", display:"flex", flexDirection:"column", height:"100vh", position:"sticky", top:0, transition:"width 0.2s ease" }}>
       <div style={{ display:"flex", alignItems:"center", gap:10, padding:"14px 14px 12px", borderBottom:"1px solid var(--border)" }}>
-        <div style={{ width:32, height:32, borderRadius:8, background:"#0F172A", border:"1px solid rgba(123,94,255,0.4)", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0, overflow:"hidden" }}>
-          <svg viewBox="0 0 32 32" width="32" height="32">
-            <circle cx="16" cy="13" r="6" fill="#7B5EFF"/>
-            <text x="16" y="15.5" textAnchor="middle" fontFamily="Arial" fontSize="5" fontWeight="900" fill="#fff">PMO</text>
-            <circle cx="7" cy="6" r="3" fill="#1e40af"/>
-            <circle cx="25" cy="6" r="3" fill="#166534"/>
-            <circle cx="6" cy="20" r="3" fill="#92400e"/>
-            <circle cx="26" cy="20" r="3" fill="#991b1b"/>
-            <circle cx="16" cy="26" r="3" fill="#5b21b6"/>
-            <line x1="11" y1="9" x2="9" y2="8" stroke="#3b82f6" strokeWidth="1"/>
-            <line x1="21" y1="9" x2="23" y2="8" stroke="#22c55e" strokeWidth="1"/>
-            <line x1="11" y1="17" x2="8" y2="19" stroke="#f59e0b" strokeWidth="1"/>
-            <line x1="21" y1="17" x2="24" y2="19" stroke="#ef4444" strokeWidth="1"/>
-            <line x1="16" y1="19" x2="16" y2="23" stroke="#8b5cf6" strokeWidth="1"/>
-          </svg>
+        <div style={{ width:34, height:34, borderRadius:10, background:"var(--accent)", border:"none", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0, overflow:"hidden" }}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1A2B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>
         </div>
-        {!col && <div style={{ flex:1 }}><div style={{ fontSize:13, fontWeight:700, color:"var(--text-1)" }}>PMO AI</div><div style={{ fontSize:10, color:"var(--text-3)" }}>Studio</div></div>}
-        <button onClick={()=>setCol(!col)} style={{ background:"none", border:"none", cursor:"pointer", color:"var(--text-3)", padding:4, marginLeft:col?"auto":0, display:"flex", alignItems:"center" }}>
+        {!col && <div style={{ flex:1 }}><div style={{ fontFamily:"var(--font-display)", fontSize:16, fontWeight:700, color:"#fff", lineHeight:1.1 }}>PMO AI Studio</div><div style={{ fontSize:11, color:"var(--side-muted)" }}>Pilotez. Apprenez. Excellez.</div></div>}
+        <button onClick={()=>setCol(!col)} style={{ background:"none", border:"none", cursor:"pointer", color:"var(--side-muted)", padding:4, marginLeft:col?"auto":0, display:"flex", alignItems:"center" }}>
           {col ? <ChevronRight size={13}/> : <ChevronLeft size={13}/>}
         </button>
       </div>
@@ -137,12 +124,11 @@ export default function Sidebar() {
         {NAV_GROUPS.map((group, gi) => (
           <div key={gi} style={{ marginBottom:4 }}>
             {group.label && !col && (
-              <div style={{ fontSize:9, fontWeight:700, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", padding:"8px 10px 4px", marginTop:gi>0?4:0 }}>
+              <div style={{ fontSize:10.5, fontWeight:600, color:"var(--side-muted)", textTransform:"uppercase", letterSpacing:"0.08em", padding:"8px 10px 4px", marginTop:gi>0?4:0 }}>
                 {group.label}
               </div>
             )}
-            {group.label && !col && <div style={{ height:1, background:"var(--border)", margin:"0 4px 4px" }}/>}
-            {group.items.map(({href,icon,label,hl,pro}:any)=>(
+                        {group.items.map(({href,icon,label,hl,pro}:any)=>(
               <LI key={href} href={href} icon={icon} label={label} active={isActive(href)} collapsed={col}
                 extra={!col ? (betaRestricted && closedFeatureForPath(href) ? <span style={{ marginLeft:"auto", fontSize:9, padding:"1px 6px", background:"var(--primary-bg)", color:"var(--primary-t)", borderRadius:10, fontWeight:700 }}>Bientôt</span> : hl ? <span style={{ marginLeft:"auto", fontSize:9, padding:"1px 6px", background:"var(--warning-bg)", color:"var(--warning)", borderRadius:10, fontWeight:700 }}>IA</span> : (pro && !BETA_MODE) ? <Lock size={11} style={{ marginLeft:"auto", color:"var(--text-3)", flexShrink:0 }}/> : null) : null}/>
             ))}

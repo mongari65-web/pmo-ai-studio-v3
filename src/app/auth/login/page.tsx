@@ -64,7 +64,7 @@ export default function LoginPage() {
               marginBottom:7, textTransform:"uppercase", letterSpacing:"0.05em" }}>Email</label>
             <input type="email" value={email} onChange={e=>setEmail(e.target.value)}
               required placeholder="votre@email.com" style={fieldStyle}
-              onFocus={e=>e.target.style.borderColor="#7B5EFF"}
+              onFocus={e=>e.target.style.borderColor="var(--primary)"}
               onBlur={e=>e.target.style.borderColor="rgba(255,255,255,0.12)"}/>
           </div>
 
@@ -72,13 +72,13 @@ export default function LoginPage() {
             <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:7 }}>
               <label style={{ display:"block", fontSize:12, fontWeight:600, color:"#9499C0",
                 textTransform:"uppercase", letterSpacing:"0.05em" }}>Mot de passe</label>
-              <Link href="/auth/forgot-password" style={{ fontSize:12, color:"#9B84FF", textDecoration:"none" }}>
+              <Link href="/auth/forgot-password" style={{ fontSize:12, color:"var(--primary-light)", textDecoration:"none" }}>
                 Mot de passe oublié ?
               </Link>
             </div>
             <input type="password" value={password} onChange={e=>setPassword(e.target.value)}
               required placeholder="••••••••" style={fieldStyle}
-              onFocus={e=>e.target.style.borderColor="#7B5EFF"}
+              onFocus={e=>e.target.style.borderColor="var(--primary)"}
               onBlur={e=>e.target.style.borderColor="rgba(255,255,255,0.12)"}/>
           </div>
 
@@ -102,7 +102,7 @@ export default function LoginPage() {
           borderTop:"1px solid rgba(255,255,255,0.08)",
           fontSize:13, color:"#5A5F80", margin:"20px 0 0" }}>
           Pas de compte ?{" "}
-          <Link href="/auth/register" style={{ color:"#9B84FF", fontWeight:600, textDecoration:"none" }}>
+          <Link href="/auth/register" style={{ color:"var(--primary-light)", fontWeight:600, textDecoration:"none" }}>
             Créer un compte
           </Link>
         </p>

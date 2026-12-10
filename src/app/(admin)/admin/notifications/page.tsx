@@ -13,7 +13,7 @@ const NOTIF_TYPES = [
   { id: "info",    label: "Info",     color: "#3b82f6", bg: "rgba(59,130,246,0.1)" },
   { id: "success", label: "Succès",   color: "#22c55e", bg: "rgba(34,197,94,0.1)" },
   { id: "warning", label: "Alerte",   color: "#f59e0b", bg: "rgba(245,158,11,0.1)" },
-  { id: "promo",   label: "Promo",    color: "#7B5EFF", bg: "rgba(123,94,255,0.1)" },
+  { id: "promo",   label: "Promo",    color: "var(--primary)", bg: "rgba(123,94,255,0.1)" },
 ]
 
 export default function AdminNotificationsPage() {

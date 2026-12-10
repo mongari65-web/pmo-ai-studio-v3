@@ -17,7 +17,7 @@ interface RACIRow {
 const ROLES = ["R","A","C","I","D","—"]
 const ROLE_CFG: Record<string,{ color:string; bg:string; label:string }> = {
   R: { color:"#ef4444", bg:"rgba(239,68,68,0.15)",  label:"Réalise" },
-  A: { color:"#7B5EFF", bg:"rgba(123,94,255,0.15)", label:"Approuve" },
+  A: { color:"var(--primary)", bg:"rgba(123,94,255,0.15)", label:"Approuve" },
   C: { color:"#f59e0b", bg:"rgba(245,158,11,0.15)", label:"Consulté" },
   I: { color:"#3b82f6", bg:"rgba(59,130,246,0.15)", label:"Informé" },
   D: { color:"#22c55e", bg:"rgba(34,197,94,0.15)",  label:"Décide (DACI)" },
@@ -387,7 +387,7 @@ export default function RACIPage() {
                 style={{ width:"100%", fontSize:11, border:"1px solid rgba(239,68,68,0.3)", borderRadius:6, padding:"5px 7px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box" }}/>
             </div>
             <div>
-              <div style={{ fontSize:9, color:"#7B5EFF", marginBottom:2 }}>A — Approuve</div>
+              <div style={{ fontSize:9, color:"var(--primary)", marginBottom:2 }}>A — Approuve</div>
               <input value={newRow.accountable} onChange={e=>setNewRow(p=>({...p,accountable:e.target.value}))} placeholder="Acteur"
                 style={{ width:"100%", fontSize:11, border:"1px solid rgba(123,94,255,0.3)", borderRadius:6, padding:"5px 7px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box" }}/>
             </div>

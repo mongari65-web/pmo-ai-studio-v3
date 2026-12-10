@@ -9,7 +9,7 @@ import { Plus, Search, FolderKanban, Clock, CheckCircle2, Archive, ArrowRight, S
 
 const STATUS_CFG: Record<string, { label: string; color: string; bg: string }> = {
   active:    { label: "Actif",    color: "#36B37E", bg: "rgba(54,179,126,0.12)" },
-  completed: { label: "Terminé", color: "#7B5EFF", bg: "rgba(123,94,255,0.12)" },
+  completed: { label: "Terminé", color: "var(--primary)", bg: "rgba(123,94,255,0.12)" },
   archived:  { label: "Archivé", color: "#5A5F80", bg: "rgba(90,95,128,0.12)" },
   on_hold:   { label: "En pause",color: "#FF991F", bg: "rgba(255,153,31,0.12)" },
 }
@@ -103,7 +103,7 @@ export default function ProjectsPage() {
         {[
           { label: "Total",    value: counts.total,     icon: FolderKanban, color: "var(--primary)" },
           { label: "Actifs",   value: counts.active,    icon: Clock,        color: "#36B37E" },
-          { label: "Terminés", value: counts.completed, icon: CheckCircle2, color: "#7B5EFF" },
+          { label: "Terminés", value: counts.completed, icon: CheckCircle2, color: "var(--primary)" },
           { label: "Archivés", value: counts.archived,  icon: Archive,      color: "var(--text-3)" },
         ].map(k => {
           const Icon = k.icon

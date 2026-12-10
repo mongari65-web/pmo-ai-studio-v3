@@ -15,7 +15,7 @@ const STEPS = [
 
 const PROJECT_TYPES = [
   { id:"migration",    icon:"🔄", label:"Migration SI",        color:"#3b82f6" },
-  { id:"transformation",icon:"🚀",label:"Transformation digitale",color:"#7B5EFF" },
+  { id:"transformation",icon:"🚀",label:"Transformation digitale",color:"var(--primary)" },
   { id:"infrastructure",icon:"🏗️",label:"Infrastructure",      color:"#f59e0b" },
   { id:"saas",         icon:"💻", label:"Projet SaaS/Dev",     color:"#22c55e" },
   { id:"pmo",          icon:"📊", label:"PMO / Gouvernance",   color:"#ef4444" },
@@ -52,7 +52,7 @@ export default function OnboardingPage() {
     const { data, error } = await supabase.from("projects").insert({
       user_id: user.id, name: project.name||"Mon premier projet",
       description: project.description, icon:"🚀",
-      color: PROJECT_TYPES.find(t=>t.id===project.type)?.color??"#7B5EFF",
+      color: PROJECT_TYPES.find(t=>t.id===project.type)?.color??"var(--primary)",
       budget: project.budget||0, start_date: project.start||null, end_date: project.end||null,
       status:"active", completion:0
     }).select().single()
@@ -132,12 +132,12 @@ export default function OnboardingPage() {
           {STEPS.map((s,i) => (
             <div key={s.id} style={{ display:"flex", alignItems:"center", gap:6 }}>
               <div style={{ width:28, height:28, borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", fontSize:11, fontWeight:700,
-                background:i<step?"#7B5EFF":i===step?"rgba(123,94,255,0.2)":"#0f172a",
-                border:"2px solid "+(i<=step?"#7B5EFF":"#1e293b"),
+                background:i<step?"var(--primary)":i===step?"rgba(123,94,255,0.2)":"#0f172a",
+                border:"2px solid "+(i<=step?"var(--primary)":"#1e293b"),
                 color:i<step?"#fff":i===step?"#a78bfa":"#475569" }}>
                 {i < step ? <Check size={12}/> : i+1}
               </div>
-              {i < STEPS.length-1 && <div style={{ width:20, height:1, background:i<step?"#7B5EFF":"#1e293b" }}/>}
+              {i < STEPS.length-1 && <div style={{ width:20, height:1, background:i<step?"var(--primary)":"#1e293b" }}/>}
             </div>
           ))}
         </div>
@@ -249,8 +249,8 @@ export default function OnboardingPage() {
                   const sel = tools.includes(t.id)
                   return (
                     <button key={t.id} onClick={()=>toggleTool(t.id)}
-                      style={{ padding:"12px 8px", borderRadius:10, border:"2px solid "+(sel?"#7B5EFF":"#1e293b"), background:sel?"rgba(123,94,255,0.15)":"transparent", cursor:"pointer", textAlign:"center", position:"relative" }}>
-                      {sel && <div style={{ position:"absolute", top:6, right:6, width:14, height:14, borderRadius:"50%", background:"#7B5EFF", display:"flex", alignItems:"center", justifyContent:"center" }}><Check size={8} style={{ color:"#fff" }}/></div>}
+                      style={{ padding:"12px 8px", borderRadius:10, border:"2px solid "+(sel?"var(--primary)":"#1e293b"), background:sel?"rgba(123,94,255,0.15)":"transparent", cursor:"pointer", textAlign:"center", position:"relative" }}>
+                      {sel && <div style={{ position:"absolute", top:6, right:6, width:14, height:14, borderRadius:"50%", background:"var(--primary)", display:"flex", alignItems:"center", justifyContent:"center" }}><Check size={8} style={{ color:"#fff" }}/></div>}
                       <div style={{ fontSize:22, marginBottom:4 }}>{t.icon}</div>
                       <div style={{ fontSize:11, fontWeight:700, color:sel?"#a78bfa":"#94a3b8" }}>{t.label}</div>
                       <div style={{ fontSize:9, color:"#475569" }}>{t.desc}</div>
@@ -279,7 +279,7 @@ export default function OnboardingPage() {
                     <div key={t} style={{ display:"flex", alignItems:"center", gap:8, padding:"6px 10px", background:"#1e293b", borderRadius:7 }}>
                       <span style={{ fontSize:14 }}>{tool?.icon}</span>
                       <span style={{ fontSize:12, color:"#94a3b8" }}>{tool?.label}</span>
-                      <span style={{ marginLeft:"auto", fontSize:10, color:"#7B5EFF" }}>→ Génération IA</span>
+                      <span style={{ marginLeft:"auto", fontSize:10, color:"var(--primary)" }}>→ Génération IA</span>
                     </div>
                   )
                 })}

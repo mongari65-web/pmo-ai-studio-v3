@@ -13,7 +13,7 @@ const TODAY = new Date().toISOString().split("T")[0]
 function daysBetween(a:string, b:string) { return Math.round((new Date(b).getTime()-new Date(a).getTime())/86400000) }
 function addDays(date:string, days:number) { const d=new Date(date); d.setDate(d.getDate()+days); return d.toISOString().split("T")[0] }
 
-const PROJECT_COLORS = ["#7B5EFF","#3b82f6","#22c55e","#f59e0b","#ef4444","#8b5cf6","#06b6d4","#f97316"]
+const PROJECT_COLORS = ["var(--primary)","#3b82f6","#22c55e","#f59e0b","#ef4444","#8b5cf6","#06b6d4","#f97316"]
 
 export default function TimelinePage() {
   const [projects, setProjects] = useState<ProjectData[]>([])

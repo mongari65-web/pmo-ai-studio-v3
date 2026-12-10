@@ -23,7 +23,7 @@ const progressColor = (p:number) => p>=80?"#22c55e":p>=60?"#3b82f6":p>=40?"#f59e
 
 const CATEGORIES = ["Stratégique","Opérationnel","Client","Qualité","RH","Finance","Innovation"]
 const CAT_COLORS: Record<string,string> = {
-  "Stratégique":"#7B5EFF","Opérationnel":"#3b82f6","Client":"#22c55e",
+  "Stratégique":"var(--primary)","Opérationnel":"#3b82f6","Client":"#22c55e",
   "Qualité":"#f59e0b","RH":"#f97316","Finance":"#ef4444","Innovation":"#06b6d4"
 }
 
@@ -102,7 +102,7 @@ export default function OKRGlobalPage() {
           {[
             { label:"Projets avec OKRs", value:allOKRs.length,      color:"var(--primary)" },
             { label:"Objectifs total",   value:allObjectives.length, color:"#3b82f6" },
-            { label:"KRs total",         value:allKRs.length,        color:"#7B5EFF" },
+            { label:"KRs total",         value:allKRs.length,        color:"var(--primary)" },
             { label:"Progression moy.",  value:avgProgress+"%",      color:progressColor(avgProgress) },
             { label:"On Track ✅",       value:onTrack,              color:"#22c55e" },
             { label:"À risque ⚠️",       value:atRisk,               color:"#ef4444" },
@@ -123,7 +123,7 @@ export default function OKRGlobalPage() {
                 <RadarChart data={radarData}>
                   <PolarGrid stroke="var(--border)"/>
                   <PolarAngleAxis dataKey="cat" tick={{ fontSize:9, fill:"var(--text-3)" }}/>
-                  <Radar dataKey="score" stroke="#7B5EFF" fill="#7B5EFF" fillOpacity={0.2}/>
+                  <Radar dataKey="score" stroke="var(--primary)" fill="var(--primary)" fillOpacity={0.2}/>
                   <Tooltip contentStyle={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:8, fontSize:11 }} formatter={(v:any)=>Math.round(v)+"%"}/>
                 </RadarChart>
               </ResponsiveContainer>
@@ -135,7 +135,7 @@ export default function OKRGlobalPage() {
                   <div key={d.cat} style={{ display:"flex", alignItems:"center", gap:10 }}>
                     <span style={{ fontSize:11, color:CAT_COLORS[d.cat]||"var(--text-2)", fontWeight:600, minWidth:100 }}>{d.cat}</span>
                     <div style={{ flex:1, height:8, background:"var(--bg)", borderRadius:4, overflow:"hidden" }}>
-                      <div style={{ width:d.score+"%", height:"100%", background:CAT_COLORS[d.cat]||"#7B5EFF", borderRadius:4, transition:"width 0.4s" }}/>
+                      <div style={{ width:d.score+"%", height:"100%", background:CAT_COLORS[d.cat]||"var(--primary)", borderRadius:4, transition:"width 0.4s" }}/>
                     </div>
                     <span style={{ fontSize:11, fontWeight:700, color:progressColor(d.score), minWidth:36 }}>{d.score}%</span>
                     <span style={{ fontSize:10, color:"var(--text-3)", minWidth:20 }}>{d.count}</span>

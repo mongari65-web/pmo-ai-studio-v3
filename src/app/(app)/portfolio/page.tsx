@@ -172,7 +172,7 @@ export default function PortfolioPage() {
             { label:"🟢 Verts",      value:stats.green,           color:"#22c55e",          bg:"rgba(34,197,94,0.08)" },
             { label:"🟡 Ambre",      value:stats.amber,           color:"#f59e0b",          bg:"rgba(245,158,11,0.08)" },
             { label:"🔴 Rouges",     value:stats.red,             color:"#ef4444",          bg:"rgba(239,68,68,0.08)" },
-            { label:"Score moyen",   value:stats.avgScore,         color:"#7B5EFF",          bg:"rgba(123,94,255,0.08)" },
+            { label:"Score moyen",   value:stats.avgScore,         color:"var(--primary)",          bg:"rgba(123,94,255,0.08)" },
             { label:"Avt. moyen",    value:stats.avgCompletion+"%",color:"#3b82f6",          bg:"rgba(59,130,246,0.08)" },
             { label:"Budget total",  value:fmt(stats.totalBudget), color:"#f59e0b",         bg:"rgba(245,158,11,0.08)" },
           ].map(k => (
@@ -192,7 +192,7 @@ export default function PortfolioPage() {
               <RadarChart data={radarData}>
                 <PolarGrid stroke="var(--border)"/>
                 <PolarAngleAxis dataKey="axis" tick={{ fontSize:10, fill:"var(--text-3)" }}/>
-                <Radar name="Score" dataKey="value" stroke="#7B5EFF" fill="#7B5EFF" fillOpacity={0.2}/>
+                <Radar name="Score" dataKey="value" stroke="var(--primary)" fill="var(--primary)" fillOpacity={0.2}/>
                 <Tooltip contentStyle={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:8, fontSize:11 }} formatter={(v:any) => Math.round(v)+"%"}/>
               </RadarChart>
             </ResponsiveContainer>

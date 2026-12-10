@@ -61,7 +61,7 @@ export default function DependancesSIPage() {
                   <ArrowRight size={13} style={{ color:"var(--text-3)" }}/>
                   <span style={{ fontSize:12, fontWeight:700, color:"var(--text-1)" }}>{d.cible}</span>
                 </div>
-                <span style={{ fontSize:10, padding:"2px 8px", background:"rgba(123,94,255,0.12)", color:"#9B84FF", borderRadius:20, fontWeight:600 }}>{d.type}</span>
+                <span style={{ fontSize:10, padding:"2px 8px", background:"rgba(123,94,255,0.12)", color:"var(--primary-light)", borderRadius:20, fontWeight:600 }}>{d.type}</span>
                 <span style={{ flex:1, fontSize:12, color:"var(--text-2)" }}>{d.description}</span>
                 <span style={{ fontSize:10, color:"var(--text-3)" }}>{d.frequence}</span>
                 <span style={{ fontSize:10, padding:"2px 8px", borderRadius:20, fontWeight:700, color:CRIT_COLOR[d.criticite], background:CRIT_COLOR[d.criticite]+"18" }}>{d.criticite}</span>

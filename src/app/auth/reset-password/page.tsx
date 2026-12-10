@@ -114,7 +114,7 @@ export default function ResetPasswordPage() {
             <p style={{ fontSize: 13, color: "#5A5F80", margin: "0 0 24px" }}>
               Redirection vers le dashboard dans 3 secondes...
             </p>
-            <Link href="/dashboard" style={{ color: "#9B84FF", fontSize: 13, fontWeight: 600, textDecoration: "none" }}>
+            <Link href="/dashboard" style={{ color: "var(--primary-light)", fontSize: 13, fontWeight: 600, textDecoration: "none" }}>
               Accéder au dashboard →
             </Link>
           </div>
@@ -142,7 +142,7 @@ export default function ResetPasswordPage() {
                   required
                   placeholder="••••••••"
                   style={fieldStyle}
-                  onFocus={e => (e.target.style.borderColor = "#7B5EFF")}
+                  onFocus={e => (e.target.style.borderColor = "var(--primary)")}
                   onBlur={e => (e.target.style.borderColor = "rgba(255,255,255,0.12)")}
                 />
                 {/* Indicateur de force */}

@@ -8,7 +8,7 @@ import Link from "next/link"
 const STEPS = [
   {
     id:"overview", label:"Vue d'ensemble", icon:"🗺️",
-    color:"#7B5EFF", bg:"rgba(123,94,255,0.1)",
+    color:"var(--primary)", bg:"rgba(123,94,255,0.1)",
   },
   {
     id:"backlog", label:"Product Backlog", icon:"📋",
@@ -143,7 +143,7 @@ const CONTENT: Record<string, any> = {
     subtitle:"Inspecter et adapter le processus pour le prochain Sprint",
     desc:"La Rétrospective est la dernière cérémonie du Sprint. L'équipe inspecte son fonctionnement et planifie des améliorations. C'est le moteur de l'amélioration continue. Durée max : 3h pour un Sprint d'un mois.",
     formats:[
-      { name:"Start / Stop / Continue", color:"#7B5EFF", desc:"Ce qu'on commence, arrête et continue de faire" },
+      { name:"Start / Stop / Continue", color:"var(--primary)", desc:"Ce qu'on commence, arrête et continue de faire" },
       { name:"4Ls", color:"#3b82f6", desc:"Liked / Learned / Lacked / Longed For" },
       { name:"Sailboat", color:"#22c55e", desc:"Vents (positifs) vs Anchors (freins) vs Rocks (risques)" },
       { name:"DAKI", color:"#f59e0b", desc:"Drop / Add / Keep / Improve" },
@@ -312,12 +312,12 @@ function ScrumGuideContent() {
                   style={{
                     position:"absolute", left:h.x+"%", top:h.y+"%", width:h.w+"%", height:h.h+"%",
                     background:activeStep===h.id?"rgba(123,94,255,0.25)":hoveredHotspot===h.id?"rgba(123,94,255,0.15)":"rgba(255,255,255,0.01)",
-                    border:"2px solid "+(activeStep===h.id?"#7B5EFF":hoveredHotspot===h.id?"rgba(123,94,255,0.5)":"transparent"),
+                    border:"2px solid "+(activeStep===h.id?"var(--primary)":hoveredHotspot===h.id?"rgba(123,94,255,0.5)":"transparent"),
                     borderRadius:8, cursor:"pointer", transition:"all 0.2s",
                     display:"flex", alignItems:"center", justifyContent:"center",
                   }}>
                   {(activeStep===h.id||hoveredHotspot===h.id) && (
-                    <span style={{ fontSize:10, fontWeight:700, color:"#7B5EFF", background:"rgba(255,255,255,0.95)", padding:"2px 8px", borderRadius:10, whiteSpace:"nowrap", boxShadow:"0 2px 8px rgba(0,0,0,0.15)" }}>
+                    <span style={{ fontSize:10, fontWeight:700, color:"var(--primary)", background:"rgba(255,255,255,0.95)", padding:"2px 8px", borderRadius:10, whiteSpace:"nowrap", boxShadow:"0 2px 8px rgba(0,0,0,0.15)" }}>
                       {h.label}
                     </span>
                   )}

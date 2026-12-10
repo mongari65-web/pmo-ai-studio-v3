@@ -280,10 +280,10 @@ export default function DemoPage() {
                 <svg width="100%" height="220" style={{ position:'absolute', inset:0 }} viewBox="0 0 800 220" preserveAspectRatio="none">
                   <line x1="0" y1={220-(903/MAX)*200} x2="800" y2={220-(903/MAX)*200} stroke="#f97316" strokeWidth="1.5" strokeDasharray="6,4" opacity="0.6"/>
                   <polyline fill="none" stroke="#3b82f6" strokeWidth="2.5" points={EVM.map((d,i)=>`${i*(800/11)},${220-(d.pv/MAX)*200}`).join(' ')}/>
-                  <polyline fill="none" stroke="#7B5EFF" strokeWidth="2.5" points={EVM.filter(d=>d.ev>0).map((d,i)=>`${i*(800/11)},${220-(d.ev/MAX)*200}`).join(' ')}/>
+                  <polyline fill="none" stroke="var(--primary)" strokeWidth="2.5" points={EVM.filter(d=>d.ev>0).map((d,i)=>`${i*(800/11)},${220-(d.ev/MAX)*200}`).join(' ')}/>
                   <polyline fill="none" stroke="#f59e0b" strokeWidth="2.5" points={EVM.filter(d=>d.ac>0).map((d,i)=>`${i*(800/11)},${220-(d.ac/MAX)*200}`).join(' ')}/>
                   {EVM.slice(0,5).map((d,i) => <circle key={i} cx={i*(800/11)} cy={220-(d.pv/MAX)*200} r="4" fill="#3b82f6"/>)}
-                  {EVM.filter(d=>d.ev>0).map((d,i) => <circle key={i} cx={i*(800/11)} cy={220-(d.ev/MAX)*200} r="4" fill="#7B5EFF"/>)}
+                  {EVM.filter(d=>d.ev>0).map((d,i) => <circle key={i} cx={i*(800/11)} cy={220-(d.ev/MAX)*200} r="4" fill="var(--primary)"/>)}
                   <line x1={4*(800/11)} y1="0" x2={4*(800/11)} y2="220" stroke="rgba(255,255,255,0.15)" strokeWidth="1" strokeDasharray="4,3"/>
                   <text x={4*(800/11)+6} y="14" fill="rgba(255,255,255,0.35)" fontSize="10">Aujourd&apos;hui</text>
                 </svg>

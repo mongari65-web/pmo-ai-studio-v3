@@ -20,7 +20,7 @@ const AUTHOR_PROFILE = {
   youtube: "https://youtube.com/@pmp-en-action",
   bio: "22 ans d'expérience en gestion de projets IT dans des organisations critiques (CEA, BNP Paribas, SNCF, Orange). Certifié PMP, Framework Agile Scalable, PRINCE2, DevOps Leader. Créateur de PMO AI Studio et de la chaîne YouTube 'PMP en Action'.",
   avatar: "AT",
-  color: "#7B5EFF"
+  color: "var(--primary)"
 }
 
 // ── Boutons de partage social ────────────────────────────────────────────────
@@ -253,7 +253,7 @@ function ArticleEVM({ editMode, images, onImageUpdate }: any) {
       <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:12, margin:"16px 0 24px" }}>
         {[
           { color:"#3b82f6", label:"PV — Planned Value", desc:"Ce qui était prévu d'être fait. La baseline de référence." },
-          { color:"#7B5EFF", label:"EV — Earned Value", desc:"La valeur du travail réellement accompli. Votre performance réelle." },
+          { color:"var(--primary)", label:"EV — Earned Value", desc:"La valeur du travail réellement accompli. Votre performance réelle." },
           { color:"#f59e0b", label:"AC — Actual Cost", desc:"Ce qui a été réellement dépensé. Supérieur à EV si CPI < 1." },
         ].map(k => (
           <div key={k.label} style={{ background:`${k.color}11`, border:`1px solid ${k.color}33`, borderRadius:10, padding:"12px 14px" }}>
@@ -296,7 +296,7 @@ function ArticleEVM({ editMode, images, onImageUpdate }: any) {
           {[
             { label:"BAC", val:2500000, max:2700000, color:"#64748b", x:80 },
             { label:"PV", val:1200000, max:2700000, color:"#3b82f6", x:180 },
-            { label:"EV", val:985000, max:2700000, color:"#7B5EFF", x:280 },
+            { label:"EV", val:985000, max:2700000, color:"var(--primary)", x:280 },
             { label:"AC", val:1100000, max:2700000, color:"#f59e0b", x:380 },
             { label:"EAC", val:2700000, max:2700000, color:"#ef4444", x:480 },
           ].map(b => {
@@ -682,7 +682,7 @@ function ArticleOKR({ editMode, images, onImageUpdate }: any) {
         ].map(([crit,okr,kpi],i) => (
           <tr key={i} style={{background:i%2===0?"var(--bg-card)":"var(--bg)",borderBottom:"1px solid var(--border)"}}>
             <td style={TD}><strong>{crit}</strong></td>
-            <td style={TD}><strong style={{color:"#7B5EFF"}}>{okr}</strong></td>
+            <td style={TD}><strong style={{color:"var(--primary)"}}>{okr}</strong></td>
             <td style={TD}><strong style={{color:"#3b82f6"}}>{kpi}</strong></td>
           </tr>
         ))}
