@@ -4,6 +4,16 @@ import { createAdminClient } from "@/lib/supabase/admin"
 import { projectSharedEmail } from "@/lib/email/templates"
 import { sendEmail } from "@/lib/email/send"
 
+// Limite : 10 invitations par heure et par utilisateur (mémoire d'instance)
+const sent = new Map<string, number[]>()
+function tooManyInvites(userId: string) {
+  const now = Date.now()
+  const recent = (sent.get(userId) ?? []).filter(t => now - t < 3_600_000)
+  recent.push(now)
+  sent.set(userId, recent)
+  return recent.length > 10
+}
+
 export async function POST(req: NextRequest) {
   const guard = await requireUser()
   if (!guard.ok) return guard.response
@@ -13,6 +23,18 @@ export async function POST(req: NextRequest) {
 
     if (!email || !projectId) {
       return NextResponse.json({ error: "Paramètres manquants" }, { status: 400 })
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email))) {
+      return NextResponse.json({ error: "E-mail invalide" }, { status: 400 })
+    }
+    // On n'invite que sur ses propres projets
+    const { data: proj } = await supabase.from("projects").select("user_id").eq("id", projectId).single()
+    if (!proj || proj.user_id !== guard.userId) {
+      return NextResponse.json({ error: "Projet non autorisé" }, { status: 403 })
+    }
+    if (tooManyInvites(guard.userId)) {
+      return NextResponse.json({ error: "Trop d'invitations, réessayez plus tard" }, { status: 429 })
     }
 
     const roleLabel = role === "owner" ? "Propriétaire" : role === "editor" ? "Éditeur" : "Lecteur"

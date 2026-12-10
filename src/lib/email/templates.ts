@@ -182,7 +182,7 @@ export function upgradeProEmail(params: {
       features: [
         '25 projets + historique',
         '300 générations IA/mois (Claude Sonnet)',
-        'Simulateur certifications 225 questions',
+        'Simulateur PMP (45 questions)',
         'Export PowerPoint inclus',
         'Templates sectoriels complets',
         'Support prioritaire',

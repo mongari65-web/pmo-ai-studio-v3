@@ -6,6 +6,8 @@ import AppLayout from "@/components/layout/AppLayout"
 import Link from "next/link"
 import { createClient } from "@/lib/supabase/client"
 import { Clock, RotateCcw, ChevronRight, ChevronLeft } from "lucide-react"
+import { useAccess } from "@/hooks/useAccess"
+import { BETA_MODE, BETA_PMP_FREE_LOTS } from "@/lib/beta"
 
 interface Q {
   id: number; lot: number; level: string
@@ -14,10 +16,11 @@ interface Q {
   correct: number; explanation: string
 }
 
+// Lots organisés par domaine (structure 2026 : Personnes / Processus / Environnement métier)
 const LEVELS = [
-  { key:"facile",        label:"Facile",        icon:"⭐",   color:"#27500A", bg:"#EAF3DE", border:"#C0DD97", lots:[1,2,3,4,5] },
-  { key:"difficile",     label:"Difficile",     icon:"⭐⭐",  color:"#854F0B", bg:"#FAEEDA", border:"#EF9F27", lots:[6,7,8,9,10] },
-  { key:"tres-difficile",label:"Très Difficile",icon:"⭐⭐⭐", color:"#A32D2D", bg:"#FCEBEB", border:"#E24B4A", lots:[11,12,13,14,15] },
+  { key:"personnes",     label:"Personnes",            icon:"👥", color:"#a5b4fc", bg:"#EEEDFE", border:"#7B5EFF", lots:[1] },
+  { key:"processus",     label:"Processus",            icon:"⚙️", color:"#fcd34d", bg:"#FAEEDA", border:"#EF9F27", lots:[2] },
+  { key:"environnement", label:"Environnement métier", icon:"🏢", color:"#6ee7b7", bg:"#EAF3DE", border:"#639922", lots:[3] },
 ]
 
 const LOT_INFO: Record<number,{domains:string[]}> = {
@@ -34,9 +37,19 @@ const LOT_INFO: Record<number,{domains:string[]}> = {
 // Cache session par lot
 const CACHE: Record<number, Q[]> = {}
 
+// Sauvegarde de la progression (navigateur) pour pouvoir arrêter et reprendre un test
+const PKEY = (lot: number) => "pmp-progress-v1-" + lot
+function readProgress(lot: number): { n:number; idx:number; answers:Record<number,number>; timeLeft:number } | null {
+  try { const r = localStorage.getItem(PKEY(lot)); return r ? JSON.parse(r) : null } catch { return null }
+}
+function writeProgress(lot: number, data: object) { try { localStorage.setItem(PKEY(lot), JSON.stringify(data)) } catch {} }
+function clearProgress(lot: number) { try { localStorage.removeItem(PKEY(lot)) } catch {} }
+
 export default function PMPSimulatorPage() {
   const supabase = createClient()
   const [view, setView] = useState<"select"|"quiz"|"result">("select")
+  const { full: accessFull } = useAccess()
+  const lotLocked = (lot: number) => BETA_MODE && !accessFull && !BETA_PMP_FREE_LOTS.includes(lot)
   const [selectedLevel, setSelectedLevel] = useState<string|null>(null)
   const [selectedLot, setSelectedLot] = useState<number|null>(null)
   const [questions, setQuestions] = useState<Q[]>([])
@@ -46,6 +59,13 @@ export default function PMPSimulatorPage() {
   const [showExpl, setShowExpl] = useState(false)
   const [timeLeft, setTimeLeft] = useState(0)
   const [seeded, setSeeded] = useState(false)
+  const [savedLots, setSavedLots] = useState<number[]>([])
+
+  // Lots avec un test en cours (affiché sur la liste des lots)
+  useEffect(() => {
+    if (view !== "select") return
+    setSavedLots([1,2,3].filter(l => { const p = readProgress(l); return !!p && Object.keys(p.answers ?? {}).length > 0 }))
+  }, [view])
 
   // Seed Supabase au montage
   useEffect(() => {
@@ -63,8 +83,25 @@ export default function PMPSimulatorPage() {
     doSeed()
   }, [])
 
+  // Démarre un lot, en proposant de reprendre un test sauvegardé
+  const startLot = (lot: number, qs: Q[]) => {
+    setQuestions(qs)
+    const p = readProgress(lot)
+    const ids = new Set(qs.map(q => q.id))
+    const valid = !!p && p.n === qs.length && Object.keys(p.answers ?? {}).length > 0 &&
+      Object.keys(p.answers).every(k => ids.has(Number(k))) && p.timeLeft > 0
+    if (valid && p && window.confirm("Un test est en cours sur ce lot (" + Object.keys(p.answers).length + "/" + qs.length + " réponses). Le reprendre là où vous vous êtes arrêté ?\n\nOK = reprendre · Annuler = recommencer")) {
+      setAnswers(p.answers); setCurrentIdx(Math.min(p.idx, qs.length - 1)); setTimeLeft(p.timeLeft); setShowExpl(false)
+    } else {
+      clearProgress(lot)
+      setAnswers({}); setCurrentIdx(0); setTimeLeft(qs.length * 90); setShowExpl(false)
+    }
+    setView("quiz")
+  }
+
   // Charger les questions d'un lot depuis Supabase
   const loadLot = useCallback(async (lot: number, level: string) => {
+    if (lotLocked(lot)) return
     setLoadingQ(true)
     setSelectedLot(lot)
     setSelectedLevel(level)
@@ -75,9 +112,7 @@ export default function PMPSimulatorPage() {
     try {
       // Cache hit
       if (CACHE[lot]) {
-        setQuestions(CACHE[lot])
-        setTimeLeft(CACHE[lot].length * 90)
-        setView("quiz")
+        startLot(lot, CACHE[lot])
         setLoadingQ(false)
         return
       }
@@ -98,9 +133,7 @@ export default function PMPSimulatorPage() {
       }))
 
       CACHE[lot] = normalized
-      setQuestions(normalized)
-      setTimeLeft(normalized.length * 90)
-      setView("quiz")
+      startLot(lot, normalized)
     } catch (e: any) {
       alert("Erreur chargement questions : " + e.message + "\n\nVérifiez que la migration 004_pmp_questions.sql a été exécutée dans Supabase.")
     } finally {
@@ -110,11 +143,27 @@ export default function PMPSimulatorPage() {
 
   // Timer
   useEffect(() => {
-    if (view !== "quiz" || timeLeft <= 0) return
-    if (timeLeft === 0) { setView("result"); return }
+    if (view !== "quiz" || questions.length === 0) return
+    if (timeLeft <= 0) { finish(); return }
     const t = setTimeout(() => setTimeLeft(s => s-1), 1000)
     return () => clearTimeout(t)
-  }, [view, timeLeft])
+  }, [view, timeLeft, questions.length])
+
+  // Sauvegarde automatique de la progression
+  useEffect(() => {
+    if (view !== "quiz" || !selectedLot || questions.length === 0) return
+    writeProgress(selectedLot, { n: questions.length, idx: currentIdx, answers, timeLeft })
+  }, [view, selectedLot, questions.length, currentIdx, answers, timeLeft])
+
+  // Terminer le test (résultat sur les questions répondues, les autres comptent comme fausses)
+  const finish = () => {
+    if (selectedLot) clearProgress(selectedLot)
+    setView("result")
+  }
+  const finishEarly = () => {
+    const done = Object.keys(answers).length
+    if (window.confirm("Terminer le test maintenant ?\n\n" + done + " question(s) répondue(s) sur " + questions.length + ". Les questions sans réponse comptent comme fausses.")) finish()
+  }
 
   const answer = (i: number) => {
     const cur = questions[currentIdx]
@@ -124,7 +173,7 @@ export default function PMPSimulatorPage() {
   }
 
   const next = () => {
-    if (currentIdx + 1 >= questions.length) { setView("result"); return }
+    if (currentIdx + 1 >= questions.length) { finish(); return }
     setCurrentIdx(c => c+1)
     setShowExpl(false)
   }
@@ -144,7 +193,7 @@ export default function PMPSimulatorPage() {
 
   return (
     <AppLayout>
-    <ProGate feature="pmp-simulator" featureLabel="Simulateur Certifications 225 questions">
+    <ProGate feature="pmp-simulator" featureLabel="Simulateur PMP : 45 questions">
       <div style={{ padding:"24px 28px", background:"var(--bg)", minHeight:"100%" }}>
 
         {/* Header */}
@@ -154,14 +203,19 @@ export default function PMPSimulatorPage() {
             <div>
               <h1 style={{ fontSize:22, fontWeight:700, color:"var(--text-1)", margin:0 }}>🎯 Simulateur Examen PMP</h1>
               <p style={{ fontSize:13, color:"var(--text-2)", margin:"4px 0 0" }}>
-                225 questions · 3 niveaux · 15 lots de 15 questions · standards de gestion de projet + Agile · Seuil : 61%
+                45 questions · 3 domaines (Personnes, Processus, Environnement métier) · approches prédictive, agile et hybride · IA et durabilité · Seuil : 61%
                 {!seeded && <span style={{ color:"#854F0B", marginLeft:8 }}>⏳ Initialisation...</span>}
               </p>
             </div>
             <div style={{ display:"flex", gap:8 }}>
+              {view === "quiz" && (
+                <button onClick={finishEarly} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:"var(--r8)", fontSize:12, color:"var(--text-1)", cursor:"pointer" }}>
+                  🏁 Terminer et voir le résultat
+                </button>
+              )}
               {view !== "select" && (
-                <button onClick={reset} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:"var(--r8)", fontSize:12, cursor:"pointer" }}>
-                  <RotateCcw size={13}/> Changer de lot
+                <button onClick={reset} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"var(--primary-bg)", border:"1px solid var(--primary)", borderRadius:"var(--r8)", fontSize:12, fontWeight:600, color:"var(--text-1)", cursor:"pointer" }}>
+                  <ChevronLeft size={13}/> {view === "quiz" ? "Retour aux lots (progression sauvegardée)" : "Retour aux lots"}
                 </button>
               )}
               <Link href="/pmp-conseils" style={{ padding:"7px 14px", background:"var(--primary-bg)", border:"1px solid #B5D4F4", borderRadius:"var(--r8)", fontSize:12, color:"var(--primary-t)", textDecoration:"none", fontWeight:500 }}>
@@ -175,28 +229,28 @@ export default function PMPSimulatorPage() {
         {view === "select" && (
           <div style={{ display:"flex", flexDirection:"column", gap:16 }}>
             {LEVELS.map(lv => (
-              <div key={lv.key} style={{ background:"var(--card)", border:`1px solid ${lv.border}`, borderRadius:"var(--r12)", overflow:"hidden" }}>
+              <div key={lv.key} style={{ background:"var(--bg-card)", border:`1px solid ${lv.border}`, borderRadius:"var(--r12)", overflow:"hidden" }}>
                 <div style={{ padding:"14px 20px", background:lv.bg, display:"flex", alignItems:"center", gap:12 }}>
                   <span style={{ fontSize:24 }}>{lv.icon}</span>
                   <div>
                     <h2 style={{ fontSize:15, fontWeight:700, color:lv.color, margin:0 }}>Niveau {lv.label}</h2>
                     <p style={{ fontSize:12, color:lv.color, opacity:0.7, margin:0 }}>
-                      5 lots × 15 questions · 75 questions au total · ~22 min par lot
+                      1 lot de 15 questions · ~22 min
                     </p>
                   </div>
                 </div>
                 <div style={{ padding:16, display:"grid", gridTemplateColumns:"repeat(5,1fr)", gap:10 }}>
                   {lv.lots.map(lot => (
                     <button key={lot} onClick={() => loadLot(lot, lv.key)}
-                      disabled={loadingQ}
-                      style={{ padding:"14px 10px", background:"var(--bg)", border:`1px solid ${lv.border}`, borderRadius:"var(--r8)", cursor:loadingQ?"wait":"pointer", textAlign:"center", transition:"all 0.15s", opacity:loadingQ?0.6:1 }}
+                      disabled={loadingQ || lotLocked(lot)}
+                      style={{ padding:"14px 10px", background:"var(--bg)", border:`1px solid ${lv.border}`, borderRadius:"var(--r8)", cursor:lotLocked(lot)?"not-allowed":loadingQ?"wait":"pointer", textAlign:"center", transition:"all 0.15s", opacity:lotLocked(lot)?0.45:loadingQ?0.6:1 }}
                       onMouseEnter={e=>{ if(!loadingQ){(e.currentTarget as any).style.background=lv.bg;(e.currentTarget as any).style.transform="translateY(-2px)"} }}
                       onMouseLeave={e=>{ (e.currentTarget as any).style.background="var(--bg)";(e.currentTarget as any).style.transform="none" }}>
                       <div style={{ fontSize:20, marginBottom:6 }}>{lv.icon}</div>
-                      <div style={{ fontSize:13, fontWeight:700, color:lv.color }}>Lot {lot}</div>
+                      <div style={{ fontSize:13, fontWeight:700, color:"var(--text-1)" }}>Lot {lot}</div>
                       <div style={{ fontSize:11, color:"var(--text-3)", marginTop:3, fontWeight:600 }}>15 questions</div>
                       <div style={{ fontSize:10, color:"var(--text-3)", marginTop:4 }}>
-                        {CACHE[lot] ? "✓ En cache" : "Cliquer pour charger"}
+                        {lotLocked(lot) ? "🔒 Après la bêta" : savedLots.includes(lot) ? "⏸ En cours : reprendre" : "Cliquer pour commencer"}
                       </div>
                     </button>
                   ))}
@@ -237,12 +291,11 @@ export default function PMPSimulatorPage() {
             </div>
 
             {/* Question */}
-            <div style={{ background:"var(--card)", border:`1px solid ${levelCfg?.border}`, borderRadius:"var(--r12)", padding:24 }}>
+            <div style={{ background:"var(--bg-card)", border:`1px solid ${levelCfg?.border}`, borderRadius:"var(--r12)", padding:24 }}>
               <div style={{ display:"flex", gap:8, marginBottom:14, flexWrap:"wrap" }}>
-                <span style={{ padding:"3px 10px", background:levelCfg?.bg, color:levelCfg?.color, borderRadius:20, fontSize:11, fontWeight:600 }}>{levelCfg?.icon} {levelCfg?.label}</span>
-                <span style={{ padding:"3px 10px", background:"#E6F1FB", color:"var(--primary-light)", borderRadius:20, fontSize:11, fontWeight:600 }}>{current.domain}</span>
+                                <span style={{ padding:"3px 10px", background:"#E6F1FB", color:"var(--primary-light)", borderRadius:20, fontSize:11, fontWeight:600 }}>{current.domain}</span>
                 <span style={{ padding:"3px 10px", background:"#EEEDFE", color:"#3C3489", borderRadius:20, fontSize:11, fontWeight:600 }}>{current.pmbok}</span>
-                <span style={{ fontSize:11, color:"var(--text-3)", marginLeft:"auto" }}>Q{current.id}</span>
+                <span style={{ fontSize:11, color:"var(--text-3)", marginLeft:"auto" }}>Q{currentIdx+1}</span>
               </div>
 
               <p style={{ fontSize:15, fontWeight:500, color:"var(--text-1)", lineHeight:1.7, margin:"0 0 20px" }}>
@@ -257,15 +310,15 @@ export default function PMPSimulatorPage() {
                   return (
                     <button key={i} onClick={() => answer(i)} disabled={done}
                       style={{ display:"flex", alignItems:"flex-start", gap:12, padding:"12px 14px",
-                        background: done ? (ok?"#EAF3DE":sel?"#FCEBEB":"#fff") : "#fff",
+                        background: done ? (ok?"rgba(34,197,94,0.15)":sel?"rgba(239,68,68,0.15)":"var(--bg)") : "var(--bg)",
                         border: `1.5px solid ${done?(ok?"#639922":sel?"#E24B4A":"var(--border)"):"var(--border)"}`,
                         borderRadius:"var(--r8)", cursor:done?"default":"pointer", textAlign:"left", transition:"all 0.12s" }}
                       onMouseEnter={e=>{ if(!done)(e.currentTarget as any).style.borderColor=levelCfg?.color }}
                       onMouseLeave={e=>{ if(!done)(e.currentTarget as any).style.borderColor="var(--border)" }}>
-                      <div style={{ width:24, height:24, borderRadius:"50%", border:"2px solid currentColor", display:"flex", alignItems:"center", justifyContent:"center", fontSize:11, fontWeight:700, flexShrink:0, color:done?(ok?"#27500A":sel?"#A32D2D":"var(--text-3)"):"var(--text-3)" }}>
+                      <div style={{ width:24, height:24, borderRadius:"50%", border:"2px solid currentColor", display:"flex", alignItems:"center", justifyContent:"center", fontSize:11, fontWeight:700, flexShrink:0, color:done?(ok?"#4ade80":sel?"#f87171":"var(--text-3)"):"var(--text-3)" }}>
                         {done&&ok?"✓":done&&sel?"✗":String.fromCharCode(65+i)}
                       </div>
-                      <span style={{ fontSize:13, lineHeight:1.5, color:done?(ok?"#27500A":sel?"#A32D2D":"var(--text-2)"):"var(--text-1)" }}>{opt}</span>
+                      <span style={{ fontSize:13, lineHeight:1.5, color:done?(ok?"#4ade80":sel?"#f87171":"var(--text-2)"):"var(--text-1)" }}>{opt}</span>
                     </button>
                   )
                 })}
@@ -302,7 +355,7 @@ export default function PMPSimulatorPage() {
 
         {/* ── RÉSULTAT ── */}
         {view === "result" && (
-          <div style={{ maxWidth:600, margin:"0 auto", background:"var(--card)", border:"1px solid var(--border)", borderRadius:"var(--r12)", padding:32, textAlign:"center" }}>
+          <div style={{ maxWidth:600, margin:"0 auto", background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:"var(--r12)", padding:32, textAlign:"center" }}>
             <div style={{ fontSize:56, marginBottom:16 }}>{passed?"🏆":"📚"}</div>
             <h2 style={{ fontSize:22, fontWeight:700, color:"var(--text-1)", margin:"0 0 6px" }}>
               {passed?"Excellent !":"Révisez encore !"}
@@ -312,10 +365,11 @@ export default function PMPSimulatorPage() {
               <strong style={{ fontSize:28, color:passed?"#27500A":"#A32D2D" }}>{pct}%</strong>{" "}
               ({score}/{questions.length})
             </p>
-            <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:10, marginBottom:20 }}>
+            <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:10, marginBottom:20 }}>
               {[
                 {l:"Correctes",v:score,c:"#27500A",bg:"#EAF3DE"},
-                {l:"Incorrectes",v:questions.length-score,c:"#A32D2D",bg:"#FCEBEB"},
+                {l:"Incorrectes",v:questions.filter(q=>answers[q.id]!==undefined&&answers[q.id]!==q.correct).length,c:"#A32D2D",bg:"#FCEBEB"},
+                {l:"Sans réponse",v:questions.filter(q=>answers[q.id]===undefined).length,c:"#854F0B",bg:"#FAEEDA"},
                 {l:"Score",v:`${pct}%`,c:passed?"#27500A":"#A32D2D",bg:passed?"#EAF3DE":"#FCEBEB"},
               ].map(k=>(
                 <div key={k.l} style={{ background:k.bg, borderRadius:"var(--r8)", padding:12 }}>

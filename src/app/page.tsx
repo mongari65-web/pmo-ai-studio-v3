@@ -30,7 +30,7 @@ const SCREENSHOTS = [
     color: '#ef4444',
     glow: 'rgba(239,68,68,0.25)',
     title: 'Risques, Actions, Issues, Décisions',
-    desc: 'Tout centralisé avec priorités, responsables et plans de mitigation. Conforme aux standards PMBOK® 7.',
+    desc: 'Tout centralisé avec priorités, responsables et plans de mitigation. Conforme aux standards PMBOK® 8.',
     tags: ['Risques', 'Actions', 'Décisions'],
   },
   {
@@ -74,7 +74,7 @@ const PROJECT_TYPES = [
 ]
 
 const STANDARDS = [
-  { name: "PMBOK® 7", color: '#1e40af', bg: '#eff6ff' },
+  { name: "PMBOK® 8", color: '#1e40af', bg: '#eff6ff' },
   { name: 'PRINCE2®', color: '#7B5EFF', bg: '#faf5ff' },
   { name: 'ISO 21502', color: '#0891b2', bg: '#ecfeff' },
   { name: 'SAFe® 6', color: '#059669', bg: '#f0fdf4' },
@@ -104,7 +104,7 @@ const PLANS = [
   {
     name: 'Premium', price: 69, period: '/mois', color: '#FF8C00', border: '#fed7aa', bg: '#fff7ed',
     cta: 'Essai 7j gratuit →', ctaBg: 'linear-gradient(135deg,#FF8C00,#f59e0b)', ctaColor: '#fff',
-    features: ['25 projets + historique', 'Tout ce qui est en Pro', 'IA Sonnet (300 générations/mois)', 'Simulateur PMP® 225Q', 'Export PowerPoint', 'Archive projets'],
+    features: ['25 projets + historique', 'Tout ce qui est en Pro', 'IA Sonnet (300 générations/mois)', 'Simulateur PMP® (45 questions)', 'Export PowerPoint', 'Archive projets'],
     tag: '👑 Pour les PMO',
   },
 ]
@@ -310,7 +310,7 @@ export default function LandingPage() {
           </h1>
 
           <p style={{ fontSize: 'clamp(15px, 2vw, 19px)', color: '#64748b', lineHeight: 1.75, margin: '0 0 36px', maxWidth: 620, marginLeft: 'auto', marginRight: 'auto' }}>
-            PMO AI Studio réunit les outils PMO professionnels (PMBOK® 7, PRINCE2®, SAFe®), la puissance de l'IA Claude et la préparation aux certifications dans une seule plateforme. Pour les managers qui livrent avec excellence.
+            PMO AI Studio réunit les outils PMO professionnels (PMBOK® 8, PRINCE2®, SAFe®), la puissance de l'IA Claude et la préparation aux certifications dans une seule plateforme. Pour les managers qui livrent avec excellence.
           </p>
 
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 16 }}>
@@ -374,7 +374,7 @@ export default function LandingPage() {
         <div style={{ maxWidth: 960, margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(5,1fr)', gap: 16, textAlign: 'center' }}>
           {[
             { v: '10+', l: 'Outils PMO', icon: '🛠️' },
-            { v: '225', l: 'Questions PMP®', icon: '🎓' },
+            { v: '45', l: 'Questions PMP®', icon: '🎓' },
             { v: '6', l: 'Standards PMO', icon: '📋' },
             { v: '5s', l: 'WBS par IA', icon: '⚡' },
             { v: '7j', l: 'Essai gratuit', icon: '✅' },
@@ -520,7 +520,7 @@ export default function LandingPage() {
               { icon: '💰', title: 'Maîtriser l\'EVM', sub: 'CPI, SPI, EAC expliqués', color: '#3b82f6', bg: '#eff6ff' },
               { icon: '🗂️', title: 'WBS & Dictionnaire WBS', sub: 'Décomposer n\'importe quel projet', color: '#7B5EFF', bg: '#faf5ff' },
               { icon: '⚠️', title: 'Gestion des risques', sub: 'RAID register en pratique', color: '#ef4444', bg: '#fef2f2' },
-              { icon: '🎓', title: 'Préparer la PMP®®', sub: '225 questions & stratégies', color: '#059669', bg: '#f0fdf4' },
+              { icon: '🎓', title: 'Préparer la PMP®®', sub: '45 questions & stratégies', color: '#059669', bg: '#f0fdf4' },
             ].map(v => (
               <div key={v.title} style={{ background: v.bg, border: `1px solid ${v.color}33`, borderRadius: 12, padding: '14px 16px' }}>
                 <div style={{ fontSize: 22, marginBottom: 8 }}>{v.icon}</div>

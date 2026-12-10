@@ -89,7 +89,7 @@ const PLAN_UI: Record<string, {
       { t: "Export PowerPoint inclus", ok: true },
       { t: "IA Claude Sonnet", ok: true, note: "300 générations/mois" },
       { t: "Templates sectoriels complets", ok: true },
-      { t: "Simulateur Certifications 225 Q.", ok: true },
+      { t: "Simulateur PMP (45 questions)", ok: true },
       { t: "Historique & archive projets", ok: true },
       { t: "Support prioritaire", ok: true },
     ],

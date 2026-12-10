@@ -6,6 +6,8 @@
  */
 export const BETA_MODE = process.env.NEXT_PUBLIC_BETA_MODE !== "false"
 export const BETA_AI_CALLS = 15
+/** Simulateur PMP : lots accessibles pendant la bêta (les 3 lots actuels ; les futurs lots seront fermés par défaut). */
+export const BETA_PMP_FREE_LOTS = [1, 2, 3]
 export const PAID_PLANS = ["starter", "pro", "premium"]
 
 export type FeatureStatus = "open" | "limited" | "closed"
