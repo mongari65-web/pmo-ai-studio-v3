@@ -68,7 +68,7 @@ export default function AdminConfigPage() {
 
   const NumInput = ({ field, min = 0, max = 9999, label }: { field: keyof Config; min?: number; max?: number; label?: string }) => (
     <div>
-      <div style={{ fontSize: 11, color: "var(--text-3)", marginBottom: 4 }}>{label}</div>
+      <div style={{ fontSize: 12.5, color: "var(--text-3)", marginBottom: 4 }}>{label}</div>
       <input type="number" value={config[field] as number} min={min} max={max}
         onChange={e => setConfig(c => ({ ...c, [field]: +e.target.value }))}
         style={{ width: "100%", padding: "7px 10px", border: "1px solid var(--border)", borderRadius: 7, background: "var(--bg)", color: "var(--text-1)", fontSize: 13, fontWeight: 600, textAlign: "center" }}/>
@@ -117,21 +117,21 @@ export default function AdminConfigPage() {
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-1)" }}>Mode maintenance</div>
-                <div style={{ fontSize: 11, color: "var(--text-3)" }}>Bloquer l'accès à l'app</div>
+                <div style={{ fontSize: 12.5, color: "var(--text-3)" }}>Bloquer l'accès à l'app</div>
               </div>
               <Toggle field="maintenance_mode"/>
             </div>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-1)" }}>Nouvelles inscriptions</div>
-                <div style={{ fontSize: 11, color: "var(--text-3)" }}>Autoriser les nouveaux comptes</div>
+                <div style={{ fontSize: 12.5, color: "var(--text-3)" }}>Autoriser les nouveaux comptes</div>
               </div>
               <Toggle field="new_signups_enabled"/>
             </div>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-1)" }}>Stripe test mode</div>
-                <div style={{ fontSize: 11, color: "var(--text-3)" }}>Utiliser les clés de test</div>
+                <div style={{ fontSize: 12.5, color: "var(--text-3)" }}>Utiliser les clés de test</div>
               </div>
               <Toggle field="stripe_test_mode"/>
             </div>
@@ -155,7 +155,7 @@ export default function AdminConfigPage() {
             <div key={field} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 14px", background: "var(--bg)", borderRadius: 8, border: "1px solid var(--border)" }}>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-1)" }}>{label}</div>
-                <div style={{ fontSize: 11, color: "var(--text-3)" }}>{desc}</div>
+                <div style={{ fontSize: 12.5, color: "var(--text-3)" }}>{desc}</div>
               </div>
               <Toggle field={field}/>
             </div>

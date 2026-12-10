@@ -238,7 +238,7 @@ function SendModal({ isOpen, onClose, config }: SendModalProps) {
             </div>
             <div>
               <h3 style={{ fontSize:15, fontWeight:800, color:"var(--text-1)", margin:0 }}>Envoyer par email</h3>
-              <p style={{ fontSize:11, color:"var(--text-3)", margin:0 }}>
+              <p style={{ fontSize:12.5, color:"var(--text-3)", margin:0 }}>
                 {config.title}{config.projectName ? ` — ${config.projectName}` : ""}
               </p>
             </div>
@@ -504,12 +504,12 @@ export default function ExportMenu({ config }: ExportMenuProps) {
         {open && (
           <div style={{ position:"absolute", right:0, top:"calc(100% + 6px)", zIndex:1000, background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:"var(--r10)", minWidth:210, boxShadow:"0 8px 32px rgba(0,0,0,0.5)", overflow:"hidden" }}>
             <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"10px 14px", borderBottom:"1px solid var(--border)" }}>
-              <span style={{ fontSize:10, fontWeight:700, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:1 }}>Exporter</span>
+              <span style={{ fontSize:11.5, fontWeight:700, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:1 }}>Exporter</span>
               <button onClick={()=>setOpen(false)} style={{ background:"none", border:"none", cursor:"pointer", color:"var(--text-3)", padding:2 }}><X size={12}/></button>
             </div>
             {VISIBLE_ACTIONS.map(group => (
               <div key={group.group}>
-                <div style={{ padding:"6px 14px 4px", fontSize:10, fontWeight:700, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:1, background:"var(--bg)" }}>
+                <div style={{ padding:"6px 14px 4px", fontSize:11.5, fontWeight:700, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:1, background:"var(--bg)" }}>
                   {group.group}
                 </div>
                 {group.items.map(item => (

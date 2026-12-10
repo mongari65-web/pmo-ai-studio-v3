@@ -131,14 +131,14 @@ export default function IntegrationsPage() {
                     <span style={{ fontSize:24 }}><EText size={26}>{src.icon}</EText></span>
                     <div>
                       <div style={{ fontSize:13, fontWeight:800, color:"var(--text-1)" }}>{src.name}</div>
-                      {imp && <div style={{ fontSize:9, color:"var(--c-green)", fontWeight:600 }}><Emo e="✅"/> Importé le {imp.date?.split("T")[0]}</div>}
+                      {imp && <div style={{ fontSize:11, color:"var(--c-green)", fontWeight:600 }}><Emo e="✅"/> Importé le {imp.date?.split("T")[0]}</div>}
                     </div>
                     {imp && <Check size={14} style={{ color:"var(--c-green)", marginLeft:"auto" }}/>}
                   </div>
-                  <p style={{ fontSize:11, color:"var(--text-2)", margin:"0 0 10px", lineHeight:1.4 }}>{src.desc}</p>
+                  <p style={{ fontSize:12.5, color:"var(--text-2)", margin:"0 0 10px", lineHeight:1.4 }}>{src.desc}</p>
                   <div style={{ display:"flex", gap:4, flexWrap:"wrap" }}>
                     {src.output.map(o => (
-                      <span key={o} style={{ fontSize:9, padding:"1px 7px", borderRadius:6, background:src.color+"22", color:src.color, fontWeight:600 }}>{o}</span>
+                      <span key={o} style={{ fontSize:11, padding:"1px 7px", borderRadius:6, background:src.color+"22", color:src.color, fontWeight:600 }}>{o}</span>
                     ))}
                   </div>
                 </div>
@@ -159,16 +159,16 @@ export default function IntegrationsPage() {
 
                     {src.id === "csv" ? (
                       <div>
-                        <div style={{ fontSize:10, color:"var(--text-3)", marginBottom:6, textTransform:"uppercase", fontWeight:600 }}>Fichier CSV</div>
+                        <div style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:6, textTransform:"uppercase", fontWeight:600 }}>Fichier CSV</div>
                         <div style={{ border:"2px dashed var(--border)", borderRadius:8, padding:"24px", textAlign:"center", cursor:"pointer", position:"relative" }}
                           onClick={() => document.getElementById("csv-input")?.click()}>
                           <input id="csv-input" type="file" accept=".csv,.txt" onChange={e=>setCsvFile(e.target.files?.[0]||null)} style={{ display:"none" }}/>
                           <Upload size={24} style={{ color:"var(--text-3)", margin:"0 auto 8px", display:"block" }}/>
                           <p style={{ fontSize:12, color:"var(--text-2)", margin:0 }}>{csvFile?csvFile.name:"Cliquez pour sélectionner un fichier CSV"}</p>
-                          <p style={{ fontSize:10, color:"var(--text-3)", margin:"4px 0 0" }}>Colonnes attendues : name, start, end, progress, responsible, phase</p>
+                          <p style={{ fontSize:11.5, color:"var(--text-3)", margin:"4px 0 0" }}>Colonnes attendues : name, start, end, progress, responsible, phase</p>
                         </div>
                         {csvFile && (
-                          <div style={{ marginTop:8, padding:"6px 10px", background:"rgba(34,197,94,0.08)", borderRadius:6, fontSize:11, color:"var(--c-green)" }}>
+                          <div style={{ marginTop:8, padding:"6px 10px", background:"rgba(34,197,94,0.08)", borderRadius:6, fontSize:12.5, color:"var(--c-green)" }}>
                             <Emo e="✅"/> {csvFile.name} sélectionné ({(csvFile.size/1024).toFixed(1)} KB)
                           </div>
                         )}
@@ -177,7 +177,7 @@ export default function IntegrationsPage() {
                       <div style={{ display:"flex", flexDirection:"column", gap:10 }}>
                         {src.fields.map(field => (
                           <div key={field}>
-                            <div style={{ fontSize:10, color:"var(--text-3)", marginBottom:3, textTransform:"uppercase", fontWeight:600 }}>{field}</div>
+                            <div style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:3, textTransform:"uppercase", fontWeight:600 }}>{field}</div>
                             <input type={field.toLowerCase().includes("token")||field.toLowerCase().includes("api")?"password":"text"}
                               value={formData[field]??""} onChange={e=>setFormData(p=>({...p,[field]:e.target.value}))}
                               placeholder={field}
@@ -200,8 +200,8 @@ export default function IntegrationsPage() {
                     {/* Guide */}
                     {src.id !== "csv" && (
                       <div style={{ marginTop:12, padding:"10px 12px", background:"rgba(245,158,11,0.06)", borderRadius:7, border:"1px solid rgba(245,158,11,0.2)" }}>
-                        <p style={{ fontSize:11, fontWeight:600, color:"var(--c-amber)", margin:"0 0 4px" }}><Emo e="📋"/> Comment obtenir les credentials ?</p>
-                        <p style={{ fontSize:11, color:"var(--text-2)", margin:0, lineHeight:1.5 }}>
+                        <p style={{ fontSize:12.5, fontWeight:600, color:"var(--c-amber)", margin:"0 0 4px" }}><Emo e="📋"/> Comment obtenir les credentials ?</p>
+                        <p style={{ fontSize:12.5, color:"var(--text-2)", margin:0, lineHeight:1.5 }}>
                           {src.id==="jira"
                             ? "Jira → Paramètres compte → Sécurité → Créer un token d'API"
                             : "Notion → notion.so/my-integrations → Créer une intégration → Token secret"}
@@ -219,7 +219,7 @@ export default function IntegrationsPage() {
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
               <h4 style={{ fontSize:12, fontWeight:700, color:"var(--text-1)", margin:"0 0 10px" }}><Emo e="📋"/> Historique des imports</h4>
               {Object.entries(imported).map(([src, result]:any) => (
-                <div key={src} style={{ display:"flex", alignItems:"center", gap:10, padding:"7px 0", borderBottom:"1px solid var(--border)", fontSize:11 }}>
+                <div key={src} style={{ display:"flex", alignItems:"center", gap:10, padding:"7px 0", borderBottom:"1px solid var(--border)", fontSize:12.5 }}>
                   <span><EText>{SOURCES.find(s=>s.id===src)?.icon}</EText></span>
                   <span style={{ fontWeight:600, color:"var(--text-1)", textTransform:"capitalize" }}>{src}</span>
                   <span style={{ color:"var(--text-3)" }}>{result.date?.split("T")[0]}</span>
@@ -239,12 +239,12 @@ export default function IntegrationsPage() {
                 { src:"Notion DB", out:"Pages → WBS", note:"Intégration Notion requise" },
                 { src:"CSV/Excel", out:"Tâches → Gantt", note:"Format libre" },
               ].map(g => (
-                <div key={g.src} style={{ fontSize:11, color:"var(--text-2)" }}>
+                <div key={g.src} style={{ fontSize:12.5, color:"var(--text-2)" }}>
                   <div style={{ fontWeight:700, color:"var(--text-1)", marginBottom:2 }}>{g.src}</div>
                   <div style={{ display:"flex", alignItems:"center", gap:4 }}>
                     <ArrowRight size={10} style={{ color:"var(--primary-light)" }}/> {g.out}
                   </div>
-                  <div style={{ fontSize:10, color:"var(--text-3)" }}>{g.note}</div>
+                  <div style={{ fontSize:11.5, color:"var(--text-3)" }}>{g.note}</div>
                 </div>
               ))}
             </div>

@@ -78,10 +78,10 @@ export default function BacklogWsjfPage() {
                     <td style={{ padding:"8px 10px", color:"var(--text-3)", fontWeight:700 }}>{idx+1}</td>
                     <td style={{ padding:"8px 10px" }}>
                       <div style={{ color:"var(--text-1)", fontWeight:600 }}>{it.titre}</div>
-                      <div style={{ color:"var(--text-3)", fontSize:11 }}>{it.description}</div>
+                      <div style={{ color:"var(--text-3)", fontSize:12.5 }}>{it.description}</div>
                     </td>
                     <td style={{ padding:"8px 10px" }}>
-                      <span style={{ fontSize:10, padding:"2px 8px", borderRadius:20, fontWeight:600, color:TYPE_COLOR[it.type], background:TYPE_COLOR[it.type]+"18" }}>{it.type}</span>
+                      <span style={{ fontSize:11.5, padding:"2px 8px", borderRadius:20, fontWeight:600, color:TYPE_COLOR[it.type], background:TYPE_COLOR[it.type]+"18" }}>{it.type}</span>
                     </td>
                     <td style={{ padding:"8px 10px", color:"var(--text-2)" }}>{it.businessValue}</td>
                     <td style={{ padding:"8px 10px", color:"var(--text-2)" }}>{it.timeCriticality}</td>
@@ -89,7 +89,7 @@ export default function BacklogWsjfPage() {
                     <td style={{ padding:"8px 10px", color:"var(--text-2)" }}>{it.jobSize}</td>
                     <td style={{ padding:"8px 10px", fontWeight:800, color:"var(--primary-light)" }}>{it.wsjf}</td>
                     <td style={{ padding:"8px 10px" }}>
-                      <span style={{ fontSize:10, fontWeight:600, color:STATUT_COLOR[it.statut] }}>{it.statut}</span>
+                      <span style={{ fontSize:11.5, fontWeight:600, color:STATUT_COLOR[it.statut] }}>{it.statut}</span>
                     </td>
                     <td style={{ padding:"8px 10px" }}>
                       <button onClick={()=>deleteItem(it.id)} style={{ background:"transparent", border:"none", cursor:"pointer", color:"var(--text-3)" }}><Trash2 size={12}/></button>

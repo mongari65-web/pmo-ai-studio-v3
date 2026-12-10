@@ -40,7 +40,7 @@ const empty = (): WBSItem => ({
 })
 
 const inputStyle = (w?: string): React.CSSProperties => ({
-  width: w ?? "100%", fontSize: 11, border: "1px solid var(--border)",
+  width: w ?? "100%", fontSize: 12.5, border: "1px solid var(--border)",
   borderRadius: 5, padding: "3px 6px", background: "var(--bg)",
   color: "var(--text-1)", outline: "none", boxSizing: "border-box"
 })
@@ -103,7 +103,7 @@ export default function WBSPage() {
         <thead>
           <tr style={{ background:"var(--bg)" }}>
             {["Code","Élément WBS","Niv.","Livrable","Responsable","Durée","Budget",""].map(h => (
-              <th key={h} style={{ padding:"10px 12px", textAlign:"left", fontSize:10, fontWeight:700, color:"var(--text-3)", borderBottom:"2px solid var(--border)", textTransform:"uppercase", whiteSpace:"nowrap" }}>{h}</th>
+              <th key={h} style={{ padding:"10px 12px", textAlign:"left", fontSize:11.5, fontWeight:700, color:"var(--text-3)", borderBottom:"2px solid var(--border)", textTransform:"uppercase", whiteSpace:"nowrap" }}>{h}</th>
             ))}
           </tr>
         </thead>
@@ -115,7 +115,7 @@ export default function WBSPage() {
                   <td style={{ padding:"6px 8px" }}><input value={editRow.code} onChange={e=>setEditRow({...editRow,code:e.target.value})} style={inputStyle("70px")}/></td>
                   <td style={{ padding:"6px 8px" }}><input value={editRow.name} onChange={e=>setEditRow({...editRow,name:e.target.value})} style={inputStyle()}/></td>
                   <td style={{ padding:"6px 8px" }}>
-                    <select value={editRow.level} onChange={e=>setEditRow({...editRow,level:+e.target.value})} style={{ fontSize:11, border:"1px solid var(--border)", borderRadius:5, padding:"3px", background:"var(--bg)", color:"var(--text-1)" }}>
+                    <select value={editRow.level} onChange={e=>setEditRow({...editRow,level:+e.target.value})} style={{ fontSize:12.5, border:"1px solid var(--border)", borderRadius:5, padding:"3px", background:"var(--bg)", color:"var(--text-1)" }}>
                       {[1,2,3,4].map(l=><option key={l}>{l}</option>)}
                     </select>
                   </td>
@@ -132,15 +132,15 @@ export default function WBSPage() {
                 </>
               ) : (
                 <>
-                  <td style={{ padding:"8px 12px", fontFamily:"monospace", fontSize:11, color:"var(--text-3)" }}>{item.code}</td>
+                  <td style={{ padding:"8px 12px", fontFamily:"monospace", fontSize:12.5, color:"var(--text-3)" }}>{item.code}</td>
                   <td style={{ padding:"8px 12px", fontWeight: item.level===1?700:500, color:"var(--text-1)", paddingLeft:`${12+(item.level-1)*16}px` }}>{item.name}</td>
                   <td style={{ padding:"8px 12px" }}>
-                    <span style={{ padding:"2px 6px", borderRadius:4, fontSize:10, fontWeight:700, background:LEVEL_COLORS[item.level]+"22", color:LEVEL_COLORS[item.level] }}>N{item.level}</span>
+                    <span style={{ padding:"2px 6px", borderRadius:4, fontSize:11.5, fontWeight:700, background:LEVEL_COLORS[item.level]+"22", color:LEVEL_COLORS[item.level] }}>N{item.level}</span>
                   </td>
-                  <td style={{ padding:"8px 12px", fontSize:11, color:"var(--text-2)", maxWidth:150, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{item.deliverable}</td>
-                  <td style={{ padding:"8px 12px", fontSize:11, color:"var(--c-blue)" }}>{item.responsible}</td>
-                  <td style={{ padding:"8px 12px", fontSize:11, color:"var(--c-green)" }}>{item.duration}</td>
-                  <td style={{ padding:"8px 12px", fontSize:11, color:"var(--c-amber)" }}>{item.budget}</td>
+                  <td style={{ padding:"8px 12px", fontSize:12.5, color:"var(--text-2)", maxWidth:150, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{item.deliverable}</td>
+                  <td style={{ padding:"8px 12px", fontSize:12.5, color:"var(--c-blue)" }}>{item.responsible}</td>
+                  <td style={{ padding:"8px 12px", fontSize:12.5, color:"var(--c-green)" }}>{item.duration}</td>
+                  <td style={{ padding:"8px 12px", fontSize:12.5, color:"var(--c-amber)" }}>{item.budget}</td>
                   <td style={{ padding:"8px 12px" }}>
                     <div style={{ display:"flex", gap:4 }}>
                       <button onClick={()=>{setEditId(item.id);setEditRow({...item})}} style={{ padding:"3px 6px", background:"transparent", border:"1px solid var(--border)", borderRadius:4, cursor:"pointer", color:"var(--text-3)" }}><Pencil size={11}/></button>
@@ -156,7 +156,7 @@ export default function WBSPage() {
               <td style={{ padding:"6px 8px" }}><input value={newRow.code} onChange={e=>setNewRow({...newRow,code:e.target.value})} placeholder="1.1" style={inputStyle("70px")}/></td>
               <td style={{ padding:"6px 8px" }}><input value={newRow.name} onChange={e=>setNewRow({...newRow,name:e.target.value})} placeholder="Nom du livrable" style={inputStyle()}/></td>
               <td style={{ padding:"6px 8px" }}>
-                <select value={newRow.level} onChange={e=>setNewRow({...newRow,level:+e.target.value})} style={{ fontSize:11, border:"1px solid var(--border)", borderRadius:5, padding:"3px", background:"var(--bg)", color:"var(--text-1)" }}>
+                <select value={newRow.level} onChange={e=>setNewRow({...newRow,level:+e.target.value})} style={{ fontSize:12.5, border:"1px solid var(--border)", borderRadius:5, padding:"3px", background:"var(--bg)", color:"var(--text-1)" }}>
                   {[1,2,3,4].map(l=><option key={l}>{l}</option>)}
                 </select>
               </td>
@@ -183,10 +183,10 @@ export default function WBSPage() {
       {items.filter(i=>i.level<=3).map(item => (
         <div key={item.id} style={{ background:"var(--bg-card)", border:`1px solid ${LEVEL_COLORS[item.level]}33`, borderLeft:`4px solid ${LEVEL_COLORS[item.level]}`, borderRadius:10, padding:"14px 16px" }}>
           <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:10 }}>
-            <span style={{ padding:"2px 8px", borderRadius:6, fontSize:10, fontWeight:700, background:LEVEL_COLORS[item.level]+"22", color:LEVEL_COLORS[item.level] }}>N{item.level}</span>
-            <span style={{ fontFamily:"monospace", fontSize:11, color:"var(--text-3)" }}>{item.code}</span>
+            <span style={{ padding:"2px 8px", borderRadius:6, fontSize:11.5, fontWeight:700, background:LEVEL_COLORS[item.level]+"22", color:LEVEL_COLORS[item.level] }}>N{item.level}</span>
+            <span style={{ fontFamily:"monospace", fontSize:12.5, color:"var(--text-3)" }}>{item.code}</span>
             <span style={{ fontSize:13, fontWeight:700, color:"var(--text-1)" }}>{item.name}</span>
-            {item.responsible && <span style={{ marginLeft:"auto", fontSize:11, color:"var(--c-blue)" }}><Emo e="👤"/> {item.responsible}</span>}
+            {item.responsible && <span style={{ marginLeft:"auto", fontSize:12.5, color:"var(--c-blue)" }}><Emo e="👤"/> {item.responsible}</span>}
           </div>
           <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10 }}>
             {[
@@ -198,14 +198,14 @@ export default function WBSPage() {
               { label:"💰 Budget alloué",         val:item.budget },
             ].map(({label,val}) => val ? (
               <div key={label} style={{ background:"var(--bg)", borderRadius:7, padding:"8px 10px" }}>
-                <div style={{ fontSize:10, fontWeight:600, color:"var(--text-3)", marginBottom:3 }}><EText>{label}</EText></div>
+                <div style={{ fontSize:11.5, fontWeight:600, color:"var(--text-3)", marginBottom:3 }}><EText>{label}</EText></div>
                 <div style={{ fontSize:12, color:"var(--text-1)", lineHeight:1.5 }}>{val}</div>
               </div>
             ) : null)}
           </div>
           {item.notes && (
             <div style={{ marginTop:8, background:"rgba(47,111,237,0.06)", borderRadius:7, padding:"8px 10px" }}>
-              <div style={{ fontSize:10, fontWeight:600, color:"var(--text-3)", marginBottom:2 }}><Emo e="📝"/> Notes</div>
+              <div style={{ fontSize:11.5, fontWeight:600, color:"var(--text-3)", marginBottom:2 }}><Emo e="📝"/> Notes</div>
               <div style={{ fontSize:12, color:"var(--text-2)" }}>{item.notes}</div>
             </div>
           )}
@@ -229,7 +229,7 @@ export default function WBSPage() {
           <thead>
             <tr style={{ background:"var(--bg)" }}>
               {["Code","Livrable","Responsable","Début","Fin","Durée","Avancement","Statut",""].map(h => (
-                <th key={h} style={{ padding:"10px 12px", textAlign:"left", fontSize:10, fontWeight:700, color:"var(--text-3)", borderBottom:"2px solid var(--border)", textTransform:"uppercase", whiteSpace:"nowrap" }}>{h}</th>
+                <th key={h} style={{ padding:"10px 12px", textAlign:"left", fontSize:11.5, fontWeight:700, color:"var(--text-3)", borderBottom:"2px solid var(--border)", textTransform:"uppercase", whiteSpace:"nowrap" }}>{h}</th>
               ))}
             </tr>
           </thead>
@@ -241,8 +241,8 @@ export default function WBSPage() {
                 <tr key={item.id} style={{ borderBottom:"1px solid var(--border)", background:idx%2===0?"var(--bg-card)":"var(--bg)", borderLeft:`3px solid ${LEVEL_COLORS[item.level]??"#475569"}` }}>
                   {editCalId===item.id ? (
                     <>
-                      <td style={{ padding:"6px 8px" }}><span style={{ fontFamily:"monospace", fontSize:11, color:"var(--text-3)" }}>{item.code}</span></td>
-                      <td style={{ padding:"6px 8px", fontSize:11, fontWeight:500, color:"var(--text-1)" }}>{item.name}</td>
+                      <td style={{ padding:"6px 8px" }}><span style={{ fontFamily:"monospace", fontSize:12.5, color:"var(--text-3)" }}>{item.code}</span></td>
+                      <td style={{ padding:"6px 8px", fontSize:12.5, fontWeight:500, color:"var(--text-1)" }}>{item.name}</td>
                       <td style={{ padding:"6px 8px" }}><input value={editCal.responsible??item.responsible} onChange={e=>setEditCal(p=>({...p,responsible:e.target.value}))} style={inputStyle()}/></td>
                       <td style={{ padding:"6px 8px" }}><input type="date" value={editCal.startDate??item.startDate??""} onChange={e=>setEditCal(p=>({...p,startDate:e.target.value}))} style={inputStyle("120px")}/></td>
                       <td style={{ padding:"6px 8px" }}><input type="date" value={editCal.endDate??item.endDate??""} onChange={e=>setEditCal(p=>({...p,endDate:e.target.value}))} style={inputStyle("120px")}/></td>
@@ -250,11 +250,11 @@ export default function WBSPage() {
                       <td style={{ padding:"6px 8px" }}>
                         <div style={{ display:"flex", alignItems:"center", gap:6 }}>
                           <input type="range" min={0} max={100} value={editCal.progress??item.progress??0} onChange={e=>setEditCal(p=>({...p,progress:+e.target.value}))} style={{ width:80 }}/>
-                          <span style={{ fontSize:11, color:"var(--text-2)", minWidth:28 }}>{editCal.progress??item.progress??0}%</span>
+                          <span style={{ fontSize:12.5, color:"var(--text-2)", minWidth:28 }}>{editCal.progress??item.progress??0}%</span>
                         </div>
                       </td>
                       <td style={{ padding:"6px 8px" }}>
-                        <select value={editCal.status??item.status??"Non démarré"} onChange={e=>setEditCal(p=>({...p,status:e.target.value}))} style={{ fontSize:11, border:"1px solid var(--border)", borderRadius:5, padding:"3px", background:"var(--bg)", color:"var(--text-1)" }}>
+                        <select value={editCal.status??item.status??"Non démarré"} onChange={e=>setEditCal(p=>({...p,status:e.target.value}))} style={{ fontSize:12.5, border:"1px solid var(--border)", borderRadius:5, padding:"3px", background:"var(--bg)", color:"var(--text-1)" }}>
                           {Object.keys(STATUS_CFG).map(s=><option key={s}>{s}</option>)}
                         </select>
                       </td>
@@ -267,22 +267,22 @@ export default function WBSPage() {
                     </>
                   ) : (
                     <>
-                      <td style={{ padding:"8px 12px", fontFamily:"monospace", fontSize:11, color:"var(--text-3)" }}>{item.code}</td>
+                      <td style={{ padding:"8px 12px", fontFamily:"monospace", fontSize:12.5, color:"var(--text-3)" }}>{item.code}</td>
                       <td style={{ padding:"8px 12px", fontWeight:item.level===1?700:500, color:"var(--text-1)", paddingLeft:`${12+(item.level-1)*12}px`, maxWidth:200, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{item.name}</td>
-                      <td style={{ padding:"8px 12px", fontSize:11, color:"var(--c-blue)" }}>{item.responsible||"—"}</td>
-                      <td style={{ padding:"8px 12px", fontSize:11, color:"var(--text-2)" }}>{item.startDate||"—"}</td>
-                      <td style={{ padding:"8px 12px", fontSize:11, color:"var(--text-2)" }}>{item.endDate||"—"}</td>
-                      <td style={{ padding:"8px 12px", fontSize:11, color:"var(--c-green)" }}>{item.duration||"—"}</td>
+                      <td style={{ padding:"8px 12px", fontSize:12.5, color:"var(--c-blue)" }}>{item.responsible||"—"}</td>
+                      <td style={{ padding:"8px 12px", fontSize:12.5, color:"var(--text-2)" }}>{item.startDate||"—"}</td>
+                      <td style={{ padding:"8px 12px", fontSize:12.5, color:"var(--text-2)" }}>{item.endDate||"—"}</td>
+                      <td style={{ padding:"8px 12px", fontSize:12.5, color:"var(--c-green)" }}>{item.duration||"—"}</td>
                       <td style={{ padding:"8px 12px", minWidth:120 }}>
                         <div style={{ display:"flex", alignItems:"center", gap:6 }}>
                           <div style={{ flex:1, height:6, background:"var(--border)", borderRadius:3, overflow:"hidden" }}>
                             <div style={{ width:`${prog}%`, height:"100%", background: prog>=100?"#22c55e":prog>0?"#3b82f6":"#e2e8f0", borderRadius:3, transition:"width 0.3s" }}/>
                           </div>
-                          <span style={{ fontSize:10, color:"var(--text-2)", minWidth:28, textAlign:"right" }}>{prog}%</span>
+                          <span style={{ fontSize:11.5, color:"var(--text-2)", minWidth:28, textAlign:"right" }}>{prog}%</span>
                         </div>
                       </td>
                       <td style={{ padding:"8px 12px" }}>
-                        <span style={{ padding:"2px 8px", borderRadius:20, fontSize:10, fontWeight:600, background:sc.bg, color:sc.color }}>{item.status||"Non démarré"}</span>
+                        <span style={{ padding:"2px 8px", borderRadius:20, fontSize:11.5, fontWeight:600, background:sc.bg, color:sc.color }}>{item.status||"Non démarré"}</span>
                       </td>
                       <td style={{ padding:"8px 12px" }}>
                         <button onClick={()=>{setEditCalId(item.id);setEditCal({responsible:item.responsible,startDate:item.startDate,endDate:item.endDate,duration:item.duration,progress:item.progress,status:item.status})}} style={{ padding:"3px 6px", background:"transparent", border:"1px solid var(--border)", borderRadius:4, cursor:"pointer", color:"var(--text-3)" }}><Pencil size={11}/></button>

@@ -67,15 +67,15 @@ export default function CartographieSIPage() {
           <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:10, marginBottom:16 }}>
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:10, padding:"12px 14px" }}>
               <div style={{ fontSize:20, fontWeight:900, color:"var(--text-1)" }}>{apps.length}</div>
-              <div style={{ fontSize:11, color:"var(--text-3)" }}>Applications recensées</div>
+              <div style={{ fontSize:12.5, color:"var(--text-3)" }}>Applications recensées</div>
             </div>
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:10, padding:"12px 14px" }}>
               <div style={{ fontSize:20, fontWeight:900, color:"var(--text-1)" }}>{totalCost.toLocaleString("fr-FR")} €</div>
-              <div style={{ fontSize:11, color:"var(--text-3)" }}>Coût annuel cumulé</div>
+              <div style={{ fontSize:12.5, color:"var(--text-3)" }}>Coût annuel cumulé</div>
             </div>
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:10, padding:"12px 14px" }}>
               <div style={{ fontSize:20, fontWeight:900, color:"var(--c-red)" }}>{apps.filter(a=>a.criticite==="Critique").length}</div>
-              <div style={{ fontSize:11, color:"var(--text-3)" }}>Applications critiques</div>
+              <div style={{ fontSize:12.5, color:"var(--text-3)" }}>Applications critiques</div>
             </div>
           </div>
         )}
@@ -99,7 +99,7 @@ export default function CartographieSIPage() {
                     <td style={{ padding:"8px 10px", color:"var(--text-2)" }}>{a.age} ans</td>
                     <td style={{ padding:"8px 10px", color:"var(--text-2)" }}>{a.costAnnuel?.toLocaleString("fr-FR")} €</td>
                     <td style={{ padding:"8px 10px" }}>
-                      <span style={{ padding:"2px 8px", borderRadius:20, fontSize:10, fontWeight:700, color:CRIT_COLOR[a.criticite], background:CRIT_COLOR[a.criticite]+"18" }}>{a.criticite}</span>
+                      <span style={{ padding:"2px 8px", borderRadius:20, fontSize:11.5, fontWeight:700, color:CRIT_COLOR[a.criticite], background:CRIT_COLOR[a.criticite]+"18" }}>{a.criticite}</span>
                     </td>
                     <td style={{ padding:"8px 10px", color:"var(--text-2)" }}>{a.fitTechnique}/5</td>
                     <td style={{ padding:"8px 10px", color:"var(--text-2)" }}>{a.fitFonctionnel}/5</td>

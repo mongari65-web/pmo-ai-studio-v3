@@ -115,7 +115,7 @@ export default function QuizPMIPage() {
         <BackButton href="/dashboard"/>
         {/* Header */}
         <div>
-          <p style={{ fontSize:10, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// QUIZ CERTIFICATIONS</p>
+          <p style={{ fontSize:11.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// QUIZ CERTIFICATIONS</p>
           <h1 style={{ fontSize:22, fontWeight:800, color:"var(--text-1)", margin:0 }}>Quiz Rapide PMP</h1>
           <p style={{ fontSize:13, color:"var(--text-3)", margin:"4px 0 0" }}>{QUIZ_SIZE} questions · {TIME_PER_Q}s par question · Explication incluse</p>
         </div>
@@ -132,13 +132,13 @@ export default function QuizPMIPage() {
                   onMouseLeave={e=>(e.currentTarget as any).style.borderColor=d.color+"44"}>
                   <div style={{ fontSize:28, marginBottom:8 }}>{d.emoji}</div>
                   <div style={{ fontSize:14, fontWeight:800, color:d.color }}>{d.key}</div>
-                  <div style={{ fontSize:10, color:"var(--text-3)", marginTop:4 }}>{QUIZ_SIZE} questions</div>
+                  <div style={{ fontSize:11.5, color:"var(--text-3)", marginTop:4 }}>{QUIZ_SIZE} questions</div>
                 </button>
               ))}
               <Link href="/pmp-simulator" style={{ display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", padding:"20px 16px", background:"rgba(47,111,237,0.06)", border:"2px dashed rgba(47,111,237,0.3)", borderRadius:12, textDecoration:"none", textAlign:"center" }}>
                 <BookOpen size={28} style={{ color:"var(--primary-light)", marginBottom:8 }}/>
                 <div style={{ fontSize:14, fontWeight:800, color:"var(--primary-light)" }}>Simulateur PMP</div>
-                <div style={{ fontSize:10, color:"var(--text-3)", marginTop:4 }}>Examen complet</div>
+                <div style={{ fontSize:11.5, color:"var(--text-3)", marginTop:4 }}>Examen complet</div>
               </Link>
             </div>
 
@@ -152,8 +152,8 @@ export default function QuizPMIPage() {
                     return (
                       <div key={i} style={{ display:"flex", alignItems:"center", gap:10, padding:"6px 10px", background:"var(--bg)", borderRadius:7, border:"1px solid var(--border)" }}>
                         <span style={{ fontSize:14 }}>{DOMAINS.find(d=>d.key===h.domain)?.emoji||"🎲"}</span>
-                        <span style={{ fontSize:11, fontWeight:500, color:"var(--text-2)", flex:1 }}>{h.domain}</span>
-                        <span style={{ fontSize:10, color:"var(--text-3)" }}>{h.date}</span>
+                        <span style={{ fontSize:12.5, fontWeight:500, color:"var(--text-2)", flex:1 }}>{h.domain}</span>
+                        <span style={{ fontSize:11.5, color:"var(--text-3)" }}>{h.date}</span>
                         <span style={{ fontSize:12, fontWeight:800, color:p>=80?"var(--c-green)":p>=60?"var(--c-amber)":"var(--c-red)" }}>{h.score}/{h.total}</span>
                         <div style={{ width:50, height:5, background:"var(--bg-card)", borderRadius:3, overflow:"hidden" }}>
                           <div style={{ width:p+"%", height:"100%", background:p>=80?"#22c55e":p>=60?"#f59e0b":"#ef4444", borderRadius:3 }}/>
@@ -173,7 +173,7 @@ export default function QuizPMIPage() {
             {/* Progression + timer */}
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:10, padding:"10px 16px" }}>
               <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:8 }}>
-                <span style={{ fontSize:11, fontWeight:600, color:"var(--text-2)" }}>Question {current+1}/{questions.length} · {domain}</span>
+                <span style={{ fontSize:12.5, fontWeight:600, color:"var(--text-2)" }}>Question {current+1}/{questions.length} · {domain}</span>
                 <div style={{ display:"flex", alignItems:"center", gap:6 }}>
                   <Clock size={13} style={{ color:timer<=15?"var(--c-red)":"var(--c-amber)" }}/>
                   <span style={{ fontSize:13, fontWeight:800, color:timer<=15?"var(--c-red)":timer<=30?"var(--c-amber)":"var(--c-green)" }}>{timer}s</span>
@@ -194,9 +194,9 @@ export default function QuizPMIPage() {
             {/* Question */}
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"18px 20px" }}>
               <div style={{ display:"flex", gap:8, marginBottom:12 }}>
-                <span style={{ fontSize:9, padding:"2px 8px", borderRadius:6, background:"rgba(47,111,237,0.1)", color:"var(--primary-light)", fontWeight:600 }}>{q.domain}</span>
-                <span style={{ fontSize:9, padding:"2px 8px", borderRadius:6, background:"rgba(59,130,246,0.1)", color:"var(--c-blue)", fontWeight:600 }}>{q.pmbok}</span>
-                <span style={{ fontSize:9, padding:"2px 8px", borderRadius:6, background:"rgba(245,158,11,0.1)", color:"var(--c-amber)", fontWeight:600 }}>{q.level}</span>
+                <span style={{ fontSize:11, padding:"2px 8px", borderRadius:6, background:"rgba(47,111,237,0.1)", color:"var(--primary-light)", fontWeight:600 }}>{q.domain}</span>
+                <span style={{ fontSize:11, padding:"2px 8px", borderRadius:6, background:"rgba(59,130,246,0.1)", color:"var(--c-blue)", fontWeight:600 }}>{q.pmbok}</span>
+                <span style={{ fontSize:11, padding:"2px 8px", borderRadius:6, background:"rgba(245,158,11,0.1)", color:"var(--c-amber)", fontWeight:600 }}>{q.level}</span>
               </div>
               <p style={{ fontSize:14, fontWeight:600, color:"var(--text-1)", lineHeight:1.6, margin:0 }}>{q.question}</p>
             </div>
@@ -212,7 +212,7 @@ export default function QuizPMIPage() {
                 return (
                   <button key={i} onClick={() => selected===null&&handleAnswer(i)} disabled={selected!==null}
                     style={{ display:"flex", alignItems:"center", gap:12, padding:"12px 16px", background:bg, border, borderRadius:9, cursor:selected===null?"pointer":"default", textAlign:"left", transition:"all 0.2s" }}>
-                    <span style={{ width:24, height:24, borderRadius:"50%", background:selected!==null&&i===q.correct?"#22c55e":selected===i&&i!==q.correct?"#ef4444":"var(--bg)", border:"2px solid "+color, display:"flex", alignItems:"center", justifyContent:"center", fontSize:11, fontWeight:700, color, flexShrink:0 }}>
+                    <span style={{ width:24, height:24, borderRadius:"50%", background:selected!==null&&i===q.correct?"#22c55e":selected===i&&i!==q.correct?"#ef4444":"var(--bg)", border:"2px solid "+color, display:"flex", alignItems:"center", justifyContent:"center", fontSize:12.5, fontWeight:700, color, flexShrink:0 }}>
                       {String.fromCharCode(65+i)}
                     </span>
                     <span style={{ fontSize:13, color, fontWeight:selected!==null&&i===q.correct?700:400, lineHeight:1.4 }}>{opt}</span>
@@ -251,7 +251,7 @@ export default function QuizPMIPage() {
               <div style={{ fontSize:14, color:"var(--text-2)", marginTop:8 }}>
                 {pct>=80?"Excellent ! Prêt pour l'examen PMP":pct>=60?"Bien ! Continuez à réviser":"À revoir — Consultez le simulateur complet"}
               </div>
-              <div style={{ fontSize:11, color:"var(--text-3)", marginTop:4 }}>Domaine : {domain}</div>
+              <div style={{ fontSize:12.5, color:"var(--text-3)", marginTop:4 }}>Domaine : {domain}</div>
             </div>
 
             {/* Détail par question */}
@@ -261,9 +261,9 @@ export default function QuizPMIPage() {
                 const ok = answers[i] === q.correct
                 return (
                   <div key={i} style={{ padding:"8px 10px", background:ok?"rgba(34,197,94,0.06)":"rgba(239,68,68,0.06)", borderRadius:8, marginBottom:6, borderLeft:"3px solid "+(ok?"#22c55e":"#ef4444") }}>
-                    <div style={{ fontSize:11, fontWeight:600, color:"var(--text-1)", marginBottom:3 }}>{ok?"✅":"❌"} Q{i+1}. {q.question.slice(0,80)}…</div>
+                    <div style={{ fontSize:12.5, fontWeight:600, color:"var(--text-1)", marginBottom:3 }}>{ok?"✅":"❌"} Q{i+1}. {q.question.slice(0,80)}…</div>
                     {!ok && (
-                      <div style={{ fontSize:10, color:"var(--text-2)" }}>
+                      <div style={{ fontSize:11.5, color:"var(--text-2)" }}>
                         Votre réponse : <span style={{ color:"var(--c-red)" }}>{q.options[answers[i]??0]}</span> · Bonne réponse : <span style={{ color:"var(--c-green)" }}>{q.options[q.correct]}</span>
                       </div>
                     )}

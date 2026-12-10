@@ -81,21 +81,21 @@ function AuthorCard() {
           onError={e => { (e.target as HTMLImageElement).style.display="none" }}/>
         <div>
           <div style={{ fontSize:13, fontWeight:700, color:"var(--text-1)" }}>{AUTHOR_PROFILE.name}</div>
-          <div style={{ fontSize:10, color:"var(--text-3)", lineHeight:1.4 }}>{AUTHOR_PROFILE.title}</div>
+          <div style={{ fontSize:11.5, color:"var(--text-3)", lineHeight:1.4 }}>{AUTHOR_PROFILE.title}</div>
         </div>
       </div>
-      <p style={{ fontSize:11, color:"var(--text-3)", lineHeight:1.5, margin:"0 0 10px" }}>{AUTHOR_PROFILE.bio.slice(0,120)}...</p>
+      <p style={{ fontSize:12.5, color:"var(--text-3)", lineHeight:1.5, margin:"0 0 10px" }}>{AUTHOR_PROFILE.bio.slice(0,120)}...</p>
       <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
         <a href={AUTHOR_PROFILE.linkedin} target="_blank" rel="noopener noreferrer"
-          style={{ display:"flex", alignItems:"center", gap:4, padding:"4px 10px", background:"rgba(10,102,194,0.1)", border:"1px solid rgba(10,102,194,0.3)", borderRadius:6, fontSize:10, fontWeight:600, color:"#0A66C2", textDecoration:"none" }}>
+          style={{ display:"flex", alignItems:"center", gap:4, padding:"4px 10px", background:"rgba(10,102,194,0.1)", border:"1px solid rgba(10,102,194,0.3)", borderRadius:6, fontSize:11.5, fontWeight:600, color:"#0A66C2", textDecoration:"none" }}>
           in LinkedIn
         </a>
         <a href={AUTHOR_PROFILE.twitter} target="_blank" rel="noopener noreferrer"
-          style={{ display:"flex", alignItems:"center", gap:4, padding:"4px 10px", background:"rgba(0,0,0,0.06)", border:"1px solid rgba(0,0,0,0.15)", borderRadius:6, fontSize:10, fontWeight:600, color:"var(--text-1)", textDecoration:"none" }}>
+          style={{ display:"flex", alignItems:"center", gap:4, padding:"4px 10px", background:"rgba(0,0,0,0.06)", border:"1px solid rgba(0,0,0,0.15)", borderRadius:6, fontSize:11.5, fontWeight:600, color:"var(--text-1)", textDecoration:"none" }}>
           𝕏 Twitter
         </a>
         <a href={AUTHOR_PROFILE.youtube} target="_blank" rel="noopener noreferrer"
-          style={{ display:"flex", alignItems:"center", gap:4, padding:"4px 10px", background:"rgba(239,68,68,0.1)", border:"1px solid rgba(239,68,68,0.25)", borderRadius:6, fontSize:10, fontWeight:600, color:"var(--c-red)", textDecoration:"none" }}>
+          style={{ display:"flex", alignItems:"center", gap:4, padding:"4px 10px", background:"rgba(239,68,68,0.1)", border:"1px solid rgba(239,68,68,0.25)", borderRadius:6, fontSize:11.5, fontWeight:600, color:"var(--c-red)", textDecoration:"none" }}>
           ▶️ YouTube
         </a>
       </div>
@@ -126,8 +126,8 @@ function ImageEditor({ src, alt, caption, onUpdate }: { src:string; alt:string; 
       onClick={() => setEditing(true)}>
       <img src={src} alt={alt} style={{ width:"100%", display:"block" }}
         onError={e => { (e.target as HTMLImageElement).style.display="none" }}/>
-      <p style={{ fontSize:11, color:"var(--text-3)", textAlign:"center", padding:"8px 12px", background:"var(--bg-card)", margin:0 }}>{caption}</p>
-      <div style={{ position:"absolute", top:8, right:8, background:"rgba(0,0,0,0.6)", borderRadius:6, padding:"4px 8px", fontSize:10, color:"#fff", display:"flex", alignItems:"center", gap:4 }}>
+      <p style={{ fontSize:12.5, color:"var(--text-3)", textAlign:"center", padding:"8px 12px", background:"var(--bg-card)", margin:0 }}>{caption}</p>
+      <div style={{ position:"absolute", top:8, right:8, background:"rgba(0,0,0,0.6)", borderRadius:6, padding:"4px 8px", fontSize:11.5, color:"#fff", display:"flex", alignItems:"center", gap:4 }}>
         <Edit3 size={10}/> Modifier
       </div>
     </div>
@@ -147,12 +147,12 @@ function ImageEditor({ src, alt, caption, onUpdate }: { src:string; alt:string; 
         </button>
       </div>
       <div>
-        <div style={{ fontSize:10, color:"var(--text-3)", marginBottom:4 }}>Légende</div>
+        <div style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:4 }}>Légende</div>
         <input value={newCaption} onChange={e=>setNewCaption(e.target.value)}
-          style={{ width:"100%", fontSize:11, border:"1px solid var(--border)", borderRadius:6, padding:"6px 8px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box" }}/>
+          style={{ width:"100%", fontSize:12.5, border:"1px solid var(--border)", borderRadius:6, padding:"6px 8px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box" }}/>
       </div>
       <button onClick={() => { onUpdate(src, newCaption); setEditing(false) }}
-        style={{ marginTop:8, padding:"6px 14px", background:"var(--primary)", color:"#fff", border:"none", borderRadius:6, fontSize:11, fontWeight:600, cursor:"pointer" }}>
+        style={{ marginTop:8, padding:"6px 14px", background:"var(--primary)", color:"#fff", border:"none", borderRadius:6, fontSize:12.5, fontWeight:600, cursor:"pointer" }}>
         <Check size={11}/> Sauvegarder
       </button>
     </div>
@@ -167,7 +167,7 @@ function EditableBlock({ content, onSave, style: blockStyle }: { content:string;
   if (!editing) return (
     <div style={{ position:"relative", cursor:"text" }} onDoubleClick={() => setEditing(true)}>
       <div style={blockStyle}>{val}</div>
-      <div style={{ position:"absolute", top:0, right:0, background:"rgba(47,111,237,0.1)", borderRadius:4, padding:"2px 6px", fontSize:9, color:"var(--primary-light)", opacity:0, transition:"opacity 0.15s" }}
+      <div style={{ position:"absolute", top:0, right:0, background:"rgba(47,111,237,0.1)", borderRadius:4, padding:"2px 6px", fontSize:11, color:"var(--primary-light)", opacity:0, transition:"opacity 0.15s" }}
         className="edit-hint">✏️ Double-clic pour modifier</div>
     </div>
   )
@@ -178,11 +178,11 @@ function EditableBlock({ content, onSave, style: blockStyle }: { content:string;
         style={{ width:"100%", fontSize:14, border:"2px solid var(--primary)", borderRadius:8, padding:"8px 10px", background:"var(--bg)", color:"var(--text-1)", resize:"vertical", boxSizing:"border-box", lineHeight:1.6, outline:"none" }}/>
       <div style={{ display:"flex", gap:6, marginTop:4 }}>
         <button onClick={() => { onSave(val); setEditing(false) }}
-          style={{ display:"flex", alignItems:"center", gap:4, padding:"4px 12px", background:"var(--primary)", color:"#fff", border:"none", borderRadius:6, fontSize:11, fontWeight:600, cursor:"pointer" }}>
+          style={{ display:"flex", alignItems:"center", gap:4, padding:"4px 12px", background:"var(--primary)", color:"#fff", border:"none", borderRadius:6, fontSize:12.5, fontWeight:600, cursor:"pointer" }}>
           <Check size={11}/> Sauvegarder
         </button>
         <button onClick={() => { setVal(content); setEditing(false) }}
-          style={{ padding:"4px 8px", background:"transparent", border:"1px solid var(--border)", borderRadius:6, cursor:"pointer", color:"var(--text-3)", fontSize:11 }}>
+          style={{ padding:"4px 8px", background:"transparent", border:"1px solid var(--border)", borderRadius:6, cursor:"pointer", color:"var(--text-3)", fontSize:12.5 }}>
           Annuler
         </button>
       </div>
@@ -195,13 +195,13 @@ const P: React.CSSProperties = { fontSize:14, color:"var(--text-2)", lineHeight:
 const H2: React.CSSProperties = { fontSize:20, fontWeight:800, color:"var(--text-1)", margin:"32px 0 12px", paddingBottom:8, borderBottom:"2px solid var(--border)" }
 const IMG_WRAP: React.CSSProperties = { margin:"20px 0", borderRadius:12, overflow:"hidden", border:"1px solid var(--border)" }
 const IMG: React.CSSProperties = { width:"100%", display:"block" }
-const IMG_CAP: React.CSSProperties = { fontSize:11, color:"var(--text-3)", textAlign:"center", padding:"8px 12px", background:"var(--bg-card)", margin:0 }
+const IMG_CAP: React.CSSProperties = { fontSize:12.5, color:"var(--text-3)", textAlign:"center", padding:"8px 12px", background:"var(--bg-card)", margin:0 }
 const ALERT_RED: React.CSSProperties = { background:"rgba(239,68,68,0.08)", border:"1px solid rgba(239,68,68,0.3)", borderRadius:10, padding:"12px 16px", margin:"16px 0", fontSize:13, color:"var(--text-1)", lineHeight:1.6 }
 const ALERT_GREEN: React.CSSProperties = { background:"rgba(34,197,94,0.08)", border:"1px solid rgba(34,197,94,0.3)", borderRadius:10, padding:"12px 16px", margin:"16px 0", fontSize:13, color:"var(--text-1)", lineHeight:1.6 }
 const ALERT_ORANGE: React.CSSProperties = { background:"rgba(245,158,11,0.08)", border:"1px solid rgba(245,158,11,0.3)", borderRadius:10, padding:"12px 16px", margin:"16px 0", fontSize:13, color:"var(--text-1)", lineHeight:1.6 }
 const TABLE_WRAP: React.CSSProperties = { margin:"16px 0 24px", borderRadius:10, overflow:"hidden", border:"1px solid var(--border)" }
 const TABLE: React.CSSProperties = { width:"100%", borderCollapse:"collapse" }
-const TH: React.CSSProperties = { padding:"10px 14px", textAlign:"left", fontSize:11, fontWeight:700, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", borderBottom:"2px solid var(--border)", background:"var(--bg)" }
+const TH: React.CSSProperties = { padding:"10px 14px", textAlign:"left", fontSize:12.5, fontWeight:700, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", borderBottom:"2px solid var(--border)", background:"var(--bg)" }
 const TD: React.CSSProperties = { padding:"10px 14px", fontSize:12, color:"var(--text-2)", verticalAlign:"top" }
 
 function ArticleEVM({ editMode, images, onImageUpdate }: any) {
@@ -261,7 +261,7 @@ function ArticleEVM({ editMode, images, onImageUpdate }: any) {
               <div style={{ width:20, height:4, borderRadius:2, background:k.color }}/>
               <strong style={{ fontSize:12, color:k.color }}>{k.label}</strong>
             </div>
-            <p style={{ fontSize:11, color:"var(--text-3)", margin:0, lineHeight:1.5 }}>{k.desc}</p>
+            <p style={{ fontSize:12.5, color:"var(--text-3)", margin:0, lineHeight:1.5 }}>{k.desc}</p>
           </div>
         ))}
       </div>
@@ -276,7 +276,7 @@ function ArticleEVM({ editMode, images, onImageUpdate }: any) {
           <div key={r.seuil} style={{ display:"flex", gap:12, padding:"12px 16px", background:`${r.color}11`, borderRadius:10, borderLeft:`4px solid ${r.color}` }}>
             <div style={{ flex:1 }}>
               <code style={{ fontSize:12, color:r.color, fontWeight:700 }}>{r.seuil}</code>
-              <div style={{ fontSize:11, color:"var(--text-2)", marginTop:4 }}>{r.desc}</div>
+              <div style={{ fontSize:12.5, color:"var(--text-2)", marginTop:4 }}>{r.desc}</div>
             </div>
             <strong style={{ color:r.color, fontSize:13 }}>{r.statut}</strong>
           </div>
@@ -539,7 +539,7 @@ function ArticlePMP({ editMode, images, onImageUpdate }: any) {
         {sem:"Semaine 12",titre:"Révision finale + logistique",desc:"Révision légère seulement. Vérifiez convocation, ID valide, règles centre. Dormez 8h la veille. Arrivez 30 min en avance."},
       ].map((s,i) => (
         <div key={i} style={{background:"var(--bg-card)",border:"1px solid var(--border)",borderRadius:8,padding:"12px 16px",marginBottom:10}}>
-          <p style={{...P,margin:"0 0 4px",fontSize:11,fontWeight:700,color:"var(--primary-light)",textTransform:"uppercase" as const}}>{s.sem}</p>
+          <p style={{...P,margin:"0 0 4px",fontSize:12.5,fontWeight:700,color:"var(--primary-light)",textTransform:"uppercase" as const}}>{s.sem}</p>
           <p style={{...P,margin:"0 0 4px",fontWeight:700,color:"var(--text-1)"}}>{s.titre}</p>
           <p style={{...P,margin:0,fontSize:13}}>{s.desc}</p>
         </div>
@@ -697,10 +697,10 @@ function ArticleOKR({ editMode, images, onImageUpdate }: any) {
           ["KR4","Intégrer 3 certifications PMI reconnues","0 → 3","Trimestriel"],
         ].map(([kr,desc,cib,cad],i) => (
           <div key={i} style={{display:"flex",gap:12,marginBottom:8,alignItems:"flex-start"}}>
-            <span style={{minWidth:32,fontSize:11,fontWeight:700,color:"var(--primary-light)",paddingTop:2}}>{kr}</span>
+            <span style={{minWidth:32,fontSize:12.5,fontWeight:700,color:"var(--primary-light)",paddingTop:2}}>{kr}</span>
             <div>
               <p style={{...P,margin:"0 0 2px",fontSize:13,fontWeight:600,color:"var(--text-1)"}}>{desc}</p>
-              <p style={{...P,margin:0,fontSize:11,color:"var(--text-3)"}}>Cible : {cib} · Cadence : {cad}</p>
+              <p style={{...P,margin:0,fontSize:12.5,color:"var(--text-3)"}}>Cible : {cib} · Cadence : {cad}</p>
             </div>
           </div>
         ))}
@@ -824,21 +824,21 @@ export default function ArticlePage() {
             </div>
 
             {editMode && (
-              <div style={{ background:"rgba(47,111,237,0.08)", border:"1px solid rgba(47,111,237,0.2)", borderRadius:8, padding:"8px 12px", marginBottom:14, fontSize:11, color:"var(--primary-light)" }}>
+              <div style={{ background:"rgba(47,111,237,0.08)", border:"1px solid rgba(47,111,237,0.2)", borderRadius:8, padding:"8px 12px", marginBottom:14, fontSize:12.5, color:"var(--primary-light)" }}>
                 ✏️ Mode édition actif — Cliquez sur les images pour les remplacer · Double-cliquez sur le texte pour modifier
               </div>
             )}
 
             <div style={{ display:"flex", gap:8, marginBottom:14, flexWrap:"wrap" }}>
-              <span style={{ fontSize:10, padding:"3px 10px", borderRadius:20, background:article.color, color:"#fff", fontWeight:700 }}>
+              <span style={{ fontSize:11.5, padding:"3px 10px", borderRadius:20, background:article.color, color:"#fff", fontWeight:700 }}>
                 {cat?.emoji} {cat?.label}
               </span>
-              {article.featured && <span style={{ fontSize:10, padding:"3px 10px", borderRadius:20, background:"rgba(245,158,11,0.2)", color:"var(--c-amber)", fontWeight:700 }}>⭐ À la une</span>}
-              <span style={{ fontSize:10, padding:"3px 10px", borderRadius:20, background:"var(--bg-card)", color:"var(--text-3)", border:"1px solid var(--border)", display:"flex", alignItems:"center", gap:4 }}>
+              {article.featured && <span style={{ fontSize:11.5, padding:"3px 10px", borderRadius:20, background:"rgba(245,158,11,0.2)", color:"var(--c-amber)", fontWeight:700 }}>⭐ À la une</span>}
+              <span style={{ fontSize:11.5, padding:"3px 10px", borderRadius:20, background:"var(--bg-card)", color:"var(--text-3)", border:"1px solid var(--border)", display:"flex", alignItems:"center", gap:4 }}>
                 <Clock size={10}/> {article.readTime} min
               </span>
               {/* Étoiles moyennes visibles */}
-              <span style={{ display:"flex", alignItems:"center", gap:3, fontSize:10, padding:"3px 10px", borderRadius:20, background:"rgba(245,158,11,0.1)", border:"1px solid rgba(245,158,11,0.3)", color:"var(--c-amber)", fontWeight:600 }}>
+              <span style={{ display:"flex", alignItems:"center", gap:3, fontSize:11.5, padding:"3px 10px", borderRadius:20, background:"rgba(245,158,11,0.1)", border:"1px solid rgba(245,158,11,0.3)", color:"var(--c-amber)", fontWeight:600 }}>
                 {"★★★★☆"} <span style={{ color:"var(--text-3)", marginLeft:2 }}>4.2/5</span>
               </span>
             </div>
@@ -853,16 +853,16 @@ export default function ArticlePage() {
                   onError={e => { (e.target as HTMLImageElement).style.display="none" }}/>
                 <div>
                   <div style={{ fontWeight:700, color:"var(--text-1)", fontSize:13 }}>{article.author}</div>
-                  <div style={{ fontSize:11 }}>{new Date(article.date).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}</div>
+                  <div style={{ fontSize:12.5 }}>{new Date(article.date).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}</div>
                 </div>
                 <a href={AUTHOR_PROFILE.linkedin} target="_blank" rel="noopener noreferrer"
-                  style={{ padding:"3px 10px", background:"rgba(10,102,194,0.1)", border:"1px solid rgba(10,102,194,0.3)", borderRadius:20, fontSize:10, fontWeight:700, color:"#0A66C2", textDecoration:"none" }}>
+                  style={{ padding:"3px 10px", background:"rgba(10,102,194,0.1)", border:"1px solid rgba(10,102,194,0.3)", borderRadius:20, fontSize:11.5, fontWeight:700, color:"#0A66C2", textDecoration:"none" }}>
                   in LinkedIn
                 </a>
               </div>
               {/* Barre de partage inline dans le header */}
               <div style={{ display:"flex", alignItems:"center", gap:8, flexWrap:"wrap" }}>
-                <span style={{ fontSize:10, color:"var(--text-3)" }}>Partager :</span>
+                <span style={{ fontSize:11.5, color:"var(--text-3)" }}>Partager :</span>
                 {[
                   { bg:"#0A66C2", href:`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent("https://pmo-ai-studio-v3.vercel.app/blog/"+slug)}`, label:"LinkedIn",
                     svg:<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20"><path fill="#fff" d="M6.5 8.5H3v11h3.5v-11zm-1.75-1.5a2 2 0 110-4 2 2 0 010 4zM21 19.5h-3.5v-5.5c0-1.3-.9-2-1.8-2-1 0-1.7.8-1.7 2v5.5H10.5v-11H14v1.5c.5-.9 1.7-1.8 3-1.8 2.5 0 4 1.7 4 4.5v6.8z"/></svg> },
@@ -911,7 +911,7 @@ export default function ArticlePage() {
             {/* Tags */}
             <div style={{ marginTop:24, display:"flex", gap:6, flexWrap:"wrap" }}>
               {article.tags.map(t => (
-                <span key={t} style={{ display:"flex", alignItems:"center", gap:4, fontSize:11, padding:"4px 10px", borderRadius:8, background:"var(--bg-card)", color:"var(--text-3)", border:"1px solid var(--border)" }}>
+                <span key={t} style={{ display:"flex", alignItems:"center", gap:4, fontSize:12.5, padding:"4px 10px", borderRadius:8, background:"var(--bg-card)", color:"var(--text-3)", border:"1px solid var(--border)" }}>
                   <Tag size={10}/> {t}
                 </span>
               ))}
@@ -947,8 +947,8 @@ export default function ArticlePage() {
                 "okr-vs-kpi-quelle-difference":     ["OKR vs KPI","Exemple OKR complet","5 règles d'or","Module OKR Studio","PMO AI Studio"],
               } as Record<string,string[]>)[slug] || ["Introduction","Concepts clés","Exemples pratiques","Conclusion","PMO AI Studio"]
               ).map((item,i) => (
-                <div key={i} style={{ padding:"5px 0", borderBottom:"1px solid var(--border)", fontSize:11, color:"var(--text-3)", display:"flex", alignItems:"center", gap:6 }}>
-                  <div style={{ width:16, height:16, borderRadius:"50%", background:"var(--primary-bg)", border:"1px solid rgba(47,111,237,0.3)", display:"flex", alignItems:"center", justifyContent:"center", fontSize:9, color:"var(--primary-light)", flexShrink:0 }}>{i+1}</div>
+                <div key={i} style={{ padding:"5px 0", borderBottom:"1px solid var(--border)", fontSize:12.5, color:"var(--text-3)", display:"flex", alignItems:"center", gap:6 }}>
+                  <div style={{ width:16, height:16, borderRadius:"50%", background:"var(--primary-bg)", border:"1px solid rgba(47,111,237,0.3)", display:"flex", alignItems:"center", justifyContent:"center", fontSize:11, color:"var(--primary-light)", flexShrink:0 }}>{i+1}</div>
                   {item}
                 </div>
               ))}
@@ -969,8 +969,8 @@ export default function ArticlePage() {
                     <div style={{ display:"flex", gap:8, alignItems:"flex-start" }}>
                       <span style={{ fontSize:16, flexShrink:0 }}>{r.emoji}</span>
                       <div>
-                        <div style={{ fontSize:11, fontWeight:600, color:"var(--text-1)", lineHeight:1.3 }}>{r.title.slice(0,55)}...</div>
-                        <div style={{ fontSize:10, color:"var(--text-3)", marginTop:2 }}>{r.readTime} min · {r.date}</div>
+                        <div style={{ fontSize:12.5, fontWeight:600, color:"var(--text-1)", lineHeight:1.3 }}>{r.title.slice(0,55)}...</div>
+                        <div style={{ fontSize:11.5, color:"var(--text-3)", marginTop:2 }}>{r.readTime} min · {r.date}</div>
                       </div>
                     </div>
                   </Link>
@@ -982,9 +982,9 @@ export default function ArticlePage() {
             <div style={{ background:"rgba(239,68,68,0.08)", border:"1px solid rgba(239,68,68,0.25)", borderRadius:12, padding:"14px 16px", textAlign:"center" }}>
               <div style={{ fontSize:24, marginBottom:6 }}>▶️</div>
               <div style={{ fontSize:12, fontWeight:700, color:"var(--text-1)", marginBottom:4 }}>PMP en Action</div>
-              <div style={{ fontSize:11, color:"var(--text-3)", marginBottom:10 }}>Tutoriels, Quiz PMP, Tips Agile</div>
+              <div style={{ fontSize:12.5, color:"var(--text-3)", marginBottom:10 }}>Tutoriels, Quiz PMP, Tips Agile</div>
               <a href={AUTHOR_PROFILE.youtube} target="_blank" rel="noopener noreferrer"
-                style={{ display:"inline-flex", alignItems:"center", gap:5, padding:"6px 14px", background:"#ef4444", color:"#fff", borderRadius:7, textDecoration:"none", fontSize:11, fontWeight:600 }}>
+                style={{ display:"inline-flex", alignItems:"center", gap:5, padding:"6px 14px", background:"#ef4444", color:"#fff", borderRadius:7, textDecoration:"none", fontSize:12.5, fontWeight:600 }}>
                 ▶️ S'abonner
               </a>
             </div>

@@ -65,7 +65,7 @@ Génère un document complet, professionnel, directement utilisable. Format Mark
     color:"var(--text-1)", fontSize:13, outline:"none", boxSizing:"border-box",
   }
   const lbl = (t:string) => (
-    <label style={{display:"block",fontSize:11,fontWeight:600,color:"var(--text-2)",
+    <label style={{display:"block",fontSize:12.5,fontWeight:600,color:"var(--text-2)",
       marginBottom:6,textTransform:"uppercase",letterSpacing:"0.05em"}}>{t}</label>
   )
 
@@ -75,7 +75,7 @@ Génère un document complet, professionnel, directement utilisable. Format Mark
         <BackButton href="/dashboard" label="Dashboard"/>
 
         <div style={{marginBottom:24}}>
-          <p style={{fontSize:10,color:"var(--text-3)",textTransform:"uppercase",letterSpacing:"1.5px",margin:"0 0 6px",display:"flex",alignItems:"center",gap:6}}>
+          <p style={{fontSize:11.5,color:"var(--text-3)",textTransform:"uppercase",letterSpacing:"1.5px",margin:"0 0 6px",display:"flex",alignItems:"center",gap:6}}>
             <span style={{width:16,height:1,background:"var(--primary)",display:"inline-block"}}/>
             // COMMERCIAL
           </p>
@@ -96,7 +96,7 @@ Génère un document complet, professionnel, directement utilisable. Format Mark
                 borderRadius:"var(--r12)",cursor:"pointer",textAlign:"left" as const}}>
               <div style={{fontSize:22,marginBottom:6}}>{doc.icon}</div>
               <p style={{fontSize:12,fontWeight:700,color:form.docType===doc.key?"var(--primary-light)":"var(--text-1)",margin:"0 0 3px"}}>{doc.label}</p>
-              <p style={{fontSize:11,color:"var(--text-3)",margin:0,lineHeight:1.4}}>{doc.desc}</p>
+              <p style={{fontSize:12.5,color:"var(--text-3)",margin:0,lineHeight:1.4}}>{doc.desc}</p>
             </button>
           ))}
         </div>
@@ -151,11 +151,11 @@ Génère un document complet, professionnel, directement utilisable. Format Mark
               {result && (
                 <div style={{display:"flex",gap:8}}>
                   <button onClick={()=>navigator.clipboard.writeText(result)}
-                    style={{display:"flex",alignItems:"center",gap:5,padding:"5px 10px",background:"var(--bg)",border:"1px solid var(--border)",borderRadius:"var(--r6)",fontSize:11,color:"var(--text-2)",cursor:"pointer"}}>
+                    style={{display:"flex",alignItems:"center",gap:5,padding:"5px 10px",background:"var(--bg)",border:"1px solid var(--border)",borderRadius:"var(--r6)",fontSize:12.5,color:"var(--text-2)",cursor:"pointer"}}>
                     <Copy size={11}/> Copier
                   </button>
                   <button onClick={()=>{const b=new Blob([result],{type:"text/plain"});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download="document.md";a.click()}}
-                    style={{display:"flex",alignItems:"center",gap:5,padding:"5px 10px",background:"var(--primary-bg)",border:"1px solid rgba(47,111,237,0.3)",borderRadius:"var(--r6)",fontSize:11,color:"var(--primary-light)",cursor:"pointer"}}>
+                    style={{display:"flex",alignItems:"center",gap:5,padding:"5px 10px",background:"var(--primary-bg)",border:"1px solid rgba(47,111,237,0.3)",borderRadius:"var(--r6)",fontSize:12.5,color:"var(--primary-light)",cursor:"pointer"}}>
                     <Download size={11}/> .md
                   </button>
                 </div>

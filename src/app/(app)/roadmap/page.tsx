@@ -94,7 +94,7 @@ export default function RoadmapPage() {
     planned:   items.filter(i=>i.status==="planned").length,
   }
 
-  const inp = { width:"100%", fontSize:11, border:"1px solid var(--border)", borderRadius:6, padding:"6px 8px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box" as const }
+  const inp = { width:"100%", fontSize:12.5, border:"1px solid var(--border)", borderRadius:6, padding:"6px 8px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box" as const }
 
   return (
     <AppLayout>
@@ -104,7 +104,7 @@ export default function RoadmapPage() {
         {/* Header */}
         <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between" }}>
           <div>
-            <p style={{ fontSize:10, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// ROADMAP</p>
+            <p style={{ fontSize:11.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// ROADMAP</p>
             <h1 style={{ fontSize:22, fontWeight:800, color:"var(--text-1)", margin:0 }}>Feuille de Route Produit</h1>
             <p style={{ fontSize:13, color:"var(--text-3)", margin:"4px 0 0" }}>Vision trimestrielle — planification stratégique</p>
           </div>
@@ -128,7 +128,7 @@ export default function RoadmapPage() {
           ].map(k => (
             <div key={k.label} style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:10, padding:"10px 14px", textAlign:"center" }}>
               <div style={{ fontSize:20, fontWeight:800, color:k.color }}>{k.value}</div>
-              <div style={{ fontSize:10, color:"var(--text-3)", marginTop:2 }}>{k.label}</div>
+              <div style={{ fontSize:11.5, color:"var(--text-3)", marginTop:2 }}>{k.label}</div>
             </div>
           ))}
         </div>
@@ -138,23 +138,23 @@ export default function RoadmapPage() {
           <div style={{ background:"var(--bg-card)", border:"1px solid rgba(47,111,237,0.3)", borderRadius:12, padding:"16px" }}>
             <h4 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:"0 0 12px" }}>+ Nouvel élément de roadmap</h4>
             <div style={{ display:"grid", gridTemplateColumns:"2fr 1fr 1fr 1fr 1fr", gap:8, marginBottom:8 }}>
-              <div><div style={{ fontSize:10, color:"var(--text-3)", marginBottom:3 }}>Titre *</div>
+              <div><div style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:3 }}>Titre *</div>
                 <input value={newItem.title} onChange={e=>setNewItem(p=>({...p,title:e.target.value}))} placeholder="Titre de la fonctionnalité" style={inp}/></div>
-              <div><div style={{ fontSize:10, color:"var(--text-3)", marginBottom:3 }}>Trimestre</div>
+              <div><div style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:3 }}>Trimestre</div>
                 <select value={newItem.quarter} onChange={e=>setNewItem(p=>({...p,quarter:e.target.value}))} style={inp}>
                   {QUARTERS.map(q=><option key={q}>{q}</option>)}</select></div>
-              <div><div style={{ fontSize:10, color:"var(--text-3)", marginBottom:3 }}>Catégorie</div>
+              <div><div style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:3 }}>Catégorie</div>
                 <select value={newItem.category} onChange={e=>setNewItem(p=>({...p,category:e.target.value}))} style={inp}>
                   {CATEGORIES.map(c=><option key={c}>{c}</option>)}</select></div>
-              <div><div style={{ fontSize:10, color:"var(--text-3)", marginBottom:3 }}>Priorité</div>
+              <div><div style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:3 }}>Priorité</div>
                 <select value={newItem.priority} onChange={e=>setNewItem(p=>({...p,priority:e.target.value as any}))} style={inp}>
                   <option value="high">Haute</option><option value="medium">Moyenne</option><option value="low">Faible</option></select></div>
-              <div><div style={{ fontSize:10, color:"var(--text-3)", marginBottom:3 }}>Statut</div>
+              <div><div style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:3 }}>Statut</div>
                 <select value={newItem.status} onChange={e=>setNewItem(p=>({...p,status:e.target.value as any}))} style={inp}>
                   <option value="planned">Planifié</option><option value="in-progress">En cours</option><option value="done">Terminé</option></select></div>
             </div>
             <div style={{ marginBottom:8 }}>
-              <div style={{ fontSize:10, color:"var(--text-3)", marginBottom:3 }}>Description</div>
+              <div style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:3 }}>Description</div>
               <textarea value={newItem.description} onChange={e=>setNewItem(p=>({...p,description:e.target.value}))} rows={2}
                 style={{ ...inp, resize:"vertical" }}/>
             </div>
@@ -170,7 +170,7 @@ export default function RoadmapPage() {
           <div style={{ display:"flex", gap:4 }}>
             {["all",...QUARTERS].map(q => (
               <button key={q} onClick={()=>setFilterQ(q)}
-                style={{ padding:"5px 12px", borderRadius:20, fontSize:11, fontWeight:500, cursor:"pointer", border:"1px solid "+(filterQ===q?"var(--primary)":"var(--border)"), background:filterQ===q?"var(--primary-bg)":"transparent", color:filterQ===q?"var(--primary-light)":"var(--text-3)" }}>
+                style={{ padding:"5px 12px", borderRadius:20, fontSize:12.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(filterQ===q?"var(--primary)":"var(--border)"), background:filterQ===q?"var(--primary-bg)":"transparent", color:filterQ===q?"var(--primary-light)":"var(--text-3)" }}>
                 {q==="all"?"Tous":q}
               </button>
             ))}
@@ -180,7 +180,7 @@ export default function RoadmapPage() {
               const cfg = STATUS_CFG[s as keyof typeof STATUS_CFG]
               return (
                 <button key={s} onClick={()=>setFilterStatus(s)}
-                  style={{ padding:"5px 12px", borderRadius:20, fontSize:11, fontWeight:500, cursor:"pointer", border:"1px solid "+(filterStatus===s?(cfg?.color||"var(--primary)"):"var(--border)"), background:filterStatus===s?(cfg?.bg||"var(--primary-bg)"):"transparent", color:filterStatus===s?(cfg?.color||"var(--primary-light)"):"var(--text-3)" }}>
+                  style={{ padding:"5px 12px", borderRadius:20, fontSize:12.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(filterStatus===s?(cfg?.color||"var(--primary)"):"var(--border)"), background:filterStatus===s?(cfg?.bg||"var(--primary-bg)"):"transparent", color:filterStatus===s?(cfg?.color||"var(--primary-light)"):"var(--text-3)" }}>
                   {s==="all"?"Tous statuts":cfg?.emoji+" "+cfg?.label}
                 </button>
               )
@@ -202,7 +202,7 @@ export default function RoadmapPage() {
                 {/* Header trimestre */}
                 <div style={{ padding:"10px 14px", borderBottom:"1px solid var(--border)", background:"rgba(47,111,237,0.06)", display:"flex", alignItems:"center", justifyContent:"space-between" }}>
                   <span style={{ fontSize:13, fontWeight:800, color:"var(--primary-light)" }}>{quarter}</span>
-                  <span style={{ fontSize:10, padding:"1px 8px", borderRadius:8, background:"var(--primary-bg)", color:"var(--primary-light)", fontWeight:600 }}>{byQuarter[quarter].length}</span>
+                  <span style={{ fontSize:11.5, padding:"1px 8px", borderRadius:8, background:"var(--primary-bg)", color:"var(--primary-light)", fontWeight:600 }}>{byQuarter[quarter].length}</span>
                 </div>
 
                 {/* Items */}
@@ -239,11 +239,11 @@ export default function RoadmapPage() {
                                 <button onClick={() => saveItems(items.filter(i=>i.id!==item.id))} style={{ padding:"2px 5px", background:"transparent", border:"1px solid rgba(239,68,68,0.3)", borderRadius:4, cursor:"pointer", color:"var(--c-red)" }}><Trash2 size={9}/></button>
                               </div>
                             </div>
-                            {item.description && <p style={{ fontSize:10, color:"var(--text-3)", margin:"0 0 6px", lineHeight:1.4 }}>{item.description.slice(0,80)}{item.description.length>80?"…":""}</p>}
+                            {item.description && <p style={{ fontSize:11.5, color:"var(--text-3)", margin:"0 0 6px", lineHeight:1.4 }}>{item.description.slice(0,80)}{item.description.length>80?"…":""}</p>}
                             <div style={{ display:"flex", gap:4, flexWrap:"wrap" }}>
-                              <span style={{ fontSize:9, padding:"1px 6px", borderRadius:4, background:sta.bg, color:sta.color, fontWeight:600 }}>{sta.emoji} {sta.label}</span>
-                              <span style={{ fontSize:9, padding:"1px 6px", borderRadius:4, background:pri.color+"22", color:pri.color, fontWeight:600 }}>{pri.label}</span>
-                              <span style={{ fontSize:9, padding:"1px 6px", borderRadius:4, background:"var(--bg-card)", color:"var(--text-3)", border:"1px solid var(--border)" }}>{item.category}</span>
+                              <span style={{ fontSize:11, padding:"1px 6px", borderRadius:4, background:sta.bg, color:sta.color, fontWeight:600 }}>{sta.emoji} {sta.label}</span>
+                              <span style={{ fontSize:11, padding:"1px 6px", borderRadius:4, background:pri.color+"22", color:pri.color, fontWeight:600 }}>{pri.label}</span>
+                              <span style={{ fontSize:11, padding:"1px 6px", borderRadius:4, background:"var(--bg-card)", color:"var(--text-3)", border:"1px solid var(--border)" }}>{item.category}</span>
                             </div>
                           </>
                         )}

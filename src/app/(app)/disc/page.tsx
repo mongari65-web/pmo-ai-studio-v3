@@ -135,7 +135,7 @@ function DISCWheel({ scores, primary, secondary }: { scores: Record<DiscKey,numb
         {key:"D",x:18, y:18},{key:"I",x:145,y:18},
         {key:"S",x:18, y:155},{key:"C",x:145,y:155}
       ].map(({key,x,y})=>(
-        <div key={key} style={{ position:"absolute", left:x, top:y, fontSize:11, fontWeight:800,
+        <div key={key} style={{ position:"absolute", left:x, top:y, fontSize:12.5, fontWeight:800,
           color: DISC_CFG[key as DiscKey].color,
           textShadow: key===primary||key===secondary ? "0 0 8px currentColor" : "none",
           transform: key===primary ? "scale(1.2)" : "none" }}>
@@ -161,12 +161,12 @@ function ProfileCard({ discKey, score, total, isPrimary, isSecondary }: {
       transition:"all 0.2s"
     }}>
       {isPrimary && (
-        <div style={{ position:"absolute", top:10, right:10, background:cfg.color, color:"#fff", fontSize:9, fontWeight:800, padding:"2px 8px", borderRadius:20, textTransform:"uppercase", letterSpacing:"0.5px" }}>
+        <div style={{ position:"absolute", top:10, right:10, background:cfg.color, color:"#fff", fontSize:11, fontWeight:800, padding:"2px 8px", borderRadius:20, textTransform:"uppercase", letterSpacing:"0.5px" }}>
           Profil principal
         </div>
       )}
       {isSecondary && (
-        <div style={{ position:"absolute", top:10, right:10, background:cfg.border, color:"#fff", fontSize:9, fontWeight:800, padding:"2px 8px", borderRadius:20 }}>
+        <div style={{ position:"absolute", top:10, right:10, background:cfg.border, color:"#fff", fontSize:11, fontWeight:800, padding:"2px 8px", borderRadius:20 }}>
           Secondaire
         </div>
       )}
@@ -196,15 +196,15 @@ function ProfileCard({ discKey, score, total, isPrimary, isSecondary }: {
           { label:"💬 Comment lui parler", text: cfg.comment_parler },
         ].map(({label,text}) => (
           <div key={label} style={{ marginBottom:7 }}>
-            <span style={{ fontSize:10, fontWeight:700, color:cfg.color, display:"block", marginBottom:2 }}>{label} :</span>
-            <span style={{ fontSize:11, color:"#2C3E50", lineHeight:1.5 }}>{text}</span>
+            <span style={{ fontSize:11.5, fontWeight:700, color:cfg.color, display:"block", marginBottom:2 }}>{label} :</span>
+            <span style={{ fontSize:12.5, color:"#2C3E50", lineHeight:1.5 }}>{text}</span>
           </div>
         ))}
 
         {/* Mots clés */}
         <div style={{ display:"flex", flexWrap:"wrap", gap:4, marginTop:8 }}>
           {cfg.mots.map(m=>(
-            <span key={m} style={{ fontSize:10, padding:"2px 8px", background:"rgba(255,255,255,0.7)", border:`1px solid ${cfg.border}`, borderRadius:20, color:cfg.color, fontWeight:600 }}>{m}</span>
+            <span key={m} style={{ fontSize:11.5, padding:"2px 8px", background:"rgba(255,255,255,0.7)", border:`1px solid ${cfg.border}`, borderRadius:20, color:cfg.color, fontWeight:600 }}>{m}</span>
           ))}
         </div>
       </div>
@@ -291,7 +291,7 @@ Style : direct, factuel, positif. Pas de score scientifique.`}]
 
         {/* Header */}
         <div style={{ marginBottom:20 }}>
-          <p style={{ fontSize:11, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// OUTILS LEADERSHIP</p>
+          <p style={{ fontSize:12.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// OUTILS LEADERSHIP</p>
           <h1 style={{ fontSize:22, fontWeight:700, color:"var(--text-1)", margin:"0 0 4px", display:"flex", alignItems:"center", gap:10 }}>
             <Brain size={22} style={{ color:"var(--primary)" }}/> Analyse DISC Comportementale
           </h1>
@@ -324,11 +324,11 @@ Style : direct, factuel, positif. Pas de score scientifique.`}]
                       </div>
                     </div>
                     <div style={{ padding:"10px 14px", background:cfg.bg }}>
-                      <p style={{ fontSize:11, color:cfg.color, fontWeight:600, margin:"0 0 3px" }}>⭐ Valeurs :</p>
-                      <p style={{ fontSize:11, color:"#2C3E50", margin:"0 0 5px" }}>{cfg.valeurs.split(",").slice(0,3).join(", ")}...</p>
+                      <p style={{ fontSize:12.5, color:cfg.color, fontWeight:600, margin:"0 0 3px" }}>⭐ Valeurs :</p>
+                      <p style={{ fontSize:12.5, color:"#2C3E50", margin:"0 0 5px" }}>{cfg.valeurs.split(",").slice(0,3).join(", ")}...</p>
                       <div style={{ display:"flex", flexWrap:"wrap", gap:3 }}>
                         {cfg.mots.slice(0,3).map(m=>(
-                          <span key={m} style={{ fontSize:10, padding:"1px 7px", background:"rgba(255,255,255,0.7)", border:`1px solid ${cfg.border}`, borderRadius:20, color:cfg.color, fontWeight:600 }}>{m}</span>
+                          <span key={m} style={{ fontSize:11.5, padding:"1px 7px", background:"rgba(255,255,255,0.7)", border:`1px solid ${cfg.border}`, borderRadius:20, color:cfg.color, fontWeight:600 }}>{m}</span>
                         ))}
                       </div>
                     </div>
@@ -342,8 +342,8 @@ Style : direct, factuel, positif. Pas de score scientifique.`}]
               {[["🎯","RÉSULTATS","D + C"],["😊","RELATIONS","I + S"],["⬆️","EXTRAVERSION","D + I"],["⬇️","INTROVERSION","S + C"]].map(([e,l,p])=>(
                 <div key={l} style={{ textAlign:"center" }}>
                   <div style={{ fontSize:18 }}>{e}</div>
-                  <div style={{ fontSize:10, fontWeight:700, color:"var(--text-1)" }}>{l}</div>
-                  <div style={{ fontSize:9, color:"var(--text-3)" }}>{p}</div>
+                  <div style={{ fontSize:11.5, fontWeight:700, color:"var(--text-1)" }}>{l}</div>
+                  <div style={{ fontSize:11, color:"var(--text-3)" }}>{p}</div>
                 </div>
               ))}
             </div>
@@ -352,7 +352,7 @@ Style : direct, factuel, positif. Pas de score scientifique.`}]
               style={{ width:"100%", padding:"14px", background:"linear-gradient(135deg,#2C3E50,#3498DB)", color:"#fff", border:"none", borderRadius:10, fontSize:15, fontWeight:700, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", gap:8 }}>
               🚀 Démarrer l'analyse — 20 questions <ChevronRight size={16}/>
             </button>
-            <p style={{ textAlign:"center", fontSize:11, color:"var(--text-3)", marginTop:8 }}>
+            <p style={{ textAlign:"center", fontSize:12.5, color:"var(--text-3)", marginTop:8 }}>
               ⚠️ DISC n'est pas un diagnostic psychologique · Résultat = hypothèse comportementale
             </p>
           </div>
@@ -362,7 +362,7 @@ Style : direct, factuel, positif. Pas de score scientifique.`}]
         {step === "quiz" && q && (
           <div style={{ maxWidth:620, margin:"0 auto" }}>
             <div style={{ marginBottom:14 }}>
-              <div style={{ display:"flex", justifyContent:"space-between", fontSize:11, color:"var(--text-3)", marginBottom:5 }}>
+              <div style={{ display:"flex", justifyContent:"space-between", fontSize:12.5, color:"var(--text-3)", marginBottom:5 }}>
                 <span>Question {current+1} / {QUESTIONS.length}</span>
                 <span>{Math.round(current/QUESTIONS.length*100)}% complété</span>
               </div>
@@ -391,7 +391,7 @@ Style : direct, factuel, positif. Pas de score scientifique.`}]
                         background: sel ? cfg.color : "var(--bg)",
                         border:`2px solid ${sel?cfg.color:cfg.border}`,
                         display:"flex", alignItems:"center", justifyContent:"center",
-                        fontSize:11, fontWeight:700, color: sel?"#fff":cfg.color }}>
+                        fontSize:12.5, fontWeight:700, color: sel?"#fff":cfg.color }}>
                         {opt.l}
                       </div>
                       <span style={{ fontSize:13, color: sel?cfg.color:"var(--text-1)", fontWeight:sel?600:400, lineHeight:1.5 }}>{opt.t}</span>
@@ -432,7 +432,7 @@ Style : direct, factuel, positif. Pas de score scientifique.`}]
             <div style={{ background:DISC_CFG[primary].gradient, borderRadius:14, padding:"18px 24px", marginBottom:16, display:"flex", alignItems:"center", gap:20 }}>
               <DISCWheel scores={scores} primary={primary} secondary={secondary}/>
               <div>
-                <p style={{ fontSize:11, color:"rgba(255,255,255,0.7)", margin:"0 0 4px", textTransform:"uppercase", letterSpacing:"1px" }}>Votre profil DISC</p>
+                <p style={{ fontSize:12.5, color:"rgba(255,255,255,0.7)", margin:"0 0 4px", textTransform:"uppercase", letterSpacing:"1px" }}>Votre profil DISC</p>
                 <h2 style={{ fontSize:26, fontWeight:900, color:"#fff", margin:"0 0 4px", textTransform:"uppercase", letterSpacing:"2px" }}>
                   {DISC_CFG[primary].emoji} {DISC_CFG[primary].label}
                   {secondary && <span style={{ fontSize:16, opacity:0.8 }}> + {DISC_CFG[secondary].emoji} {DISC_CFG[secondary].label}</span>}

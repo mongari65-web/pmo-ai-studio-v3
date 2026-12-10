@@ -102,9 +102,9 @@ export default function AdminRevenuePage() {
           <div key={k.label} style={{ ...card(), borderLeft: `3px solid ${k.bl}`, display: 'flex', alignItems: 'center', gap: 14 }}>
             <div style={{ width: 44, height: 44, borderRadius: 10, background: k.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, flexShrink: 0 }}>{k.icon}</div>
             <div>
-              <p style={{ fontSize: 10, color: 'var(--text-3)', margin: 0, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{k.label}</p>
+              <p style={{ fontSize: 11.5, color: 'var(--text-3)', margin: 0, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{k.label}</p>
               <p style={{ fontSize: 24, fontWeight: 800, color: k.color, margin: '2px 0 0', lineHeight: 1 }}>{loading ? '...' : k.value}</p>
-              <p style={{ fontSize: 10, color: 'var(--text-3)', margin: '2px 0 0' }}>{k.sub}</p>
+              <p style={{ fontSize: 11.5, color: 'var(--text-3)', margin: '2px 0 0' }}>{k.sub}</p>
             </div>
           </div>
         ))}
@@ -141,7 +141,7 @@ export default function AdminRevenuePage() {
             })}
           </div>
           <div style={{ marginTop: 16, padding: '12px', background: 'var(--bg)', borderRadius: 8, border: '1px solid var(--border)', textAlign: 'center' }}>
-            <p style={{ fontSize: 11, color: 'var(--text-3)', margin: '0 0 2px' }}>Revenue mensuel total</p>
+            <p style={{ fontSize: 12.5, color: 'var(--text-3)', margin: '0 0 2px' }}>Revenue mensuel total</p>
             <p style={{ fontSize: 28, fontWeight: 800, color: '#22c55e', margin: 0 }}>{displayMrr}€</p>
           </div>
         </div>
@@ -157,11 +157,11 @@ export default function AdminRevenuePage() {
                 <div key={p.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 12px', background: 'var(--bg)', borderRadius: 8, border: '1px solid var(--border)' }}>
                   <div>
                     <p style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-1)', margin: 0 }}>{p.amount}€</p>
-                    <p style={{ fontSize: 10, color: 'var(--text-3)', margin: '2px 0 0' }}>
+                    <p style={{ fontSize: 11.5, color: 'var(--text-3)', margin: '2px 0 0' }}>
                       {new Date(p.created * 1000).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}
                     </p>
                   </div>
-                  <span style={{ fontSize: 10, color: '#22c55e', fontWeight: 600 }}>✓ Payé</span>
+                  <span style={{ fontSize: 11.5, color: '#22c55e', fontWeight: 600 }}>✓ Payé</span>
                 </div>
               ))}
             </div>
@@ -171,9 +171,9 @@ export default function AdminRevenuePage() {
                 <div key={s.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 12px', background: 'var(--bg)', borderRadius: 8, border: '1px solid var(--border)' }}>
                   <div>
                     <p style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-1)', margin: 0 }}>{s.full_name || s.email}</p>
-                    <p style={{ fontSize: 10, color: 'var(--text-3)', margin: '2px 0 0' }}>{s.plan} · {s.amount}€/mois</p>
+                    <p style={{ fontSize: 11.5, color: 'var(--text-3)', margin: '2px 0 0' }}>{s.plan} · {s.amount}€/mois</p>
                   </div>
-                  <span style={{ fontSize: 10, padding: '2px 8px', borderRadius: 20, background: 'rgba(34,197,94,0.1)', color: '#22c55e', fontWeight: 600 }}>
+                  <span style={{ fontSize: 11.5, padding: '2px 8px', borderRadius: 20, background: 'rgba(34,197,94,0.1)', color: '#22c55e', fontWeight: 600 }}>
                     {s.subscription_status}
                   </span>
                 </div>
@@ -192,7 +192,7 @@ export default function AdminRevenuePage() {
           <span style={{ fontSize: 20 }}>⚠️</span>
           <div>
             <p style={{ margin: 0, fontWeight: 700, color: '#ef4444', fontSize: 13 }}>{mrr?.pastDue} paiement(s) en retard</p>
-            <p style={{ margin: '2px 0 0', fontSize: 11, color: 'var(--text-3)' }}>Vérifier dans le dashboard Stripe → Subscriptions → Past due</p>
+            <p style={{ margin: '2px 0 0', fontSize: 12.5, color: 'var(--text-3)' }}>Vérifier dans le dashboard Stripe → Subscriptions → Past due</p>
           </div>
         </div>
       )}

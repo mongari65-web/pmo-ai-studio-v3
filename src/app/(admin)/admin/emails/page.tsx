@@ -124,7 +124,7 @@ export default function AdminEmailsPage() {
 
   const card = (extra?: React.CSSProperties): React.CSSProperties => ({ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 12, padding: 20, ...extra })
   const inp: React.CSSProperties = { width: '100%', padding: '8px 10px', background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: 8, fontSize: 13, color: 'var(--text-1)', boxSizing: 'border-box' }
-  const lbl: React.CSSProperties = { fontSize: 11, color: 'var(--text-3)', display: 'block', marginBottom: 5, textTransform: 'uppercase', letterSpacing: '0.05em' }
+  const lbl: React.CSSProperties = { fontSize: 12.5, color: 'var(--text-3)', display: 'block', marginBottom: 5, textTransform: 'uppercase', letterSpacing: '0.05em' }
 
   const currentType = BROADCAST_TYPES.find(t => t.value === bType)
 
@@ -193,7 +193,7 @@ export default function AdminEmailsPage() {
           <div key={k.label} style={{ ...card(), borderLeft: `3px solid ${k.bl}`, display: 'flex', alignItems: 'center', gap: 14 }}>
             <div style={{ width: 42, height: 42, borderRadius: 10, background: k.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, flexShrink: 0 }}>{k.icon}</div>
             <div>
-              <p style={{ fontSize: 11, color: 'var(--text-3)', margin: 0, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{k.label}</p>
+              <p style={{ fontSize: 12.5, color: 'var(--text-3)', margin: 0, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{k.label}</p>
               <p style={{ fontSize: 26, fontWeight: 800, color: k.color, margin: '2px 0 0', lineHeight: 1 }}>{k.value}</p>
             </div>
           </div>
@@ -212,7 +212,7 @@ export default function AdminEmailsPage() {
               background: tab === t.id ? '#3b82f6' : 'transparent',
               color: tab === t.id ? '#fff' : 'var(--text-2)', transition: 'all 0.15s' }}>
             <p style={{ margin: 0, fontWeight: 700, fontSize: 13 }}>{t.label}</p>
-            <p style={{ margin: 0, fontSize: 10, opacity: 0.7 }}>{t.desc}</p>
+            <p style={{ margin: 0, fontSize: 11.5, opacity: 0.7 }}>{t.desc}</p>
           </button>
         ))}
       </div>
@@ -279,8 +279,8 @@ export default function AdminEmailsPage() {
                   { label: 'Logging', value: 'Automatique' },
                 ].map(r => (
                   <div key={r.label} style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', borderBottom: '1px solid var(--border)' }}>
-                    <span style={{ fontSize: 11, color: 'var(--text-3)' }}>{r.label}</span>
-                    <span style={{ fontSize: 11, color: 'var(--text-1)', fontWeight: 600 }}>{r.value}</span>
+                    <span style={{ fontSize: 12.5, color: 'var(--text-3)' }}>{r.label}</span>
+                    <span style={{ fontSize: 12.5, color: 'var(--text-1)', fontWeight: 600 }}>{r.value}</span>
                   </div>
                 ))}
               </div>
@@ -294,11 +294,11 @@ export default function AdminEmailsPage() {
                 const m = TYPE_META[s.email_type] ?? { label: s.email_type, color: '#64748b', bg: 'rgba(100,116,139,0.1)', border: 'rgba(100,116,139,0.3)' }
                 return (
                   <div key={s.email_type} style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-                    <span style={{ fontSize: 10, padding: '2px 8px', borderRadius: 20, background: m.bg, color: m.color, border: `1px solid ${m.border}`, flexShrink: 0, minWidth: 70, textAlign: 'center' }}>{m.label}</span>
+                    <span style={{ fontSize: 11.5, padding: '2px 8px', borderRadius: 20, background: m.bg, color: m.color, border: `1px solid ${m.border}`, flexShrink: 0, minWidth: 70, textAlign: 'center' }}>{m.label}</span>
                     <div style={{ flex: 1, height: 4, background: 'var(--border)', borderRadius: 2 }}>
                       <div style={{ width: `${s.success_rate}%`, height: '100%', background: m.color, borderRadius: 2 }} />
                     </div>
-                    <span style={{ fontSize: 10, color: 'var(--text-3)', minWidth: 24, textAlign: 'right' }}>{s.total_sent}</span>
+                    <span style={{ fontSize: 11.5, color: 'var(--text-3)', minWidth: 24, textAlign: 'right' }}>{s.total_sent}</span>
                   </div>
                 )
               })}
@@ -371,7 +371,7 @@ export default function AdminEmailsPage() {
             <div style={{ display: 'flex', gap: 6 }}>
               {(['all','sent','failed'] as const).map(f => (
                 <button key={f} onClick={() => setFilter(f)}
-                  style={{ padding: '5px 12px', borderRadius: 20, fontSize: 11, border: filter === f ? 'none' : '1px solid var(--border)',
+                  style={{ padding: '5px 12px', borderRadius: 20, fontSize: 12.5, border: filter === f ? 'none' : '1px solid var(--border)',
                     cursor: 'pointer', fontWeight: 600, background: filter === f ? '#3b82f6' : 'var(--bg)', color: filter === f ? '#fff' : 'var(--text-2)' }}>
                   {f === 'all' ? 'Tous' : f === 'sent' ? '✅ Succès' : '❌ Échecs'}
                 </button>
@@ -388,7 +388,7 @@ export default function AdminEmailsPage() {
                 <thead>
                   <tr style={{ borderBottom: '1px solid var(--border)' }}>
                     {['Type','Destinataire','Sujet','Statut','Date'].map((h,i) => (
-                      <th key={h} style={{ padding: '8px 10px', textAlign: i >= 3 ? 'center' : 'left', color: 'var(--text-3)', fontWeight: 600, fontSize: 10, textTransform: 'uppercase' }}>{h}</th>
+                      <th key={h} style={{ padding: '8px 10px', textAlign: i >= 3 ? 'center' : 'left', color: 'var(--text-3)', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -398,7 +398,7 @@ export default function AdminEmailsPage() {
                     return (
                       <tr key={log.id} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'rgba(255,255,255,0.02)' }}>
                         <td style={{ padding: '10px' }}>
-                          <span style={{ fontSize: 10, fontWeight: 600, padding: '3px 8px', borderRadius: 20, background: m.bg, color: m.color, border: `1px solid ${m.border}`, whiteSpace: 'nowrap' }}>{m.label}</span>
+                          <span style={{ fontSize: 11.5, fontWeight: 600, padding: '3px 8px', borderRadius: 20, background: m.bg, color: m.color, border: `1px solid ${m.border}`, whiteSpace: 'nowrap' }}>{m.label}</span>
                         </td>
                         <td style={{ padding: '10px', color: 'var(--text-2)', maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{log.recipient}</td>
                         <td style={{ padding: '10px', color: 'var(--text-3)', maxWidth: 220, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{log.subject.replace('[TEST] ','').replace('[PREVIEW] ','')}</td>

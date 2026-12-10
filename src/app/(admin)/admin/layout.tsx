@@ -43,7 +43,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </div>
           <div>
             <p style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:0 }}>Admin Panel</p>
-            <p style={{ fontSize:10, color:"var(--c-red)", margin:0 }}>Accès restreint</p>
+            <p style={{ fontSize:11.5, color:"var(--c-red)", margin:0 }}>Accès restreint</p>
           </div>
         </div>
 
@@ -52,7 +52,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             const items = NAV.filter(n => n.group === group.id)
             return (
               <div key={group.id} style={{ marginBottom:16 }}>
-                <p style={{ fontSize:10, fontWeight:600, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.05em", padding:"0 8px", marginBottom:4, margin:"0 0 4px" }}>{group.label}</p>
+                <p style={{ fontSize:11.5, fontWeight:600, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.05em", padding:"0 8px", marginBottom:4, margin:"0 0 4px" }}>{group.label}</p>
                 {items.map(({ href, icon: Icon, label }) => {
                   const active = pathname === href
                   return (

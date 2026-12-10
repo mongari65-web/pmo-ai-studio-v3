@@ -134,12 +134,12 @@ export default function DemoPage() {
                 <p style={{ fontSize:12, color:'#64748b', margin:'2px 0 0' }}>Banque Régionale du Maghreb · Jan 2026 → Jun 2027 · 12 personnes · 850k€</p>
               </div>
             </div>
-            <span style={{ fontSize:11, padding:'4px 12px', borderRadius:20, background:'rgba(34,197,94,0.15)', color:'#22c55e', border:'1px solid rgba(34,197,94,0.3)', fontWeight:600 }}>🟢 En cours · Lecture seule</span>
+            <span style={{ fontSize:12.5, padding:'4px 12px', borderRadius:20, background:'rgba(34,197,94,0.15)', color:'#22c55e', border:'1px solid rgba(34,197,94,0.3)', fontWeight:600 }}>🟢 En cours · Lecture seule</span>
           </div>
           <div style={{ display:'grid', gridTemplateColumns:'repeat(8,1fr)', gap:8 }}>
             {[{l:'Avancement',v:'34%',c:'var(--primary)'},{l:'Budget BAC',v:'850k€',c:'#3b82f6'},{l:'CPI',v:'0.94',c:'#f59e0b'},{l:'SPI',v:'0.87',c:'#ef4444'},{l:'EAC',v:'903k€',c:'#f97316'},{l:'CV',v:'-18k€',c:'#ef4444'},{l:'TCPI',v:'1.02',c:'#22c55e'},{l:'Équipe',v:'12 pers.',c:'#06b6d4'}].map(k => (
               <div key={k.l} style={{ background:'rgba(255,255,255,0.04)', border:'1px solid rgba(255,255,255,0.07)', borderRadius:8, padding:'8px 10px', textAlign:'center' }}>
-                <p style={{ fontSize:9, color:'#64748b', margin:'0 0 3px', textTransform:'uppercase' }}>{k.l}</p>
+                <p style={{ fontSize:11, color:'#64748b', margin:'0 0 3px', textTransform:'uppercase' }}>{k.l}</p>
                 <p style={{ fontSize:14, fontWeight:800, color:k.c, margin:0 }}>{k.v}</p>
               </div>
             ))}
@@ -192,9 +192,9 @@ export default function DemoPage() {
                 ].map((j,i) => (
                   <div key={i} style={{ display:'flex', alignItems:'center', gap:10, padding:'9px 12px', background:'rgba(255,255,255,0.03)', borderRadius:8, marginBottom:6 }}>
                     <div style={{ width:9, height:9, borderRadius:'50%', background: j.done?'#22c55e':j.current?'#f59e0b':'#334155', flexShrink:0, boxShadow:j.current?'0 0 6px #f59e0b':'none' }} />
-                    <span style={{ fontSize:10, color:'#475569', fontFamily:'monospace', minWidth:76 }}>{j.date}</span>
+                    <span style={{ fontSize:11.5, color:'#475569', fontFamily:'monospace', minWidth:76 }}>{j.date}</span>
                     <span style={{ fontSize:12, color:j.done?'#64748b':'#e2e8f0', textDecoration:j.done?'line-through':'none', flex:1 }}>{j.label}</span>
-                    <span style={{ fontSize:9, fontWeight:600, padding:'2px 7px', borderRadius:10, background:j.done?'rgba(34,197,94,0.12)':j.current?'rgba(245,158,11,0.12)':'rgba(255,255,255,0.05)', color:j.done?'#22c55e':j.current?'#f59e0b':'#64748b' }}>
+                    <span style={{ fontSize:11, fontWeight:600, padding:'2px 7px', borderRadius:10, background:j.done?'rgba(34,197,94,0.12)':j.current?'rgba(245,158,11,0.12)':'rgba(255,255,255,0.05)', color:j.done?'#22c55e':j.current?'#f59e0b':'#64748b' }}>
                       {j.done?'✓ Atteint':j.current?'⏳ En cours':'○ À venir'}
                     </span>
                   </div>
@@ -209,7 +209,7 @@ export default function DemoPage() {
                   <div style={{ width:10, height:10, borderRadius:'50%', background:'#f59e0b' }} />
                   <div style={{ width:10, height:10, borderRadius:'50%', background:'#22c55e' }} />
                 </div>
-                <span style={{ fontSize:11, color:'#64748b', marginLeft:4 }}>Courbe S EVM — Aperçu de l&apos;application</span>
+                <span style={{ fontSize:12.5, color:'#64748b', marginLeft:4 }}>Courbe S EVM — Aperçu de l&apos;application</span>
               </div>
               <img src="/screenshots/dashboard-evm.png" alt="Dashboard EVM courbe S" style={{ width:'100%', display:'block', maxHeight:440, objectFit:'cover', objectPosition:'top' }} />
             </div>
@@ -220,29 +220,29 @@ export default function DemoPage() {
         {tab==='gantt' && (
           <div style={card()}>
             <h2 style={{ fontSize:15, fontWeight:700, color:'#f1f5f9', margin:'0 0 20px' }}>📅 Planning Gantt — 10 tâches · 18 mois
-              <span style={{ marginLeft:10, fontSize:10, padding:'2px 8px', borderRadius:10, background:'rgba(239,68,68,0.15)', color:'#ef4444', fontWeight:500 }}>● Chemin critique</span>
+              <span style={{ marginLeft:10, fontSize:11.5, padding:'2px 8px', borderRadius:10, background:'rgba(239,68,68,0.15)', color:'#ef4444', fontWeight:500 }}>● Chemin critique</span>
             </h2>
             <div style={{ overflowX:'auto' }}>
-              <table style={{ width:'100%', borderCollapse:'collapse', fontSize:11 }}>
+              <table style={{ width:'100%', borderCollapse:'collapse', fontSize:12.5 }}>
                 <thead>
                   <tr style={{ borderBottom:'1px solid rgba(255,255,255,0.1)' }}>
                     <th style={{ textAlign:'left', padding:'8px 12px', color:'#64748b', minWidth:220 }}>Tâche</th>
                     <th style={{ padding:'8px 8px', color:'#64748b', width:70, textAlign:'center' }}>Avmt</th>
-                    {Array.from({length:18},(_,i) => <th key={i} style={{ padding:'6px 2px', color:'#475569', fontSize:9, textAlign:'center', minWidth:26 }}>M{i+1}</th>)}
+                    {Array.from({length:18},(_,i) => <th key={i} style={{ padding:'6px 2px', color:'#475569', fontSize:11, textAlign:'center', minWidth:26 }}>M{i+1}</th>)}
                   </tr>
                 </thead>
                 <tbody>
                   {GANTT.map((t,i) => (
                     <tr key={i} style={{ borderBottom:'1px solid rgba(255,255,255,0.04)', background:t.cp?'rgba(239,68,68,0.03)':'transparent' }}>
                       <td style={{ padding:'8px 12px', color:'#e2e8f0', fontSize:12 }}>
-                        {t.cp && <span style={{ color:'#ef4444', marginRight:4, fontSize:9 }}>●</span>}{t.task}
+                        {t.cp && <span style={{ color:'#ef4444', marginRight:4, fontSize:11 }}>●</span>}{t.task}
                       </td>
                       <td style={{ padding:'8px', textAlign:'center' }}>
                         <div style={{ display:'flex', alignItems:'center', gap:4, justifyContent:'center' }}>
                           <div style={{ width:30, height:4, background:'rgba(255,255,255,0.08)', borderRadius:2 }}>
                             <div style={{ width:`${t.pct}%`, height:'100%', background:t.color, borderRadius:2 }} />
                           </div>
-                          <span style={{ fontSize:9, color:'#64748b' }}>{t.pct}%</span>
+                          <span style={{ fontSize:11, color:'#64748b' }}>{t.pct}%</span>
                         </div>
                       </td>
                       {Array.from({length:18},(_,m) => {
@@ -263,9 +263,9 @@ export default function DemoPage() {
             <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:12 }}>
               {[{l:'PV Planifiée',v:'289k€',c:'#3b82f6',s:'Budget prévu'},{l:'EV Acquise',v:'251k€',c:'var(--primary)',s:'Travail fait'},{l:'AC Coût Réel',v:'269k€',c:'#f59e0b',s:'Dépensé'},{l:'BAC Total',v:'850k€',c:'#94a3b8',s:'Budget initial'},{l:'CV Écart Coût',v:'-18k€',c:'#ef4444',s:'Sur budget'},{l:'SV Écart Délai',v:'-38k€',c:'#ef4444',s:'En retard'},{l:'EAC Prévision',v:'903k€',c:'#f97316',s:'Coût estimé fin'},{l:'TCPI',v:'1.02',c:'#f59e0b',s:'Efficacité requise'}].map(k => (
                 <div key={k.l} style={{ ...card({padding:'14px 16px'}), borderLeft:`3px solid ${k.c}` }}>
-                  <p style={{ fontSize:10, color:'#64748b', margin:'0 0 3px', textTransform:'uppercase' }}>{k.l}</p>
+                  <p style={{ fontSize:11.5, color:'#64748b', margin:'0 0 3px', textTransform:'uppercase' }}>{k.l}</p>
                   <p style={{ fontSize:20, fontWeight:800, color:k.c, margin:'0 0 3px' }}>{k.v}</p>
-                  <p style={{ fontSize:10, color:'#475569', margin:0 }}>{k.s}</p>
+                  <p style={{ fontSize:11.5, color:'#475569', margin:0 }}>{k.s}</p>
                 </div>
               ))}
             </div>
@@ -274,7 +274,7 @@ export default function DemoPage() {
               <div style={{ position:'relative', height:220 }}>
                 {[0,25,50,75,100].map(p => (
                   <div key={p} style={{ position:'absolute', left:40, right:0, bottom:`${p*2.1}px`, borderTop:'1px solid rgba(255,255,255,0.05)' }}>
-                    <span style={{ fontSize:9, color:'#475569', position:'absolute', left:-38, top:-6 }}>{Math.round(p*MAX/100)}k</span>
+                    <span style={{ fontSize:11, color:'#475569', position:'absolute', left:-38, top:-6 }}>{Math.round(p*MAX/100)}k</span>
                   </div>
                 ))}
                 <svg width="100%" height="220" style={{ position:'absolute', inset:0 }} viewBox="0 0 800 220" preserveAspectRatio="none">
@@ -288,12 +288,12 @@ export default function DemoPage() {
                   <text x={4*(800/11)+6} y="14" fill="rgba(255,255,255,0.35)" fontSize="10">Aujourd&apos;hui</text>
                 </svg>
                 <div style={{ position:'absolute', bottom:-20, left:40, right:0, display:'flex', justifyContent:'space-between' }}>
-                  {EVM.map(d=><span key={d.m} style={{ fontSize:9, color:'#475569' }}>{d.m}</span>)}
+                  {EVM.map(d=><span key={d.m} style={{ fontSize:11, color:'#475569' }}>{d.m}</span>)}
                 </div>
               </div>
               <div style={{ display:'flex', gap:20, marginTop:28, justifyContent:'center', flexWrap:'wrap' }}>
                 {[['#3b82f6','PV Planifiée'],['var(--primary)','EV Acquise'],['#f59e0b','AC Coût Réel'],['#f97316','EAC Prévision (----)']].map(([c,l])=>(
-                  <span key={l as string} style={{ fontSize:11, color:c as string, fontWeight:600, display:'flex', alignItems:'center', gap:6 }}>
+                  <span key={l as string} style={{ fontSize:12.5, color:c as string, fontWeight:600, display:'flex', alignItems:'center', gap:6 }}>
                     <span style={{ width:18, height:2, background:c as string, display:'inline-block' }}/>{l}
                   </span>
                 ))}
@@ -309,12 +309,12 @@ export default function DemoPage() {
             <div style={{ display:'flex', flexDirection:'column', gap:8 }}>
               {RAID.map((r,i) => (
                 <div key={i} style={{ display:'grid', gridTemplateColumns:'28px 1fr 72px 86px 70px 160px', gap:10, alignItems:'center', padding:'12px 14px', background:'rgba(255,255,255,0.03)', borderRadius:10, borderLeft:`3px solid ${r.c}` }}>
-                  <span style={{ fontSize:11, fontWeight:800, color:r.c, background:`${r.c}22`, width:22, height:22, borderRadius:6, display:'flex', alignItems:'center', justifyContent:'center' }}>{r.t}</span>
+                  <span style={{ fontSize:12.5, fontWeight:800, color:r.c, background:`${r.c}22`, width:22, height:22, borderRadius:6, display:'flex', alignItems:'center', justifyContent:'center' }}>{r.t}</span>
                   <p style={{ fontSize:12, color:'#e2e8f0', margin:0, fontWeight:500 }}>{r.title}</p>
-                  <span style={{ fontSize:9, fontWeight:700, padding:'2px 7px', borderRadius:10, background:`${r.c}22`, color:r.c, textAlign:'center' }}>{r.prio}</span>
-                  <span style={{ fontSize:10, color:r.status==='Terminé'||r.status==='Clos'?'#22c55e':r.status==='En cours'?'#f59e0b':'#94a3b8', fontWeight:600 }}>{r.status}</span>
-                  <span style={{ fontSize:10, color:'#64748b' }}>{r.resp}</span>
-                  <p style={{ fontSize:10, color:'#64748b', margin:0 }}>{r.mit}</p>
+                  <span style={{ fontSize:11, fontWeight:700, padding:'2px 7px', borderRadius:10, background:`${r.c}22`, color:r.c, textAlign:'center' }}>{r.prio}</span>
+                  <span style={{ fontSize:11.5, color:r.status==='Terminé'||r.status==='Clos'?'#22c55e':r.status==='En cours'?'#f59e0b':'#94a3b8', fontWeight:600 }}>{r.status}</span>
+                  <span style={{ fontSize:11.5, color:'#64748b' }}>{r.resp}</span>
+                  <p style={{ fontSize:11.5, color:'#64748b', margin:0 }}>{r.mit}</p>
                 </div>
               ))}
             </div>
@@ -329,10 +329,10 @@ export default function DemoPage() {
               {WBS.map((w,i) => (
                 <div key={i} style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:`7px 12px 7px ${w.l===0?12:w.l===1?28:52}px`, background:w.l===0?'rgba(0,120,212,0.12)':w.l===1?'rgba(255,255,255,0.04)':'transparent', borderRadius:7, borderLeft:w.l>0?`2px solid ${w.color}44`:'none', marginLeft:w.l===1?10:w.l===2?24:0 }}>
                   <div style={{ display:'flex', alignItems:'center', gap:10 }}>
-                    <span style={{ fontSize:10, color:'#475569', fontFamily:'monospace', minWidth:48 }}>{w.code}</span>
+                    <span style={{ fontSize:11.5, color:'#475569', fontFamily:'monospace', minWidth:48 }}>{w.code}</span>
                     <span style={{ fontSize:w.l===0?14:w.l===1?13:12, fontWeight:w.l===0?800:w.l===1?700:400, color:w.l===0?'#60a5fa':w.l===1?w.color:'#94a3b8' }}>{w.label}</span>
                   </div>
-                  <span style={{ fontSize:11, fontWeight:600, color:w.color, background:`${w.color}15`, padding:'2px 10px', borderRadius:6 }}>{w.budget}</span>
+                  <span style={{ fontSize:12.5, fontWeight:600, color:w.color, background:`${w.color}15`, padding:'2px 10px', borderRadius:6 }}>{w.budget}</span>
                 </div>
               ))}
             </div>
@@ -348,7 +348,7 @@ export default function DemoPage() {
                 <thead>
                   <tr style={{ borderBottom:'1px solid rgba(255,255,255,0.1)' }}>
                     <th style={{ textAlign:'left', padding:'10px 14px', color:'#64748b', minWidth:200 }}>Activité</th>
-                    {RACI_ROLES.map(r => <th key={r} style={{ padding:'10px 14px', color:'#64748b', textAlign:'center', fontSize:11 }}>{r}</th>)}
+                    {RACI_ROLES.map(r => <th key={r} style={{ padding:'10px 14px', color:'#64748b', textAlign:'center', fontSize:12.5 }}>{r}</th>)}
                   </tr>
                 </thead>
                 <tbody>
@@ -367,7 +367,7 @@ export default function DemoPage() {
             </div>
             <div style={{ display:'flex', gap:20, marginTop:14, padding:'10px 14px', background:'rgba(255,255,255,0.02)', borderRadius:8, flexWrap:'wrap' }}>
               {[['var(--primary)','R — Responsable'],['#ef4444','A — Approbateur'],['#f59e0b','C — Consulté'],['#22c55e','I — Informé']].map(([c,l]) => (
-                <span key={l as string} style={{ fontSize:11, color:c as string, fontWeight:600 }}>■ {l}</span>
+                <span key={l as string} style={{ fontSize:12.5, color:c as string, fontWeight:600 }}>■ {l}</span>
               ))}
             </div>
           </div>
@@ -385,9 +385,9 @@ export default function DemoPage() {
                     <div style={{ display:'flex', justifyContent:'space-between', marginBottom:8, flexWrap:'wrap', gap:6 }}>
                       <span style={{ fontSize:13, fontWeight:600, color:'#e2e8f0' }}>{b.wp}</span>
                       <div style={{ display:'flex', gap:14 }}>
-                        <span style={{ fontSize:11, color:'#64748b' }}>Budget : <strong style={{ color:'#94a3b8' }}>{b.b}k€</strong></span>
-                        <span style={{ fontSize:11, color:b.r>0?'#22c55e':'#475569' }}>Réel : <strong>{b.r>0?`${b.r}k€`:'—'}</strong></span>
-                        {b.r>0 && <span style={{ fontSize:11, fontWeight:700, color:'#22c55e' }}>{pct}%</span>}
+                        <span style={{ fontSize:12.5, color:'#64748b' }}>Budget : <strong style={{ color:'#94a3b8' }}>{b.b}k€</strong></span>
+                        <span style={{ fontSize:12.5, color:b.r>0?'#22c55e':'#475569' }}>Réel : <strong>{b.r>0?`${b.r}k€`:'—'}</strong></span>
+                        {b.r>0 && <span style={{ fontSize:12.5, fontWeight:700, color:'#22c55e' }}>{pct}%</span>}
                       </div>
                     </div>
                     <div style={{ height:8, background:'rgba(255,255,255,0.06)', borderRadius:4, overflow:'hidden' }}>
@@ -412,7 +412,7 @@ export default function DemoPage() {
             <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:10 }}>
               {[{l:'Total',v:'6',c:'#3b82f6'},{l:'Occupées',v:'3',c:'#ef4444'},{l:'Partielles',v:'3',c:'#f59e0b'},{l:'Taux moyen',v:'82%',c:'#22c55e'}].map(k => (
                 <div key={k.l} style={{ ...card({padding:'14px'}), textAlign:'center' }}>
-                  <p style={{ fontSize:10, color:'#64748b', margin:'0 0 4px', textTransform:'uppercase' }}>{k.l}</p>
+                  <p style={{ fontSize:11.5, color:'#64748b', margin:'0 0 4px', textTransform:'uppercase' }}>{k.l}</p>
                   <p style={{ fontSize:22, fontWeight:800, color:k.c, margin:0 }}>{k.v}</p>
                 </div>
               ))}
@@ -426,21 +426,21 @@ export default function DemoPage() {
                     </div>
                     <div style={{ flex:1 }}>
                       <p style={{ fontSize:13, fontWeight:700, color:'#f1f5f9', margin:0 }}>{r.name}</p>
-                      <p style={{ fontSize:11, color:'#64748b', margin:'2px 0 0' }}>{r.role} · {r.rate}€/j</p>
+                      <p style={{ fontSize:12.5, color:'#64748b', margin:'2px 0 0' }}>{r.role} · {r.rate}€/j</p>
                     </div>
-                    <span style={{ fontSize:10, fontWeight:600, padding:'3px 8px', borderRadius:20, background:r.d===100?'rgba(239,68,68,0.15)':'rgba(245,158,11,0.15)', color:r.d===100?'#ef4444':'#f59e0b' }}>{r.s}</span>
+                    <span style={{ fontSize:11.5, fontWeight:600, padding:'3px 8px', borderRadius:20, background:r.d===100?'rgba(239,68,68,0.15)':'rgba(245,158,11,0.15)', color:r.d===100?'#ef4444':'#f59e0b' }}>{r.s}</span>
                   </div>
                   <div style={{ marginBottom:10 }}>
                     <div style={{ display:'flex', justifyContent:'space-between', marginBottom:3 }}>
-                      <span style={{ fontSize:10, color:'#64748b' }}>Charge</span>
-                      <span style={{ fontSize:10, fontWeight:700, color:r.d>80?'#ef4444':'#f59e0b' }}>{r.d}%</span>
+                      <span style={{ fontSize:11.5, color:'#64748b' }}>Charge</span>
+                      <span style={{ fontSize:11.5, fontWeight:700, color:r.d>80?'#ef4444':'#f59e0b' }}>{r.d}%</span>
                     </div>
                     <div style={{ height:5, background:'rgba(255,255,255,0.06)', borderRadius:3 }}>
                       <div style={{ width:`${r.d}%`, height:'100%', background:r.d>80?'#ef4444':'#f59e0b', borderRadius:3 }} />
                     </div>
                   </div>
                   <div style={{ display:'flex', gap:4, flexWrap:'wrap', marginBottom:8 }}>
-                    {r.sk.map(s => <span key={s} style={{ fontSize:10, padding:'2px 7px', borderRadius:4, background:'rgba(47,111,237,0.12)', color:'var(--primary-light)', border:'1px solid rgba(47,111,237,0.2)' }}>{s}</span>)}
+                    {r.sk.map(s => <span key={s} style={{ fontSize:11.5, padding:'2px 7px', borderRadius:4, background:'rgba(47,111,237,0.12)', color:'var(--primary-light)', border:'1px solid rgba(47,111,237,0.2)' }}>{s}</span>)}
                   </div>
                   <div style={{ display:'flex', gap:2 }}>
                     {Array.from({length:5},(_,j) => <span key={j} style={{ color:j<r.stars?'#f59e0b':'#374151', fontSize:12 }}>★</span>)}

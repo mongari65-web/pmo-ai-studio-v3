@@ -67,7 +67,7 @@ export default function AdminSecurityPage() {
         ].map(k => (
           <div key={k.label} style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 10, padding: "12px 14px", textAlign: "center" }}>
             <div style={{ fontSize: 22, fontWeight: 800, color: k.color }}>{k.value}</div>
-            <div style={{ fontSize: 10, color: "var(--text-3)", marginTop: 2 }}>{k.label}</div>
+            <div style={{ fontSize: 11.5, color: "var(--text-3)", marginTop: 2 }}>{k.label}</div>
           </div>
         ))}
       </div>
@@ -89,7 +89,7 @@ export default function AdminSecurityPage() {
             <thead>
               <tr style={{ background: "var(--bg)" }}>
                 {["Utilisateur", "Email", "Plan", "Dernière activité", "Membre depuis"].map(h => (
-                  <th key={h} style={{ padding: "10px 12px", textAlign: "left", fontSize: 10, fontWeight: 700, color: "var(--text-3)", borderBottom: "2px solid var(--border)", textTransform: "uppercase" }}>{h}</th>
+                  <th key={h} style={{ padding: "10px 12px", textAlign: "left", fontSize: 11.5, fontWeight: 700, color: "var(--text-3)", borderBottom: "2px solid var(--border)", textTransform: "uppercase" }}>{h}</th>
                 ))}
               </tr>
             </thead>
@@ -101,14 +101,14 @@ export default function AdminSecurityPage() {
                 return (
                   <tr key={e.user_id} style={{ borderBottom: "1px solid var(--border)", background: idx%2===0?"var(--bg-card)":"var(--bg)" }}>
                     <td style={{ padding: "10px 12px", fontWeight: 600, color: "var(--text-1)" }}>{e.full_name || "—"}</td>
-                    <td style={{ padding: "10px 12px", color: "var(--text-3)", fontSize: 11 }}>{e.email}</td>
+                    <td style={{ padding: "10px 12px", color: "var(--text-3)", fontSize: 12.5 }}>{e.email}</td>
                     <td style={{ padding: "10px 12px" }}>
-                      <span style={{ fontSize: 10, padding: "1px 8px", borderRadius: 8, background: (planColors[e.plan]||"#64748b")+"22", color: planColors[e.plan]||"#64748b", fontWeight: 600 }}>{e.plan}</span>
+                      <span style={{ fontSize: 11.5, padding: "1px 8px", borderRadius: 8, background: (planColors[e.plan]||"#64748b")+"22", color: planColors[e.plan]||"#64748b", fontWeight: 600 }}>{e.plan}</span>
                     </td>
-                    <td style={{ padding: "10px 12px", color: "var(--text-3)", fontSize: 11 }}>
+                    <td style={{ padding: "10px 12px", color: "var(--text-3)", fontSize: 12.5 }}>
                       {e.last_seen_at ? new Date(e.last_seen_at).toLocaleDateString("fr-FR", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" }) : "—"}
                     </td>
-                    <td style={{ padding: "10px 12px", color: "var(--text-3)", fontSize: 11 }}>
+                    <td style={{ padding: "10px 12px", color: "var(--text-3)", fontSize: 12.5 }}>
                       {new Date(e.created_at).toLocaleDateString("fr-FR", { day:"numeric", month:"short", year:"numeric" })}
                     </td>
                   </tr>
@@ -126,7 +126,7 @@ export default function AdminSecurityPage() {
             <thead>
               <tr style={{ background: "var(--bg)" }}>
                 {["Event ID", "Type", "Statut", "Date"].map(h => (
-                  <th key={h} style={{ padding: "10px 12px", textAlign: "left", fontSize: 10, fontWeight: 700, color: "var(--text-3)", borderBottom: "2px solid var(--border)", textTransform: "uppercase" }}>{h}</th>
+                  <th key={h} style={{ padding: "10px 12px", textAlign: "left", fontSize: 11.5, fontWeight: 700, color: "var(--text-3)", borderBottom: "2px solid var(--border)", textTransform: "uppercase" }}>{h}</th>
                 ))}
               </tr>
             </thead>
@@ -137,15 +137,15 @@ export default function AdminSecurityPage() {
                 <tr><td colSpan={4} style={{ padding: "40px", textAlign: "center", color: "var(--text-3)" }}>Aucun webhook enregistré</td></tr>
               ) : webhooks.map((w, idx) => (
                 <tr key={w.id} style={{ borderBottom: "1px solid var(--border)", background: idx%2===0?"var(--bg-card)":"var(--bg)" }}>
-                  <td style={{ padding: "10px 12px", fontFamily: "monospace", fontSize: 10, color: "var(--text-3)" }}>{w.event_id?.slice(0,30)}...</td>
-                  <td style={{ padding: "10px 12px", fontSize: 11, color: "var(--primary-light)" }}>{w.event_type}</td>
+                  <td style={{ padding: "10px 12px", fontFamily: "monospace", fontSize: 11.5, color: "var(--text-3)" }}>{w.event_id?.slice(0,30)}...</td>
+                  <td style={{ padding: "10px 12px", fontSize: 12.5, color: "var(--primary-light)" }}>{w.event_type}</td>
                   <td style={{ padding: "10px 12px" }}>
                     {w.processed
-                      ? <span style={{ display:"flex", alignItems:"center", gap:4, fontSize:11, color:"var(--c-green)" }}><CheckCircle size={11}/> Traité</span>
-                      : <span style={{ display:"flex", alignItems:"center", gap:4, fontSize:11, color:"var(--c-amber)" }}><Clock size={11}/> En attente</span>
+                      ? <span style={{ display:"flex", alignItems:"center", gap:4, fontSize:12.5, color:"var(--c-green)" }}><CheckCircle size={11}/> Traité</span>
+                      : <span style={{ display:"flex", alignItems:"center", gap:4, fontSize:12.5, color:"var(--c-amber)" }}><Clock size={11}/> En attente</span>
                     }
                   </td>
-                  <td style={{ padding: "10px 12px", color: "var(--text-3)", fontSize: 11 }}>
+                  <td style={{ padding: "10px 12px", color: "var(--text-3)", fontSize: 12.5 }}>
                     {new Date(w.created_at).toLocaleDateString("fr-FR", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" })}
                   </td>
                 </tr>
@@ -168,7 +168,7 @@ export default function AdminSecurityPage() {
               <thead>
                 <tr style={{ background: "var(--bg)" }}>
                   {["Utilisateur", "Email", "Banni depuis", ""].map(h => (
-                    <th key={h} style={{ padding: "10px 12px", textAlign: "left", fontSize: 10, fontWeight: 700, color: "var(--text-3)", borderBottom: "2px solid var(--border)", textTransform: "uppercase" }}>{h}</th>
+                    <th key={h} style={{ padding: "10px 12px", textAlign: "left", fontSize: 11.5, fontWeight: 700, color: "var(--text-3)", borderBottom: "2px solid var(--border)", textTransform: "uppercase" }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -176,12 +176,12 @@ export default function AdminSecurityPage() {
                 {banned.map((u, idx) => (
                   <tr key={u.user_id} style={{ borderBottom: "1px solid var(--border)", background: idx%2===0?"var(--bg-card)":"var(--bg)" }}>
                     <td style={{ padding: "10px 12px", fontWeight: 600, color: "var(--c-red)" }}>{u.full_name || "—"}</td>
-                    <td style={{ padding: "10px 12px", color: "var(--text-3)", fontSize: 11 }}>{u.email}</td>
-                    <td style={{ padding: "10px 12px", color: "var(--text-3)", fontSize: 11 }}>
+                    <td style={{ padding: "10px 12px", color: "var(--text-3)", fontSize: 12.5 }}>{u.email}</td>
+                    <td style={{ padding: "10px 12px", color: "var(--text-3)", fontSize: 12.5 }}>
                       {new Date(u.created_at).toLocaleDateString("fr-FR")}
                     </td>
                     <td style={{ padding: "10px 12px" }}>
-                      <button onClick={() => unban(u.user_id)} style={{ display:"flex", alignItems:"center", gap:4, padding:"4px 10px", border:"1px solid #22c55e", borderRadius:6, background:"rgba(34,197,94,0.1)", color:"var(--c-green)", fontSize:11, cursor:"pointer", fontWeight:600 }}>
+                      <button onClick={() => unban(u.user_id)} style={{ display:"flex", alignItems:"center", gap:4, padding:"4px 10px", border:"1px solid #22c55e", borderRadius:6, background:"rgba(34,197,94,0.1)", color:"var(--c-green)", fontSize:12.5, cursor:"pointer", fontWeight:600 }}>
                         <CheckCircle size={11}/> Réactiver
                       </button>
                     </td>

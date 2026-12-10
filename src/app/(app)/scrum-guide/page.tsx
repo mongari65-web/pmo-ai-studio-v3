@@ -202,7 +202,7 @@ function ScrumGuideContent() {
 
         {/* Header */}
         <div>
-          <p style={{ fontSize:10, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// GUIDE INTERACTIF</p>
+          <p style={{ fontSize:11.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// GUIDE INTERACTIF</p>
           <h1 style={{ fontSize:22, fontWeight:800, color:"var(--text-1)", margin:0 }}>Guide Scrum — Agile / SAFe</h1>
           <p style={{ fontSize:13, color:"var(--text-3)", margin:"4px 0 0" }}>Cliquez sur les zones de l'image ou sur les onglets pour explorer chaque cérémonie</p>
         </div>
@@ -317,7 +317,7 @@ function ScrumGuideContent() {
                     display:"flex", alignItems:"center", justifyContent:"center",
                   }}>
                   {(activeStep===h.id||hoveredHotspot===h.id) && (
-                    <span style={{ fontSize:10, fontWeight:700, color:"var(--primary)", background:"rgba(255,255,255,0.95)", padding:"2px 8px", borderRadius:10, whiteSpace:"nowrap", boxShadow:"0 2px 8px rgba(0,0,0,0.15)" }}>
+                    <span style={{ fontSize:11.5, fontWeight:700, color:"var(--primary)", background:"rgba(255,255,255,0.95)", padding:"2px 8px", borderRadius:10, whiteSpace:"nowrap", boxShadow:"0 2px 8px rgba(0,0,0,0.15)" }}>
                       {h.label}
                     </span>
                   )}
@@ -332,7 +332,7 @@ function ScrumGuideContent() {
               const s = STEPS.find(st=>st.id===h.id)!
               return (
                 <button key={h.id} onClick={() => setActiveStep(h.id)}
-                  style={{ display:"flex", alignItems:"center", gap:5, padding:"5px 12px", borderRadius:20, fontSize:11, fontWeight:500, cursor:"pointer",
+                  style={{ display:"flex", alignItems:"center", gap:5, padding:"5px 12px", borderRadius:20, fontSize:12.5, fontWeight:500, cursor:"pointer",
                     border:"1px solid "+(activeStep===h.id?s.color:"var(--border)"),
                     background:activeStep===h.id?s.bg:"transparent",
                     color:activeStep===h.id?s.color:"var(--text-3)" }}>
@@ -349,7 +349,7 @@ function ScrumGuideContent() {
             <button key={s.id} onClick={() => setActiveStep(s.id)}
               style={{ display:"flex", alignItems:"center", gap:6, padding:"8px 16px", borderRadius:9, fontSize:12, fontWeight:600, cursor:"pointer", border:"2px solid "+(activeStep===s.id?s.color:"var(--border)"), background:activeStep===s.id?s.bg:"var(--bg-card)", color:activeStep===s.id?s.color:"var(--text-2)", whiteSpace:"nowrap", flexShrink:0, transition:"all 0.15s" }}>
               <span style={{ fontSize:16 }}>{s.icon}</span>
-              <span style={{ fontSize:10, opacity:0.6, marginRight:2 }}>{i+1}.</span>
+              <span style={{ fontSize:11.5, opacity:0.6, marginRight:2 }}>{i+1}.</span>
               {s.label}
             </button>
           ))}
@@ -378,7 +378,7 @@ function ScrumGuideContent() {
                 {content.roles.map((r:any) => (
                   <div key={r.name} style={{ padding:"10px 12px", background:"var(--bg)", borderRadius:8, border:"1px solid var(--border)", marginBottom:8 }}>
                     <div style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", marginBottom:3 }}>{r.icon} {r.name}</div>
-                    <div style={{ fontSize:11, color:"var(--text-3)", lineHeight:1.5 }}>{r.desc}</div>
+                    <div style={{ fontSize:12.5, color:"var(--text-3)", lineHeight:1.5 }}>{r.desc}</div>
                   </div>
                 ))}
               </div>
@@ -387,7 +387,7 @@ function ScrumGuideContent() {
                 {content.artifacts.map((a:any) => (
                   <div key={a.name} style={{ padding:"10px 12px", background:"var(--bg)", borderRadius:8, border:"1px solid var(--border)", marginBottom:8 }}>
                     <div style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", marginBottom:3 }}>{a.icon} {a.name}</div>
-                    <div style={{ fontSize:11, color:"var(--text-3)", lineHeight:1.5 }}>{a.desc}</div>
+                    <div style={{ fontSize:12.5, color:"var(--text-3)", lineHeight:1.5 }}>{a.desc}</div>
                   </div>
                 ))}
               </div>
@@ -400,10 +400,10 @@ function ScrumGuideContent() {
               {content.steps.map((s:any) => (
                 <div key={s.num} style={{ padding:"12px 14px", background:"var(--bg)", borderRadius:9, border:"1px solid var(--border)", borderLeft:"4px solid "+step.color }}>
                   <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:6 }}>
-                    <span style={{ width:22, height:22, borderRadius:"50%", background:step.bg, border:"1px solid "+step.color, display:"flex", alignItems:"center", justifyContent:"center", fontSize:10, fontWeight:800, color:step.color }}>{s.num}</span>
+                    <span style={{ width:22, height:22, borderRadius:"50%", background:step.bg, border:"1px solid "+step.color, display:"flex", alignItems:"center", justifyContent:"center", fontSize:11.5, fontWeight:800, color:step.color }}>{s.num}</span>
                     <span style={{ fontSize:13, fontWeight:700, color:"var(--text-1)" }}>{s.icon} {s.title}</span>
                   </div>
-                  <p style={{ fontSize:11, color:"var(--text-3)", margin:0, lineHeight:1.5 }}>{s.desc}</p>
+                  <p style={{ fontSize:12.5, color:"var(--text-3)", margin:0, lineHeight:1.5 }}>{s.desc}</p>
                 </div>
               ))}
             </div>
@@ -417,15 +417,15 @@ function ScrumGuideContent() {
                   <div key={q.q} style={{ padding:"14px", background:q.color+"11", borderRadius:10, border:"1px solid "+q.color+"33", textAlign:"center" }}>
                     <div style={{ fontSize:24, marginBottom:6 }}>{q.icon}</div>
                     <div style={{ fontSize:12, fontWeight:700, color:q.color, marginBottom:4 }}>{q.q}</div>
-                    <div style={{ fontSize:10, color:"var(--text-3)" }}>{q.desc}</div>
+                    <div style={{ fontSize:11.5, color:"var(--text-3)" }}>{q.desc}</div>
                   </div>
                 ))}
               </div>
               <div style={{ background:"var(--bg)", borderRadius:9, padding:"12px 14px", border:"1px solid var(--border)" }}>
-                <h4 style={{ fontSize:11, fontWeight:700, color:"var(--text-2)", textTransform:"uppercase", margin:"0 0 8px" }}>⚡ Règles du Daily Scrum</h4>
+                <h4 style={{ fontSize:12.5, fontWeight:700, color:"var(--text-2)", textTransform:"uppercase", margin:"0 0 8px" }}>⚡ Règles du Daily Scrum</h4>
                 <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:4 }}>
                   {content.rules.map((r:string) => (
-                    <div key={r} style={{ fontSize:11, color:"var(--text-2)", padding:"3px 0" }}>{r}</div>
+                    <div key={r} style={{ fontSize:12.5, color:"var(--text-2)", padding:"3px 0" }}>{r}</div>
                   ))}
                 </div>
               </div>
@@ -439,9 +439,9 @@ function ScrumGuideContent() {
                 <div key={a.time} style={{ padding:"12px 14px", background:"var(--bg)", borderRadius:9, border:"1px solid var(--border)", display:"flex", gap:10 }}>
                   <div style={{ fontSize:22, flexShrink:0 }}>{a.icon}</div>
                   <div>
-                    <div style={{ fontSize:10, color:step.color, fontWeight:700, marginBottom:2 }}>{a.time}</div>
+                    <div style={{ fontSize:11.5, color:step.color, fontWeight:700, marginBottom:2 }}>{a.time}</div>
                     <div style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", marginBottom:3 }}>{a.title}</div>
-                    <div style={{ fontSize:11, color:"var(--text-3)", lineHeight:1.4 }}>{a.desc}</div>
+                    <div style={{ fontSize:12.5, color:"var(--text-3)", lineHeight:1.4 }}>{a.desc}</div>
                   </div>
                 </div>
               ))}
@@ -455,7 +455,7 @@ function ScrumGuideContent() {
                 {content.formats.map((f:any) => (
                   <div key={f.name} style={{ padding:"10px 14px", background:f.color+"11", borderRadius:8, border:"1px solid "+f.color+"33" }}>
                     <div style={{ fontSize:12, fontWeight:700, color:f.color, marginBottom:3 }}>{f.name}</div>
-                    <div style={{ fontSize:11, color:"var(--text-3)" }}>{f.desc}</div>
+                    <div style={{ fontSize:12.5, color:"var(--text-3)" }}>{f.desc}</div>
                   </div>
                 ))}
               </div>
@@ -463,8 +463,8 @@ function ScrumGuideContent() {
                 {content.process.map((p:any) => (
                   <div key={p.step} style={{ padding:"10px 12px", background:"var(--bg)", borderRadius:8, border:"1px solid var(--border)", textAlign:"center" }}>
                     <div style={{ fontSize:20, marginBottom:4 }}>{p.icon}</div>
-                    <div style={{ fontSize:11, fontWeight:700, color:"var(--text-1)", marginBottom:3 }}>Étape {p.step} : {p.title}</div>
-                    <div style={{ fontSize:10, color:"var(--text-3)", lineHeight:1.4 }}>{p.desc}</div>
+                    <div style={{ fontSize:12.5, fontWeight:700, color:"var(--text-1)", marginBottom:3 }}>Étape {p.step} : {p.title}</div>
+                    <div style={{ fontSize:11.5, color:"var(--text-3)", lineHeight:1.4 }}>{p.desc}</div>
                   </div>
                 ))}
               </div>
@@ -479,19 +479,19 @@ function ScrumGuideContent() {
               </div>
               {content.pmbok && (
                 <div style={{ padding:"6px 10px", background:"rgba(47,111,237,0.06)", borderRadius:6, border:"1px solid rgba(47,111,237,0.15)" }}>
-                  <p style={{ fontSize:10, color:"var(--primary-light)", margin:0, fontWeight:600 }}>📚 {content.pmbok}</p>
+                  <p style={{ fontSize:11.5, color:"var(--primary-light)", margin:0, fontWeight:600 }}>📚 {content.pmbok}</p>
                 </div>
               )}
             </div>
             {/* Outils liés */}
             <div style={{ flexShrink:0 }}>
-              <p style={{ fontSize:10, fontWeight:700, color:"var(--text-3)", textTransform:"uppercase", margin:"0 0 6px" }}>🛠️ Outils PMO liés</p>
+              <p style={{ fontSize:11.5, fontWeight:700, color:"var(--text-3)", textTransform:"uppercase", margin:"0 0 6px" }}>🛠️ Outils PMO liés</p>
               <div style={{ display:"flex", flexDirection:"column", gap:5 }}>
                 {content.outils.map((o:any) => (
                   <Link key={o.href} href={projectId ? `/projects/${projectId}/${o.href}` : `/projects`}
                     style={{ display:"flex", alignItems:"center", gap:8, padding:"6px 12px", background:step.bg, border:"1px solid "+step.color+"33", borderRadius:7, textDecoration:"none" }}>
-                    <span style={{ fontSize:11, fontWeight:700, color:step.color }}>{o.label}</span>
-                    <span style={{ fontSize:10, color:"var(--text-3)" }}>→ {o.desc}</span>
+                    <span style={{ fontSize:12.5, fontWeight:700, color:step.color }}>{o.label}</span>
+                    <span style={{ fontSize:11.5, color:"var(--text-3)" }}>→ {o.desc}</span>
                   </Link>
                 ))}
               </div>
@@ -506,7 +506,7 @@ function ScrumGuideContent() {
             style={{ padding:"8px 18px", border:"1px solid var(--border)", borderRadius:8, background:"transparent", color:"var(--text-2)", fontSize:12, cursor:"pointer", opacity:activeStep===STEPS[0].id?0.4:1 }}>
             ← Précédent
           </button>
-          <span style={{ fontSize:11, color:"var(--text-3)" }}>
+          <span style={{ fontSize:12.5, color:"var(--text-3)" }}>
             Étape {STEPS.findIndex(s=>s.id===activeStep)+1} / {STEPS.length}
           </span>
           <button onClick={() => { const idx=STEPS.findIndex(s=>s.id===activeStep); if(idx<STEPS.length-1) setActiveStep(STEPS[idx+1].id) }}

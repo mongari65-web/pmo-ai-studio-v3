@@ -100,9 +100,9 @@ export default function SWOTPage() {
             {globalScores.map(q => (
               <div key={q.cat} style={{ background:q.bg, border:"1px solid "+q.border, borderRadius:10, padding:"12px 14px", textAlign:"center" }}>
                 <div style={{ fontSize:18, marginBottom:4 }}><EText size={22}>{q.emoji}</EText></div>
-                <div style={{ fontSize:11, fontWeight:700, color:q.color, marginBottom:2 }}>{q.label}</div>
+                <div style={{ fontSize:12.5, fontWeight:700, color:q.color, marginBottom:2 }}>{q.label}</div>
                 <div style={{ fontSize:20, fontWeight:900, color:q.color }}>{q.count} items</div>
-                <div style={{ fontSize:10, color:"var(--text-3)" }}>Score moy: {q.count>0?(q.total/q.count).toFixed(1):"-"}/5</div>
+                <div style={{ fontSize:11.5, color:"var(--text-3)" }}>Score moy: {q.count>0?(q.total/q.count).toFixed(1):"-"}/5</div>
               </div>
             ))}
           </div>
@@ -121,9 +121,9 @@ export default function SWOTPage() {
                   <span style={{ fontSize:20 }}><EText size={24}>{q.emoji}</EText></span>
                   <div>
                     <h3 style={{ fontSize:13, fontWeight:800, color:q.color, margin:0 }}>{q.label}</h3>
-                    <p style={{ fontSize:10, color:"var(--text-3)", margin:0 }}>{q.desc}</p>
+                    <p style={{ fontSize:11.5, color:"var(--text-3)", margin:0 }}>{q.desc}</p>
                   </div>
-                  <span style={{ marginLeft:"auto", fontSize:11, fontWeight:700, color:q.color, background:q.color+"22", padding:"2px 8px", borderRadius:8 }}>{catItems.length}</span>
+                  <span style={{ marginLeft:"auto", fontSize:12.5, fontWeight:700, color:q.color, background:q.color+"22", padding:"2px 8px", borderRadius:8 }}>{catItems.length}</span>
                 </div>
 
                 {/* Items */}
@@ -131,12 +131,12 @@ export default function SWOTPage() {
                   {catItems.map(item => (
                     <div key={item.id} style={{ display:"flex", alignItems:"center", gap:8, padding:"6px 10px", background:"var(--bg-card)", borderRadius:7, border:"1px solid var(--border)" }}>
                       <div style={{ width:6, height:6, borderRadius:"50%", background:scoreColor(item.score), flexShrink:0 }}/>
-                      <span style={{ flex:1, fontSize:11, color:"var(--text-1)", lineHeight:1.4 }}>{item.text}</span>
-                      <span style={{ fontSize:10, fontWeight:700, color:scoreColor(item.score), flexShrink:0 }}>{item.score}/5</span>
+                      <span style={{ flex:1, fontSize:12.5, color:"var(--text-1)", lineHeight:1.4 }}>{item.text}</span>
+                      <span style={{ fontSize:11.5, fontWeight:700, color:scoreColor(item.score), flexShrink:0 }}>{item.score}/5</span>
                       <button onClick={()=>deleteItem(item.id)} style={{ background:"transparent", border:"none", cursor:"pointer", color:"var(--text-3)", padding:2, flexShrink:0 }}><Trash2 size={10}/></button>
                     </div>
                   ))}
-                  {catItems.length===0 && <p style={{ fontSize:11, color:"var(--text-3)", textAlign:"center", padding:"10px 0" }}>Aucun élément</p>}
+                  {catItems.length===0 && <p style={{ fontSize:12.5, color:"var(--text-3)", textAlign:"center", padding:"10px 0" }}>Aucun élément</p>}
                 </div>
 
                 {/* Ajout inline */}
@@ -145,9 +145,9 @@ export default function SWOTPage() {
                     onFocus={()=>setActiveQuad(cat)} onBlur={()=>setActiveQuad(null)}
                     onKeyDown={e=>e.key==="Enter"&&addItem(cat)}
                     placeholder={"Ajouter une "+q.label.toLowerCase().slice(0,-1)+"..."}
-                    style={{ flex:1, fontSize:11, border:"1px solid "+q.border, borderRadius:6, padding:"5px 8px", background:"var(--bg)", color:"var(--text-1)", outline:"none" }}/>
+                    style={{ flex:1, fontSize:12.5, border:"1px solid "+q.border, borderRadius:6, padding:"5px 8px", background:"var(--bg)", color:"var(--text-1)", outline:"none" }}/>
                   <select value={newScores[cat]} onChange={e=>setNewScores(p=>({...p,[cat]:+e.target.value}))}
-                    style={{ width:50, fontSize:11, border:"1px solid "+q.border, borderRadius:6, padding:"5px 4px", background:"var(--bg)", color:q.color, fontWeight:700 }}>
+                    style={{ width:50, fontSize:12.5, border:"1px solid "+q.border, borderRadius:6, padding:"5px 4px", background:"var(--bg)", color:q.color, fontWeight:700 }}>
                     {[1,2,3,4,5].map(s=><option key={s} value={s}>{s}</option>)}
                   </select>
                   <button onClick={()=>addItem(cat)} style={{ padding:"5px 10px", background:q.color, color:"#fff", border:"none", borderRadius:6, cursor:"pointer" }}>

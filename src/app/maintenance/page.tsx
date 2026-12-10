@@ -53,7 +53,7 @@ export default function MaintenancePage() {
             <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#f59e0b', flexShrink: 0 }}/>
             <div>
               <p style={{ fontSize: 13, fontWeight: 700, color: '#fbbf24', margin: 0 }}>Résolution en cours</p>
-              <p style={{ fontSize: 11, color: '#78716c', margin: '2px 0 0' }}>Nos équipes travaillent activement à la résolution</p>
+              <p style={{ fontSize: 12.5, color: '#78716c', margin: '2px 0 0' }}>Nos équipes travaillent activement à la résolution</p>
             </div>
           </div>
 

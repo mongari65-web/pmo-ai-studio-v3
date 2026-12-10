@@ -32,7 +32,7 @@ export default function PublicBlogLayout({ children }: { children: React.ReactNo
             <line x1="16" y1="19" x2="16" y2="23" stroke="#8b5cf6" strokeWidth="1"/>
           </svg>
           <span style={{ fontSize:15, fontWeight:800, color:"var(--text-1)" }}>PMO AI Studio</span>
-          <span style={{ fontSize:10, padding:"2px 7px", borderRadius:20, background:"rgba(47,111,237,0.2)", color:"var(--primary-light)", fontWeight:700 }}>Blog</span>
+          <span style={{ fontSize:11.5, padding:"2px 7px", borderRadius:20, background:"rgba(47,111,237,0.2)", color:"var(--primary-light)", fontWeight:700 }}>Blog</span>
         </Link>
         <div style={{ display:"flex", alignItems:"center", gap:10 }}>
           <Link href="/blog" style={{ fontSize:13, color:"var(--text-3)", textDecoration:"none" }}>Articles</Link>
@@ -55,7 +55,7 @@ export default function PublicBlogLayout({ children }: { children: React.ReactNo
       {!user && (
         <div style={{ background:"linear-gradient(135deg,rgba(47,111,237,0.15),rgba(34,197,94,0.1))", borderBottom:"1px solid rgba(47,111,237,0.2)", padding:"10px 24px", display:"flex", alignItems:"center", justifyContent:"center", gap:16, flexWrap:"wrap" }}>
           <span style={{ fontSize:12, color:"var(--text-2)" }}>🚀 <strong style={{ color:"var(--text-1)" }}>PMO AI Studio</strong> — Générez Gantt, RAID, Budget EVM en 30 secondes avec Claude AI</span>
-          <Link href="/auth/register" style={{ padding:"5px 14px", background:"var(--primary)", color:"#fff", borderRadius:7, fontSize:11, fontWeight:700, textDecoration:"none", whiteSpace:"nowrap" }}>
+          <Link href="/auth/register" style={{ padding:"5px 14px", background:"var(--primary)", color:"#fff", borderRadius:7, fontSize:12.5, fontWeight:700, textDecoration:"none", whiteSpace:"nowrap" }}>
             Démarrer gratuitement →
           </Link>
         </div>
@@ -71,7 +71,7 @@ export default function PublicBlogLayout({ children }: { children: React.ReactNo
         </div>
         <div style={{ display:"flex", gap:16, justifyContent:"center", flexWrap:"wrap" }}>
           {[["Blog","/blog"],["Dashboard","/dashboard"],["Tarifs","/#pricing"],["Contact","mailto:contact@pmoai.studio"]].map(([label,href]) => (
-            <Link key={label} href={href} style={{ fontSize:11, color:"var(--text-3)", textDecoration:"none" }}>{label}</Link>
+            <Link key={label} href={href} style={{ fontSize:12.5, color:"var(--text-3)", textDecoration:"none" }}>{label}</Link>
           ))}
         </div>
       </footer>

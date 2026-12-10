@@ -145,12 +145,12 @@ function VelocityChart({ sprints, avgVel }: { sprints: SprintReview[]; avgVel: n
           <div style={{position:"absolute",left:tooltip.x,top:tooltip.y,background:"var(--bg-card)",border:"1px solid rgba(47,111,237,0.4)",borderRadius:10,padding:"10px 14px",minWidth:200,zIndex:100,boxShadow:"0 8px 32px rgba(0,0,0,0.5)",pointerEvents:"none"}}>
             <div style={{fontSize:12,fontWeight:800,color:"var(--primary-light)",marginBottom:6}}>Sprint {tooltip.sprint.num} — {tooltip.sprint.goal.slice(0,30)}{tooltip.sprint.goal.length>30?"...":""}</div>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6}}>
-              <div style={{fontSize:11,color:"var(--c-blue)"}}><Emo e="📋"/> Planifiés<br/><strong style={{fontSize:16}}>{tooltip.sprint.plannedPoints}</strong> pts</div>
-              <div style={{fontSize:11,color:tooltip.sprint.completedPoints>=tooltip.sprint.plannedPoints?"var(--c-green)":"var(--c-amber)"}}><Emo e="✅"/> Livrés<br/><strong style={{fontSize:16}}>{tooltip.sprint.completedPoints}</strong> pts</div>
-              <div style={{fontSize:11,color:"var(--text-3)"}}><Emo e="📊"/> Stories<br/><strong style={{fontSize:14,color:"var(--text-1)"}}>{tooltip.sprint.stories.length}</strong></div>
-              <div style={{fontSize:11,color:"var(--text-3)"}}>✓ Terminées<br/><strong style={{fontSize:14,color:"var(--c-green)"}}>{tooltip.sprint.stories.filter(s=>s.status==="Terminé").length}</strong></div>
-              <div style={{fontSize:11,color:"var(--text-3)"}}><Emo e="📅"/> Dates<br/><span style={{fontSize:10,color:"var(--text-3)"}}>{tooltip.sprint.startDate?.slice(5)} → {tooltip.sprint.endDate?.slice(5)}</span></div>
-              <div style={{fontSize:11,color:tooltip.sprint.completedPoints>=tooltip.sprint.plannedPoints?"var(--c-green)":"var(--c-amber)"}}>
+              <div style={{fontSize:12.5,color:"var(--c-blue)"}}><Emo e="📋"/> Planifiés<br/><strong style={{fontSize:16}}>{tooltip.sprint.plannedPoints}</strong> pts</div>
+              <div style={{fontSize:12.5,color:tooltip.sprint.completedPoints>=tooltip.sprint.plannedPoints?"var(--c-green)":"var(--c-amber)"}}><Emo e="✅"/> Livrés<br/><strong style={{fontSize:16}}>{tooltip.sprint.completedPoints}</strong> pts</div>
+              <div style={{fontSize:12.5,color:"var(--text-3)"}}><Emo e="📊"/> Stories<br/><strong style={{fontSize:14,color:"var(--text-1)"}}>{tooltip.sprint.stories.length}</strong></div>
+              <div style={{fontSize:12.5,color:"var(--text-3)"}}>✓ Terminées<br/><strong style={{fontSize:14,color:"var(--c-green)"}}>{tooltip.sprint.stories.filter(s=>s.status==="Terminé").length}</strong></div>
+              <div style={{fontSize:12.5,color:"var(--text-3)"}}><Emo e="📅"/> Dates<br/><span style={{fontSize:11.5,color:"var(--text-3)"}}>{tooltip.sprint.startDate?.slice(5)} → {tooltip.sprint.endDate?.slice(5)}</span></div>
+              <div style={{fontSize:12.5,color:tooltip.sprint.completedPoints>=tooltip.sprint.plannedPoints?"var(--c-green)":"var(--c-amber)"}}>
                 <Emo e="🎯"/> Ratio<br/><strong style={{fontSize:14}}>{tooltip.sprint.plannedPoints>0?Math.round(tooltip.sprint.completedPoints/tooltip.sprint.plannedPoints*100):0}%</strong>
               </div>
             </div>
@@ -158,13 +158,13 @@ function VelocityChart({ sprints, avgVel }: { sprints: SprintReview[]; avgVel: n
         )}
       </div>
       <div style={{display:"flex",gap:16,marginTop:8,justifyContent:"center"}}>
-        <div style={{display:"flex",alignItems:"center",gap:5,fontSize:10,color:"var(--text-3)"}}>
+        <div style={{display:"flex",alignItems:"center",gap:5,fontSize:11.5,color:"var(--text-3)"}}>
           <svg width="20" height="4"><line x1="0" y1="2" x2="20" y2="2" stroke="#3b82f6" strokeWidth="2" strokeDasharray="4 2"/></svg> Planifiés
         </div>
-        <div style={{display:"flex",alignItems:"center",gap:5,fontSize:10,color:"var(--text-3)"}}>
+        <div style={{display:"flex",alignItems:"center",gap:5,fontSize:11.5,color:"var(--text-3)"}}>
           <svg width="20" height="4"><line x1="0" y1="2" x2="20" y2="2" stroke="#22c55e" strokeWidth="2.5"/></svg> Livrés
         </div>
-        <div style={{display:"flex",alignItems:"center",gap:5,fontSize:10,color:"var(--text-3)"}}>
+        <div style={{display:"flex",alignItems:"center",gap:5,fontSize:11.5,color:"var(--text-3)"}}>
           <svg width="20" height="4"><line x1="0" y1="2" x2="20" y2="2" stroke="var(--primary)" strokeWidth="1.5" strokeDasharray="4 2"/></svg> Vélocité moy.
         </div>
       </div>
@@ -293,7 +293,7 @@ export default function SprintPage() {
             {KPIs.map(k => (
               <div key={k.label} style={{background:"var(--bg-card)",border:"1px solid var(--border)",borderRadius:10,padding:"10px 12px",textAlign:"center"}}>
                 <div style={{fontSize:20,fontWeight:800,color:k.color}}>{k.value}</div>
-                <div style={{fontSize:10,color:"var(--text-3)",marginTop:2}}>{k.label}</div>
+                <div style={{fontSize:11.5,color:"var(--text-3)",marginTop:2}}>{k.label}</div>
               </div>
             ))}
           </div>
@@ -342,13 +342,13 @@ export default function SprintPage() {
                 <div key={story.id} style={{background:"var(--bg-card)",border:"1px solid var(--border)",borderRadius:10,padding:"10px 14px",display:"flex",alignItems:"flex-start",gap:10}}>
                   <div style={{flex:1}}>
                                           <div onClick={()=>setWizard({ story, from:"backlog" })} style={{cursor:"pointer"}}>
-                        {story.epic && <div style={{fontSize:9,fontWeight:700,color:"var(--primary-light)",marginBottom:2}}><Emo e="📌"/> {story.epic}</div>}
+                        {story.epic && <div style={{fontSize:11,fontWeight:700,color:"var(--primary-light)",marginBottom:2}}><Emo e="📌"/> {story.epic}</div>}
                         <div style={{fontSize:12,fontWeight:600,color:"var(--text-1)",marginBottom:4}}>{story.title||"(Cliquez pour éditer)"}</div>
-                        {story.acceptanceCriteria && <div style={{fontSize:10,color:"var(--text-3)",fontStyle:"italic",marginBottom:4}}>{story.acceptanceCriteria.slice(0,80)}...</div>}
+                        {story.acceptanceCriteria && <div style={{fontSize:11.5,color:"var(--text-3)",fontStyle:"italic",marginBottom:4}}>{story.acceptanceCriteria.slice(0,80)}...</div>}
                         <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
-                          <span style={{fontSize:9,padding:"1px 6px",borderRadius:4,background:PRI_CFG[story.priority]?.color+"22",color:PRI_CFG[story.priority]?.color,fontWeight:700}}>{story.priority}</span>
-                          <span style={{fontSize:9,padding:"1px 6px",borderRadius:4,background:"rgba(47,111,237,0.1)",color:"var(--primary-light)"}}>{story.points} pts</span>
-                          {story.testType && <span style={{fontSize:9,padding:"1px 6px",borderRadius:4,background:TEST_CFG[story.testType]?.bg,color:TEST_CFG[story.testType]?.color,fontWeight:700}}>{story.testType}</span>}
+                          <span style={{fontSize:11,padding:"1px 6px",borderRadius:4,background:PRI_CFG[story.priority]?.color+"22",color:PRI_CFG[story.priority]?.color,fontWeight:700}}>{story.priority}</span>
+                          <span style={{fontSize:11,padding:"1px 6px",borderRadius:4,background:"rgba(47,111,237,0.1)",color:"var(--primary-light)"}}>{story.points} pts</span>
+                          {story.testType && <span style={{fontSize:11,padding:"1px 6px",borderRadius:4,background:TEST_CFG[story.testType]?.bg,color:TEST_CFG[story.testType]?.color,fontWeight:700}}>{story.testType}</span>}
                         </div>
                       </div>
                   </div>
@@ -373,11 +373,11 @@ export default function SprintPage() {
                   <button key={sp.id} onClick={()=>setActive(sp.id)}
                     style={{textAlign:"left",padding:"10px 12px",border:"1px solid "+(isA?"var(--primary)":"var(--border)"),borderRadius:9,background:isA?"var(--primary-bg)":"var(--bg-card)",cursor:"pointer"}}>
                     <div style={{fontSize:12,fontWeight:700,color:isA?"var(--primary-light)":"var(--text-1)",marginBottom:2}}>Sprint {sp.num}</div>
-                    <div style={{fontSize:10,color:"var(--text-3)",marginBottom:5,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{sp.goal||"—"}</div>
+                    <div style={{fontSize:11.5,color:"var(--text-3)",marginBottom:5,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{sp.goal||"—"}</div>
                     <div style={{height:3,background:"var(--bg)",borderRadius:2,overflow:"hidden"}}>
                       <div style={{width:pct+"%",height:"100%",background:"#22c55e",borderRadius:2}}/>
                     </div>
-                    <div style={{fontSize:9,color:"var(--text-3)",marginTop:2}}>{pct}% · {sp.stories.length} stories · {sp.plannedPoints}pts</div>
+                    <div style={{fontSize:11,color:"var(--text-3)",marginTop:2}}>{pct}% · {sp.stories.length} stories · {sp.plannedPoints}pts</div>
                   </button>
                 )
               })}
@@ -392,18 +392,18 @@ export default function SprintPage() {
                   <h4 style={{fontSize:13,fontWeight:700,color:"var(--text-1)",margin:"0 0 10px"}}>Nouveau Sprint</h4>
                   <div style={{display:"grid",gridTemplateColumns:"2fr 1fr 1fr 1fr 1fr",gap:8,marginBottom:8}}>
                     <div>
-                      <div style={{fontSize:10,color:"var(--text-3)",marginBottom:3}}>Sprint Goal *</div>
+                      <div style={{fontSize:11.5,color:"var(--text-3)",marginBottom:3}}>Sprint Goal *</div>
                       <input value={newSprint.goal} onChange={e=>setNewSprint(p=>({...p,goal:e.target.value}))}
-                        placeholder="Objectif du sprint" style={{width:"100%",fontSize:11,border:"1px solid var(--border)",borderRadius:6,padding:"5px 8px",background:"var(--bg)",color:"var(--text-1)",boxSizing:"border-box"}}/>
+                        placeholder="Objectif du sprint" style={{width:"100%",fontSize:12.5,border:"1px solid var(--border)",borderRadius:6,padding:"5px 8px",background:"var(--bg)",color:"var(--text-1)",boxSizing:"border-box"}}/>
                     </div>
-                    <div><div style={{fontSize:10,color:"var(--text-3)",marginBottom:3}}>Début</div>
-                      <input type="date" value={newSprint.startDate} onChange={e=>setNewSprint(p=>({...p,startDate:e.target.value}))} style={{width:"100%",fontSize:11,border:"1px solid var(--border)",borderRadius:6,padding:"5px 8px",background:"var(--bg)",color:"var(--text-1)",boxSizing:"border-box"}}/>
+                    <div><div style={{fontSize:11.5,color:"var(--text-3)",marginBottom:3}}>Début</div>
+                      <input type="date" value={newSprint.startDate} onChange={e=>setNewSprint(p=>({...p,startDate:e.target.value}))} style={{width:"100%",fontSize:12.5,border:"1px solid var(--border)",borderRadius:6,padding:"5px 8px",background:"var(--bg)",color:"var(--text-1)",boxSizing:"border-box"}}/>
                     </div>
-                    <div><div style={{fontSize:10,color:"var(--text-3)",marginBottom:3}}>Fin</div>
-                      <input type="date" value={newSprint.endDate} onChange={e=>setNewSprint(p=>({...p,endDate:e.target.value}))} style={{width:"100%",fontSize:11,border:"1px solid var(--border)",borderRadius:6,padding:"5px 8px",background:"var(--bg)",color:"var(--text-1)",boxSizing:"border-box"}}/>
+                    <div><div style={{fontSize:11.5,color:"var(--text-3)",marginBottom:3}}>Fin</div>
+                      <input type="date" value={newSprint.endDate} onChange={e=>setNewSprint(p=>({...p,endDate:e.target.value}))} style={{width:"100%",fontSize:12.5,border:"1px solid var(--border)",borderRadius:6,padding:"5px 8px",background:"var(--bg)",color:"var(--text-1)",boxSizing:"border-box"}}/>
                     </div>
-                    <div><div style={{fontSize:10,color:"var(--text-3)",marginBottom:3}}>Points</div>
-                      <input type="number" value={newSprint.plannedPoints} onChange={e=>setNewSprint(p=>({...p,plannedPoints:+e.target.value}))} style={{width:"100%",fontSize:11,border:"1px solid var(--border)",borderRadius:6,padding:"5px 8px",background:"var(--bg)",color:"var(--text-1)",boxSizing:"border-box"}}/>
+                    <div><div style={{fontSize:11.5,color:"var(--text-3)",marginBottom:3}}>Points</div>
+                      <input type="number" value={newSprint.plannedPoints} onChange={e=>setNewSprint(p=>({...p,plannedPoints:+e.target.value}))} style={{width:"100%",fontSize:12.5,border:"1px solid var(--border)",borderRadius:6,padding:"5px 8px",background:"var(--bg)",color:"var(--text-1)",boxSizing:"border-box"}}/>
                     </div>
                     <div style={{display:"flex",alignItems:"flex-end"}}>
                       <button onClick={()=>{
@@ -411,7 +411,7 @@ export default function SprintPage() {
                         const sp={...newSprint,id:"S"+Date.now(),num:sprints.length+1}
                         saveSprints([...sprints,sp]); setActive(sp.id); setShowNew(false)
                         setNewSprint(emptySprint(sprints.length+2)); toast.success("Sprint "+sp.num+" créé")
-                      }} style={{width:"100%",padding:"6px",background:"var(--primary)",color:"#fff",border:"none",borderRadius:7,fontSize:11,fontWeight:600,cursor:"pointer"}}>Créer</button>
+                      }} style={{width:"100%",padding:"6px",background:"var(--primary)",color:"#fff",border:"none",borderRadius:7,fontSize:12.5,fontWeight:600,cursor:"pointer"}}>Créer</button>
                     </div>
                   </div>
                 </div>
@@ -421,13 +421,13 @@ export default function SprintPage() {
                   <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:12,paddingBottom:10,borderBottom:"1px solid var(--border)"}}>
                     <div style={{flex:1}}>
                       <div style={{fontSize:15,fontWeight:800,color:"var(--primary-light)"}}>Sprint {current.num} — {current.goal}</div>
-                      <div style={{fontSize:11,color:"var(--text-3)",marginTop:2}}>{current.startDate} → {current.endDate}</div>
+                      <div style={{fontSize:12.5,color:"var(--text-3)",marginTop:2}}>{current.startDate} → {current.endDate}</div>
                     </div>
                     <div style={{display:"flex",gap:14}}>
                       {[{l:"Points planifiés",v:current.plannedPoints,c:"#3b82f6"},{l:"Points livrés",v:current.completedPoints,c:"#22c55e"},{l:"Stories",v:current.stories.length,c:"var(--primary)"}].map(k=>(
                         <div key={k.l} style={{textAlign:"center"}}>
                           <div style={{fontSize:18,fontWeight:800,color:k.c}}>{k.v}</div>
-                          <div style={{fontSize:9,color:"var(--text-3)"}}>{k.l}</div>
+                          <div style={{fontSize:11,color:"var(--text-3)"}}>{k.l}</div>
                         </div>
                       ))}
                     </div>
@@ -436,18 +436,18 @@ export default function SprintPage() {
                   <div style={{display:"flex",flexDirection:"column",gap:5}}>
                     {current.stories.map((s,i) => (
                       <div key={s.id} style={{display:"flex",alignItems:"center",gap:8,padding:"8px 10px",background:"var(--bg)",borderRadius:7,border:"1px solid var(--border)"}}>
-                        <span style={{fontSize:9,padding:"1px 6px",borderRadius:4,background:PRI_CFG[s.priority]?.color+"22",color:PRI_CFG[s.priority]?.color,fontWeight:700,flexShrink:0}}>{s.priority}</span>
+                        <span style={{fontSize:11,padding:"1px 6px",borderRadius:4,background:PRI_CFG[s.priority]?.color+"22",color:PRI_CFG[s.priority]?.color,fontWeight:700,flexShrink:0}}>{s.priority}</span>
                         <span style={{fontSize:12,color:"var(--text-1)",flex:1}}>{s.title}</span>
-                        {s.testType && <span style={{fontSize:9,padding:"1px 6px",borderRadius:4,background:TEST_CFG[s.testType]?.bg,color:TEST_CFG[s.testType]?.color,fontWeight:700}}>{s.testType}</span>}
-                        <span style={{fontSize:10,color:"var(--text-3)",flexShrink:0}}>{s.points}pts</span>
+                        {s.testType && <span style={{fontSize:11,padding:"1px 6px",borderRadius:4,background:TEST_CFG[s.testType]?.bg,color:TEST_CFG[s.testType]?.color,fontWeight:700}}>{s.testType}</span>}
+                        <span style={{fontSize:11.5,color:"var(--text-3)",flexShrink:0}}>{s.points}pts</span>
                         <select value={s.status} onChange={e=>saveSprints(sprints.map(sp=>sp.id!==current.id?sp:{...sp,stories:sp.stories.map((st,j)=>j===i?{...st,status:e.target.value as any}:st)}))}
-                          style={{fontSize:10,border:"1px solid var(--border)",borderRadius:5,padding:"2px 4px",background:`${STA_CFG[s.status]?.bg}`,color:STA_CFG[s.status]?.color,fontWeight:600}}>
+                          style={{fontSize:11.5,border:"1px solid var(--border)",borderRadius:5,padding:"2px 4px",background:`${STA_CFG[s.status]?.bg}`,color:STA_CFG[s.status]?.color,fontWeight:600}}>
                           {["À faire","En cours","Terminé","Bloqué"].map(v=><option key={v}>{v}</option>)}
                         </select>
                       </div>
                     ))}
                     <button onClick={()=>saveSprints(sprints.map(sp=>sp.id!==current.id?sp:{...sp,stories:[...sp.stories,emptyStory(current.id)]}))}
-                      style={{display:"flex",alignItems:"center",gap:5,padding:"5px 12px",border:"1px dashed var(--border)",borderRadius:7,background:"transparent",cursor:"pointer",color:"var(--text-3)",fontSize:11}}>
+                      style={{display:"flex",alignItems:"center",gap:5,padding:"5px 12px",border:"1px dashed var(--border)",borderRadius:7,background:"transparent",cursor:"pointer",color:"var(--text-3)",fontSize:12.5}}>
                       <Plus size={11}/> Ajouter une User Story
                     </button>
                   </div>
@@ -487,13 +487,13 @@ export default function SprintPage() {
             <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:6,flexWrap:"wrap"}}>
               <span style={{fontSize:13,fontWeight:700,color:"var(--text-1)"}}><Emo e="🗂️"/> Kanban Board</span>
               <select value={scope} onChange={e=>setKScope(e.target.value)}
-                style={{fontSize:11,border:"1px solid var(--border)",borderRadius:6,padding:"4px 8px",background:"var(--bg)",color:"var(--text-1)"}}>
+                style={{fontSize:12.5,border:"1px solid var(--border)",borderRadius:6,padding:"4px 8px",background:"var(--bg)",color:"var(--text-1)"}}>
                 <option value="backlog">Backlog produit ({backlog.length})</option>
                 {sprints.map(sp=><option key={sp.id} value={sp.id}>Sprint {sp.num}{sp.goal?" — "+sp.goal:""}</option>)}
               </select>
-              <span style={{fontSize:11,color:"var(--text-3)"}}>{stories.length} carte(s) · {stories.reduce((n,st)=>n+(Number(st.points)||0),0)} pts</span>
+              <span style={{fontSize:12.5,color:"var(--text-3)"}}>{stories.length} carte(s) · {stories.reduce((n,st)=>n+(Number(st.points)||0),0)} pts</span>
             </div>
-            <div style={{fontSize:10,color:"var(--text-3)",marginBottom:10}}>
+            <div style={{fontSize:11.5,color:"var(--text-3)",marginBottom:10}}>
               Glissez une carte dans une colonne pour changer son statut (enregistré automatiquement). Sur téléphone, utilisez la liste déroulante de la carte.
             </div>
             <div style={{display:"flex",gap:6,marginBottom:12}}>
@@ -518,7 +518,7 @@ export default function SprintPage() {
                       style={{background:cfg.bg,borderRadius:10,padding:"10px 10px",minHeight:220,outline:isOver?`2px dashed ${cfg.color}`:"2px dashed transparent",transition:"outline 0.1s"}}>
                       <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:10}}>
                         <span style={{fontSize:12,fontWeight:700,color:cfg.color}}>{col}</span>
-                        <span style={{fontSize:11,fontWeight:700,color:cfg.color,background:cfg.color+"22",padding:"2px 8px",borderRadius:10}}>{colS.length} · {colS.reduce((n,st)=>n+(Number(st.points)||0),0)} pts</span>
+                        <span style={{fontSize:12.5,fontWeight:700,color:cfg.color,background:cfg.color+"22",padding:"2px 8px",borderRadius:10}}>{colS.length} · {colS.reduce((n,st)=>n+(Number(st.points)||0),0)} pts</span>
                       </div>
                       {colS.map(st => (
                         <div key={st.id} draggable
@@ -526,21 +526,21 @@ export default function SprintPage() {
                           onDragEnd={()=>{ setDragId(null); setOverCol(null) }}
                           style={{padding:"8px 10px",background:"var(--bg-card)",borderRadius:8,marginBottom:7,border:"1px solid var(--border)",boxShadow:"0 1px 4px rgba(0,0,0,0.1)",cursor:"grab",opacity:dragId===st.id?0.4:1}}>
                           {st.epic && <div style={{fontSize:8,fontWeight:700,color:"var(--primary-light)",marginBottom:2}}>{st.epic}</div>}
-                          <div style={{fontSize:11,fontWeight:600,color:"var(--text-1)",marginBottom:5,lineHeight:1.4}}>{st.title||"(sans titre)"}</div>
+                          <div style={{fontSize:12.5,fontWeight:600,color:"var(--text-1)",marginBottom:5,lineHeight:1.4}}>{st.title||"(sans titre)"}</div>
                           <div style={{display:"flex",alignItems:"center",gap:5,flexWrap:"wrap"}}>
                             <span style={{fontSize:8,padding:"1px 5px",borderRadius:4,background:PRI_CFG[st.priority]?.color+"22",color:PRI_CFG[st.priority]?.color,fontWeight:700}}>{st.priority}</span>
                             <span style={{fontSize:8,padding:"1px 5px",borderRadius:4,background:"rgba(47,111,237,0.1)",color:"var(--primary-light)"}}>{st.points}pts</span>
                             {st.testType && <span style={{fontSize:8,padding:"1px 5px",borderRadius:4,background:TEST_CFG[st.testType]?.bg,color:TEST_CFG[st.testType]?.color,fontWeight:700}}>{st.testType}</span>}
                           </div>
-                          {st.assignee && <div style={{fontSize:9,color:"var(--text-3)",marginTop:4}}><Emo e="👤"/> {st.assignee}</div>}
-                          <button onClick={()=>setWizard({ story:st, from:isBacklog?"backlog":scope })} style={{fontSize:9,marginTop:5,background:"transparent",border:"none",color:"var(--primary-light)",cursor:"pointer",padding:0}}>✎ Modifier</button>
+                          {st.assignee && <div style={{fontSize:11,color:"var(--text-3)",marginTop:4}}><Emo e="👤"/> {st.assignee}</div>}
+                          <button onClick={()=>setWizard({ story:st, from:isBacklog?"backlog":scope })} style={{fontSize:11,marginTop:5,background:"transparent",border:"none",color:"var(--primary-light)",cursor:"pointer",padding:0}}>✎ Modifier</button>
                           <select value={st.status} onChange={e=>setStatus(st.id, e.target.value as UserStory["status"])}
-                            style={{width:"100%",fontSize:9,marginTop:6,border:"1px solid var(--border)",borderRadius:4,padding:"2px 4px",background:"var(--bg)",color:cfg.color,fontWeight:600}}>
+                            style={{width:"100%",fontSize:11,marginTop:6,border:"1px solid var(--border)",borderRadius:4,padding:"2px 4px",background:"var(--bg)",color:cfg.color,fontWeight:600}}>
                             {COLS.map(v=><option key={v}>{v}</option>)}
                           </select>
                         </div>
                       ))}
-                      {colS.length===0 && <div style={{fontSize:10,color:"var(--text-3)",textAlign:"center",padding:"14px 4px",opacity:0.7}}>Déposez une carte ici</div>}
+                      {colS.length===0 && <div style={{fontSize:11.5,color:"var(--text-3)",textAlign:"center",padding:"14px 4px",opacity:0.7}}>Déposez une carte ici</div>}
                     </div>
                   )
                 })}
@@ -556,7 +556,7 @@ export default function SprintPage() {
             <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:14}}>
               <span style={{fontSize:13,fontWeight:700,color:"var(--text-1)"}}><Emo e="🔄"/> Rétrospective</span>
               <select value={activeSprint??""} onChange={e=>setActive(e.target.value)}
-                style={{fontSize:11,border:"1px solid var(--border)",borderRadius:6,padding:"4px 8px",background:"var(--bg)",color:"var(--text-1)"}}>
+                style={{fontSize:12.5,border:"1px solid var(--border)",borderRadius:6,padding:"4px 8px",background:"var(--bg)",color:"var(--text-1)"}}>
                 {sprints.map(sp=><option key={sp.id} value={sp.id}>Sprint {sp.num} — {sp.goal}</option>)}
               </select>
             </div>
@@ -578,7 +578,7 @@ export default function SprintPage() {
                             saveSprints(sprints.map(sp=>sp.id!==current.id?sp:{...sp,retro:{...sp.retro,[col.key]:arr}}))
                           }}
                           placeholder={col.placeholder}
-                          style={{flex:1,fontSize:11,border:"1px solid var(--border)",borderRadius:6,padding:"5px 8px",background:"var(--bg)",color:"var(--text-1)"}}/>
+                          style={{flex:1,fontSize:12.5,border:"1px solid var(--border)",borderRadius:6,padding:"5px 8px",background:"var(--bg)",color:"var(--text-1)"}}/>
                         <button onClick={()=>{
                           const arr=(current.retro[col.key as keyof typeof current.retro] as string[]).filter((_,j)=>j!==i)
                           saveSprints(sprints.map(sp=>sp.id!==current.id?sp:{...sp,retro:{...sp.retro,[col.key]:arr.length?arr:[""]}}))
@@ -588,7 +588,7 @@ export default function SprintPage() {
                     <button onClick={()=>{
                       const arr=[...(current.retro[col.key as keyof typeof current.retro] as string[]),""]
                       saveSprints(sprints.map(sp=>sp.id!==current.id?sp:{...sp,retro:{...sp.retro,[col.key]:arr}}))
-                    }} style={{fontSize:11,color:col.color,background:"transparent",border:`1px dashed ${col.color}44`,borderRadius:6,padding:"4px 10px",cursor:"pointer",width:"100%",marginTop:4}}>+ Ajouter</button>
+                    }} style={{fontSize:12.5,color:col.color,background:"transparent",border:`1px dashed ${col.color}44`,borderRadius:6,padding:"4px 10px",cursor:"pointer",width:"100%",marginTop:4}}>+ Ajouter</button>
                   </div>
                 ))}
               </div>
@@ -611,7 +611,7 @@ export default function SprintPage() {
                     <thead>
                       <tr style={{background:"var(--bg)"}}>
                         {["Sprint","Objectif","Planifiés","Livrés","Vélocité","Stories","Terminées"].map(h=>(
-                          <th key={h} style={{padding:"8px 12px",textAlign:"left",fontSize:10,fontWeight:700,color:"var(--text-3)",textTransform:"uppercase",borderBottom:"1px solid var(--border)"}}>{h}</th>
+                          <th key={h} style={{padding:"8px 12px",textAlign:"left",fontSize:11.5,fontWeight:700,color:"var(--text-3)",textTransform:"uppercase",borderBottom:"1px solid var(--border)"}}>{h}</th>
                         ))}
                       </tr>
                     </thead>
@@ -622,7 +622,7 @@ export default function SprintPage() {
                         return (
                           <tr key={sp.id} style={{background:i%2===0?"var(--bg-card)":"var(--bg)",borderBottom:"1px solid var(--border)"}}>
                             <td style={{padding:"8px 12px",fontSize:12,fontWeight:700,color:"var(--primary-light)"}}>Sprint {sp.num}</td>
-                            <td style={{padding:"8px 12px",fontSize:11,color:"var(--text-2)",maxWidth:200,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{sp.goal}</td>
+                            <td style={{padding:"8px 12px",fontSize:12.5,color:"var(--text-2)",maxWidth:200,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{sp.goal}</td>
                             <td style={{padding:"8px 12px",fontSize:12,color:"var(--c-blue)",fontWeight:600}}>{sp.plannedPoints}</td>
                             <td style={{padding:"8px 12px",fontSize:12,color:sp.completedPoints>=sp.plannedPoints?"var(--c-green)":"var(--c-amber)",fontWeight:600}}>{sp.completedPoints}</td>
                             <td style={{padding:"8px 12px"}}>
@@ -630,7 +630,7 @@ export default function SprintPage() {
                                 <div style={{flex:1,height:5,background:"var(--bg)",borderRadius:3,overflow:"hidden"}}>
                                   <div style={{width:Math.min(100,ratio)+"%",height:"100%",background:ratio>=80?"#22c55e":ratio>=50?"#f59e0b":"#ef4444",borderRadius:3}}/>
                                 </div>
-                                <span style={{fontSize:10,color:"var(--text-3)",flexShrink:0}}>{ratio}%</span>
+                                <span style={{fontSize:11.5,color:"var(--text-3)",flexShrink:0}}>{ratio}%</span>
                               </div>
                             </td>
                             <td style={{padding:"8px 12px",fontSize:12,color:"var(--text-2)"}}>{sp.stories.length}</td>
@@ -639,7 +639,7 @@ export default function SprintPage() {
                         )
                       })}
                       <tr style={{background:"rgba(47,111,237,0.06)",borderTop:"2px solid var(--primary)"}}>
-                        <td style={{padding:"8px 12px",fontSize:11,fontWeight:800,color:"var(--primary-light)"}} colSpan={2}>TOTAL / MOYENNE</td>
+                        <td style={{padding:"8px 12px",fontSize:12.5,fontWeight:800,color:"var(--primary-light)"}} colSpan={2}>TOTAL / MOYENNE</td>
                         <td style={{padding:"8px 12px",fontSize:12,fontWeight:700,color:"var(--c-blue)"}}>{sprints.reduce((s,sp)=>s+sp.plannedPoints,0)}</td>
                         <td style={{padding:"8px 12px",fontSize:12,fontWeight:700,color:"var(--c-green)"}}>{totalPts}</td>
                         <td style={{padding:"8px 12px",fontSize:12,fontWeight:700,color:"var(--primary-light)"}}>{avgVel} pts/sprint</td>
@@ -666,7 +666,7 @@ export default function SprintPage() {
                   <div key={type} style={{background:cfg.bg,border:`1px solid ${cfg.color}33`,borderRadius:10,padding:"12px 14px",textAlign:"center"}}>
                     <div style={{fontSize:24,fontWeight:800,color:cfg.color}}>{stories.length}</div>
                     <div style={{fontSize:12,fontWeight:700,color:cfg.color}}>{type}</div>
-                    <div style={{fontSize:10,color:"var(--text-3)",marginTop:2}}>
+                    <div style={{fontSize:11.5,color:"var(--text-3)",marginTop:2}}>
                       {type==="BDD"?"Given/When/Then":type==="TDD"?"Red→Green→Refactor":"Tests manuels"}
                     </div>
                   </div>
@@ -678,13 +678,13 @@ export default function SprintPage() {
               {[...backlog,...allStories].filter(s=>s.acceptanceCriteria||s.testType).map(s => (
                 <div key={s.id} style={{background:"var(--bg-card)",border:"1px solid var(--border)",borderRadius:10,padding:"12px 14px"}}>
                   <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:6}}>
-                    {s.testType && <span style={{fontSize:10,padding:"2px 8px",borderRadius:6,background:TEST_CFG[s.testType]?.bg,color:TEST_CFG[s.testType]?.color,fontWeight:700}}>{s.testType}</span>}
-                    <span style={{fontSize:9,padding:"2px 7px",borderRadius:6,background:PRI_CFG[s.priority]?.color+"22",color:PRI_CFG[s.priority]?.color,fontWeight:700}}>{s.priority}</span>
+                    {s.testType && <span style={{fontSize:11.5,padding:"2px 8px",borderRadius:6,background:TEST_CFG[s.testType]?.bg,color:TEST_CFG[s.testType]?.color,fontWeight:700}}>{s.testType}</span>}
+                    <span style={{fontSize:11,padding:"2px 7px",borderRadius:6,background:PRI_CFG[s.priority]?.color+"22",color:PRI_CFG[s.priority]?.color,fontWeight:700}}>{s.priority}</span>
                     <span style={{fontSize:12,fontWeight:600,color:"var(--text-1)",flex:1}}>{s.title}</span>
-                    <span style={{fontSize:10,color:"var(--text-3)"}}>{s.points}pts</span>
+                    <span style={{fontSize:11.5,color:"var(--text-3)"}}>{s.points}pts</span>
                   </div>
                   {s.acceptanceCriteria && (
-                    <div style={{background:"rgba(59,130,246,0.06)",borderRadius:7,padding:"8px 10px",fontSize:11,color:"var(--text-2)",lineHeight:1.6,fontFamily:"monospace",whiteSpace:"pre-wrap"}}>
+                    <div style={{background:"rgba(59,130,246,0.06)",borderRadius:7,padding:"8px 10px",fontSize:12.5,color:"var(--text-2)",lineHeight:1.6,fontFamily:"monospace",whiteSpace:"pre-wrap"}}>
                       {s.acceptanceCriteria}
                     </div>
                   )}

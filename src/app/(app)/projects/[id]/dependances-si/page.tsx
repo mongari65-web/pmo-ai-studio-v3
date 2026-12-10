@@ -61,10 +61,10 @@ export default function DependancesSIPage() {
                   <ArrowRight size={13} style={{ color:"var(--text-3)" }}/>
                   <span style={{ fontSize:12, fontWeight:700, color:"var(--text-1)" }}>{d.cible}</span>
                 </div>
-                <span style={{ fontSize:10, padding:"2px 8px", background:"rgba(47,111,237,0.12)", color:"var(--primary-light)", borderRadius:20, fontWeight:600 }}>{d.type}</span>
+                <span style={{ fontSize:11.5, padding:"2px 8px", background:"rgba(47,111,237,0.12)", color:"var(--primary-light)", borderRadius:20, fontWeight:600 }}>{d.type}</span>
                 <span style={{ flex:1, fontSize:12, color:"var(--text-2)" }}>{d.description}</span>
-                <span style={{ fontSize:10, color:"var(--text-3)" }}>{d.frequence}</span>
-                <span style={{ fontSize:10, padding:"2px 8px", borderRadius:20, fontWeight:700, color:CRIT_COLOR[d.criticite], background:CRIT_COLOR[d.criticite]+"18" }}>{d.criticite}</span>
+                <span style={{ fontSize:11.5, color:"var(--text-3)" }}>{d.frequence}</span>
+                <span style={{ fontSize:11.5, padding:"2px 8px", borderRadius:20, fontWeight:700, color:CRIT_COLOR[d.criticite], background:CRIT_COLOR[d.criticite]+"18" }}>{d.criticite}</span>
                 <button onClick={()=>deleteDep(d.id)} style={{ background:"transparent", border:"none", cursor:"pointer", color:"var(--text-3)" }}><Trash2 size={12}/></button>
               </div>
             ))}

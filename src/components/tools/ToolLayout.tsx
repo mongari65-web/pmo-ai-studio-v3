@@ -103,7 +103,7 @@ export default function ToolLayout({
 
         {/* Titre */}
         <div>
-          <p style={{ fontSize:10, fontWeight:600, color:"var(--text-3)",
+          <p style={{ fontSize:11.5, fontWeight:600, color:"var(--text-3)",
             textTransform:"uppercase", letterSpacing:"1.5px", margin:"0 0 6px",
             display:"flex", alignItems:"center", gap:6 }}>
             <span style={{ width:16, height:1, background:"var(--primary)", display:"inline-block" }}/>
@@ -167,7 +167,7 @@ export default function ToolLayout({
                         })}
                       </span>
                       {entry.label && (
-                        <span style={{ fontSize:11, color:"var(--text-3)" }}>{entry.label}</span>
+                        <span style={{ fontSize:12.5, color:"var(--text-3)" }}>{entry.label}</span>
                       )}
                     </button>
                     {onDeleteHistory && (
