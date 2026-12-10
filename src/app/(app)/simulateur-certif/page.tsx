@@ -18,9 +18,9 @@ interface Q {
 
 // Lots organisés par domaine (structure 2026 : Personnes / Processus / Environnement métier)
 const LEVELS = [
-  { key:"personnes",     label:"Personnes",            icon:"👥", color:"#a5b4fc", bg:"#EEEDFE", border:"#7B5EFF", lots:[1] },
-  { key:"processus",     label:"Processus",            icon:"⚙️", color:"#fcd34d", bg:"#FAEEDA", border:"#EF9F27", lots:[2] },
-  { key:"environnement", label:"Environnement métier", icon:"🏢", color:"#6ee7b7", bg:"#EAF3DE", border:"#639922", lots:[3] },
+  { key:"personnes",     label:"Personnes",            icon:"👥", color:"#a5b4fc", bg:"#EEEDFE", border:"#7B5EFF", lots:[1, 4] },
+  { key:"processus",     label:"Processus",            icon:"⚙️", color:"#fcd34d", bg:"#FAEEDA", border:"#EF9F27", lots:[2, 5] },
+  { key:"environnement", label:"Environnement métier", icon:"🏢", color:"#6ee7b7", bg:"#EAF3DE", border:"#639922", lots:[3, 6] },
 ]
 
 const LOT_INFO: Record<number,{domains:string[]}> = {
@@ -193,7 +193,7 @@ export default function PMPSimulatorPage() {
 
   return (
     <AppLayout>
-    <ProGate feature="pmp-simulator" featureLabel="Simulateur PMP : 45 questions">
+    <ProGate feature="pmp-simulator" featureLabel="Simulateur PMP">
       <div style={{ padding:"24px 28px", background:"var(--bg)", minHeight:"100%" }}>
 
         {/* Header */}
@@ -203,7 +203,7 @@ export default function PMPSimulatorPage() {
             <div>
               <h1 style={{ fontSize:22, fontWeight:700, color:"var(--text-1)", margin:0 }}>🎯 Simulateur Examen PMP</h1>
               <p style={{ fontSize:13, color:"var(--text-2)", margin:"4px 0 0" }}>
-                45 questions · 3 domaines (Personnes, Processus, Environnement métier) · approches prédictive, agile et hybride · IA et durabilité · Seuil : 61%
+                {LEVELS.reduce((n, l) => n + l.lots.length, 0) * 15} questions · 3 domaines (Personnes, Processus, Environnement métier) · approches prédictive, agile et hybride · IA et durabilité · Seuil : 61%
                 {!seeded && <span style={{ color:"#854F0B", marginLeft:8 }}>⏳ Initialisation...</span>}
               </p>
             </div>
@@ -235,7 +235,7 @@ export default function PMPSimulatorPage() {
                   <div>
                     <h2 style={{ fontSize:15, fontWeight:700, color:lv.color, margin:0 }}>Niveau {lv.label}</h2>
                     <p style={{ fontSize:12, color:lv.color, opacity:0.7, margin:0 }}>
-                      1 lot de 15 questions · ~22 min
+                      {lv.lots.length} lot{lv.lots.length > 1 ? "s" : ""} de 15 questions · ~22 min chacun
                     </p>
                   </div>
                 </div>
