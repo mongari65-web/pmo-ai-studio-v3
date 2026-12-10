@@ -1,4 +1,5 @@
 "use client"
+import { Archive as PhArchive, Coins, Path, UsersThree } from "@phosphor-icons/react"
 import { toast } from "sonner"
 import AppLayout from "@/components/layout/AppLayout"
 import { useEffect, useState } from "react"
@@ -213,7 +214,7 @@ export default function ProjectsPage() {
                         title="Archiver"
                         style={{ padding: "5px 7px", background: "var(--bg)", border: "1px solid var(--border)",
                           borderRadius: 6, cursor: "pointer", color: "#f59e0b", fontSize: 11 }}>
-                        📦
+                        <PhArchive size={20} weight="duotone"/>
                       </button>
                     ) : (
                       <button onClick={e => unarchiveProject(p.id, e)}
@@ -260,10 +261,10 @@ export default function ProjectsPage() {
                 </div>
 
                 {/* Footer */}
-                <div style={{ display: "flex", gap: 12, fontSize: 11, color: "var(--text-3)" }}>
-                  {p.budget && <span>💰 {(p.budget/1000).toFixed(0)}k€</span>}
-                  {p.methodology && <span>📋 {p.methodology}</span>}
-                  {p.team_size && <span>👥 {p.team_size}</span>}
+                <div style={{ display: "flex", gap: 18, fontSize: 11, color: "var(--text-2)", alignItems:"center" }}>
+                  {p.budget && <span style={{display:"inline-flex",alignItems:"center",gap:6,fontFamily:"var(--font-mono)",fontSize:12}}><Coins size={22} weight="duotone" color="#F3C969"/>{(p.budget/1000).toFixed(0)}k€</span>}
+                  {p.methodology && <span style={{display:"inline-flex",alignItems:"center",gap:6,fontSize:12}}><Path size={22} weight="duotone" color="#7EE0A8"/>{p.methodology}</span>}
+                  {p.team_size && <span style={{display:"inline-flex",alignItems:"center",gap:6,fontFamily:"var(--font-mono)",fontSize:12}}><UsersThree size={22} weight="duotone" color="#5B9BFF"/>{p.team_size}</span>}
                 </div>
               </div>
             )
