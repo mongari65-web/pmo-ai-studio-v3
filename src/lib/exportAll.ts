@@ -162,18 +162,33 @@ export function exportJSON(data: unknown, filename: string) {
 
 // -- PNG (canvas/SVG screenshot) 
 export function exportSVGasPNG(svgElement: SVGElement, filename: string) {
-  const svgData = new XMLSerializer().serializeToString(svgElement)
+  // Taille réelle du dessin (viewBox) ou taille affichée, puis agrandissement x2 pour une image nette
+  const vb = svgElement.getAttribute("viewBox")?.split(/[\s,]+/).map(Number)
+  let w: number, h: number
+  if (vb && vb.length === 4 && vb[2] > 0 && vb[3] > 0) { w = vb[2]; h = vb[3] }
+  else { const r = svgElement.getBoundingClientRect(); w = r.width || 1000; h = r.height || 700 }
+  const scale = 2
+  const clone = svgElement.cloneNode(true) as SVGElement
+  if (!clone.getAttribute("viewBox")) clone.setAttribute("viewBox", `0 0 ${w} ${h}`)
+  clone.setAttribute("xmlns", "http://www.w3.org/2000/svg")
+  clone.setAttribute("width", String(w * scale))
+  clone.setAttribute("height", String(h * scale))
+  clone.style.transform = ""  // ignore le zoom/déplacement à l'écran
+  // Remplace les variables CSS (var(--x)) par leurs vraies couleurs : une image SVG autonome ne les connaît pas
+  const root = getComputedStyle(document.documentElement)
+  const svgData = new XMLSerializer().serializeToString(clone)
+    .replace(/var\((--[\w-]+)\)/g, (m, n) => root.getPropertyValue(n).trim() || m)
   const canvas = document.createElement("canvas")
   const ctx = canvas.getContext("2d")!
   const img = new Image()
   const svgBlob = new Blob([svgData], { type: "image/svg+xml;charset=utf-8" })
   const url = URL.createObjectURL(svgBlob)
   img.onload = () => {
-    canvas.width = img.width || 1000
-    canvas.height = img.height || 700
-    ctx.fillStyle = "#0a0f1a"
+    canvas.width = w * scale
+    canvas.height = h * scale
+    ctx.fillStyle = root.getPropertyValue("--bg").trim() || "#0a0f1a"
     ctx.fillRect(0, 0, canvas.width, canvas.height)
-    ctx.drawImage(img, 0, 0)
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
     const a = document.createElement("a")
     a.href = canvas.toDataURL("image/png")
     a.download = `${filename}.png`
