@@ -1,6 +1,8 @@
 "use client"
 import { useState } from "react"
 import { Mail, Send, X, Loader2 } from "lucide-react"
+import { useAccess } from "@/hooks/useAccess"
+import { BETA_MODE } from "@/lib/beta"
 
 interface Props {
   captureId: string
@@ -9,6 +11,7 @@ interface Props {
 }
 
 export default function EmailCaptureButton({ captureId, title, projectName }: Props) {
+  const { full: accessFull } = useAccess()
   const [open, setOpen]       = useState(false)
   const [to, setTo]           = useState("")
   const [step, setStep]       = useState<"form"|"capturing"|"sending"|"success"|"error">("form")
@@ -78,6 +81,8 @@ export default function EmailCaptureButton({ captureId, title, projectName }: Pr
     color: "var(--text-1)", fontSize: 13, outline: "none",
     boxSizing: "border-box", fontFamily: "inherit",
   }
+
+  if (BETA_MODE && !accessFull) return null
 
   return (
     <>
