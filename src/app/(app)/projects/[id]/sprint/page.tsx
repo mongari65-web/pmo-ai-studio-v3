@@ -7,6 +7,7 @@ import ToolLayout from "@/components/tools/ToolLayout"
 import { useProject, useToolData } from "@/hooks/useProject"
 import { toast } from "sonner"
 import { Plus, Trash2, Target, Zap, BarChart2, FlaskConical, ListChecks, Kanban } from "lucide-react"
+import StoryWizard, { WizardStory } from "./StoryWizard"
 
 // ── Types ────────────────────────────────────────────────────────────────────
 interface UserStory {
@@ -14,6 +15,8 @@ interface UserStory {
   points:number; status:"À faire"|"En cours"|"Terminé"|"Bloqué";
   assignee:string; priority:"Critique"|"Haute"|"Moyenne"|"Faible";
   sprintId:string; acceptanceCriteria:string; testType:"BDD"|"TDD"|"Manuel"|"";
+  type?:"Epic"|"US"; domain?:string; persona?:string; want?:string; benefit?:string;
+  criteria?:{given:string;when:string;then:string}[]; extraCriteria?:string; smart?:boolean[];
 }
 interface SprintReview {
   id:string; num:number; goal:string; startDate:string; endDate:string;
@@ -181,6 +184,11 @@ export default function SprintPage() {
   const [showNew, setShowNew]         = useState(false)
   const [newSprint, setNewSprint]     = useState<SprintReview>(emptySprint(1))
   const [editStory, setEditStory]     = useState<string|null>(null)
+  const [wizard, setWizard]           = useState<{ story:UserStory|null; from:string }|null>(null)
+  const [kScope, setKScope]           = useState<string>("")
+  const [dragId, setDragId]           = useState<string|null>(null)
+  const [overCol, setOverCol]         = useState<string|null>(null)
+  const [newCard, setNewCard]         = useState("")
 
   useEffect(() => {
     if (data?.sprints?.length) { setSprints(data.sprints); setActive(data.sprints[0]?.id??null) }
@@ -234,6 +242,21 @@ export default function SprintPage() {
     finally { setLoading(false) }
   }
 
+  const knownEpics = Array.from(new Set([...backlog, ...sprints.flatMap(sp=>sp.stories)].flatMap(st=>[st.epic, st.type==="Epic"?st.title:""]).filter(Boolean)))
+  const knownDomains = Array.from(new Set([...backlog, ...sprints.flatMap(sp=>sp.stories)].map(st=>st.domain??"").filter(Boolean)))
+  const saveStory = (st: WizardStory, from: string|null) => {
+    const story = st as UserStory
+    const to = story.sprintId
+    if (from !== null && from === to) {
+      if (to === "backlog") return saveAll(sprints, backlog.map(x=>x.id===story.id?story:x))
+      return saveAll(sprints.map(sp=>sp.id!==to?sp:{...sp,stories:sp.stories.map(x=>x.id===story.id?story:x)}), backlog)
+    }
+    const bl = backlog.filter(x=>x.id!==story.id)
+    const sp = sprints.map(x=>({...x,stories:x.stories.filter(y=>y.id!==story.id)}))
+    if (to === "backlog") return saveAll(sp, [...bl, story])
+    return saveAll(sp.map(x=>x.id!==to?x:{...x,stories:[...x.stories,story]}), bl)
+  }
+
   const current = sprints.find(s=>s.id===activeSprint)
   const allStories = sprints.flatMap(s=>s.stories)
   const totalPts   = sprints.reduce((s,sp)=>s+sp.completedPoints,0)
@@ -275,6 +298,18 @@ export default function SprintPage() {
           </div>
         )}
 
+        {wizard && (
+          <StoryWizard
+            initial={wizard.story as WizardStory|null}
+            defaultSprintId={wizard.from}
+            sprints={sprints.map(sp=>({id:sp.id,num:sp.num,goal:sp.goal}))}
+            knownEpics={knownEpics}
+            knownDomains={knownDomains}
+            onCancel={()=>setWizard(null)}
+            onSave={(st)=>{ saveStory(st, wizard.story ? wizard.from : null); setWizard(null); toast.success("Carte enregistrée") }}
+          />
+        )}
+
         {/* Onglets */}
         <div style={{display:"flex",gap:4,marginBottom:16,borderBottom:"1px solid var(--border)",paddingBottom:0,overflowX:"auto"}}>
           {TABS.map(tab => (
@@ -290,7 +325,7 @@ export default function SprintPage() {
           <div>
             <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:12}}>
               <div style={{fontSize:13,fontWeight:700,color:"var(--text-1)"}}>📋 Product Backlog — {backlog.length} items</div>
-              <button onClick={()=>saveBacklog([...backlog,emptyStory()])}
+              <button onClick={()=>setWizard({ story:null, from:"backlog" })}
                 style={{display:"flex",alignItems:"center",gap:5,padding:"6px 14px",background:"var(--primary)",color:"#fff",border:"none",borderRadius:7,fontSize:12,fontWeight:600,cursor:"pointer"}}>
                 <Plus size={12}/> Ajouter Story
               </button>
@@ -305,32 +340,7 @@ export default function SprintPage() {
               {backlog.map((story,i) => (
                 <div key={story.id} style={{background:"var(--bg-card)",border:"1px solid var(--border)",borderRadius:10,padding:"10px 14px",display:"flex",alignItems:"flex-start",gap:10}}>
                   <div style={{flex:1}}>
-                    {editStory===story.id ? (
-                      <div style={{display:"flex",flexDirection:"column",gap:6}}>
-                        <input value={story.epic} onChange={e=>{const bl=[...backlog];bl[i]={...bl[i],epic:e.target.value};saveBacklog(bl)}}
-                          placeholder="Epic" style={{fontSize:11,border:"1px solid var(--border)",borderRadius:5,padding:"3px 8px",background:"var(--bg)",color:"var(--text-1)"}}/>
-                        <input value={story.title} onChange={e=>{const bl=[...backlog];bl[i]={...bl[i],title:e.target.value};saveBacklog(bl)}}
-                          placeholder="En tant que... je veux... afin de..." style={{fontSize:12,border:"1px solid var(--primary)",borderRadius:5,padding:"5px 8px",background:"var(--bg)",color:"var(--text-1)",width:"100%",boxSizing:"border-box"}}/>
-                        <textarea value={story.acceptanceCriteria} onChange={e=>{const bl=[...backlog];bl[i]={...bl[i],acceptanceCriteria:e.target.value};saveBacklog(bl)}}
-                          placeholder="Critères d'acceptation / Scénarios BDD (Given/When/Then)" rows={3}
-                          style={{fontSize:11,border:"1px solid var(--border)",borderRadius:5,padding:"5px 8px",background:"var(--bg)",color:"var(--text-1)",resize:"vertical",width:"100%",boxSizing:"border-box"}}/>
-                        <div style={{display:"flex",gap:6}}>
-                          <select value={story.priority} onChange={e=>{const bl=[...backlog];bl[i]={...bl[i],priority:e.target.value as any};saveBacklog(bl)}}
-                            style={{fontSize:11,border:"1px solid var(--border)",borderRadius:5,padding:"3px 6px",background:"var(--bg)",color:"var(--text-1)"}}>
-                            {["Critique","Haute","Moyenne","Faible"].map(p=><option key={p}>{p}</option>)}
-                          </select>
-                          <input type="number" value={story.points} onChange={e=>{const bl=[...backlog];bl[i]={...bl[i],points:+e.target.value};saveBacklog(bl)}}
-                            style={{width:60,fontSize:11,border:"1px solid var(--border)",borderRadius:5,padding:"3px 6px",background:"var(--bg)",color:"var(--text-1)"}}/>
-                          <select value={story.testType} onChange={e=>{const bl=[...backlog];bl[i]={...bl[i],testType:e.target.value as any};saveBacklog(bl)}}
-                            style={{fontSize:11,border:"1px solid var(--border)",borderRadius:5,padding:"3px 6px",background:"var(--bg)",color:"var(--text-1)"}}>
-                            <option value="">Test</option>
-                            {["BDD","TDD","Manuel"].map(t=><option key={t}>{t}</option>)}
-                          </select>
-                          <button onClick={()=>setEditStory(null)} style={{padding:"3px 10px",background:"#22c55e",color:"#fff",border:"none",borderRadius:5,fontSize:11,cursor:"pointer"}}>✓</button>
-                        </div>
-                      </div>
-                    ) : (
-                      <div onClick={()=>setEditStory(story.id)} style={{cursor:"pointer"}}>
+                                          <div onClick={()=>setWizard({ story, from:"backlog" })} style={{cursor:"pointer"}}>
                         {story.epic && <div style={{fontSize:9,fontWeight:700,color:"var(--primary-light)",marginBottom:2}}>📌 {story.epic}</div>}
                         <div style={{fontSize:12,fontWeight:600,color:"var(--text-1)",marginBottom:4}}>{story.title||"(Cliquez pour éditer)"}</div>
                         {story.acceptanceCriteria && <div style={{fontSize:10,color:"var(--text-3)",fontStyle:"italic",marginBottom:4}}>{story.acceptanceCriteria.slice(0,80)}...</div>}
@@ -340,7 +350,6 @@ export default function SprintPage() {
                           {story.testType && <span style={{fontSize:9,padding:"1px 6px",borderRadius:4,background:TEST_CFG[story.testType]?.bg,color:TEST_CFG[story.testType]?.color,fontWeight:700}}>{story.testType}</span>}
                         </div>
                       </div>
-                    )}
                   </div>
                   <button onClick={()=>saveBacklog(backlog.filter((_,j)=>j!==i))}
                     style={{background:"transparent",border:"none",cursor:"pointer",color:"#ef4444",padding:4,flexShrink:0}}>
@@ -447,50 +456,98 @@ export default function SprintPage() {
           </div>
         )}
 
-        {/* ── TAB 3 : KANBAN ── */}
-        {activeTab==="kanban" && (
+        {/* ── TAB 3 : KANBAN (backlog produit ou sprint, glisser-déposer) ── */}
+        {activeTab==="kanban" && (() => {
+          const COLS = ["À faire","En cours","Terminé","Bloqué"] as const
+          const valid = kScope==="backlog" || sprints.some(sp=>sp.id===kScope)
+          const scope = valid ? kScope : (current?.id ?? "backlog")
+          const isBacklog = scope==="backlog"
+          const scopeSprint = sprints.find(sp=>sp.id===scope)
+          const stories: UserStory[] = isBacklog ? backlog : (scopeSprint?.stories ?? [])
+          const setStatus = (storyId:string, status:UserStory["status"]) => {
+            if (isBacklog) saveBacklog(backlog.map(st=>st.id!==storyId?st:{...st,status}))
+            else saveSprints(sprints.map(sp=>sp.id!==scope?sp:{...sp,stories:sp.stories.map(st=>st.id!==storyId?st:{...st,status})}))
+          }
+          const addCard = () => {
+            const t = newCard.trim()
+            if (!t) return
+            const st = { ...emptyStory(isBacklog ? "backlog" : scope), title:t }
+            if (isBacklog) saveBacklog([...backlog, st])
+            else saveSprints(sprints.map(sp=>sp.id!==scope?sp:{...sp,stories:[...sp.stories,st]}))
+            setNewCard("")
+          }
+          const onDrop = (col:UserStory["status"]) => {
+            const moved = stories.find(st=>st.id===dragId)
+            setDragId(null); setOverCol(null)
+            if (moved && moved.status!==col) setStatus(moved.id, col)
+          }
+          return (
           <div>
-            <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:12}}>
+            <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:6,flexWrap:"wrap"}}>
               <span style={{fontSize:13,fontWeight:700,color:"var(--text-1)"}}>🗂️ Kanban Board</span>
-              <select value={activeSprint??""} onChange={e=>setActive(e.target.value)}
+              <select value={scope} onChange={e=>setKScope(e.target.value)}
                 style={{fontSize:11,border:"1px solid var(--border)",borderRadius:6,padding:"4px 8px",background:"var(--bg)",color:"var(--text-1)"}}>
-                {sprints.map(sp=><option key={sp.id} value={sp.id}>Sprint {sp.num} — {sp.goal}</option>)}
+                <option value="backlog">Backlog produit ({backlog.length})</option>
+                {sprints.map(sp=><option key={sp.id} value={sp.id}>Sprint {sp.num}{sp.goal?" — "+sp.goal:""}</option>)}
               </select>
+              <span style={{fontSize:11,color:"var(--text-3)"}}>{stories.length} carte(s) · {stories.reduce((n,st)=>n+(Number(st.points)||0),0)} pts</span>
             </div>
-            {current ? (
+            <div style={{fontSize:10,color:"var(--text-3)",marginBottom:10}}>
+              Glissez une carte dans une colonne pour changer son statut (enregistré automatiquement). Sur téléphone, utilisez la liste déroulante de la carte.
+            </div>
+            <div style={{display:"flex",gap:6,marginBottom:12}}>
+              <input value={newCard} onChange={e=>setNewCard(e.target.value)} onKeyDown={e=>{ if(e.key==="Enter") addCard() }}
+                placeholder={isBacklog ? "Nouvelle carte dans le backlog produit (Entrée pour ajouter)" : "Nouvelle carte dans ce sprint (Entrée pour ajouter)"}
+                style={{flex:1,fontSize:12,border:"1px solid var(--border)",borderRadius:7,padding:"6px 10px",background:"var(--bg)",color:"var(--text-1)"}}/>
+              <button onClick={addCard} style={{display:"flex",alignItems:"center",gap:5,padding:"6px 14px",background:"var(--primary)",color:"#fff",border:"none",borderRadius:7,fontSize:12,fontWeight:600,cursor:"pointer"}}>
+                <Plus size={12}/> Ajouter
+              </button>
+            </div>
+            {(isBacklog || scopeSprint) ? (
               <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:10}}>
-                {(["À faire","En cours","Terminé","Bloqué"] as const).map(col => {
-                  const colS = current.stories.filter(s=>s.status===col)
+                {COLS.map(col => {
+                  const colS = stories.filter(st=>st.status===col)
                   const cfg = STA_CFG[col]
+                  const isOver = overCol===col && dragId!==null
                   return (
-                    <div key={col} style={{background:cfg.bg,borderRadius:10,padding:"10px 10px",minHeight:200}}>
+                    <div key={col}
+                      onDragOver={e=>{ e.preventDefault(); if(overCol!==col) setOverCol(col) }}
+                      onDragLeave={()=>{ if(overCol===col) setOverCol(null) }}
+                      onDrop={e=>{ e.preventDefault(); onDrop(col) }}
+                      style={{background:cfg.bg,borderRadius:10,padding:"10px 10px",minHeight:220,outline:isOver?`2px dashed ${cfg.color}`:"2px dashed transparent",transition:"outline 0.1s"}}>
                       <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:10}}>
                         <span style={{fontSize:12,fontWeight:700,color:cfg.color}}>{col}</span>
-                        <span style={{fontSize:11,fontWeight:700,color:cfg.color,background:cfg.color+"22",padding:"2px 8px",borderRadius:10}}>{colS.length}</span>
+                        <span style={{fontSize:11,fontWeight:700,color:cfg.color,background:cfg.color+"22",padding:"2px 8px",borderRadius:10}}>{colS.length} · {colS.reduce((n,st)=>n+(Number(st.points)||0),0)} pts</span>
                       </div>
-                      {colS.map(s => (
-                        <div key={s.id} style={{padding:"8px 10px",background:"var(--bg-card)",borderRadius:8,marginBottom:7,border:"1px solid var(--border)",boxShadow:"0 1px 4px rgba(0,0,0,0.1)"}}>
-                          {s.epic && <div style={{fontSize:8,fontWeight:700,color:"var(--primary-light)",marginBottom:2}}>{s.epic}</div>}
-                          <div style={{fontSize:11,fontWeight:600,color:"var(--text-1)",marginBottom:5,lineHeight:1.4}}>{s.title}</div>
+                      {colS.map(st => (
+                        <div key={st.id} draggable
+                          onDragStart={e=>{ e.dataTransfer.setData("text/plain", st.id); e.dataTransfer.effectAllowed="move"; setDragId(st.id) }}
+                          onDragEnd={()=>{ setDragId(null); setOverCol(null) }}
+                          style={{padding:"8px 10px",background:"var(--bg-card)",borderRadius:8,marginBottom:7,border:"1px solid var(--border)",boxShadow:"0 1px 4px rgba(0,0,0,0.1)",cursor:"grab",opacity:dragId===st.id?0.4:1}}>
+                          {st.epic && <div style={{fontSize:8,fontWeight:700,color:"var(--primary-light)",marginBottom:2}}>{st.epic}</div>}
+                          <div style={{fontSize:11,fontWeight:600,color:"var(--text-1)",marginBottom:5,lineHeight:1.4}}>{st.title||"(sans titre)"}</div>
                           <div style={{display:"flex",alignItems:"center",gap:5,flexWrap:"wrap"}}>
-                            <span style={{fontSize:8,padding:"1px 5px",borderRadius:4,background:PRI_CFG[s.priority]?.color+"22",color:PRI_CFG[s.priority]?.color,fontWeight:700}}>{s.priority}</span>
-                            <span style={{fontSize:8,padding:"1px 5px",borderRadius:4,background:"rgba(123,94,255,0.1)",color:"var(--primary-light)"}}>{s.points}pts</span>
-                            {s.testType && <span style={{fontSize:8,padding:"1px 5px",borderRadius:4,background:TEST_CFG[s.testType]?.bg,color:TEST_CFG[s.testType]?.color,fontWeight:700}}>{s.testType}</span>}
+                            <span style={{fontSize:8,padding:"1px 5px",borderRadius:4,background:PRI_CFG[st.priority]?.color+"22",color:PRI_CFG[st.priority]?.color,fontWeight:700}}>{st.priority}</span>
+                            <span style={{fontSize:8,padding:"1px 5px",borderRadius:4,background:"rgba(123,94,255,0.1)",color:"var(--primary-light)"}}>{st.points}pts</span>
+                            {st.testType && <span style={{fontSize:8,padding:"1px 5px",borderRadius:4,background:TEST_CFG[st.testType]?.bg,color:TEST_CFG[st.testType]?.color,fontWeight:700}}>{st.testType}</span>}
                           </div>
-                          {s.assignee && <div style={{fontSize:9,color:"var(--text-3)",marginTop:4}}>👤 {s.assignee}</div>}
-                          <select value={s.status} onChange={e=>saveSprints(sprints.map(sp=>sp.id!==current.id?sp:{...sp,stories:sp.stories.map(st=>st.id!==s.id?st:{...st,status:e.target.value as any})}))}
+                          {st.assignee && <div style={{fontSize:9,color:"var(--text-3)",marginTop:4}}>👤 {st.assignee}</div>}
+                          <button onClick={()=>setWizard({ story:st, from:isBacklog?"backlog":scope })} style={{fontSize:9,marginTop:5,background:"transparent",border:"none",color:"var(--primary-light)",cursor:"pointer",padding:0}}>✎ Modifier</button>
+                          <select value={st.status} onChange={e=>setStatus(st.id, e.target.value as UserStory["status"])}
                             style={{width:"100%",fontSize:9,marginTop:6,border:"1px solid var(--border)",borderRadius:4,padding:"2px 4px",background:"var(--bg)",color:cfg.color,fontWeight:600}}>
-                            {["À faire","En cours","Terminé","Bloqué"].map(v=><option key={v}>{v}</option>)}
+                            {COLS.map(v=><option key={v}>{v}</option>)}
                           </select>
                         </div>
                       ))}
+                      {colS.length===0 && <div style={{fontSize:10,color:"var(--text-3)",textAlign:"center",padding:"14px 4px",opacity:0.7}}>Déposez une carte ici</div>}
                     </div>
                   )
                 })}
               </div>
-            ) : <div style={{textAlign:"center",padding:40,color:"var(--text-3)"}}>Créez d'abord un sprint</div>}
+            ) : <div style={{textAlign:"center",padding:40,color:"var(--text-3)"}}>Créez d'abord un sprint ou choisissez le backlog produit</div>}
           </div>
-        )}
+          )
+        })()}
 
         {/* ── TAB 4 : RÉTROSPECTIVE ── */}
         {activeTab==="retro" && (
