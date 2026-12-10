@@ -1,4 +1,5 @@
 "use client"
+import EmojiIcon from "@/components/ui/EmojiIcon"
 import BackButton from "@/components/ui/BackButton"
 import { useState } from "react"
 import { History, ChevronDown, Zap, Plus, Loader2 } from "lucide-react"
@@ -110,7 +111,7 @@ export default function ToolLayout({
           </p>
           <h1 style={{ fontSize:22, fontWeight:800, color:"var(--text-1)", margin:0,
             display:"flex", alignItems:"center", gap:10 }}>
-            <span style={{ fontSize:22 }}>{icon}</span>
+            <EmojiIcon emoji={icon} size={34}/>
             {title}
           </h1>
           {projectName && (
