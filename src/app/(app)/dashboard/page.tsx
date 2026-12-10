@@ -1,5 +1,6 @@
 "use client"
-import { ChartBar, ChartLineUp, Coins, Warning } from "@phosphor-icons/react"
+import { ChartBar, ChartLineUp, Coins, Warning, Timer as PhTimer, Bell as PhBell, FolderOpen as PhFolderOpen } from "@phosphor-icons/react"
+import { Emo, EText } from "@/components/ui/EmojiIcon"
 import { useEffect, useState, useMemo } from "react"
 import { exportPDF } from "@/lib/exportAll"
 import EmailCaptureButton from "@/components/ui/EmailCaptureButton"
@@ -145,10 +146,10 @@ export default function DashboardPage() {
   const fmtSign = (n:number) => (n >= 0 ? "+" : "") + fmt(n)
 
   const Metric = ({ label, value, color, sub }: any) => (
-    <div style={{ background:"var(--bg)", border:"1px solid "+color+"30", borderRadius:10, padding:"10px 14px", textAlign:"center" }}>
-      <div style={{ fontSize:9, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", marginBottom:4 }}>{label}</div>
-      <div style={{ fontSize:20, fontWeight:900, color, lineHeight:1 }}>{value}</div>
-      {sub && <div style={{ fontSize:9, color:"var(--text-3)", marginTop:3 }}>{sub}</div>}
+    <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderTop:"3px solid "+color, borderRadius:14, padding:"10px 14px", textAlign:"center" }}>
+      <div style={{ fontSize:10, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", marginBottom:6 }}>{label}</div>
+      <div style={{ fontSize:22, fontWeight:700, color, lineHeight:1, fontFamily:"var(--font-mono)" }}>{value}</div>
+      {sub && <div style={{ fontSize:10, color:"var(--text-3)", marginTop:5 }}><EText size={12}>{sub}</EText></div>}
     </div>
   )
 
@@ -186,7 +187,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Sélecteur projet */}
-        <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"12px 16px" }}>
+        <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:14, padding:"12px 16px" }}>
           <div style={{ display:"flex", alignItems:"center", gap:12, flexWrap:"wrap" }}>
             <span style={{ fontSize:11, fontWeight:600, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", flexShrink:0 }}><ChartBar size={22} weight="duotone" color="#5B9BFF" style={{verticalAlign:"middle",marginRight:6}}/>Projet analysé :</span>
             <div style={{ display:"flex", gap:6, flexWrap:"wrap", flex:1 }}>
@@ -223,12 +224,12 @@ export default function DashboardPage() {
             {/* Ligne 2 : Courbe S + EVM détail */}
             <div id="evm-grid" style={{ display:"grid", gridTemplateColumns:"3fr 2fr", gap:14 }}>
               {/* Courbe S */}
-              <div style={{ background:"#0f172a", border:"1px solid #1e293b", borderRadius:12, padding:"14px 18px" }}>
+              <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:14, padding:"14px 18px" }}>
                 <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:10 }}>
-                  <h3 style={{ fontSize:13, fontWeight:700, color:"#f1f5f9", margin:0 }}><ChartLineUp size={26} weight="duotone" color="#5B9BFF" style={{verticalAlign:"middle",marginRight:8}}/>Courbe S EVM — {selectedProject.name}</h3>
+                  <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:0 }}><ChartLineUp size={26} weight="duotone" color="#5B9BFF" style={{verticalAlign:"middle",marginRight:8}}/>Courbe S EVM — {selectedProject.name}</h3>
                   <div style={{ display:"flex", gap:10, fontSize:10 }}>
                     {[{c:"#3b82f6",l:"PV"},{c:"var(--primary-light)",l:"EV"},{c:"#f59e0b",l:"AC"}].map(x=>(
-                      <span key={x.l} style={{ display:"flex", alignItems:"center", gap:4, color:"#94a3b8" }}>
+                      <span key={x.l} style={{ display:"flex", alignItems:"center", gap:4, color:"var(--text-2)" }}>
                         <span style={{ width:16, height:2, background:x.c, display:"inline-block", borderRadius:1 }}/>{x.l}
                       </span>
                     ))}
@@ -237,10 +238,10 @@ export default function DashboardPage() {
                 {evmCurve.some(c => c.PV > 0) ? (
                   <ResponsiveContainer width="100%" height={180}>
                     <LineChart data={evmCurve}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#1e293b"/>
-                      <XAxis dataKey="month" tick={{ fontSize:9, fill:"#64748b" }} axisLine={false} tickLine={false}/>
-                      <YAxis tick={{ fontSize:9, fill:"#64748b" }} axisLine={false} tickLine={false} tickFormatter={v=>v>=1000?(v/1000).toFixed(0)+"k":v}/>
-                      <Tooltip contentStyle={{ background:"#1e293b", border:"1px solid #334155", borderRadius:8, fontSize:11 }} formatter={(v:any)=>fmt(v)}/>
+                      <CartesianGrid strokeDasharray="3 3" stroke="var(--border)"/>
+                      <XAxis dataKey="month" tick={{ fontSize:9, fill:"var(--text-3)" }} axisLine={false} tickLine={false}/>
+                      <YAxis tick={{ fontSize:9, fill:"var(--text-3)" }} axisLine={false} tickLine={false} tickFormatter={v=>v>=1000?(v/1000).toFixed(0)+"k":v}/>
+                      <Tooltip contentStyle={{ background:"var(--bg-card2)", border:"1px solid var(--border)", borderRadius:8, fontSize:11 }} formatter={(v:any)=>fmt(v)}/>
                       <ReferenceLine x={MONTHS[cp]} stroke="var(--primary)" strokeDasharray="4 2"/>
                       <Line type="monotone" dataKey="PV" stroke="#3b82f6" strokeWidth={2.5} dot={false}/>
                       <Line type="monotone" dataKey="EV" stroke="var(--primary-light)" strokeWidth={2.5} dot={false}/>
@@ -250,7 +251,7 @@ export default function DashboardPage() {
                 ) : (
                   <div style={{ height:180, display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", gap:8 }}>
                     <Coins size={44} weight="duotone" color="#F3C969"/>
-                    <p style={{ fontSize:12, color:"#475569", margin:0 }}>Aucune donnée EVM</p>
+                    <p style={{ fontSize:12, color:"var(--text-3)", margin:0 }}>Aucune donnée EVM</p>
                     <Link href={`/projects/${selectedProject.id}/budget`} style={{ fontSize:11, color:"var(--primary)", textDecoration:"none", padding:"4px 12px", border:"1px solid rgba(47,111,237,0.3)", borderRadius:6 }}>
                       Générer Budget EVM →
                     </Link>
@@ -259,7 +260,7 @@ export default function DashboardPage() {
               </div>
 
               {/* Indicateurs EVM + TCPI */}
-              <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
+              <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:14, padding:"14px 16px" }}>
                 <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:"0 0 12px" }}><ChartBar size={26} weight="duotone" color="#5B9BFF" style={{verticalAlign:"middle",marginRight:8}}/>Indicateurs période {MONTHS[cp]}</h3>
                 {evmTasks.length > 0 ? (
                   <>
@@ -276,7 +277,7 @@ export default function DashboardPage() {
                       ].map(m => (
                         <div key={m.label} style={{ background:"var(--bg)", borderRadius:7, padding:"7px 10px", border:"1px solid "+m.color+"22" }}>
                           <div style={{ fontSize:9, color:"var(--text-3)", marginBottom:2, fontWeight:600 }}>{m.label}</div>
-                          <div style={{ fontSize:15, fontWeight:800, color:m.color }}>{m.value}</div>
+                          <div style={{ fontSize:15, fontWeight:700, color:m.color, fontFamily:"var(--font-mono)" }}>{m.value}</div>
                           <div style={{ fontSize:9, color:"var(--text-3)", marginTop:1 }}>{m.desc}</div>
                         </div>
                       ))}
@@ -293,7 +294,7 @@ export default function DashboardPage() {
             {/* Ligne 3 : RAID + Jalons */}
             <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:14 }}>
               {/* RAID résumé */}
-              <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
+              <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:14, padding:"14px 16px" }}>
                 <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:12 }}>
                   <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:0 }}><Warning size={26} weight="duotone" color="#F3C969" style={{verticalAlign:"middle",marginRight:8}}/>RAID — Résumé</h3>
                   <Link href={`/projects/${selectedProject.id}/raid`} style={{ fontSize:11, color:"var(--primary-light)", textDecoration:"none" }}>Voir tout →</Link>
@@ -312,7 +313,7 @@ export default function DashboardPage() {
                         { label:"Résolus",  value:raidItems.filter((i:any)=>i.status==="Résolu"||i.status==="Fermé").length, color:"#22c55e" },
                       ].map(k => (
                         <div key={k.label} style={{ textAlign:"center", padding:"8px", background:k.color+"11", borderRadius:8, border:"1px solid "+k.color+"22" }}>
-                          <div style={{ fontSize:18, fontWeight:800, color:k.color }}>{k.value}</div>
+                          <div style={{ fontSize:18, fontWeight:700, color:k.color, fontFamily:"var(--font-mono)" }}>{k.value}</div>
                           <div style={{ fontSize:10, color:"var(--text-3)" }}>{k.label}</div>
                         </div>
                       ))}
@@ -320,7 +321,7 @@ export default function DashboardPage() {
                     {raidCrit.slice(0,3).map((r:any, i:number) => (
                       <div key={i} style={{ padding:"7px 10px", background:"rgba(239,68,68,0.06)", borderRadius:7, borderLeft:"3px solid #ef4444", marginBottom:6 }}>
                         <div style={{ fontSize:11, fontWeight:600, color:"#ef4444" }}>{r.title}</div>
-                        <div style={{ fontSize:10, color:"var(--text-3)" }}>👤 {r.owner} · 📅 {r.due_date}</div>
+                        <div style={{ fontSize:10, color:"var(--text-3)" }}><Emo e="👤" size={12}/> {r.owner} · <Emo e="📅" size={12}/> {r.due_date}</div>
                       </div>
                     ))}
                   </>
@@ -328,9 +329,9 @@ export default function DashboardPage() {
               </div>
 
               {/* Jalons */}
-              <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
+              <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:14, padding:"14px 16px" }}>
                 <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:12 }}>
-                  <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:0 }}>⏱️ Jalons à venir</h3>
+                  <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:0 }}><PhTimer size={26} weight="duotone" color="#F3C969" style={{verticalAlign:"middle",marginRight:8}}/>Jalons à venir</h3>
                   <Link href={`/projects/${selectedProject.id}/jalons`} style={{ fontSize:11, color:"var(--primary-light)", textDecoration:"none" }}>Voir tout →</Link>
                 </div>
                 {jalonsRetard.length > 0 && (
@@ -346,10 +347,10 @@ export default function DashboardPage() {
                   <div key={i} style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"8px 10px", background:"var(--bg)", borderRadius:8, border:"1px solid var(--border)", marginBottom:7 }}>
                     <div>
                       <div style={{ fontSize:11, fontWeight:600, color:"var(--text-1)" }}>{j.name}</div>
-                      <div style={{ fontSize:10, color:"var(--text-3)" }}>📅 {j.date} · {j.status}</div>
+                      <div style={{ fontSize:10, color:"var(--text-3)" }}><Emo e="📅" size={12}/> {j.date} · {j.status}</div>
                     </div>
                     <div style={{ textAlign:"right", flexShrink:0 }}>
-                      <div style={{ fontSize:14, fontWeight:800, color:j.daysLeft<=3?"#ef4444":j.daysLeft<=7?"#f59e0b":"#3b82f6" }}>{j.daysLeft}j</div>
+                      <div style={{ fontSize:14, fontWeight:700, fontFamily:"var(--font-mono)", color:j.daysLeft<=3?"#ef4444":j.daysLeft<=7?"#f59e0b":"#3b82f6" }}>{j.daysLeft}j</div>
                     </div>
                   </div>
                 ))}
@@ -361,9 +362,9 @@ export default function DashboardPage() {
         {/* Alertes globales + Projets récents */}
         <div style={{ display:"grid", gridTemplateColumns:"1fr 2fr", gap:14 }}>
           {/* Alertes tous projets */}
-          <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
+          <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:14, padding:"14px 16px" }}>
             <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:12 }}>
-              <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:0 }}>🔔 Alertes globales</h3>
+              <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:0 }}><PhBell size={26} weight="duotone" color="#F3C969" style={{verticalAlign:"middle",marginRight:8}}/>Alertes globales</h3>
               <span style={{ fontSize:11, padding:"1px 8px", borderRadius:8, background:alerts.length>0?"rgba(239,68,68,0.1)":"rgba(34,197,94,0.1)", color:alerts.length>0?"#ef4444":"#22c55e", fontWeight:600 }}>{alerts.length}</span>
             </div>
             {alerts.length === 0 ? (
@@ -380,9 +381,9 @@ export default function DashboardPage() {
           </div>
 
           {/* Projets récents */}
-          <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
+          <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:14, padding:"14px 16px" }}>
             <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:12 }}>
-              <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:0 }}>📁 Tous les projets</h3>
+              <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:0 }}><PhFolderOpen size={26} weight="duotone" color="#5B9BFF" style={{verticalAlign:"middle",marginRight:8}}/>Tous les projets</h3>
               <Link href="/projects" style={{ fontSize:11, color:"var(--primary-light)", textDecoration:"none" }}>Voir tous →</Link>
             </div>
             <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:8 }}>
