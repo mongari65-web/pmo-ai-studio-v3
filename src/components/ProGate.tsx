@@ -129,7 +129,7 @@ export default function ProGate({ feature, featureLabel, children, requiredPlan 
                 <span style={{ fontSize:13, fontWeight:700, color:"#f59e0b" }}>Premium</span>
               </div>
               <p style={{ fontSize:20, fontWeight:700, color:"#f59e0b", margin:"0 0 10px" }}>23<span style={{ fontSize:12 }}>/mois</span></p>
-              {["20 projets","300 req IA/mois","PMP 225 questions"].map(f => (
+              {["20 projets","300 req IA/mois","PMP 45 questions"].map(f => (
                 <div key={f} style={{ display:"flex", alignItems:"center", gap:5, marginBottom:4 }}>
                   <span style={{ fontSize:11, color:"#f59e0b" }}>v</span>
                   <span style={{ fontSize:11, color:"var(--text-2)" }}>{f}</span>

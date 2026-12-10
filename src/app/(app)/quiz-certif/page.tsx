@@ -137,7 +137,7 @@ export default function QuizPMIPage() {
               ))}
               <Link href="/pmp-simulator" style={{ display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", padding:"20px 16px", background:"rgba(123,94,255,0.06)", border:"2px dashed rgba(123,94,255,0.3)", borderRadius:12, textDecoration:"none", textAlign:"center" }}>
                 <BookOpen size={28} style={{ color:"var(--primary-light)", marginBottom:8 }}/>
-                <div style={{ fontSize:14, fontWeight:800, color:"var(--primary-light)" }}>Simulateur 225Q</div>
+                <div style={{ fontSize:14, fontWeight:800, color:"var(--primary-light)" }}>Simulateur PMP</div>
                 <div style={{ fontSize:10, color:"var(--text-3)", marginTop:4 }}>Examen complet</div>
               </Link>
             </div>
@@ -278,7 +278,7 @@ export default function QuizPMIPage() {
                 <RotateCcw size={13}/> Nouveau quiz
               </button>
               <Link href="/pmp-simulator" style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:6, padding:"11px", background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:9, fontSize:13, fontWeight:600, color:"var(--text-1)", textDecoration:"none" }}>
-                <BookOpen size={13}/> Simulateur 225Q
+                <BookOpen size={13}/> Simulateur PMP
               </Link>
             </div>
           </div>

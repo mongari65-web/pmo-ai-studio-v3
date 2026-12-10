@@ -544,7 +544,7 @@ function ArticlePMP({ editMode, images, onImageUpdate }: any) {
           <p style={{...P,margin:0,fontSize:13}}>{s.desc}</p>
         </div>
       ))}
-      <div style={ALERT_GREEN}><strong>🎓 Notre simulateur PMO AI Studio :</strong> 225 questions PMP en conditions réelles, avec explications détaillées et score par domaine. Disponible dans la section Formation.</div>
+      <div style={ALERT_GREEN}><strong>🎓 Notre simulateur PMO AI Studio :</strong> 45 questions PMP en conditions réelles, avec explications détaillées et score par domaine. Disponible dans la section Formation.</div>
     </div>
   )
 }

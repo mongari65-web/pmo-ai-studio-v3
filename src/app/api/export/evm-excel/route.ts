@@ -326,7 +326,7 @@ export async function POST(req: NextRequest) {
       ["Période courante", MONTHS[cp] + " " + new Date().getFullYear()],
       ["Nombre de tâches", tasks.length],
       ["Devise", "€"],
-      ["Méthodologie", "PMBOK 7 / EVM"],
+      ["Méthodologie", "PMBOK 8 / EVM"],
     ]
     paramRows.forEach(([k, v]) => {
       const row = wsParam.addRow([k, v])
