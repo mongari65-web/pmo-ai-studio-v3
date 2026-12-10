@@ -4,8 +4,8 @@ import Link from 'next/link'
 import PublicLayout from '@/components/public/PublicLayout'
 
 const GANTT = [
-  { task:'Charte & gouvernance',       start:1,  dur:2,  pct:100, color:'#7B5EFF', cp:false },
-  { task:'Audit infrastructure',       start:2,  dur:3,  pct:100, color:'#7B5EFF', cp:false },
+  { task:'Charte & gouvernance',       start:1,  dur:2,  pct:100, color:'var(--primary)', cp:false },
+  { task:'Audit infrastructure',       start:2,  dur:3,  pct:100, color:'var(--primary)', cp:false },
   { task:'Architecture cible Azure',   start:4,  dur:4,  pct:85,  color:'#3b82f6', cp:true  },
   { task:'Plan migration par vagues',  start:5,  dur:3,  pct:80,  color:'#3b82f6', cp:false },
   { task:'Landing Zone Azure',         start:7,  dur:5,  pct:60,  color:'#22c55e', cp:true  },
@@ -44,7 +44,7 @@ const RAID = [
 
 const WBS = [
   { l:0, code:'1.0',   label:'MigrateCloud Pro',             color:'#0078D4', budget:'850k€' },
-  { l:1, code:'1.1',   label:'Initialisation & Gouvernance', color:'#7B5EFF', budget:'45k€'  },
+  { l:1, code:'1.1',   label:'Initialisation & Gouvernance', color:'var(--primary)', budget:'45k€'  },
   { l:2, code:'1.1.1', label:'Charte de projet',             color:'#94a3b8', budget:'8k€'   },
   { l:2, code:'1.1.2', label:'Comité de pilotage',           color:'#94a3b8', budget:'12k€'  },
   { l:2, code:'1.1.3', label:'Plan de communication',        color:'#94a3b8', budget:'25k€'  },
@@ -71,10 +71,10 @@ const RACI = [
   { task:'Budget & finances',       v:['C','R','I','I','I','A'] },
 ]
 const RACI_ROLES = ['DSI','Chef Projet','Architecte','Métier','RSSI','DG']
-const RACI_C: Record<string,string> = { R:'#7B5EFF', A:'#ef4444', C:'#f59e0b', I:'#22c55e' }
+const RACI_C: Record<string,string> = { R:'var(--primary)', A:'#ef4444', C:'#f59e0b', I:'#22c55e' }
 
 const BUDGET = [
-  { wp:'WP1 — Init & Gov',    b:45,  r:42,  c:'#7B5EFF' },
+  { wp:'WP1 — Init & Gov',    b:45,  r:42,  c:'var(--primary)' },
   { wp:'WP2 — Architecture',  b:120, r:115, c:'#3b82f6' },
   { wp:'WP3 — Infra Cloud',   b:280, r:112, c:'#22c55e' },
   { wp:'WP4 — Migration',     b:320, r:0,   c:'#f59e0b' },
@@ -116,7 +116,7 @@ export default function DemoPage() {
     <div style={{ fontFamily:"'Inter','Segoe UI',Arial,sans-serif", background:'#0f172a', minHeight:'100vh', color:'#e2e8f0' }}>
 
       {/* Bannière */}
-      <div style={{ background:'linear-gradient(135deg,#7B5EFF,#3b82f6)', padding:'10px 5%', textAlign:'center', position:'sticky', top:0, zIndex:100 }}>
+      <div style={{ background:'linear-gradient(135deg,var(--primary),#3b82f6)', padding:'10px 5%', textAlign:'center', position:'sticky', top:0, zIndex:100 }}>
         <p style={{ margin:0, fontSize:13, color:'#fff', fontWeight:600 }}>
           👁️ Mode lecture seule — Projet démo &nbsp;·&nbsp;
           <Link href="/auth/inscription" style={{ color:'#fde68a', fontWeight:800, textDecoration:'none' }}>Créez votre projet gratuitement →</Link>
@@ -137,7 +137,7 @@ export default function DemoPage() {
             <span style={{ fontSize:11, padding:'4px 12px', borderRadius:20, background:'rgba(34,197,94,0.15)', color:'#22c55e', border:'1px solid rgba(34,197,94,0.3)', fontWeight:600 }}>🟢 En cours · Lecture seule</span>
           </div>
           <div style={{ display:'grid', gridTemplateColumns:'repeat(8,1fr)', gap:8 }}>
-            {[{l:'Avancement',v:'34%',c:'#7B5EFF'},{l:'Budget BAC',v:'850k€',c:'#3b82f6'},{l:'CPI',v:'0.94',c:'#f59e0b'},{l:'SPI',v:'0.87',c:'#ef4444'},{l:'EAC',v:'903k€',c:'#f97316'},{l:'CV',v:'-18k€',c:'#ef4444'},{l:'TCPI',v:'1.02',c:'#22c55e'},{l:'Équipe',v:'12 pers.',c:'#06b6d4'}].map(k => (
+            {[{l:'Avancement',v:'34%',c:'var(--primary)'},{l:'Budget BAC',v:'850k€',c:'#3b82f6'},{l:'CPI',v:'0.94',c:'#f59e0b'},{l:'SPI',v:'0.87',c:'#ef4444'},{l:'EAC',v:'903k€',c:'#f97316'},{l:'CV',v:'-18k€',c:'#ef4444'},{l:'TCPI',v:'1.02',c:'#22c55e'},{l:'Équipe',v:'12 pers.',c:'#06b6d4'}].map(k => (
               <div key={k.l} style={{ background:'rgba(255,255,255,0.04)', border:'1px solid rgba(255,255,255,0.07)', borderRadius:8, padding:'8px 10px', textAlign:'center' }}>
                 <p style={{ fontSize:9, color:'#64748b', margin:'0 0 3px', textTransform:'uppercase' }}>{k.l}</p>
                 <p style={{ fontSize:14, fontWeight:800, color:k.c, margin:0 }}>{k.v}</p>
@@ -153,8 +153,8 @@ export default function DemoPage() {
           {TABS.map(t => (
             <button key={t.id} onClick={() => setTab(t.id)}
               style={{ padding:'13px 16px', fontSize:13, fontWeight:600, border:'none', cursor:'pointer', background:'transparent', whiteSpace:'nowrap', transition:'all 0.15s',
-                color: tab===t.id ? '#7B5EFF' : '#64748b',
-                borderBottom: tab===t.id ? '2px solid #7B5EFF' : '2px solid transparent' }}>
+                color: tab===t.id ? 'var(--primary)' : '#64748b',
+                borderBottom: tab===t.id ? '2px solid var(--primary)' : '2px solid transparent' }}>
               {t.label}
             </button>
           ))}
@@ -169,7 +169,7 @@ export default function DemoPage() {
             <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:20 }}>
               <div style={card()}>
                 <p style={{ fontSize:13, fontWeight:700, color:'#f1f5f9', margin:'0 0 16px' }}>📈 Avancement par phase</p>
-                {[{l:'Initialisation',p:100,c:'#7B5EFF'},{l:'Architecture',p:82,c:'#3b82f6'},{l:'Infrastructure',p:52,c:'#22c55e'},{l:'Migration',p:20,c:'#f59e0b'},{l:'Tests',p:3,c:'#ef4444'},{l:'Clôture',p:0,c:'#64748b'}].map(x => (
+                {[{l:'Initialisation',p:100,c:'var(--primary)'},{l:'Architecture',p:82,c:'#3b82f6'},{l:'Infrastructure',p:52,c:'#22c55e'},{l:'Migration',p:20,c:'#f59e0b'},{l:'Tests',p:3,c:'#ef4444'},{l:'Clôture',p:0,c:'#64748b'}].map(x => (
                   <div key={x.l} style={{ marginBottom:10 }}>
                     <div style={{ display:'flex', justifyContent:'space-between', marginBottom:4 }}>
                       <span style={{ fontSize:12, color:'#94a3b8' }}>{x.l}</span>
@@ -261,7 +261,7 @@ export default function DemoPage() {
         {tab==='evm' && (
           <div style={{ display:'flex', flexDirection:'column', gap:20 }}>
             <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:12 }}>
-              {[{l:'PV Planifiée',v:'289k€',c:'#3b82f6',s:'Budget prévu'},{l:'EV Acquise',v:'251k€',c:'#7B5EFF',s:'Travail fait'},{l:'AC Coût Réel',v:'269k€',c:'#f59e0b',s:'Dépensé'},{l:'BAC Total',v:'850k€',c:'#94a3b8',s:'Budget initial'},{l:'CV Écart Coût',v:'-18k€',c:'#ef4444',s:'Sur budget'},{l:'SV Écart Délai',v:'-38k€',c:'#ef4444',s:'En retard'},{l:'EAC Prévision',v:'903k€',c:'#f97316',s:'Coût estimé fin'},{l:'TCPI',v:'1.02',c:'#f59e0b',s:'Efficacité requise'}].map(k => (
+              {[{l:'PV Planifiée',v:'289k€',c:'#3b82f6',s:'Budget prévu'},{l:'EV Acquise',v:'251k€',c:'var(--primary)',s:'Travail fait'},{l:'AC Coût Réel',v:'269k€',c:'#f59e0b',s:'Dépensé'},{l:'BAC Total',v:'850k€',c:'#94a3b8',s:'Budget initial'},{l:'CV Écart Coût',v:'-18k€',c:'#ef4444',s:'Sur budget'},{l:'SV Écart Délai',v:'-38k€',c:'#ef4444',s:'En retard'},{l:'EAC Prévision',v:'903k€',c:'#f97316',s:'Coût estimé fin'},{l:'TCPI',v:'1.02',c:'#f59e0b',s:'Efficacité requise'}].map(k => (
                 <div key={k.l} style={{ ...card({padding:'14px 16px'}), borderLeft:`3px solid ${k.c}` }}>
                   <p style={{ fontSize:10, color:'#64748b', margin:'0 0 3px', textTransform:'uppercase' }}>{k.l}</p>
                   <p style={{ fontSize:20, fontWeight:800, color:k.c, margin:'0 0 3px' }}>{k.v}</p>
@@ -292,7 +292,7 @@ export default function DemoPage() {
                 </div>
               </div>
               <div style={{ display:'flex', gap:20, marginTop:28, justifyContent:'center', flexWrap:'wrap' }}>
-                {[['#3b82f6','PV Planifiée'],['#7B5EFF','EV Acquise'],['#f59e0b','AC Coût Réel'],['#f97316','EAC Prévision (----)']].map(([c,l])=>(
+                {[['#3b82f6','PV Planifiée'],['var(--primary)','EV Acquise'],['#f59e0b','AC Coût Réel'],['#f97316','EAC Prévision (----)']].map(([c,l])=>(
                   <span key={l as string} style={{ fontSize:11, color:c as string, fontWeight:600, display:'flex', alignItems:'center', gap:6 }}>
                     <span style={{ width:18, height:2, background:c as string, display:'inline-block' }}/>{l}
                   </span>
@@ -366,7 +366,7 @@ export default function DemoPage() {
               </table>
             </div>
             <div style={{ display:'flex', gap:20, marginTop:14, padding:'10px 14px', background:'rgba(255,255,255,0.02)', borderRadius:8, flexWrap:'wrap' }}>
-              {[['#7B5EFF','R — Responsable'],['#ef4444','A — Approbateur'],['#f59e0b','C — Consulté'],['#22c55e','I — Informé']].map(([c,l]) => (
+              {[['var(--primary)','R — Responsable'],['#ef4444','A — Approbateur'],['#f59e0b','C — Consulté'],['#22c55e','I — Informé']].map(([c,l]) => (
                 <span key={l as string} style={{ fontSize:11, color:c as string, fontWeight:600 }}>■ {l}</span>
               ))}
             </div>
@@ -421,7 +421,7 @@ export default function DemoPage() {
               {RES.map((r,i) => (
                 <div key={i} style={card({padding:'16px'})}>
                   <div style={{ display:'flex', alignItems:'center', gap:10, marginBottom:12 }}>
-                    <div style={{ width:40, height:40, borderRadius:'50%', background:'linear-gradient(135deg,#7B5EFF,#3b82f6)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:14, fontWeight:700, color:'#fff', flexShrink:0 }}>
+                    <div style={{ width:40, height:40, borderRadius:'50%', background:'linear-gradient(135deg,var(--primary),#3b82f6)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:14, fontWeight:700, color:'#fff', flexShrink:0 }}>
                       {r.name.split(' ').map(n=>n[0]).join('')}
                     </div>
                     <div style={{ flex:1 }}>
@@ -440,7 +440,7 @@ export default function DemoPage() {
                     </div>
                   </div>
                   <div style={{ display:'flex', gap:4, flexWrap:'wrap', marginBottom:8 }}>
-                    {r.sk.map(s => <span key={s} style={{ fontSize:10, padding:'2px 7px', borderRadius:4, background:'rgba(123,94,255,0.12)', color:'#a78bfa', border:'1px solid rgba(123,94,255,0.2)' }}>{s}</span>)}
+                    {r.sk.map(s => <span key={s} style={{ fontSize:10, padding:'2px 7px', borderRadius:4, background:'rgba(47,111,237,0.12)', color:'var(--primary-light)', border:'1px solid rgba(47,111,237,0.2)' }}>{s}</span>)}
                   </div>
                   <div style={{ display:'flex', gap:2 }}>
                     {Array.from({length:5},(_,j) => <span key={j} style={{ color:j<r.stars?'#f59e0b':'#374151', fontSize:12 }}>★</span>)}
@@ -452,12 +452,12 @@ export default function DemoPage() {
         )}
 
         {/* CTA */}
-        <div style={{ textAlign:'center', padding:'48px 20px', background:'linear-gradient(135deg,rgba(123,94,255,0.08),rgba(59,130,246,0.08))', borderRadius:20, border:'1px solid rgba(123,94,255,0.15)', marginTop:16 }}>
-          <p style={{ fontSize:13, color:'#7B5EFF', fontWeight:700, textTransform:'uppercase', letterSpacing:'0.1em', margin:'0 0 12px' }}>Vous venez de voir PMO AI Studio en action</p>
+        <div style={{ textAlign:'center', padding:'48px 20px', background:'linear-gradient(135deg,rgba(47,111,237,0.08),rgba(59,130,246,0.08))', borderRadius:20, border:'1px solid rgba(47,111,237,0.15)', marginTop:16 }}>
+          <p style={{ fontSize:13, color:'var(--primary)', fontWeight:700, textTransform:'uppercase', letterSpacing:'0.1em', margin:'0 0 12px' }}>Vous venez de voir PMO AI Studio en action</p>
           <h2 style={{ fontSize:26, fontWeight:900, color:'#f1f5f9', margin:'0 0 12px' }}>Créez votre projet en 2 minutes</h2>
           <p style={{ fontSize:15, color:'#94a3b8', margin:'0 0 32px' }}>Gantt · EVM · RAID · WBS · RACI · Ressources · IA Claude intégrée</p>
           <div style={{ display:'flex', gap:12, justifyContent:'center', flexWrap:'wrap' }}>
-            <Link href="/auth/inscription" style={{ display:'inline-block', padding:'14px 32px', borderRadius:12, fontSize:16, fontWeight:800, background:'linear-gradient(135deg,#7B5EFF,#3b82f6)', color:'#fff', textDecoration:'none', boxShadow:'0 4px 20px rgba(123,94,255,0.4)' }}>Commencer gratuitement →</Link>
+            <Link href="/auth/inscription" style={{ display:'inline-block', padding:'14px 32px', borderRadius:12, fontSize:16, fontWeight:800, background:'linear-gradient(135deg,var(--primary),#3b82f6)', color:'#fff', textDecoration:'none', boxShadow:'0 4px 20px rgba(47,111,237,0.4)' }}>Commencer gratuitement →</Link>
             <Link href="/pricing" style={{ display:'inline-block', padding:'14px 32px', borderRadius:12, fontSize:15, fontWeight:600, background:'rgba(255,255,255,0.05)', color:'#e2e8f0', textDecoration:'none', border:'1px solid rgba(255,255,255,0.12)' }}>Voir les plans →</Link>
           </div>
           <p style={{ fontSize:12, color:'#475569', marginTop:14 }}>✓ Sans carte bancaire · ✓ Accès immédiat · ✓ Support inclus</p>

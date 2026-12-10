@@ -23,15 +23,15 @@ export default function BlogPage() {
         {/* Hero */}
         <div style={{ background:"linear-gradient(135deg,#0F172A 0%,#1e1b4b 50%,#0F172A 100%)", padding:"48px 24px 40px", position:"relative", overflow:"hidden" }}>
           {/* Cercles décoratifs */}
-          <div style={{ position:"absolute", top:-80, right:-80, width:300, height:300, borderRadius:"50%", background:"rgba(123,94,255,0.08)", border:"1px solid rgba(123,94,255,0.15)" }}/>
+          <div style={{ position:"absolute", top:-80, right:-80, width:300, height:300, borderRadius:"50%", background:"rgba(47,111,237,0.08)", border:"1px solid rgba(47,111,237,0.15)" }}/>
           <div style={{ position:"absolute", bottom:-60, left:-60, width:200, height:200, borderRadius:"50%", background:"rgba(34,197,94,0.06)", border:"1px solid rgba(34,197,94,0.1)" }}/>
           <div style={{ maxWidth:800, margin:"0 auto", textAlign:"center", position:"relative", zIndex:1 }}>
-            <div style={{ display:"inline-flex", alignItems:"center", gap:6, padding:"4px 14px", background:"rgba(123,94,255,0.15)", border:"1px solid rgba(123,94,255,0.3)", borderRadius:20, fontSize:11, fontWeight:700, color:"#a78bfa", marginBottom:16, letterSpacing:"1px" }}>
+            <div style={{ display:"inline-flex", alignItems:"center", gap:6, padding:"4px 14px", background:"rgba(47,111,237,0.15)", border:"1px solid rgba(47,111,237,0.3)", borderRadius:20, fontSize:11, fontWeight:700, color:"var(--primary-light)", marginBottom:16, letterSpacing:"1px" }}>
               <Zap size={11}/> BLOG PMO AI STUDIO
             </div>
             <h1 style={{ fontSize:36, fontWeight:900, color:"#f1f5f9", margin:"0 0 12px", lineHeight:1.2 }}>
               Maîtrisez la gestion de projet<br/>
-              <span style={{ background:"linear-gradient(135deg,#7B5EFF,#22c55e)", WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent" }}>à l'ère de l'IA</span>
+              <span style={{ background:"linear-gradient(135deg,var(--primary),#22c55e)", WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent" }}>à l'ère de l'IA</span>
             </h1>
             <p style={{ fontSize:15, color:"#94a3b8", margin:"0 0 28px", lineHeight:1.7 }}>
               Pratiques PMO, Agile, DevOps, EVM, PMP — Articles experts avec exemples réels
@@ -159,7 +159,7 @@ export default function BlogPage() {
           )}
 
           {/* CTA Newsletter */}
-          <div style={{ marginTop:48, background:"linear-gradient(135deg,rgba(123,94,255,0.1),rgba(34,197,94,0.08))", border:"1px solid rgba(123,94,255,0.2)", borderRadius:16, padding:"32px", textAlign:"center" }}>
+          <div style={{ marginTop:48, background:"linear-gradient(135deg,rgba(47,111,237,0.1),rgba(34,197,94,0.08))", border:"1px solid rgba(47,111,237,0.2)", borderRadius:16, padding:"32px", textAlign:"center" }}>
             <div style={{ fontSize:32, marginBottom:12 }}>📧</div>
             <h3 style={{ fontSize:20, fontWeight:800, color:"var(--text-1)", margin:"0 0 8px" }}>Restez à jour sur les pratiques PMO</h3>
             <p style={{ fontSize:13, color:"var(--text-3)", margin:"0 0 20px" }}>Nouveaux articles chaque semaine · Formation Gestion de Projet · Tips Agile · Tutoriels IA</p>

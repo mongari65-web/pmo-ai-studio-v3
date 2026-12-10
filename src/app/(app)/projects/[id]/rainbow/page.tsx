@@ -388,7 +388,7 @@ export default function RainbowPage() {
                 {decisions.map((d:any,i:number)=>(
                   <div key={i} style={{ display:"flex",gap:10,padding:"8px 10px",borderRadius:8,background:"#f8fafc",marginBottom:6,border:"1px solid rgba(255,255,255,0.06)" }}>
                     <div style={{ width:28,height:28,borderRadius:6,background:"#f3e8ff",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0 }}>
-                      <MessageSquare size={12} color="#a78bfa"/>
+                      <MessageSquare size={12} color="var(--primary-light)"/>
                     </div>
                     <div style={{ flex:1,minWidth:0 }}>
                       <div style={{ fontSize:12,color:"#0f172a",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",fontWeight:500 }}>{d.title??d.decision??d.description??"Décision"}</div>

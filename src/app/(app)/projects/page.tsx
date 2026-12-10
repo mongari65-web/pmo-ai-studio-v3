@@ -9,7 +9,7 @@ import { Plus, Search, FolderKanban, Clock, CheckCircle2, Archive, ArrowRight, S
 
 const STATUS_CFG: Record<string, { label: string; color: string; bg: string }> = {
   active:    { label: "Actif",    color: "#36B37E", bg: "rgba(54,179,126,0.12)" },
-  completed: { label: "Terminé", color: "var(--primary)", bg: "rgba(123,94,255,0.12)" },
+  completed: { label: "Terminé", color: "var(--primary)", bg: "rgba(47,111,237,0.12)" },
   archived:  { label: "Archivé", color: "#5A5F80", bg: "rgba(90,95,128,0.12)" },
   on_hold:   { label: "En pause",color: "#FF991F", bg: "rgba(255,153,31,0.12)" },
 }
@@ -230,7 +230,7 @@ export default function ProjectsPage() {
                       🗑
                     </button>
                     <button onClick={e => { e.stopPropagation(); router.push(`/projects/${p.id}`) }}
-                      style={{ padding: "5px 10px", background: "var(--primary-bg)", border: "1px solid rgba(123,94,255,0.3)",
+                      style={{ padding: "5px 10px", background: "var(--primary-bg)", border: "1px solid rgba(47,111,237,0.3)",
                         borderRadius: 6, cursor: "pointer", color: "var(--primary-light)", fontSize: 11, fontWeight: 600 }}>
                       Ouvrir →
                     </button>

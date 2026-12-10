@@ -14,7 +14,7 @@ interface Sub {
 
 const PLAN_CFG: Record<string, { color: string; bg: string; amount: number }> = {
   starter: { color: "#36B37E", bg: "rgba(54,179,126,0.1)", amount: 9 },
-  pro:     { color: "var(--primary)", bg: "rgba(123,94,255,0.12)", amount: 17 },
+  pro:     { color: "var(--primary)", bg: "rgba(47,111,237,0.12)", amount: 17 },
   premium: { color: "#FF8C00", bg: "rgba(255,140,0,0.1)", amount: 23 },
 }
 

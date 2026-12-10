@@ -187,7 +187,7 @@ export default function ResetPasswordPage() {
               </div>
 
               {/* Règles */}
-              <div style={{ background: "rgba(123,94,255,0.08)", border: "1px solid rgba(123,94,255,0.2)", borderRadius: 8, padding: "10px 14px", marginBottom: 16 }}>
+              <div style={{ background: "rgba(47,111,237,0.08)", border: "1px solid rgba(47,111,237,0.2)", borderRadius: 8, padding: "10px 14px", marginBottom: 16 }}>
                 <p style={{ fontSize: 11, color: "#9499C0", margin: "0 0 6px", fontWeight: 600 }}>Règles du mot de passe :</p>
                 {[
                   { rule: password.length >= 8, label: "Au moins 8 caractères" },
@@ -215,7 +215,7 @@ export default function ResetPasswordPage() {
                 disabled={loading}
                 style={{
                   width: "100%", padding: "12px",
-                  background: "linear-gradient(135deg,#7B5EFF,#5B3EDF)",
+                  background: "linear-gradient(135deg,var(--primary),#5B3EDF)",
                   color: "#fff", border: "none", borderRadius: 8, fontSize: 14, fontWeight: 600,
                   cursor: loading ? "wait" : "pointer", opacity: loading ? 0.7 : 1,
                 }}>

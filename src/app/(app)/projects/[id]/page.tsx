@@ -17,13 +17,13 @@ const TOOLS = [
   { key:"pert",         label:"PERT",           icon:"🔀",  desc:"Chemin critique",       color:"#3C3489" },
   { key:"decisions",    label:"Décisions",      icon:"📌",  desc:"Registre CODIR",        color:"var(--primary)" },
   { key:"communication",label:"Communication",  icon:"📣",  desc:"Plan parties prenantes",color:"#0EA5E9" },
-  { key:"swot",         label:"SWOT",           icon:"🔍",  desc:"Analyse stratégique",   color:"#7c3aed" },
+  { key:"swot",         label:"SWOT",           icon:"🔍",  desc:"Analyse stratégique",   color:"var(--primary-dark)" },
   { key:"okr",          label:"OKR Tracker",    icon:"🎯",  desc:"Objectifs & KRs",      color:"#f59e0b" },
   { key:"sprint",       label:"Sprint Review",  icon:"🔄",  desc:"Agile / SAFe",          color:"#22c55e" },
   { key:"members",      label:"Inviter Membre", icon:"👥",  desc:"Collaborateurs",        color:"var(--primary)" },
   { key:"scrum-guide",  label:"Guide Scrum",    icon:"🔄",  desc:"Agile / SAFe interactif",color:"#22c55e" },
   { key:"fiche-mission",label:"Fiche Mission",  icon:"📋",  desc:"Cadrage 1 page",        color:"#1e3a5f" },
-  { key:"rainbow",      label:"Page RAINBOW",   icon:"🌈",  desc:"Rapport gouvernance",   color:"#7c3aed" },
+  { key:"rainbow",      label:"Page RAINBOW",   icon:"🌈",  desc:"Rapport gouvernance",   color:"var(--primary-dark)" },
   { key:"codir",        label:"Rapport CODIR",  icon:"📊",  desc:"Comité de pilotage",    color:"#312e81" },
   { key:"integrations", label:"Intégrations",   icon:"🔗",  desc:"Jira / Notion / CSV",  color:"#0052CC" },
   { key:"widget",       label:"Widget Embed",   icon:"🖼️",  desc:"Iframe SharePoint",     color:"#0ea5e9" },
@@ -123,7 +123,7 @@ export default function ProjectPage() {
         <div style={{ padding:"20px 28px" }}>
           {/* Actions */}
           <div style={{ display:"flex", justifyContent:"flex-end", gap:8, marginBottom:16 }}>
-            <Link href={`/projects/${id}/rainbow`} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"rgba(124,58,237,0.15)", border:"1px solid rgba(124,58,237,0.3)", borderRadius:"var(--r8)", fontSize:12, color:"#a78bfa", textDecoration:"none", fontWeight:600 }}>🌈 RAINBOW</Link>
+            <Link href={`/projects/${id}/rainbow`} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"rgba(124,58,237,0.15)", border:"1px solid rgba(124,58,237,0.3)", borderRadius:"var(--r8)", fontSize:12, color:"var(--primary-light)", textDecoration:"none", fontWeight:600 }}>🌈 RAINBOW</Link>
             <Link href={`/projects/${id}/report`} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"var(--primary-bg)", border:"1px solid #B5D4F4", borderRadius:"var(--r8)", fontSize:12, color:"var(--primary-t)", textDecoration:"none", fontWeight:500 }}>
               <FileText size={13}/> Rapport PDF
             </Link>

@@ -12,12 +12,12 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
             <Image src="/logo-pmo.svg" alt="PMO AI Studio" width={38} height={38} style={{ borderRadius: 10 }} />
             <div>
               <div style={{ fontSize: 16, fontWeight: 800, color: '#0f172a', lineHeight: 1.2 }}>PMO AI Studio</div>
-              <div style={{ fontSize: 10, color: '#7B5EFF', fontWeight: 600, lineHeight: 1.2 }}>L&apos;outil PMO qui transforme vos projets en succès — de débutant à expert</div>
+              <div style={{ fontSize: 10, color: 'var(--primary)', fontWeight: 600, lineHeight: 1.2 }}>L&apos;outil PMO qui transforme vos projets en succès — de débutant à expert</div>
             </div>
           </Link>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
             <Link href="/pricing" style={{ padding: '7px 16px', borderRadius: 8, fontSize: 13, fontWeight: 600, color: '#64748b', textDecoration: 'none' }}>Tarifs</Link>
-            <Link href="/demo" style={{ padding: '7px 16px', borderRadius: 8, fontSize: 13, fontWeight: 600, color: '#7B5EFF', textDecoration: 'none', border: '1px solid rgba(123,94,255,0.3)' }}>👁️ Démo</Link>
+            <Link href="/demo" style={{ padding: '7px 16px', borderRadius: 8, fontSize: 13, fontWeight: 600, color: 'var(--primary)', textDecoration: 'none', border: '1px solid rgba(47,111,237,0.3)' }}>👁️ Démo</Link>
             <Link href="/auth/connexion" style={{ padding: '7px 16px', borderRadius: 8, fontSize: 13, fontWeight: 600, color: '#64748b', textDecoration: 'none' }}>Connexion</Link>
             <Link href="/auth/inscription" style={{ padding: '8px 20px', borderRadius: 9, fontSize: 13, fontWeight: 700, background: 'linear-gradient(135deg,#1e40af,#3b82f6)', color: '#fff', textDecoration: 'none' }}>Essai gratuit →</Link>
           </div>

@@ -20,7 +20,7 @@ interface UserProfile {
 const PLAN_CFG: Record<string, { color: string; bg: string; border: string; label: string; amount: number }> = {
   free:    { color: '#64748b', bg: 'rgba(100,116,139,0.1)',  border: 'rgba(100,116,139,0.3)', label: 'Gratuit',  amount: 0  },
   starter: { color: '#36B37E', bg: 'rgba(54,179,126,0.12)', border: 'rgba(54,179,126,0.3)',  label: 'Starter',  amount: 9  },
-  pro:     { color: '#7B5EFF', bg: 'rgba(123,94,255,0.12)', border: 'rgba(123,94,255,0.3)',  label: 'Pro',      amount: 17 },
+  pro:     { color: 'var(--primary)', bg: 'rgba(47,111,237,0.12)', border: 'rgba(47,111,237,0.3)',  label: 'Pro',      amount: 17 },
   premium: { color: '#FF8C00', bg: 'rgba(255,140,0,0.12)',  border: 'rgba(255,140,0,0.3)',   label: 'Premium',  amount: 23 },
 }
 
@@ -100,7 +100,7 @@ export default function AdminUsersPage() {
           { label: 'Total', value: users.length, color: '#3b82f6', bl: '#3b82f6', icon: '👥' },
           { label: 'Payants', value: totalPaying, color: '#22c55e', bl: '#22c55e', icon: '💰' },
           { label: 'Bannis', value: totalBanned, color: '#ef4444', bl: '#ef4444', icon: '🚫' },
-          { label: 'MRR estimé', value: `${totalMrr}€`, color: '#7B5EFF', bl: '#7B5EFF', icon: '📊' },
+          { label: 'MRR estimé', value: `${totalMrr}€`, color: 'var(--primary)', bl: 'var(--primary)', icon: '📊' },
         ].map(k => (
           <div key={k.label} style={{ ...card(), borderLeft: `3px solid ${k.bl}`, display: 'flex', alignItems: 'center', gap: 12 }}>
             <div style={{ width: 38, height: 38, borderRadius: 8, background: `${k.bl}22`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, flexShrink: 0 }}>{k.icon}</div>

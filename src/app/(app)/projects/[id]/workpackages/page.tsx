@@ -24,7 +24,7 @@ const STATUS_CFG: Record<string, { color: string; bg: string }> = {
   "À démarrer": { color: "#3b82f6", bg: "rgba(59,130,246,0.12)" },
   "En retard":  { color: "#ef4444", bg: "rgba(239,68,68,0.12)" },
 }
-const PHASE_COLORS = ["#6366f1","#7c3aed","#059669","#d97706","#dc2626","#0891b2","#db2777"]
+const PHASE_COLORS = ["#6366f1","var(--primary-dark)","#059669","#d97706","#dc2626","#0891b2","#db2777"]
 const CRIT_COLORS: Record<string,string> = { "Critique":"#ef4444","Haute":"#f59e0b","Moyenne":"#3b82f6","Faible":"#22c55e" }
 
 export default function WorkPackagesPage() {
@@ -265,7 +265,7 @@ export default function WorkPackagesPage() {
               {editing ? <select value={draft?.phase} onChange={e=>setDraftField("phase",e.target.value)} style={{ fontSize:11,background:"rgba(0,0,0,0.3)",border:"1px solid rgba(255,255,255,0.3)",borderRadius:5,color:"#fff",padding:"3px 8px" }}>{["Initialisation","Planification","Exécution","Tests","Validation","Recette","Déploiement","Revue","Rétrospective","Clôture"].map(p=><option key={p} value={p}>{p}</option>)}</select> : <span style={{ background:"rgba(0,0,0,0.2)",borderRadius:6,padding:"3px 10px",fontSize:11,color:"#fff",fontWeight:600 }}>Phase : {wp.phase}</span>}
               {editing && <div style={{ display:"flex", alignItems:"center", gap:4, flexWrap:"wrap", marginBottom:4 }}>
                   <span style={{ fontSize:10, color:"rgba(255,255,255,0.6)" }}>Couleur :</span>
-                  {["#6366f1","#7c3aed","#059669","#d97706","#dc2626","#0891b2","#db2777","#f97316","#14b8a6","#64748b"].map(col => (
+                  {["#6366f1","var(--primary-dark)","#059669","#d97706","#dc2626","#0891b2","#db2777","#f97316","#14b8a6","#64748b"].map(col => (
                     <button key={col} onClick={()=>setDraftField("color",col)}
                       style={{ width:18,height:18,borderRadius:"50%",background:col,border:draft?.color===col?"2px solid #fff":"2px solid transparent",cursor:"pointer",flexShrink:0,padding:0 }}/>
                   ))}
@@ -376,7 +376,7 @@ export default function WorkPackagesPage() {
         {/* Boutons actions */}
         <div style={{ display:"flex", gap:8, marginBottom:16 }}>
           <button onClick={addEmptyWp} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"rgba(34,197,94,0.12)", border:"1px solid rgba(34,197,94,0.3)", borderRadius:"var(--r8)", fontSize:12, fontWeight:600, color:"#22c55e", cursor:"pointer" }}>+ Nouveau WP</button>
-          {wp && <button onClick={()=>cloneWp(wp)} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"rgba(123,94,255,0.12)", border:"1px solid rgba(123,94,255,0.3)", borderRadius:"var(--r8)", fontSize:12, fontWeight:600, color:"var(--primary-light)", cursor:"pointer" }}>⧉ Cloner ce WP</button>}
+          {wp && <button onClick={()=>cloneWp(wp)} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"rgba(47,111,237,0.12)", border:"1px solid rgba(47,111,237,0.3)", borderRadius:"var(--r8)", fontSize:12, fontWeight:600, color:"var(--primary-light)", cursor:"pointer" }}>⧉ Cloner ce WP</button>}
           {wp && <button onClick={()=>deleteWp(wp.id)} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"rgba(239,68,68,0.12)", border:"1px solid rgba(239,68,68,0.3)", borderRadius:"var(--r8)", fontSize:12, fontWeight:600, color:"#ef4444", cursor:"pointer" }}>🗑 Supprimer</button>}
         </div>
 

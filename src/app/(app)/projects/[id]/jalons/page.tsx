@@ -119,12 +119,12 @@ export default function JalonsPage() {
             {view === "timeline" && (
               <div style={{ position:"relative", paddingLeft:32 }}>
                 {/* Ligne verticale */}
-                <div style={{ position:"absolute", left:15, top:0, bottom:0, width:2, background:"linear-gradient(to bottom, var(--primary), #7c3aed, #059669, #d97706, #dc2626)", borderRadius:2 }}/>
+                <div style={{ position:"absolute", left:15, top:0, bottom:0, width:2, background:"linear-gradient(to bottom, var(--primary), var(--primary-dark), #059669, #d97706, #dc2626)", borderRadius:2 }}/>
 
                 {items.map((item, idx) => {
                   const cfg = STATUS_CFG[item.status] ?? STATUS_CFG["À venir"]
                   const isEditing = editId === item.code && editRow
-                  const colors = ["#6366f1","#7c3aed","#059669","#d97706","#dc2626","#0891b2","#db2777"]
+                  const colors = ["#6366f1","var(--primary-dark)","#059669","#d97706","#dc2626","#0891b2","#db2777"]
                   const lineColor = colors[idx % colors.length]
 
                   return (
@@ -227,7 +227,7 @@ export default function JalonsPage() {
                   <tbody>
                     {items.map((item, idx) => {
                       const cfg = STATUS_CFG[item.status] ?? STATUS_CFG["À venir"]
-                      const colors = ["#6366f1","#7c3aed","#059669","#d97706","#dc2626","#0891b2","#db2777"]
+                      const colors = ["#6366f1","var(--primary-dark)","#059669","#d97706","#dc2626","#0891b2","#db2777"]
                       const lc = colors[idx % colors.length]
                       return (
                         <tr key={item.code} style={{ borderBottom:"1px solid var(--border)", background:idx%2===0?"var(--bg-card)":"var(--bg)", borderLeft:"3px solid "+lc }}>

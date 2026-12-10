@@ -55,7 +55,7 @@ export default function AdminStatsPage() {
         {[
           { label: 'Nouveaux aujourd\'hui', value: V(stats?.newToday), color: '#22c55e', bl: '#22c55e', icon: '🆕' },
           { label: 'Nouveaux cette semaine', value: V(stats?.newWeek), color: '#3b82f6', bl: '#3b82f6', icon: '📅' },
-          { label: 'Taux conversion', value: `${V(stats?.conversionRate)}%`, color: '#7B5EFF', bl: '#7B5EFF', icon: '🎯' },
+          { label: 'Taux conversion', value: `${V(stats?.conversionRate)}%`, color: 'var(--primary)', bl: 'var(--primary)', icon: '🎯' },
           { label: 'Appels IA total', value: V(stats?.aiTotal), color: '#f59e0b', bl: '#f59e0b', icon: '🤖' },
         ].map(k => (
           <div key={k.label} style={{ ...card(), borderLeft: `3px solid ${k.bl}`, display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -75,7 +75,7 @@ export default function AdminStatsPage() {
           {[
             { label: 'Gratuit',  value: stats?.free ?? 0,    color: '#64748b', total: stats?.total ?? 1 },
             { label: 'Starter',  value: stats?.starter ?? 0, color: '#36B37E', total: stats?.total ?? 1 },
-            { label: 'Pro',      value: stats?.pro ?? 0,     color: '#7B5EFF', total: stats?.total ?? 1 },
+            { label: 'Pro',      value: stats?.pro ?? 0,     color: 'var(--primary)', total: stats?.total ?? 1 },
             { label: 'Premium',  value: stats?.premium ?? 0, color: '#FF8C00', total: stats?.total ?? 1 },
           ].map(r => {
             const pct = Math.round((r.value / r.total) * 100)
@@ -123,7 +123,7 @@ export default function AdminStatsPage() {
         {[
           { label: 'Projets créés total', value: V(stats?.projectsTotal), color: '#3b82f6', icon: '📁' },
           { label: 'Utilisateurs bannis', value: V(stats?.banned), color: '#ef4444', icon: '🚫' },
-          { label: 'Total utilisateurs', value: V(stats?.total), color: '#7B5EFF', icon: '👥' },
+          { label: 'Total utilisateurs', value: V(stats?.total), color: 'var(--primary)', icon: '👥' },
         ].map(k => (
           <div key={k.label} style={{ ...card(), display: 'flex', alignItems: 'center', gap: 14 }}>
             <div style={{ width: 40, height: 40, borderRadius: 10, background: `${k.color}22`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20 }}>{k.icon}</div>

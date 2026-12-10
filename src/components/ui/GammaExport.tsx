@@ -12,7 +12,7 @@ interface GammaExportProps {
 function buildGammaPrompt(type: string, projectName: string, data: any): string {
   const base = `Tu es un expert en communication professionnelle et design de présentation. Crée une présentation Gamma AI ${getDocType(type)} pour le projet "${projectName}". 
 
-STYLE : Professionnel, moderne, dark theme avec accents violets (#7B5EFF). Icônes emoji pour illustrer chaque section. Données chiffrées en grand format. Graphiques et tableaux quand pertinent.
+STYLE : Professionnel, moderne, dark theme avec accents violets (var(--primary)). Icônes emoji pour illustrer chaque section. Données chiffrées en grand format. Graphiques et tableaux quand pertinent.
 
 FORMAT : Slides bien structurées, texte concis, visuels percutants. Maximum 3 points clés par slide.`
 
@@ -220,7 +220,7 @@ export default function GammaExport({ type, projectName, data }: GammaExportProp
     <>
       {/* Bouton déclencheur */}
       <button onClick={() => setOpen(true)}
-        style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"linear-gradient(135deg,rgba(123,94,255,0.15),rgba(99,153,34,0.1))", border:"1px solid rgba(123,94,255,0.4)", borderRadius:8, fontSize:12, fontWeight:600, color:"var(--primary-light)", cursor:"pointer", whiteSpace:"nowrap" }}>
+        style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"linear-gradient(135deg,rgba(47,111,237,0.15),rgba(99,153,34,0.1))", border:"1px solid rgba(47,111,237,0.4)", borderRadius:8, fontSize:12, fontWeight:600, color:"var(--primary-light)", cursor:"pointer", whiteSpace:"nowrap" }}>
         <Sparkles size={13}/> Export Gamma AI
       </button>
 
@@ -228,7 +228,7 @@ export default function GammaExport({ type, projectName, data }: GammaExportProp
       {open && (
         <div style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.7)", zIndex:1000, display:"flex", alignItems:"center", justifyContent:"center", padding:20 }}
           onClick={e => { if(e.target===e.currentTarget) setOpen(false) }}>
-          <div style={{ background:"var(--bg-card)", border:"1px solid rgba(123,94,255,0.3)", borderRadius:16, padding:"24px", maxWidth:640, width:"100%", maxHeight:"80vh", display:"flex", flexDirection:"column", gap:14, boxShadow:"0 0 60px rgba(123,94,255,0.2)" }}>
+          <div style={{ background:"var(--bg-card)", border:"1px solid rgba(47,111,237,0.3)", borderRadius:16, padding:"24px", maxWidth:640, width:"100%", maxHeight:"80vh", display:"flex", flexDirection:"column", gap:14, boxShadow:"0 0 60px rgba(47,111,237,0.2)" }}>
 
             {/* Header modal */}
             <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between" }}>
@@ -242,7 +242,7 @@ export default function GammaExport({ type, projectName, data }: GammaExportProp
             </div>
 
             {/* Instructions */}
-            <div style={{ background:"rgba(123,94,255,0.06)", border:"1px solid rgba(123,94,255,0.2)", borderRadius:10, padding:"10px 14px" }}>
+            <div style={{ background:"rgba(47,111,237,0.06)", border:"1px solid rgba(47,111,237,0.2)", borderRadius:10, padding:"10px 14px" }}>
               <p style={{ fontSize:12, fontWeight:600, color:"var(--primary-light)", margin:"0 0 6px" }}>📋 Comment utiliser :</p>
               <ol style={{ margin:0, paddingLeft:18, fontSize:12, color:"var(--text-2)", lineHeight:1.8 }}>
                 <li>Copiez le prompt ci-dessous</li>
@@ -266,7 +266,7 @@ export default function GammaExport({ type, projectName, data }: GammaExportProp
                 {copied ? <><Check size={14}/> Prompt copié !</> : <><Copy size={14}/> Copier le prompt</>}
               </button>
               <a href="https://gamma.app/create" target="_blank" rel="noopener noreferrer"
-                style={{ display:"flex", alignItems:"center", gap:6, padding:"10px 16px", background:"rgba(123,94,255,0.1)", border:"1px solid rgba(123,94,255,0.3)", borderRadius:9, fontSize:13, fontWeight:600, color:"var(--primary-light)", textDecoration:"none" }}>
+                style={{ display:"flex", alignItems:"center", gap:6, padding:"10px 16px", background:"rgba(47,111,237,0.1)", border:"1px solid rgba(47,111,237,0.3)", borderRadius:9, fontSize:13, fontWeight:600, color:"var(--primary-light)", textDecoration:"none" }}>
                 <Sparkles size={13}/> Ouvrir Gamma
               </a>
             </div>

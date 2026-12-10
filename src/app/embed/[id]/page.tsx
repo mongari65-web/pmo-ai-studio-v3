@@ -56,7 +56,7 @@ export default async function EmbedPage({ params }: { params: { id: string } }) 
   const ragLabel = rag==="G"?"🟢 VERT":rag==="A"?"🟡 AMBRE":"🔴 ROUGE"
 
   const kpis = [
-    { label:"Avancement",  value:(project.completion??0)+"%",       color:"var(--primary)" },
+    { label:"Avancement",  value:(project.completion??0)+"%",       color:"#2F6FED" },
     { label:"CPI",          value:cpi?cpi.toFixed(2):"N/A",          color:cpi===null?"#64748b":cpi>=1?"#22c55e":"#ef4444" },
     { label:"SPI",          value:spi?spi.toFixed(2):"N/A",          color:spi===null?"#64748b":spi>=1?"#22c55e":"#ef4444" },
     { label:"Budget BAC",   value:bac>0?fmt(bac):"N/A",              color:"#f59e0b" },
@@ -82,7 +82,7 @@ export default async function EmbedPage({ params }: { params: { id: string } }) 
           .kpi-label { font-size:9px; color:#64748b; text-transform:uppercase; letter-spacing:0.5px; margin-top:2px; }
           .section-title { font-size:10px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; }
           .progress-bar { height:6px; background:#1e293b; border-radius:3px; overflow:hidden; margin-bottom:12px; }
-          .progress-fill { height:100%; border-radius:3px; background:#7B5EFF; transition:width 0.4s; }
+          .progress-fill { height:100%; border-radius:3px; background:#2F6FED; transition:width 0.4s; }
           .jalon { display:flex; align-items:center; justify-content:space-between; padding:5px 8px; background:#1e293b; border-radius:5px; margin-bottom:4px; font-size:11px; }
           .footer { margin-top:10px; padding-top:8px; border-top:1px solid #1e293b; display:flex; justify-content:space-between; align-items:center; }
           .footer-text { font-size:9px; color:#475569; }
@@ -105,7 +105,7 @@ export default async function EmbedPage({ params }: { params: { id: string } }) 
         {/* Barre avancement */}
         <div className="section-title">Avancement projet</div>
         <div className="progress-bar">
-          <div className="progress-fill" style={{ width:(project.completion??0)+"%", background:"var(--primary)" }}/>
+          <div className="progress-fill" style={{ width:(project.completion??0)+"%", background:"#2F6FED" }}/>
         </div>
 
         {/* KPIs */}

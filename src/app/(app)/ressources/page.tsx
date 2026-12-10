@@ -268,7 +268,7 @@ export default function RessourcesPage() {
                       <span key={c} style={{fontSize:10, padding:"2px 7px",
                         background:"var(--primary-bg)", color:"var(--primary-light)",
                         borderRadius:20, fontWeight:500,
-                        border:"1px solid rgba(123,94,255,0.2)"}}>
+                        border:"1px solid rgba(47,111,237,0.2)"}}>
                         {c}
                       </span>
                     ))}

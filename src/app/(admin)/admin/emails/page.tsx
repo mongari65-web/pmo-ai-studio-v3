@@ -29,7 +29,7 @@ const TYPE_META: Record<string, { label: string; color: string; bg: string; bord
   password_reset:             { label: 'Reset MDP',        color: '#f97316', bg: 'rgba(249,115,22,0.12)',  border: 'rgba(249,115,22,0.3)'  },
   project_shared:             { label: 'Partage',          color: '#a855f7', bg: 'rgba(168,85,247,0.12)',  border: 'rgba(168,85,247,0.3)'  },
   broadcast_new_feature:      { label: 'Nouvelle fonct.', color: '#06b6d4', bg: 'rgba(6,182,212,0.12)',   border: 'rgba(6,182,212,0.3)'   },
-  broadcast_upsell_pro:       { label: 'Upsell Pro',      color: '#7B5EFF', bg: 'rgba(123,94,255,0.12)',  border: 'rgba(123,94,255,0.3)'  },
+  broadcast_upsell_pro:       { label: 'Upsell Pro',      color: 'var(--primary)', bg: 'rgba(47,111,237,0.12)',  border: 'rgba(47,111,237,0.3)'  },
   broadcast_feedback_response:{ label: 'Feedback',         color: '#22c55e', bg: 'rgba(34,197,94,0.12)',   border: 'rgba(34,197,94,0.3)'   },
   broadcast_complaint_response:{ label: 'Réclamation',    color: '#ef4444', bg: 'rgba(239,68,68,0.12)',   border: 'rgba(239,68,68,0.3)'   },
   broadcast_weekly_digest:    { label: 'Digest',           color: '#f59e0b', bg: 'rgba(245,158,11,0.12)',  border: 'rgba(245,158,11,0.3)'  },
@@ -138,7 +138,7 @@ export default function AdminEmailsPage() {
         </>
       )
       case 'upsell_pro': return (
-        <div style={{background:'rgba(123,94,255,0.06)',border:'1px solid rgba(123,94,255,0.2)',borderRadius:8,padding:12}}>
+        <div style={{background:'rgba(47,111,237,0.06)',border:'1px solid rgba(47,111,237,0.2)',borderRadius:8,padding:12}}>
           <p style={{fontSize:12,color:'var(--text-2)',margin:0}}>📣 Email upsell automatique — ciblé sur les utilisateurs Free. Le contenu est pré-rempli avec les avantages du plan Pro.</p>
         </div>
       )

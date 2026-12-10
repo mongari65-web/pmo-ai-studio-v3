@@ -39,7 +39,7 @@ export default function LoginPage() {
 
       {/* Glows */}
       <div style={{ position:"absolute", top:"20%", left:"50%", transform:"translateX(-50%)",
-        width:500, height:400, background:"radial-gradient(ellipse,rgba(123,94,255,0.12),transparent 70%)",
+        width:500, height:400, background:"radial-gradient(ellipse,rgba(47,111,237,0.12),transparent 70%)",
         pointerEvents:"none" }}/>
       <div style={{ position:"absolute", bottom:"15%", right:"25%", width:300, height:300,
         background:"radial-gradient(ellipse,rgba(78,168,255,0.06),transparent 70%)",
@@ -90,10 +90,10 @@ export default function LoginPage() {
 
           <button type="submit" disabled={loading}
             style={{ width:"100%", padding:"12px",
-              background:"linear-gradient(135deg,#7B5EFF,#5B3EDF)", color:"#fff",
+              background:"linear-gradient(135deg,var(--primary),#5B3EDF)", color:"#fff",
               border:"none", borderRadius:8, fontSize:14, fontWeight:600,
               cursor:loading?"wait":"pointer",
-              boxShadow:"0 0 24px rgba(123,94,255,0.35)", opacity:loading?0.7:1 }}>
+              boxShadow:"0 0 24px rgba(47,111,237,0.35)", opacity:loading?0.7:1 }}>
             {loading ? "Connexion..." : "Se connecter"}
           </button>
         </form>

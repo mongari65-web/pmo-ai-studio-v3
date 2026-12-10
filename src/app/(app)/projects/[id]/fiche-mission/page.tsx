@@ -272,7 +272,7 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
                   <button onClick={()=>upd("livrables",fiche.livrables.filter((_,j)=>j!==i))} style={{ padding:"6px 8px", background:"transparent", border:"1px solid rgba(239,68,68,0.3)", borderRadius:6, cursor:"pointer", color:"#ef4444", marginTop:i===0?16:0 }}>✕</button>
                 </div>
               ))}
-              <button onClick={()=>upd("livrables",[...fiche.livrables,{titre:"",echeance:"",format:""}])} style={{ fontSize:11, color:"var(--primary-light)", background:"transparent", border:"1px dashed rgba(123,94,255,0.3)", borderRadius:6, padding:"4px 12px", cursor:"pointer" }}>+ Ajouter un livrable</button>
+              <button onClick={()=>upd("livrables",[...fiche.livrables,{titre:"",echeance:"",format:""}])} style={{ fontSize:11, color:"var(--primary-light)", background:"transparent", border:"1px dashed rgba(47,111,237,0.3)", borderRadius:6, padding:"4px 12px", cursor:"pointer" }}>+ Ajouter un livrable</button>
             </div>
 
             {/* Ressources */}

@@ -155,7 +155,7 @@ Génère un document complet, professionnel, directement utilisable. Format Mark
                     <Copy size={11}/> Copier
                   </button>
                   <button onClick={()=>{const b=new Blob([result],{type:"text/plain"});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download="document.md";a.click()}}
-                    style={{display:"flex",alignItems:"center",gap:5,padding:"5px 10px",background:"var(--primary-bg)",border:"1px solid rgba(123,94,255,0.3)",borderRadius:"var(--r6)",fontSize:11,color:"var(--primary-light)",cursor:"pointer"}}>
+                    style={{display:"flex",alignItems:"center",gap:5,padding:"5px 10px",background:"var(--primary-bg)",border:"1px solid rgba(47,111,237,0.3)",borderRadius:"var(--r6)",fontSize:11,color:"var(--primary-light)",cursor:"pointer"}}>
                     <Download size={11}/> .md
                   </button>
                 </div>

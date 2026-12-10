@@ -292,7 +292,7 @@ function SendModal({ isOpen, onClose, config }: SendModalProps) {
                       ["csv",   "📋", "CSV (.csv)"],
                     ] as const).map(([val, icon, lbl]) => (
                       <button key={val} onClick={()=>setFormat(val)}
-                        style={{ flex:1, padding:"9px 8px", borderRadius:8, border:`1px solid ${format===val?"var(--primary)":"var(--border)"}`, background:format===val?"rgba(123,94,255,0.1)":"transparent", color:format===val?"var(--primary-light)":"var(--text-2)", fontSize:12, fontWeight:600, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", gap:6 }}>
+                        style={{ flex:1, padding:"9px 8px", borderRadius:8, border:`1px solid ${format===val?"var(--primary)":"var(--border)"}`, background:format===val?"rgba(47,111,237,0.1)":"transparent", color:format===val?"var(--primary-light)":"var(--text-2)", fontSize:12, fontWeight:600, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", gap:6 }}>
                         <span>{icon}</span>{lbl}
                       </button>
                     ))}
@@ -418,7 +418,7 @@ export default function ExportMenu({ config }: ExportMenuProps) {
           }
         },
         {
-          key:"json", icon:FileJson, label:"JSON", color:"#a78bfa",
+          key:"json", icon:FileJson, label:"JSON", color:"var(--primary-light)",
           fn: async () => {
             const { exportJSON } = await import("@/lib/exportAll")
             exportJSON(config.jsonData ?? config.rows, config.filename)

@@ -106,7 +106,7 @@ function VelocityChart({ sprints, avgVel }: { sprints: SprintReview[]; avgVel: n
           {/* Aire livrés */}
           <polygon points={areaDone} fill="rgba(34,197,94,0.08)"/>
           {/* Ligne moyenne */}
-          <line x1={PAD} y1={avgY} x2={W-PAD} y2={avgY} stroke="rgba(123,94,255,0.4)" strokeWidth="1.5" strokeDasharray="5 3"/>
+          <line x1={PAD} y1={avgY} x2={W-PAD} y2={avgY} stroke="rgba(47,111,237,0.4)" strokeWidth="1.5" strokeDasharray="5 3"/>
           <text x={W-PAD+5} y={avgY+4} fontSize="9" fill="var(--primary)" fontWeight="600">moy.{avgVel}</text>
           {/* Courbe planifiés */}
           <polyline points={polyPlan} fill="none" stroke="#3b82f6" strokeWidth="2" strokeDasharray="5 3"/>
@@ -141,7 +141,7 @@ function VelocityChart({ sprints, avgVel }: { sprints: SprintReview[]; avgVel: n
 
         {/* Tooltip */}
         {tooltip && (
-          <div style={{position:"absolute",left:tooltip.x,top:tooltip.y,background:"#0F172A",border:"1px solid rgba(123,94,255,0.4)",borderRadius:10,padding:"10px 14px",minWidth:200,zIndex:100,boxShadow:"0 8px 32px rgba(0,0,0,0.5)",pointerEvents:"none"}}>
+          <div style={{position:"absolute",left:tooltip.x,top:tooltip.y,background:"#0F172A",border:"1px solid rgba(47,111,237,0.4)",borderRadius:10,padding:"10px 14px",minWidth:200,zIndex:100,boxShadow:"0 8px 32px rgba(0,0,0,0.5)",pointerEvents:"none"}}>
             <div style={{fontSize:12,fontWeight:800,color:"var(--primary-light)",marginBottom:6}}>Sprint {tooltip.sprint.num} — {tooltip.sprint.goal.slice(0,30)}{tooltip.sprint.goal.length>30?"...":""}</div>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6}}>
               <div style={{fontSize:11,color:"#3b82f6"}}>📋 Planifiés<br/><strong style={{fontSize:16}}>{tooltip.sprint.plannedPoints}</strong> pts</div>
@@ -346,7 +346,7 @@ export default function SprintPage() {
                         {story.acceptanceCriteria && <div style={{fontSize:10,color:"var(--text-3)",fontStyle:"italic",marginBottom:4}}>{story.acceptanceCriteria.slice(0,80)}...</div>}
                         <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
                           <span style={{fontSize:9,padding:"1px 6px",borderRadius:4,background:PRI_CFG[story.priority]?.color+"22",color:PRI_CFG[story.priority]?.color,fontWeight:700}}>{story.priority}</span>
-                          <span style={{fontSize:9,padding:"1px 6px",borderRadius:4,background:"rgba(123,94,255,0.1)",color:"var(--primary-light)"}}>{story.points} pts</span>
+                          <span style={{fontSize:9,padding:"1px 6px",borderRadius:4,background:"rgba(47,111,237,0.1)",color:"var(--primary-light)"}}>{story.points} pts</span>
                           {story.testType && <span style={{fontSize:9,padding:"1px 6px",borderRadius:4,background:TEST_CFG[story.testType]?.bg,color:TEST_CFG[story.testType]?.color,fontWeight:700}}>{story.testType}</span>}
                         </div>
                       </div>
@@ -387,7 +387,7 @@ export default function SprintPage() {
             </div>
             <div>
               {showNew && (
-                <div style={{background:"var(--bg-card)",border:"1px solid rgba(123,94,255,0.3)",borderRadius:12,padding:"14px 16px",marginBottom:14}}>
+                <div style={{background:"var(--bg-card)",border:"1px solid rgba(47,111,237,0.3)",borderRadius:12,padding:"14px 16px",marginBottom:14}}>
                   <h4 style={{fontSize:13,fontWeight:700,color:"var(--text-1)",margin:"0 0 10px"}}>Nouveau Sprint</h4>
                   <div style={{display:"grid",gridTemplateColumns:"2fr 1fr 1fr 1fr 1fr",gap:8,marginBottom:8}}>
                     <div>
@@ -528,7 +528,7 @@ export default function SprintPage() {
                           <div style={{fontSize:11,fontWeight:600,color:"var(--text-1)",marginBottom:5,lineHeight:1.4}}>{st.title||"(sans titre)"}</div>
                           <div style={{display:"flex",alignItems:"center",gap:5,flexWrap:"wrap"}}>
                             <span style={{fontSize:8,padding:"1px 5px",borderRadius:4,background:PRI_CFG[st.priority]?.color+"22",color:PRI_CFG[st.priority]?.color,fontWeight:700}}>{st.priority}</span>
-                            <span style={{fontSize:8,padding:"1px 5px",borderRadius:4,background:"rgba(123,94,255,0.1)",color:"var(--primary-light)"}}>{st.points}pts</span>
+                            <span style={{fontSize:8,padding:"1px 5px",borderRadius:4,background:"rgba(47,111,237,0.1)",color:"var(--primary-light)"}}>{st.points}pts</span>
                             {st.testType && <span style={{fontSize:8,padding:"1px 5px",borderRadius:4,background:TEST_CFG[st.testType]?.bg,color:TEST_CFG[st.testType]?.color,fontWeight:700}}>{st.testType}</span>}
                           </div>
                           {st.assignee && <div style={{fontSize:9,color:"var(--text-3)",marginTop:4}}>👤 {st.assignee}</div>}
@@ -637,7 +637,7 @@ export default function SprintPage() {
                           </tr>
                         )
                       })}
-                      <tr style={{background:"rgba(123,94,255,0.06)",borderTop:"2px solid var(--primary)"}}>
+                      <tr style={{background:"rgba(47,111,237,0.06)",borderTop:"2px solid var(--primary)"}}>
                         <td style={{padding:"8px 12px",fontSize:11,fontWeight:800,color:"var(--primary-light)"}} colSpan={2}>TOTAL / MOYENNE</td>
                         <td style={{padding:"8px 12px",fontSize:12,fontWeight:700,color:"#3b82f6"}}>{sprints.reduce((s,sp)=>s+sp.plannedPoints,0)}</td>
                         <td style={{padding:"8px 12px",fontSize:12,fontWeight:700,color:"#22c55e"}}>{totalPts}</td>

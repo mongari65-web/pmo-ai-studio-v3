@@ -417,8 +417,8 @@ export default function PERTPage() {
                 {[
                   { label:"EST", value:selectedTask.est, color:"#3b82f6" },
                   { label:"EFT", value:selectedTask.eft, color:"#3b82f6" },
-                  { label:"LST", value:selectedTask.lst, color:"#7c3aed" },
-                  { label:"LFT", value:selectedTask.lft, color:"#7c3aed" },
+                  { label:"LST", value:selectedTask.lst, color:"var(--primary-dark)" },
+                  { label:"LFT", value:selectedTask.lft, color:"var(--primary-dark)" },
                   { label:"Marge", value:selectedTask.critical?"Critique ⚠️":selectedTask.slack+"j", color:selectedTask.critical?"#ef4444":"#22c55e" },
                 ].map(k => (
                   <div key={k.label} style={{ textAlign:"center", padding:"6px 12px", background:"var(--bg-card)", borderRadius:8, border:"1px solid var(--border)" }}>

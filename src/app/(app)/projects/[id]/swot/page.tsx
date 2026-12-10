@@ -160,14 +160,14 @@ export default function SWOTPage() {
 
         {/* Recommandations stratégiques IA */}
         {strategic.length > 0 && (
-          <div style={{ background:"rgba(123,94,255,0.08)", border:"1px solid rgba(123,94,255,0.25)", borderRadius:12, padding:"14px 16px" }}>
+          <div style={{ background:"rgba(47,111,237,0.08)", border:"1px solid rgba(47,111,237,0.25)", borderRadius:12, padding:"14px 16px" }}>
             <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:12 }}>
               <Zap size={14} style={{ color:"var(--primary-light)" }}/>
               <h3 style={{ fontSize:13, fontWeight:700, color:"var(--primary-light)", margin:0 }}>Recommandations stratégiques IA</h3>
             </div>
             <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
               {strategic.map((s,i) => (
-                <div key={i} style={{ display:"flex", gap:10, padding:"8px 12px", background:"var(--bg-card)", borderRadius:8, border:"1px solid rgba(123,94,255,0.15)" }}>
+                <div key={i} style={{ display:"flex", gap:10, padding:"8px 12px", background:"var(--bg-card)", borderRadius:8, border:"1px solid rgba(47,111,237,0.15)" }}>
                   <span style={{ fontSize:12, fontWeight:700, color:"var(--primary-light)", flexShrink:0 }}>{i+1}.</span>
                   <span style={{ fontSize:12, color:"var(--text-1)", lineHeight:1.5 }}>{s}</span>
                 </div>

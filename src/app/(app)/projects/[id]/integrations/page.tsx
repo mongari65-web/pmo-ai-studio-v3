@@ -230,7 +230,7 @@ export default function IntegrationsPage() {
           )}
 
           {/* Guide global */}
-          <div style={{ background:"rgba(123,94,255,0.06)", border:"1px solid rgba(123,94,255,0.2)", borderRadius:10, padding:"12px 16px" }}>
+          <div style={{ background:"rgba(47,111,237,0.06)", border:"1px solid rgba(47,111,237,0.2)", borderRadius:10, padding:"12px 16px" }}>
             <p style={{ fontSize:12, fontWeight:700, color:"var(--primary-light)", margin:"0 0 8px" }}>🔗 Sources supportées</p>
             <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:10 }}>
               {[

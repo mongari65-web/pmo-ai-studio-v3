@@ -63,7 +63,7 @@ const PLAN_UI: Record<string, {
     ],
   },
   pro: {
-    icon: "⚡", color: "var(--primary)", bg: "rgba(123,94,255,0.12)", border: "var(--primary)",
+    icon: "⚡", color: "var(--primary)", bg: "rgba(47,111,237,0.12)", border: "var(--primary)",
     desc: "Pour les chefs de projet actifs sur plusieurs projets simultanément.",
     badge: "⭐ Le plus populaire", popular: true,
     cta: "Choisir Pro →", cta_style: "filled",

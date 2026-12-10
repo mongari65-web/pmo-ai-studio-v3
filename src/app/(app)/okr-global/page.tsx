@@ -179,11 +179,11 @@ export default function OKRGlobalPage() {
             {filtered.map(({ project:proj, objectives }) => (
               <div key={proj.id} style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, overflow:"hidden" }}>
                 {/* Header projet */}
-                <div style={{ padding:"10px 16px", borderBottom:"1px solid var(--border)", background:"rgba(123,94,255,0.06)", display:"flex", alignItems:"center", gap:10 }}>
+                <div style={{ padding:"10px 16px", borderBottom:"1px solid var(--border)", background:"rgba(47,111,237,0.06)", display:"flex", alignItems:"center", gap:10 }}>
                   <span style={{ fontSize:18 }}>{proj.icon||"📁"}</span>
                   <span style={{ fontSize:13, fontWeight:700, color:"var(--primary-light)" }}>{proj.name}</span>
                   <span style={{ fontSize:11, color:"var(--text-3)", marginLeft:"auto" }}>{objectives.length} objectif{objectives.length>1?"s":""}</span>
-                  <Link href={`/projects/${proj.id}/okr`} style={{ fontSize:11, color:"var(--primary-light)", textDecoration:"none", padding:"3px 10px", border:"1px solid rgba(123,94,255,0.3)", borderRadius:6 }}>
+                  <Link href={`/projects/${proj.id}/okr`} style={{ fontSize:11, color:"var(--primary-light)", textDecoration:"none", padding:"3px 10px", border:"1px solid rgba(47,111,237,0.3)", borderRadius:6 }}>
                     Gérer →
                   </Link>
                 </div>

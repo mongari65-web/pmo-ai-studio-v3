@@ -132,9 +132,9 @@ export default function OnboardingPage() {
           {STEPS.map((s,i) => (
             <div key={s.id} style={{ display:"flex", alignItems:"center", gap:6 }}>
               <div style={{ width:28, height:28, borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", fontSize:11, fontWeight:700,
-                background:i<step?"var(--primary)":i===step?"rgba(123,94,255,0.2)":"#0f172a",
+                background:i<step?"var(--primary)":i===step?"rgba(47,111,237,0.2)":"#0f172a",
                 border:"2px solid "+(i<=step?"var(--primary)":"#1e293b"),
-                color:i<step?"#fff":i===step?"#a78bfa":"#475569" }}>
+                color:i<step?"#fff":i===step?"var(--primary-light)":"#475569" }}>
                 {i < step ? <Check size={12}/> : i+1}
               </div>
               {i < STEPS.length-1 && <div style={{ width:20, height:1, background:i<step?"var(--primary)":"#1e293b" }}/>}
@@ -143,7 +143,7 @@ export default function OnboardingPage() {
         </div>
 
         {/* Card */}
-        <div style={{ background:"#0f172a", border:"1px solid #1e293b", borderRadius:16, padding:"32px", boxShadow:"0 0 60px rgba(123,94,255,0.1)" }}>
+        <div style={{ background:"#0f172a", border:"1px solid #1e293b", borderRadius:16, padding:"32px", boxShadow:"0 0 60px rgba(47,111,237,0.1)" }}>
           <div style={{ textAlign:"center", marginBottom:24 }}>
             <div style={{ fontSize:36, marginBottom:8 }}>{STEPS[step].icon}</div>
             <h1 style={{ fontSize:20, fontWeight:800, color:"#f1f5f9", margin:0 }}>{STEPS[step].title}</h1>
@@ -249,10 +249,10 @@ export default function OnboardingPage() {
                   const sel = tools.includes(t.id)
                   return (
                     <button key={t.id} onClick={()=>toggleTool(t.id)}
-                      style={{ padding:"12px 8px", borderRadius:10, border:"2px solid "+(sel?"var(--primary)":"#1e293b"), background:sel?"rgba(123,94,255,0.15)":"transparent", cursor:"pointer", textAlign:"center", position:"relative" }}>
+                      style={{ padding:"12px 8px", borderRadius:10, border:"2px solid "+(sel?"var(--primary)":"#1e293b"), background:sel?"rgba(47,111,237,0.15)":"transparent", cursor:"pointer", textAlign:"center", position:"relative" }}>
                       {sel && <div style={{ position:"absolute", top:6, right:6, width:14, height:14, borderRadius:"50%", background:"var(--primary)", display:"flex", alignItems:"center", justifyContent:"center" }}><Check size={8} style={{ color:"#fff" }}/></div>}
                       <div style={{ fontSize:22, marginBottom:4 }}>{t.icon}</div>
-                      <div style={{ fontSize:11, fontWeight:700, color:sel?"#a78bfa":"#94a3b8" }}>{t.label}</div>
+                      <div style={{ fontSize:11, fontWeight:700, color:sel?"var(--primary-light)":"#94a3b8" }}>{t.label}</div>
                       <div style={{ fontSize:9, color:"#475569" }}>{t.desc}</div>
                     </button>
                   )
@@ -269,7 +269,7 @@ export default function OnboardingPage() {
             <div style={{ textAlign:"center" }}>
               <p style={{ fontSize:13, color:"#94a3b8", margin:"0 0 20px", lineHeight:1.7 }}>
                 Tout est prêt ! Claude AI va générer<br/>
-                <strong style={{ color:"#a78bfa" }}>{project.name||"votre projet"}</strong> avec<br/>
+                <strong style={{ color:"var(--primary-light)" }}>{project.name||"votre projet"}</strong> avec<br/>
                 {tools.length} outil{tools.length>1?"s":""} PMO en quelques secondes.
               </p>
               <div style={{ display:"flex", flexDirection:"column", gap:6, marginBottom:20, textAlign:"left" }}>
@@ -306,18 +306,18 @@ export default function OnboardingPage() {
               </button>
             )}
             {step < 3 && (
-              <button onClick={next} style={{ flex:1, display:"flex", alignItems:"center", justifyContent:"center", gap:8, padding:"12px", background:"linear-gradient(135deg,#7B5EFF,#185FA5)", color:"#fff", border:"none", borderRadius:9, fontSize:13, fontWeight:700, cursor:"pointer" }}>
+              <button onClick={next} style={{ flex:1, display:"flex", alignItems:"center", justifyContent:"center", gap:8, padding:"12px", background:"linear-gradient(135deg,var(--primary),#185FA5)", color:"#fff", border:"none", borderRadius:9, fontSize:13, fontWeight:700, cursor:"pointer" }}>
                 Continuer <ChevronRight size={15}/>
               </button>
             )}
             {step === 3 && (
-              <button onClick={next} style={{ flex:1, display:"flex", alignItems:"center", justifyContent:"center", gap:8, padding:"12px", background:"linear-gradient(135deg,#7B5EFF,#185FA5)", color:"#fff", border:"none", borderRadius:9, fontSize:13, fontWeight:700, cursor:"pointer" }}>
+              <button onClick={next} style={{ flex:1, display:"flex", alignItems:"center", justifyContent:"center", gap:8, padding:"12px", background:"linear-gradient(135deg,var(--primary),#185FA5)", color:"#fff", border:"none", borderRadius:9, fontSize:13, fontWeight:700, cursor:"pointer" }}>
                 Prêt à générer ! <Sparkles size={15}/>
               </button>
             )}
             {step === 4 && !createdId && (
               <button onClick={generateAll} disabled={generating}
-                style={{ flex:1, display:"flex", alignItems:"center", justifyContent:"center", gap:8, padding:"14px", background:generating?"#1e293b":"linear-gradient(135deg,#7B5EFF,#185FA5)", color:"#fff", border:"none", borderRadius:9, fontSize:14, fontWeight:700, cursor:generating?"wait":"pointer" }}>
+                style={{ flex:1, display:"flex", alignItems:"center", justifyContent:"center", gap:8, padding:"14px", background:generating?"#1e293b":"linear-gradient(135deg,var(--primary),#185FA5)", color:"#fff", border:"none", borderRadius:9, fontSize:14, fontWeight:700, cursor:generating?"wait":"pointer" }}>
                 {generating ? <>⏳ Génération en cours...</> : <><Zap size={16}/> Générer avec l'IA</>}
               </button>
             )}

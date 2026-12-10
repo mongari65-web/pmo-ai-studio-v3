@@ -59,7 +59,7 @@ export default function MaintenancePage() {
 
           <p style={{ fontSize: 13, color: '#64748b', margin: '0 0 20px' }}>
             Pour toute urgence, contactez-nous à{' '}
-            <a href="mailto:support@pmoai.studio" style={{ color: '#7B5EFF', textDecoration: 'none', fontWeight: 600 }}>
+            <a href="mailto:support@pmoai.studio" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: 600 }}>
               support@pmoai.studio
             </a>
           </p>

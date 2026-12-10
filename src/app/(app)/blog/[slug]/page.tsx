@@ -134,7 +134,7 @@ function ImageEditor({ src, alt, caption, onUpdate }: { src:string; alt:string; 
   )
 
   return (
-    <div style={{ margin:"20px 0", border:"2px dashed rgba(123,94,255,0.4)", borderRadius:12, padding:16, background:"rgba(123,94,255,0.04)" }}>
+    <div style={{ margin:"20px 0", border:"2px dashed rgba(47,111,237,0.4)", borderRadius:12, padding:16, background:"rgba(47,111,237,0.04)" }}>
       <input ref={fileRef} type="file" accept="image/*" onChange={handleFile} style={{ display:"none" }}/>
       <div style={{ display:"flex", gap:8, marginBottom:10 }}>
         <button onClick={() => fileRef.current?.click()}
@@ -167,7 +167,7 @@ function EditableBlock({ content, onSave, style: blockStyle }: { content:string;
   if (!editing) return (
     <div style={{ position:"relative", cursor:"text" }} onDoubleClick={() => setEditing(true)}>
       <div style={blockStyle}>{val}</div>
-      <div style={{ position:"absolute", top:0, right:0, background:"rgba(123,94,255,0.1)", borderRadius:4, padding:"2px 6px", fontSize:9, color:"var(--primary-light)", opacity:0, transition:"opacity 0.15s" }}
+      <div style={{ position:"absolute", top:0, right:0, background:"rgba(47,111,237,0.1)", borderRadius:4, padding:"2px 6px", fontSize:9, color:"var(--primary-light)", opacity:0, transition:"opacity 0.15s" }}
         className="edit-hint">✏️ Double-clic pour modifier</div>
     </div>
   )
@@ -238,7 +238,7 @@ function ArticleEVM({ editMode, images, onImageUpdate }: any) {
             ].map(([ind,form,interp,val],i) => (
               <tr key={i} style={{ background:i%2===0?"var(--bg-card)":"var(--bg)", borderBottom:"1px solid var(--border)" }}>
                 <td style={TD}><strong style={{ color:"var(--primary-light)" }}>{ind}</strong></td>
-                <td style={TD}><code style={{ background:"rgba(123,94,255,0.1)", padding:"2px 6px", borderRadius:4, fontSize:12 }}>{form}</code></td>
+                <td style={TD}><code style={{ background:"rgba(47,111,237,0.1)", padding:"2px 6px", borderRadius:4, fontSize:12 }}>{form}</code></td>
                 <td style={TD}>{interp}</td>
                 <td style={TD}><strong>{val}</strong></td>
               </tr>
@@ -327,7 +327,7 @@ function ArticleEVM({ editMode, images, onImageUpdate }: any) {
         { num:"5", icon:"🚀", title:"Plan de rattrapage — Crashing ou Fast-Tracking", desc:"Définir des jalons de contrôle intermédiaires. Appliquer le Crashing sur le chemin critique." },
       ].map(a => (
         <div key={a.num} style={{ display:"flex", gap:14, padding:"14px 0", borderBottom:"1px solid var(--border)" }}>
-          <div style={{ width:36, height:36, borderRadius:"50%", background:"rgba(123,94,255,0.2)", border:"1px solid rgba(123,94,255,0.4)", display:"flex", alignItems:"center", justifyContent:"center", fontSize:16, flexShrink:0 }}>{a.icon}</div>
+          <div style={{ width:36, height:36, borderRadius:"50%", background:"rgba(47,111,237,0.2)", border:"1px solid rgba(47,111,237,0.4)", display:"flex", alignItems:"center", justifyContent:"center", fontSize:16, flexShrink:0 }}>{a.icon}</div>
           <div>
             <strong style={{ fontSize:13, color:"var(--text-1)" }}>Étape {a.num} : {a.title}</strong>
             <p style={{ fontSize:12, color:"var(--text-3)", margin:"4px 0 0", lineHeight:1.5 }}>{a.desc}</p>
@@ -605,7 +605,7 @@ function ArticleClaudeAI({ editMode, images, onImageUpdate }: any) {
         {n:"5",titre:"Exportez ou partagez",desc:"Export Excel, export Gamma AI pour vos présentations, ou partagez le lien direct. Le Gantt se met à jour automatiquement à chaque modification."},
       ].map((step,i) => (
         <div key={i} style={{display:"flex",gap:14,marginBottom:16,alignItems:"flex-start"}}>
-          <div style={{minWidth:36,height:36,borderRadius:"50%",background:"linear-gradient(135deg,#7B5EFF,#f97316)",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:800,fontSize:15,color:"#fff",flexShrink:0}}>{step.n}</div>
+          <div style={{minWidth:36,height:36,borderRadius:"50%",background:"linear-gradient(135deg,var(--primary),#f97316)",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:800,fontSize:15,color:"#fff",flexShrink:0}}>{step.n}</div>
           <div>
             <p style={{...P,margin:"0 0 4px",fontWeight:700,color:"var(--text-1)"}}>{step.titre}</p>
             <p style={{...P,margin:0,fontSize:13}}>{step.desc}</p>
@@ -713,7 +713,7 @@ function ArticleOKR({ editMode, images, onImageUpdate }: any) {
         "Les OKR d&apos;équipe doivent contribuer aux OKR de l&apos;entreprise — cascade visible",
         "Review hebdomadaire (check-in) + scoring trimestriel — pas de surprise en fin de trimestre",
       ].map((rule,i) => (
-        <p key={i} style={{...P,paddingLeft:16,borderLeft:"3px solid #7B5EFF",marginBottom:10}}>
+        <p key={i} style={{...P,paddingLeft:16,borderLeft:"3px solid var(--primary)",marginBottom:10}}>
           <strong style={{color:"var(--text-1)"}}>{i+1}.</strong> {rule}
         </p>
       ))}
@@ -816,7 +816,7 @@ export default function ArticlePage() {
                   </>
                 ) : isAdmin ? (
                   <button onClick={() => setEditMode(true)}
-                    style={{ display:"flex", alignItems:"center", gap:5, padding:"6px 14px", background:"rgba(123,94,255,0.12)", border:"1px solid rgba(123,94,255,0.3)", borderRadius:7, fontSize:12, fontWeight:600, color:"var(--primary-light)", cursor:"pointer" }}>
+                    style={{ display:"flex", alignItems:"center", gap:5, padding:"6px 14px", background:"rgba(47,111,237,0.12)", border:"1px solid rgba(47,111,237,0.3)", borderRadius:7, fontSize:12, fontWeight:600, color:"var(--primary-light)", cursor:"pointer" }}>
                     <Edit3 size={12}/> Modifier l'article
                   </button>
                 ) : null}
@@ -824,7 +824,7 @@ export default function ArticlePage() {
             </div>
 
             {editMode && (
-              <div style={{ background:"rgba(123,94,255,0.08)", border:"1px solid rgba(123,94,255,0.2)", borderRadius:8, padding:"8px 12px", marginBottom:14, fontSize:11, color:"var(--primary-light)" }}>
+              <div style={{ background:"rgba(47,111,237,0.08)", border:"1px solid rgba(47,111,237,0.2)", borderRadius:8, padding:"8px 12px", marginBottom:14, fontSize:11, color:"var(--primary-light)" }}>
                 ✏️ Mode édition actif — Cliquez sur les images pour les remplacer · Double-cliquez sur le texte pour modifier
               </div>
             )}
@@ -899,7 +899,7 @@ export default function ArticlePage() {
             <ArticleFeedback slug={slug}/>
 
             {/* CTA */}
-            <div style={{ marginTop:40, background:"linear-gradient(135deg,rgba(123,94,255,0.12),rgba(34,197,94,0.08))", border:"1px solid rgba(123,94,255,0.3)", borderRadius:16, padding:"24px", textAlign:"center" }}>
+            <div style={{ marginTop:40, background:"linear-gradient(135deg,rgba(47,111,237,0.12),rgba(34,197,94,0.08))", border:"1px solid rgba(47,111,237,0.3)", borderRadius:16, padding:"24px", textAlign:"center" }}>
               <div style={{ fontSize:28, marginBottom:10 }}>🚀</div>
               <h3 style={{ fontSize:18, fontWeight:800, color:"var(--text-1)", margin:"0 0 8px" }}>Pratiquez avec PMO AI Studio</h3>
               <p style={{ fontSize:13, color:"var(--text-3)", margin:"0 0 16px" }}>Générez votre EVM, RAID et Rapport CODIR en 30 secondes avec Claude AI</p>
@@ -948,7 +948,7 @@ export default function ArticlePage() {
               } as Record<string,string[]>)[slug] || ["Introduction","Concepts clés","Exemples pratiques","Conclusion","PMO AI Studio"]
               ).map((item,i) => (
                 <div key={i} style={{ padding:"5px 0", borderBottom:"1px solid var(--border)", fontSize:11, color:"var(--text-3)", display:"flex", alignItems:"center", gap:6 }}>
-                  <div style={{ width:16, height:16, borderRadius:"50%", background:"var(--primary-bg)", border:"1px solid rgba(123,94,255,0.3)", display:"flex", alignItems:"center", justifyContent:"center", fontSize:9, color:"var(--primary-light)", flexShrink:0 }}>{i+1}</div>
+                  <div style={{ width:16, height:16, borderRadius:"50%", background:"var(--primary-bg)", border:"1px solid rgba(47,111,237,0.3)", display:"flex", alignItems:"center", justifyContent:"center", fontSize:9, color:"var(--primary-light)", flexShrink:0 }}>{i+1}</div>
                   {item}
                 </div>
               ))}
