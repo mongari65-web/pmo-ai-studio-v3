@@ -4,6 +4,24 @@ import ProGate from "@/components/ProGate"
 import { useState, useMemo } from "react"
 import { Download, Eye, Search, CheckCircle2, Clock, Star, Filter } from "lucide-react"
 
+import { CalendarBlank, ChartBar, Coins, Flag, Handshake, Kanban, MagnifyingGlass, Notepad, PresentationChart, TreeStructure, UserCircle, UsersThree, Warning } from "@phosphor-icons/react"
+
+const TEMPLATE_ICONS: Record<string,[any,string]> = {
+  "backlog-kanban": [Kanban, "#7EE0A8"],
+  "dashboard-hebdo": [ChartBar, "#5B9BFF"],
+  "raid": [Warning, "#FF8A80"],
+  "suivi-jalons": [Flag, "#F3C969"],
+  "budget-evm": [Coins, "#F3C969"],
+  "plan-charge": [UserCircle, "#5EEAD4"],
+  "suivi-fournisseurs": [Handshake, "#5EEAD4"],
+  "wbs-dict": [TreeStructure, "#5B9BFF"],
+  "gantt-master": [CalendarBlank, "#5B9BFF"],
+  "raci-pro": [UsersThree, "#B9A8FF"],
+  "rapport-codir": [PresentationChart, "#B9A8FF"],
+  "note-cadrage": [Notepad, "#B9A8FF"],
+  "retex": [MagnifyingGlass, "#B9A8FF"],
+}
+
 const ALL_TEMPLATES = [
   // ── Pack Suivi Opérationnel ──────────────────────────────────
   {
@@ -274,8 +292,8 @@ export default function TemplatesPage() {
                   onMouseLeave={e => (e.currentTarget as any).style.borderColor = "var(--border)"}>
 
                   {/* Icône app */}
-                  <div style={{ width:52, height:52, borderRadius:12, background:t.iconBg, display:"flex", alignItems:"center", justifyContent:"center", fontSize:26, flexShrink:0, border:"1px solid rgba(255,255,255,0.1)" }}>
-                    {t.icon}
+                  <div style={{ width:52, height:52, borderRadius:12, background:"var(--bg-card2)", display:"flex", alignItems:"center", justifyContent:"center", fontSize:26, flexShrink:0, border:"1px solid rgba(255,255,255,0.1)" }}>
+                    {(() => { const ic = TEMPLATE_ICONS[t.id]; if(!ic) return t.icon; const Ic = ic[0]; return <Ic size={34} weight="duotone" color={ic[1]}/> })()}
                   </div>
 
                   {/* Infos principales */}

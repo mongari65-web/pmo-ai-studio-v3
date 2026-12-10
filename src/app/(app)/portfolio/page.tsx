@@ -1,4 +1,5 @@
 "use client"
+import { Heartbeat, ChartBar, Warning, FolderOpen } from "@phosphor-icons/react"
 import { useEffect, useState, useMemo } from "react"
 import { exportPDF } from "@/lib/exportAll"
 import EmailCaptureButton from "@/components/ui/EmailCaptureButton"
@@ -187,7 +188,7 @@ export default function PortfolioPage() {
         <div style={{ display:"grid", gridTemplateColumns:"1fr 2fr", gap:14 }}>
           {/* Radar santé portfolio */}
           <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-            <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:"0 0 8px" }}>🕸️ Santé portfolio</h3>
+            <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:"0 0 8px" }}><Heartbeat size={26} weight="duotone" color="#7EE0A8" style={{verticalAlign:"middle",marginRight:8}}/>Santé portfolio</h3>
             <ResponsiveContainer width="100%" height={180}>
               <RadarChart data={radarData}>
                 <PolarGrid stroke="var(--border)"/>
@@ -200,7 +201,7 @@ export default function PortfolioPage() {
 
           {/* Barre scores projets */}
           <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-            <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:"0 0 8px" }}>📊 Score santé par projet</h3>
+            <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:"0 0 8px" }}><ChartBar size={26} weight="duotone" color="#5B9BFF" style={{verticalAlign:"middle",marginRight:8}}/>Score santé par projet</h3>
             <ResponsiveContainer width="100%" height={180}>
               <BarChart data={projectsWithRAG.map(p=>({ name:p.name?.slice(0,14)+"…", score:p.score, rag:p.rag }))} barSize={28}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border)"/>
@@ -292,7 +293,7 @@ export default function PortfolioPage() {
                       <div style={{ marginBottom:10 }}>
                         {p.details.map((d:string, i:number) => (
                           <div key={i} style={{ display:"flex", alignItems:"center", gap:6, padding:"4px 8px", background:cfg.bg, borderRadius:6, marginBottom:4, fontSize:11, color:cfg.color }}>
-                            <span>⚠️</span> {d}
+                            <Warning size={18} weight="duotone" color="#F3C969" style={{verticalAlign:"middle",marginRight:4}}/> {d}
                           </div>
                         ))}
                       </div>
@@ -415,7 +416,7 @@ export default function PortfolioPage() {
 
         {filtered.length === 0 && (
           <div style={{ textAlign:"center", padding:"60px 20px" }}>
-            <div style={{ fontSize:40, marginBottom:12 }}>📁</div>
+            <FolderOpen size={56} weight="duotone" color="#5B9BFF" style={{marginBottom:12}}/>
             <p style={{ color:"var(--text-2)", fontSize:14 }}>Aucun projet trouvé</p>
             <Link href="/guide" style={{ fontSize:13, color:"var(--primary-light)", textDecoration:"none" }}>+ Créer un projet →</Link>
           </div>
