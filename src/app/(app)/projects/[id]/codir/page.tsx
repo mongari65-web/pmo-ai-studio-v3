@@ -234,11 +234,11 @@ export default function CODIRPage() {
                   </div>
                   {raidCrit.slice(0,3).map((r:any,i:number) => (
                     <div key={i} style={{ padding:"4px 8px", background:"#fef2f2", borderRadius:5, borderLeft:"3px solid #ef4444", marginBottom:4, fontSize:10 }}>
-                      <span style={{ fontWeight:700, color:"#ef4444" }}>{r.title}</span>
+                      <span style={{ fontWeight:700, color:"var(--c-red)" }}>{r.title}</span>
                       {r.owner && <span style={{ color:"#64748b" }}> — {r.owner}</span>}
                     </div>
                   ))}
-                  {raidCrit.length===0 && <p style={{ fontSize:11, color:"#22c55e", textAlign:"center", margin:0 }}><Emo e="✅"/> Aucun risque critique</p>}
+                  {raidCrit.length===0 && <p style={{ fontSize:11, color:"var(--c-green)", textAlign:"center", margin:0 }}><Emo e="✅"/> Aucun risque critique</p>}
                 </div>
               </div>
             </div>
@@ -248,7 +248,7 @@ export default function CODIRPage() {
               <div style={{ background:"#065f46", color:"#fff", padding:"7px 12px", fontSize:10, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}><Emo e="🏁"/> Jalons — Prochaines échéances</div>
               <div style={{ padding:"10px 12px" }}>
                 {jalonsRetard.length>0 && (
-                  <div style={{ padding:"5px 10px", background:"#fef2f2", borderRadius:5, borderLeft:"3px solid #ef4444", marginBottom:8, fontSize:10, color:"#ef4444", fontWeight:700 }}>
+                  <div style={{ padding:"5px 10px", background:"#fef2f2", borderRadius:5, borderLeft:"3px solid #ef4444", marginBottom:8, fontSize:10, color:"var(--c-red)", fontWeight:700 }}>
                     <Emo e="⚠️"/> {jalonsRetard.length} jalon(s) en retard
                   </div>
                 )}
@@ -259,7 +259,7 @@ export default function CODIRPage() {
                       return (
                         <div key={i} style={{ padding:"6px 10px", background:"#f0fdf4", borderRadius:5, border:"1px solid #bbf7d0" }}>
                           <div style={{ fontSize:10, fontWeight:700, color:"#065f46" }}>{j.name}</div>
-                          <div style={{ fontSize:9, color:"#64748b" }}>{j.date} · <span style={{ color:daysLeft<=7?"#ef4444":"#065f46", fontWeight:700 }}>{daysLeft}j</span></div>
+                          <div style={{ fontSize:9, color:"#64748b" }}>{j.date} · <span style={{ color:daysLeft<=7?"var(--c-red)":"#065f46", fontWeight:700 }}>{daysLeft}j</span></div>
                         </div>
                       )
                     })}

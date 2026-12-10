@@ -280,7 +280,7 @@ export default function RAIDPage() {
                           <td style={{ padding: "10px 10px", whiteSpace: "nowrap" }}>
                             <div style={{ display: "flex", gap: 5 }}>
                               <button onClick={() => startEdit(item)} style={{ padding: "4px 8px", background: "transparent", border: "1px solid var(--border)", borderRadius: 6, cursor: "pointer", color: "var(--text-3)" }}><Pencil size={12}/></button>
-                              <button onClick={() => deleteItem(item.id)} style={{ padding: "4px 8px", background: "transparent", border: "1px solid rgba(239,68,68,0.3)", borderRadius: 6, cursor: "pointer", color: "#ef4444" }}><Trash2 size={12}/></button>
+                              <button onClick={() => deleteItem(item.id)} style={{ padding: "4px 8px", background: "transparent", border: "1px solid rgba(239,68,68,0.3)", borderRadius: 6, cursor: "pointer", color: "var(--c-red)" }}><Trash2 size={12}/></button>
                             </div>
                           </td>
                         </>

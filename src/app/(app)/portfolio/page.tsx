@@ -298,7 +298,7 @@ export default function PortfolioPage() {
                         ))}
                       </div>
                     ) : (
-                      <div style={{ padding:"6px 10px", background:"rgba(34,197,94,0.08)", borderRadius:6, marginBottom:10, fontSize:11, color:"#22c55e", fontWeight:500 }}>
+                      <div style={{ padding:"6px 10px", background:"rgba(34,197,94,0.08)", borderRadius:6, marginBottom:10, fontSize:11, color:"var(--c-green)", fontWeight:500 }}>
                         ✅ Aucune alerte — projet sain
                       </div>
                     )}
@@ -349,7 +349,7 @@ export default function PortfolioPage() {
                   </div>
                   <div style={{ display:"flex", justifyContent:"space-between", fontSize:10, color:"var(--text-3)" }}>
                     <span>Score: <span style={{ color:cfg.color, fontWeight:700 }}>{p.score}</span></span>
-                    <span>Avt: <span style={{ color:"#3b82f6", fontWeight:700 }}>{p.completion??0}%</span></span>
+                    <span>Avt: <span style={{ color:"var(--c-blue)", fontWeight:700 }}>{p.completion??0}%</span></span>
                     {p.budget>0 && <span>{fmt(p.budget)}</span>}
                   </div>
                 </Link>
@@ -389,16 +389,16 @@ export default function PortfolioPage() {
                           <div style={{ width:60, height:5, background:"var(--bg)", borderRadius:3, overflow:"hidden" }}>
                             <div style={{ width:(p.completion??0)+"%", height:"100%", background:"#3b82f6", borderRadius:3 }}/>
                           </div>
-                          <span style={{ fontSize:11, color:"#3b82f6", fontWeight:600 }}>{p.completion??0}%</span>
+                          <span style={{ fontSize:11, color:"var(--c-blue)", fontWeight:600 }}>{p.completion??0}%</span>
                         </div>
                       </td>
-                      <td style={{ padding:"10px 12px", fontWeight:700, color:p.cpi===null?"#64748b":p.cpi>=1?"#22c55e":"#ef4444" }}>{p.cpi?p.cpi.toFixed(2):"—"}</td>
-                      <td style={{ padding:"10px 12px", fontWeight:700, color:p.spi===null?"#64748b":p.spi>=1?"#22c55e":"#ef4444" }}>{p.spi?p.spi.toFixed(2):"—"}</td>
-                      <td style={{ padding:"10px 12px", color:"#f59e0b", fontWeight:600 }}>{p.budget>0?fmt(p.budget):"—"}</td>
+                      <td style={{ padding:"10px 12px", fontWeight:700, color:p.cpi===null?"#64748b":p.cpi>=1?"var(--c-green)":"var(--c-red)" }}>{p.cpi?p.cpi.toFixed(2):"—"}</td>
+                      <td style={{ padding:"10px 12px", fontWeight:700, color:p.spi===null?"#64748b":p.spi>=1?"var(--c-green)":"var(--c-red)" }}>{p.spi?p.spi.toFixed(2):"—"}</td>
+                      <td style={{ padding:"10px 12px", color:"var(--c-amber)", fontWeight:600 }}>{p.budget>0?fmt(p.budget):"—"}</td>
                       <td style={{ padding:"10px 12px" }}>
                         {p.details.length > 0
                           ? <span style={{ fontSize:10, padding:"2px 8px", borderRadius:6, background:cfg.bg, color:cfg.color, fontWeight:600 }}>{p.details.length} alerte(s)</span>
-                          : <span style={{ fontSize:10, color:"#22c55e" }}>✅ OK</span>
+                          : <span style={{ fontSize:10, color:"var(--c-green)" }}>✅ OK</span>
                         }
                       </td>
                       <td style={{ padding:"10px 12px" }}>

@@ -236,7 +236,7 @@ export default function RoadmapPage() {
                               <span style={{ fontSize:12, fontWeight:700, color:"var(--text-1)", flex:1, lineHeight:1.3 }}>{item.title}</span>
                               <div style={{ display:"flex", gap:3, flexShrink:0 }}>
                                 <button onClick={() => setEditId(item.id)} style={{ padding:"2px 5px", background:"transparent", border:"1px solid var(--border)", borderRadius:4, cursor:"pointer", color:"var(--text-3)" }}><Pencil size={9}/></button>
-                                <button onClick={() => saveItems(items.filter(i=>i.id!==item.id))} style={{ padding:"2px 5px", background:"transparent", border:"1px solid rgba(239,68,68,0.3)", borderRadius:4, cursor:"pointer", color:"#ef4444" }}><Trash2 size={9}/></button>
+                                <button onClick={() => saveItems(items.filter(i=>i.id!==item.id))} style={{ padding:"2px 5px", background:"transparent", border:"1px solid rgba(239,68,68,0.3)", borderRadius:4, cursor:"pointer", color:"var(--c-red)" }}><Trash2 size={9}/></button>
                               </div>
                             </div>
                             {item.description && <p style={{ fontSize:10, color:"var(--text-3)", margin:"0 0 6px", lineHeight:1.4 }}>{item.description.slice(0,80)}{item.description.length>80?"…":""}</p>}

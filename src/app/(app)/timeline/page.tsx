@@ -162,7 +162,7 @@ export default function TimelinePage() {
 
           <div style={{ marginLeft:"auto", display:"flex", gap:6 }}>
             <button onClick={() => setShowCritical(!showCritical)}
-              style={{ padding:"5px 12px", borderRadius:20, fontSize:11, fontWeight:500, cursor:"pointer", border:"1px solid "+(showCritical?"#ef4444":"var(--border)"), background:showCritical?"rgba(239,68,68,0.1)":"transparent", color:showCritical?"#ef4444":"var(--text-3)" }}>
+              style={{ padding:"5px 12px", borderRadius:20, fontSize:11, fontWeight:500, cursor:"pointer", border:"1px solid "+(showCritical?"#ef4444":"var(--border)"), background:showCritical?"rgba(239,68,68,0.1)":"transparent", color:showCritical?"var(--c-red)":"var(--text-3)" }}>
               🔴 Critiques seulement
             </button>
             <div style={{ display:"flex", gap:3, background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:7, padding:2 }}>
@@ -214,7 +214,7 @@ export default function TimelinePage() {
                       {/* Lignes tâches */}
                       {!isCollapsed && tasks.map(task => (
                         <div key={task.id} style={{ height:ROW_H, display:"flex", alignItems:"center", gap:6, padding:"0 12px 0 28px", borderBottom:"1px solid var(--border)", background:"var(--bg-card)" }}>
-                          {task.critical && <span style={{ fontSize:8, color:"#ef4444", flexShrink:0 }}>●</span>}
+                          {task.critical && <span style={{ fontSize:8, color:"var(--c-red)", flexShrink:0 }}>●</span>}
                           <span style={{ fontSize:11, color:"var(--text-1)", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap", flex:1 }} title={task.name}>{task.name}</span>
                           <span style={{ fontSize:9, color:"var(--text-3)", flexShrink:0 }}>{task.progress}%</span>
                         </div>

@@ -141,8 +141,8 @@ export default function AdminSecurityPage() {
                   <td style={{ padding: "10px 12px", fontSize: 11, color: "var(--primary-light)" }}>{w.event_type}</td>
                   <td style={{ padding: "10px 12px" }}>
                     {w.processed
-                      ? <span style={{ display:"flex", alignItems:"center", gap:4, fontSize:11, color:"#22c55e" }}><CheckCircle size={11}/> Traité</span>
-                      : <span style={{ display:"flex", alignItems:"center", gap:4, fontSize:11, color:"#f59e0b" }}><Clock size={11}/> En attente</span>
+                      ? <span style={{ display:"flex", alignItems:"center", gap:4, fontSize:11, color:"var(--c-green)" }}><CheckCircle size={11}/> Traité</span>
+                      : <span style={{ display:"flex", alignItems:"center", gap:4, fontSize:11, color:"var(--c-amber)" }}><Clock size={11}/> En attente</span>
                     }
                   </td>
                   <td style={{ padding: "10px 12px", color: "var(--text-3)", fontSize: 11 }}>
@@ -160,7 +160,7 @@ export default function AdminSecurityPage() {
         <div style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 12, overflow: "hidden" }}>
           {banned.length === 0 ? (
             <div style={{ padding: "40px", textAlign: "center", color: "var(--text-3)" }}>
-              <CheckCircle size={32} style={{ color:"#22c55e", margin:"0 auto 10px", display:"block" }}/>
+              <CheckCircle size={32} style={{ color:"var(--c-green)", margin:"0 auto 10px", display:"block" }}/>
               Aucun compte banni
             </div>
           ) : (
@@ -175,13 +175,13 @@ export default function AdminSecurityPage() {
               <tbody>
                 {banned.map((u, idx) => (
                   <tr key={u.user_id} style={{ borderBottom: "1px solid var(--border)", background: idx%2===0?"var(--bg-card)":"var(--bg)" }}>
-                    <td style={{ padding: "10px 12px", fontWeight: 600, color: "#ef4444" }}>{u.full_name || "—"}</td>
+                    <td style={{ padding: "10px 12px", fontWeight: 600, color: "var(--c-red)" }}>{u.full_name || "—"}</td>
                     <td style={{ padding: "10px 12px", color: "var(--text-3)", fontSize: 11 }}>{u.email}</td>
                     <td style={{ padding: "10px 12px", color: "var(--text-3)", fontSize: 11 }}>
                       {new Date(u.created_at).toLocaleDateString("fr-FR")}
                     </td>
                     <td style={{ padding: "10px 12px" }}>
-                      <button onClick={() => unban(u.user_id)} style={{ display:"flex", alignItems:"center", gap:4, padding:"4px 10px", border:"1px solid #22c55e", borderRadius:6, background:"rgba(34,197,94,0.1)", color:"#22c55e", fontSize:11, cursor:"pointer", fontWeight:600 }}>
+                      <button onClick={() => unban(u.user_id)} style={{ display:"flex", alignItems:"center", gap:4, padding:"4px 10px", border:"1px solid #22c55e", borderRadius:6, background:"rgba(34,197,94,0.1)", color:"var(--c-green)", fontSize:11, cursor:"pointer", fontWeight:600 }}>
                         <CheckCircle size={11}/> Réactiver
                       </button>
                     </td>

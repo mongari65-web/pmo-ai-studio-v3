@@ -198,7 +198,7 @@ export default function GanttPage() {
         {/* Stats */}
         <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:12, marginBottom:16 }}>
           {[
-            { label:"Tâches", value:tasks.length, color:"var(--border)" },
+            { label:"Tâches", value:tasks.length, color:"var(--text-2)" },
             { label:"Critiques", value:criticalCount, color:"#ef4444" },
             { label:"En cours", value:inProgressCount, color:"#f59e0b" },
             { label:"Terminées", value:doneCount, color:"#22c55e" },
@@ -215,7 +215,7 @@ export default function GanttPage() {
           {[["visual","📊 Gantt visuel"],["table","📋 Tableau"]].map(([k,l]) => (
             <button key={k} onClick={() => setViewMode(k as any)}
               style={{ padding:"7px 14px", borderRadius:8, border:"1px solid", fontSize:12, fontWeight:600, cursor:"pointer",
-                borderColor:viewMode===k?"var(--primary)":"#1e293b", background:viewMode===k?"#1e3a5f":"#0f172a",
+                borderColor:viewMode===k?"var(--primary)":"var(--border)", background:viewMode===k?"#1e3a5f":"var(--bg-card)",
                 color:viewMode===k?"#60a5fa":"#64748b" }}>
               <EText>{l}</EText>
             </button>
@@ -311,9 +311,9 @@ export default function GanttPage() {
                         onClick={() => setSelectedId(selectedId===task.id?null:task.id)}>
                         <div style={{ display:"flex", alignItems:"center", gap:4, overflow:"hidden" }}>
                           <span style={{ fontSize:9, color:"var(--text-2)", fontFamily:"monospace", flexShrink:0 }}>{task.wbs}</span>
-                          {task.type==="milestone" && <span style={{ color:"#f59e0b", fontSize:10 }}>◆</span>}
-                          {task.critical && <span style={{ color:"#ef4444", fontSize:9 }}>●</span>}
-                          <span style={{ fontSize:11, color: task.critical?"#fca5a5":"var(--border)", whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis" }}>
+                          {task.type==="milestone" && <span style={{ color:"var(--c-amber)", fontSize:10 }}>◆</span>}
+                          {task.critical && <span style={{ color:"var(--c-red)", fontSize:9 }}>●</span>}
+                          <span style={{ fontSize:11, color: task.critical?"var(--c-red)":"var(--text-1)", whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis" }}>
                             {task.name}
                           </span>
                         </div>
@@ -429,12 +429,12 @@ export default function GanttPage() {
               const t = tasks.find(t=>t.id===selectedId)
               if (!t) return null
               return (
-                <div style={{ padding:"12px 16px", borderTop:"1px solid var(--border)", background:"#0a0f1a", display:"flex", gap:16, flexWrap:"wrap", alignItems:"center" }}>
+                <div style={{ padding:"12px 16px", borderTop:"1px solid var(--border)", background:"var(--border)", display:"flex", gap:16, flexWrap:"wrap", alignItems:"center" }}>
                   <span style={{ fontSize:12, fontWeight:600, color:"var(--text-1)" }}>{t.name}</span>
                   <span style={{ fontSize:11, color:"var(--text-3)" }}><Emo e="📅"/> {t.start} → {t.end} ({t.duration}j)</span>
-                  <span style={{ fontSize:11, color:"#60a5fa" }}><Emo e="👤"/> {t.responsible}</span>
-                  <span style={{ fontSize:11, color:t.critical?"#ef4444":"#22c55e" }}><EText>{t.critical?"⚠️ Critique":"✅ Normal"}</EText></span>
-                  {t.dependencies && <span style={{ fontSize:11, color:"#f59e0b" }}>→ Dép: {t.dependencies}</span>}
+                  <span style={{ fontSize:11, color:"var(--c-blue)" }}><Emo e="👤"/> {t.responsible}</span>
+                  <span style={{ fontSize:11, color:t.critical?"var(--c-red)":"var(--c-green)" }}><EText>{t.critical?"⚠️ Critique":"✅ Normal"}</EText></span>
+                  {t.dependencies && <span style={{ fontSize:11, color:"var(--c-amber)" }}>→ Dép: {t.dependencies}</span>}
                   <button onClick={() => deleteTask(t.id)}
                     style={{ marginLeft:"auto", padding:"4px 10px", background:"#7f1d1d", color:"#fca5a5", border:"none", borderRadius:6, fontSize:11, cursor:"pointer" }}>
                     Supprimer
@@ -458,7 +458,7 @@ export default function GanttPage() {
               </thead>
               <tbody>
                 {tasks.map((task,i) => (
-                  <tr key={task.id} style={{ borderBottom:"1px solid var(--bg-card)", background:i%2===0?"#0f172a":"#0a0f1a",
+                  <tr key={task.id} style={{ borderBottom:"1px solid var(--bg-card)", background:i%2===0?"var(--bg-card)":"var(--bg-card2)",
                     borderLeft:`3px solid ${task.critical?"#ef4444":phaseColor(task.phase)}` }}>
                     {editId===task.id && editRow ? (
                       <>
@@ -502,14 +502,14 @@ export default function GanttPage() {
                     ) : (
                       <>
                         <td style={{ padding:"7px 10px", color:"var(--text-3)", fontFamily:"monospace" }}>{task.wbs}</td>
-                        <td style={{ padding:"7px 10px", color:"var(--border)", fontWeight:500 }}>
-                          {task.type==="milestone"&&<span style={{ color:"#f59e0b", marginRight:4 }}>◆</span>}{task.name}
+                        <td style={{ padding:"7px 10px", color:"var(--text-1)", fontWeight:500 }}>
+                          {task.type==="milestone"&&<span style={{ color:"var(--c-amber)", marginRight:4 }}>◆</span>}{task.name}
                         </td>
                         <td style={{ padding:"7px 10px", color:phaseColor(task.phase) }}>{task.phase}</td>
                         <td style={{ padding:"7px 10px", color:"var(--text-3)" }}>{task.start}</td>
                         <td style={{ padding:"7px 10px", color:"var(--text-3)" }}>{task.end}</td>
-                        <td style={{ padding:"7px 10px", color:"var(--border)" }}>{task.duration}j</td>
-                        <td style={{ padding:"7px 10px", color:"#60a5fa" }}>{task.responsible}</td>
+                        <td style={{ padding:"7px 10px", color:"var(--text-2)" }}>{task.duration}j</td>
+                        <td style={{ padding:"7px 10px", color:"var(--c-blue)" }}>{task.responsible}</td>
                         <td style={{ padding:"7px 10px" }}>
                           <div style={{ display:"flex", alignItems:"center", gap:6 }}>
                             <div style={{ width:50, height:4, background:"var(--bg-card2)", borderRadius:2, overflow:"hidden" }}>
@@ -519,15 +519,15 @@ export default function GanttPage() {
                           </div>
                         </td>
                         <td style={{ padding:"7px 10px" }}>
-                          {task.critical && <span style={{ fontSize:10, background:"rgba(239,68,68,0.2)", color:"#ef4444", borderRadius:4, padding:"2px 6px" }}>Critique</span>}
+                          {task.critical && <span style={{ fontSize:10, background:"rgba(239,68,68,0.2)", color:"var(--c-red)", borderRadius:4, padding:"2px 6px" }}>Critique</span>}
                         </td>
-                        <td style={{ padding:"7px 10px", color:"#f59e0b", fontSize:11 }}>{task.dependencies}</td>
+                        <td style={{ padding:"7px 10px", color:"var(--c-amber)", fontSize:11 }}>{task.dependencies}</td>
                         <td style={{ padding:"7px 10px" }}>
                           <div style={{ display:"flex", gap:4 }}>
                             <button onClick={()=>{setEditId(task.id);setEditRow({...task})}}
-                              style={{ padding:"3px 7px", background:"var(--bg-card2)", border:"none", borderRadius:4, color:"#60a5fa", cursor:"pointer", fontSize:10 }}><Emo e="✏️" size={14}/></button>
+                              style={{ padding:"3px 7px", background:"var(--bg-card2)", border:"none", borderRadius:4, color:"var(--c-blue)", cursor:"pointer", fontSize:10 }}><Emo e="✏️" size={14}/></button>
                             <button onClick={()=>deleteTask(task.id)}
-                              style={{ padding:"3px 7px", background:"var(--bg-card2)", border:"none", borderRadius:4, color:"#ef4444", cursor:"pointer", fontSize:10 }}><Emo e="🗑️" size={14}/></button>
+                              style={{ padding:"3px 7px", background:"var(--bg-card2)", border:"none", borderRadius:4, color:"var(--c-red)", cursor:"pointer", fontSize:10 }}><Emo e="🗑️" size={14}/></button>
                           </div>
                         </td>
                       </>

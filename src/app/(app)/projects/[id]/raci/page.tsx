@@ -345,7 +345,7 @@ export default function RACIPage() {
                           <button
                             onClick={()=>saveSilent(rows.filter(r=>r.id!==row.id), actors, mode)}
                             title="Supprimer"
-                            style={{ padding:"3px 7px", background:"transparent", border:"1px solid rgba(239,68,68,0.35)", borderRadius:4, cursor:"pointer", color:"#ef4444" }}>
+                            style={{ padding:"3px 7px", background:"transparent", border:"1px solid rgba(239,68,68,0.35)", borderRadius:4, cursor:"pointer", color:"var(--c-red)" }}>
                             <Trash2 size={11}/>
                           </button>
                         </div>
@@ -383,7 +383,7 @@ export default function RACIPage() {
                 style={{ width:"100%", fontSize:11, border:"1px solid var(--border)", borderRadius:6, padding:"5px 7px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box" }}/>
             </div>
             <div>
-              <div style={{ fontSize:9, color:"#ef4444", marginBottom:2 }}>R — Réalise</div>
+              <div style={{ fontSize:9, color:"var(--c-red)", marginBottom:2 }}>R — Réalise</div>
               <input value={newRow.responsible} onChange={e=>setNewRow(p=>({...p,responsible:e.target.value}))} placeholder="Acteur(s)"
                 style={{ width:"100%", fontSize:11, border:"1px solid rgba(239,68,68,0.3)", borderRadius:6, padding:"5px 7px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box" }}/>
             </div>
@@ -393,12 +393,12 @@ export default function RACIPage() {
                 style={{ width:"100%", fontSize:11, border:"1px solid rgba(47,111,237,0.3)", borderRadius:6, padding:"5px 7px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box" }}/>
             </div>
             <div>
-              <div style={{ fontSize:9, color:"#f59e0b", marginBottom:2 }}>C — Consulté</div>
+              <div style={{ fontSize:9, color:"var(--c-amber)", marginBottom:2 }}>C — Consulté</div>
               <input value={newRow.consulted} onChange={e=>setNewRow(p=>({...p,consulted:e.target.value}))} placeholder="Acteur(s)"
                 style={{ width:"100%", fontSize:11, border:"1px solid rgba(245,158,11,0.3)", borderRadius:6, padding:"5px 7px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box" }}/>
             </div>
             <div>
-              <div style={{ fontSize:9, color:"#3b82f6", marginBottom:2 }}>I — Informé</div>
+              <div style={{ fontSize:9, color:"var(--c-blue)", marginBottom:2 }}>I — Informé</div>
               <input value={newRow.informed} onChange={e=>setNewRow(p=>({...p,informed:e.target.value}))} placeholder="Acteur(s)"
                 style={{ width:"100%", fontSize:11, border:"1px solid rgba(59,130,246,0.3)", borderRadius:6, padding:"5px 7px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box" }}/>
             </div>

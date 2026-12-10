@@ -232,7 +232,7 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
 
             {/* Contexte */}
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-              <h3 style={{ fontSize:12, fontWeight:700, color:"#3b82f6", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="🌍"/> Contexte</h3>
+              <h3 style={{ fontSize:12, fontWeight:700, color:"var(--c-blue)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="🌍"/> Contexte</h3>
               <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10, marginBottom:10 }}>
                 <div>{lbl("Client")}<input value={fiche.client} onChange={e=>upd("client",e.target.value)} style={inp}/></div>
                 <div>{lbl("Direction / BU")}<input value={fiche.direction} onChange={e=>upd("direction",e.target.value)} style={inp}/></div>
@@ -254,7 +254,7 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
 
             {/* Objectifs */}
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-              <h3 style={{ fontSize:12, fontWeight:700, color:"#22c55e", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="✅"/> Objectifs</h3>
+              <h3 style={{ fontSize:12, fontWeight:700, color:"var(--c-green)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="✅"/> Objectifs</h3>
               <div style={{ marginBottom:10 }}>{lbl("Objectif principal")}<textarea value={fiche.objectifPrincipal} onChange={e=>upd("objectifPrincipal",e.target.value)} rows={2} style={textarea}/></div>
               <div>{lbl("Objectifs secondaires")}</div>
               {fiche.objectifsSecondaires.map((o,i) => (
@@ -264,13 +264,13 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
 
             {/* Livrables */}
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-              <h3 style={{ fontSize:12, fontWeight:700, color:"#f59e0b", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="📦"/> Livrables</h3>
+              <h3 style={{ fontSize:12, fontWeight:700, color:"var(--c-amber)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="📦"/> Livrables</h3>
               {fiche.livrables.map((l,i) => (
                 <div key={i} style={{ display:"grid", gridTemplateColumns:"2fr 1fr 1fr auto", gap:8, marginBottom:8, alignItems:"flex-end" }}>
                   <div>{i===0&&lbl("Titre")}<input value={l.titre} onChange={e=>{ const arr=[...fiche.livrables]; arr[i]={...arr[i],titre:e.target.value}; upd("livrables",arr) }} placeholder="Nom du livrable" style={inp}/></div>
                   <div>{i===0&&lbl("Échéance")}<input type="date" value={l.echeance} onChange={e=>{ const arr=[...fiche.livrables]; arr[i]={...arr[i],echeance:e.target.value}; upd("livrables",arr) }} style={inp}/></div>
                   <div>{i===0&&lbl("Format")}<input value={l.format} onChange={e=>{ const arr=[...fiche.livrables]; arr[i]={...arr[i],format:e.target.value}; upd("livrables",arr) }} placeholder="Word, PDF..." style={inp}/></div>
-                  <button onClick={()=>upd("livrables",fiche.livrables.filter((_,j)=>j!==i))} style={{ padding:"6px 8px", background:"transparent", border:"1px solid rgba(239,68,68,0.3)", borderRadius:6, cursor:"pointer", color:"#ef4444", marginTop:i===0?16:0 }}>✕</button>
+                  <button onClick={()=>upd("livrables",fiche.livrables.filter((_,j)=>j!==i))} style={{ padding:"6px 8px", background:"transparent", border:"1px solid rgba(239,68,68,0.3)", borderRadius:6, cursor:"pointer", color:"var(--c-red)", marginTop:i===0?16:0 }}>✕</button>
                 </div>
               ))}
               <button onClick={()=>upd("livrables",[...fiche.livrables,{titre:"",echeance:"",format:""}])} style={{ fontSize:11, color:"var(--primary-light)", background:"transparent", border:"1px dashed rgba(47,111,237,0.3)", borderRadius:6, padding:"4px 12px", cursor:"pointer" }}>+ Ajouter un livrable</button>
@@ -278,7 +278,7 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
 
             {/* Ressources */}
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-              <h3 style={{ fontSize:12, fontWeight:700, color:"#ef4444", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="👥"/> Ressources & Budget</h3>
+              <h3 style={{ fontSize:12, fontWeight:700, color:"var(--c-red)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="👥"/> Ressources & Budget</h3>
               <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr 1fr", gap:10 }}>
                 {[["chefProjet","Chef de Projet"],["equipe","Équipe"],["budget","Budget"],["duree","Durée"]].map(([k,l]) => (
                   <div key={k}>{lbl(l)}<input value={(fiche as any)[k]} onChange={e=>upd(k as keyof FicheMission,e.target.value)} style={inp}/></div>

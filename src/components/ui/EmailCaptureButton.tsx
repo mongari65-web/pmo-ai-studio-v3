@@ -140,7 +140,7 @@ export default function EmailCaptureButton({ captureId, title, projectName }: Pr
                 <>
                   <div style={{ marginBottom:14 }}>
                     <label style={{ fontSize:12, fontWeight:600, color:"var(--text-2)", display:"block", marginBottom:5 }}>
-                      Destinataire <span style={{ color:"#ef4444" }}>*</span>
+                      Destinataire <span style={{ color:"var(--c-red)" }}>*</span>
                     </label>
                     <input
                       type="email" value={to}
@@ -157,7 +157,7 @@ export default function EmailCaptureButton({ captureId, title, projectName }: Pr
                   </div>
 
                   {step === "error" && error && (
-                    <div style={{ background:"rgba(220,38,38,0.08)", border:"1px solid rgba(220,38,38,0.25)", borderRadius:8, padding:"9px 12px", fontSize:12, color:"#dc2626", marginBottom:14 }}>
+                    <div style={{ background:"rgba(220,38,38,0.08)", border:"1px solid rgba(220,38,38,0.25)", borderRadius:8, padding:"9px 12px", fontSize:12, color:"var(--c-red)", marginBottom:14 }}>
                       ❌ {error}
                     </div>
                   )}

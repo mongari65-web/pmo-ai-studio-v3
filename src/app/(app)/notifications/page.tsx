@@ -204,7 +204,7 @@ export default function NotificationsPage() {
                     </p>
                   </div>
                   <button onClick={e => { e.stopPropagation(); deleteNotif(n.id) }}
-                    style={{ padding:"4px 6px", background:"transparent", border:"1px solid rgba(239,68,68,0.2)", borderRadius:5, cursor:"pointer", color:"#ef4444", flexShrink:0 }}>
+                    style={{ padding:"4px 6px", background:"transparent", border:"1px solid rgba(239,68,68,0.2)", borderRadius:5, cursor:"pointer", color:"var(--c-red)", flexShrink:0 }}>
                     <Trash2 size={11}/>
                   </button>
                 </div>
@@ -230,7 +230,7 @@ export default function NotificationsPage() {
                       <div style={{ fontSize:10, color:"var(--text-3)" }}>{p.desc}</div>
                     </div>
                     <button onClick={() => p.set(!p.val)}
-                      style={{ display:"flex", alignItems:"center", gap:5, padding:"4px 12px", border:"1px solid "+(p.val?"#22c55e":"var(--border)"), borderRadius:20, background:p.val?"rgba(34,197,94,0.1)":"transparent", color:p.val?"#22c55e":"var(--text-3)", fontSize:12, fontWeight:600, cursor:"pointer" }}>
+                      style={{ display:"flex", alignItems:"center", gap:5, padding:"4px 12px", border:"1px solid "+(p.val?"#22c55e":"var(--border)"), borderRadius:20, background:p.val?"rgba(34,197,94,0.1)":"transparent", color:p.val?"var(--c-green)":"var(--text-3)", fontSize:12, fontWeight:600, cursor:"pointer" }}>
                       {p.val ? <><ToggleRight size={14}/> Activé</> : <><ToggleLeft size={14}/> Désactivé</>}
                     </button>
                   </div>
@@ -261,12 +261,12 @@ export default function NotificationsPage() {
 
             {/* Info setup */}
             <div style={{ background:"rgba(59,130,246,0.06)", border:"1px solid rgba(59,130,246,0.2)", borderRadius:10, padding:"12px 16px" }}>
-              <p style={{ fontSize:12, fontWeight:600, color:"#3b82f6", margin:"0 0 6px" }}>📋 Configuration requise</p>
+              <p style={{ fontSize:12, fontWeight:600, color:"var(--c-blue)", margin:"0 0 6px" }}>📋 Configuration requise</p>
               <p style={{ fontSize:11, color:"var(--text-2)", margin:"0 0 4px", lineHeight:1.5 }}>Pour activer l'envoi d'emails, ajoutez dans <code style={{ background:"var(--bg)", padding:"1px 5px", borderRadius:3, fontFamily:"monospace" }}>.env.local</code> :</p>
               <code style={{ display:"block", background:"var(--bg)", padding:"8px 10px", borderRadius:6, fontSize:11, fontFamily:"monospace", color:"var(--text-1)" }}>
                 RESEND_API_KEY=re_votre_cle_api
               </code>
-              <p style={{ fontSize:10, color:"var(--text-3)", margin:"6px 0 0" }}>Obtenez une clé gratuite sur <a href="https://resend.com" target="_blank" rel="noopener noreferrer" style={{ color:"#3b82f6" }}>resend.com</a> (3 000 emails/mois gratuits)</p>
+              <p style={{ fontSize:10, color:"var(--text-3)", margin:"6px 0 0" }}>Obtenez une clé gratuite sur <a href="https://resend.com" target="_blank" rel="noopener noreferrer" style={{ color:"var(--c-blue)" }}>resend.com</a> (3 000 emails/mois gratuits)</p>
             </div>
           </div>
         )}

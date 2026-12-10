@@ -191,7 +191,7 @@ export default function BudgetEVMPage() {
               <tr style={{ background:"linear-gradient(135deg,#1d4ed8,#2563eb)" }}>
                 <th style={{ padding:"8px 10px", textAlign:"left", color:"#fff", fontSize:11, width:60 }}>WBS</th>
                 <th style={{ padding:"8px 10px", textAlign:"left", color:"#fff", fontSize:11, minWidth:160 }}>Tâche</th>
-                <th style={{ padding:"8px 10px", textAlign:"right", color:"#f59e0b", fontSize:11, width:70 }}>TBC</th>
+                <th style={{ padding:"8px 10px", textAlign:"right", color:"var(--c-amber)", fontSize:11, width:70 }}>TBC</th>
                 {MONTHS.map((m,i) => (
                   <th key={m} style={{ padding:"8px 6px", textAlign:"right", fontSize:10, width:58,
                     color: i === cp ? "#60a5fa" : "#94a3b8",
@@ -203,10 +203,10 @@ export default function BudgetEVMPage() {
             </thead>
             <tbody>
               {evm.tasks.map((task, ri) => (
-                <tr key={task.id} style={{ borderBottom:"1px solid var(--bg-card)", background: ri%2===0?"#0f172a":"#0a0f1a" }}>
+                <tr key={task.id} style={{ borderBottom:"1px solid var(--bg-card)", background: ri%2===0?"var(--bg-card)":"var(--bg-card2)" }}>
                   <td style={{ padding:"6px 10px", color:"var(--text-3)", fontFamily:"monospace" }}>{task.wbs}</td>
                   <td style={{ padding:"6px 10px", color:"var(--text-1)", fontWeight:500 }}>{task.name}</td>
-                  <td style={{ padding:"6px 10px", textAlign:"right", color:"#f59e0b", fontWeight:700 }}>
+                  <td style={{ padding:"6px 10px", textAlign:"right", color:"var(--c-amber)", fontWeight:700 }}>
                     {task.bac.toLocaleString("fr-FR")}
                   </td>
                   {MONTHS.map((_,mi) => {
@@ -225,7 +225,7 @@ export default function BudgetEVMPage() {
                             color: val > 0 ? (mi===cp ? "#60a5fa" : "#94a3b8") : "#334155",
                             cursor:"text"
                           }}
-                          onFocus={e => { e.target.style.background="#1e293b"; e.target.style.color="var(--border)" }}
+                          onFocus={e => { e.target.style.background="var(--bg-card2)"; e.target.style.color="var(--text-1)" }}
                         />
                       </td>
                     )
@@ -235,15 +235,15 @@ export default function BudgetEVMPage() {
             </tbody>
             <tfoot>
               <tr style={{ background:"var(--bg-card2)", borderTop:"2px solid #2563eb" }}>
-                <td colSpan={2} style={{ padding:"8px 10px", color:"#60a5fa", fontWeight:700, fontSize:12 }}>
+                <td colSpan={2} style={{ padding:"8px 10px", color:"var(--c-blue)", fontWeight:700, fontSize:12 }}>
                   Total {type.toUpperCase()}
                 </td>
-                <td style={{ padding:"8px 10px", textAlign:"right", color:"#f59e0b", fontWeight:700 }}>
+                <td style={{ padding:"8px 10px", textAlign:"right", color:"var(--c-amber)", fontWeight:700 }}>
                   {grandTotal.toLocaleString("fr-FR")}
                 </td>
                 {totals.map((t,i) => (
                   <td key={i} style={{ padding:"8px 6px", textAlign:"right", fontWeight:700, fontSize:11,
-                    color: i===cp ? "#60a5fa" : "var(--border)",
+                    color: i===cp ? "var(--c-blue)" : "var(--text-2)",
                     background: i===cp ? "rgba(59,130,246,0.15)" : "transparent" }}>
                     {t > 0 ? t.toLocaleString("fr-FR") : "–"}
                   </td>
@@ -295,11 +295,11 @@ export default function BudgetEVMPage() {
             <div style={{ display:"flex", alignItems:"center", gap:10 }}>
               <span style={{ fontSize:12, color:"var(--text-3)", fontWeight:500 }}>Période courante :</span>
               <select value={cp} onChange={e => { const cp = +e.target.value; setEvm(prev => ({...prev, currentPeriod: cp})); save({...evm, currentPeriod: cp}) }}
-                style={{ background:"var(--bg-card2)", border:"1px solid var(--border)", borderRadius:6, color:"#60a5fa", padding:"4px 10px", fontSize:12, fontWeight:600, cursor:"pointer" }}>
+                style={{ background:"var(--bg-card2)", border:"1px solid var(--border)", borderRadius:6, color:"var(--c-blue)", padding:"4px 10px", fontSize:12, fontWeight:600, cursor:"pointer" }}>
                 {MONTHS.map((m,i) => <option key={m} value={i}>{m}</option>)}
               </select>
             </div>
-            <span style={{ fontSize:12, color:"var(--text-3)" }}>BAC total : <strong style={{ color:"var(--border)" }}>{fmt(totalBAC)}</strong></span>
+            <span style={{ fontSize:12, color:"var(--text-3)" }}>BAC total : <strong style={{ color:"var(--text-1)" }}>{fmt(totalBAC)}</strong></span>
           </div>
           <div style={{ display:"grid", gridTemplateColumns:"repeat(8,1fr)", gap:8 }}>
             <KPIBadge label="PV" value={fmt(totalPV)} sub="Planifié" color="#3b82f6" good={null}/>
@@ -319,8 +319,8 @@ export default function BudgetEVMPage() {
             <button key={t.key} onClick={() => setTab(t.key as any)}
               style={{
                 padding:"7px 14px", borderRadius:8, border:"1px solid", fontSize:12, fontWeight:600, cursor:"pointer",
-                borderColor: tab===t.key ? "var(--primary)" : "#1e293b",
-                background: tab===t.key ? "#1e3a5f" : "#0f172a",
+                borderColor: tab===t.key ? "var(--primary)" : "var(--bg-card2)",
+                background: tab===t.key ? "#1e3a5f" : "var(--bg-card)",
                 color: tab===t.key ? "#60a5fa" : "#64748b",
                 transition:"all 0.15s"
               }}>
@@ -347,7 +347,7 @@ export default function BudgetEVMPage() {
                 <p style={{ fontSize:12, color:"var(--text-3)" }}>Rapport Earned Value Analysis</p>
               </div>
               <div style={{ textAlign:"right" }}>
-                <p style={{ fontSize:12, color:"#60a5fa", fontWeight:600 }}>Période : {MONTHS[cp]}</p>
+                <p style={{ fontSize:12, color:"var(--c-blue)", fontWeight:600 }}>Période : {MONTHS[cp]}</p>
                 <p style={{ fontSize:11, color:"var(--text-2)" }}>{new Date().toLocaleDateString("fr-FR")}</p>
               </div>
             </div>
@@ -365,39 +365,39 @@ export default function BudgetEVMPage() {
                   const cv = ev-ac, cpi = ac>0?ev/ac:1, spi = pv>0?ev/pv:1
                   const eac = cpi>0?t.bac/cpi:t.bac
                   return (
-                    <tr key={t.id} style={{ borderBottom:"1px solid var(--bg-card)", background:i%2===0?"#0f172a":"#0a0f1a" }}>
+                    <tr key={t.id} style={{ borderBottom:"1px solid var(--bg-card)", background:i%2===0?"var(--bg-card)":"var(--bg-card2)" }}>
                       <td style={{ padding:"7px 10px", color:"var(--text-3)", fontFamily:"monospace" }}>{t.wbs}</td>
                       <td style={{ padding:"7px 10px", color:"var(--text-1)", fontWeight:500 }}>{t.name}</td>
-                      <td style={{ padding:"7px 10px", color:"#f59e0b", fontWeight:700 }}>{t.bac.toLocaleString("fr-FR")}</td>
-                      <td style={{ padding:"7px 10px", color:"#3b82f6" }}>{pv.toLocaleString("fr-FR")}</td>
+                      <td style={{ padding:"7px 10px", color:"var(--c-amber)", fontWeight:700 }}>{t.bac.toLocaleString("fr-FR")}</td>
+                      <td style={{ padding:"7px 10px", color:"var(--c-blue)" }}>{pv.toLocaleString("fr-FR")}</td>
                       <td style={{ padding:"7px 10px", color:"var(--primary-light)" }}>{ev.toLocaleString("fr-FR")}</td>
-                      <td style={{ padding:"7px 10px", color:"#f59e0b" }}>{ac.toLocaleString("fr-FR")}</td>
-                      <td style={{ padding:"7px 10px", color:cv>=0?"#22c55e":"#ef4444", fontWeight:600 }}>{cv.toLocaleString("fr-FR")}</td>
-                      <td style={{ padding:"7px 10px", color:cpi>=1?"#22c55e":"#ef4444", fontWeight:700 }}>{cpi.toFixed(2)}</td>
-                      <td style={{ padding:"7px 10px", color:spi>=1?"#22c55e":"#ef4444", fontWeight:700 }}>{spi.toFixed(2)}</td>
-                      <td style={{ padding:"7px 10px", color:eac<=t.bac?"#22c55e":"#ef4444" }}>{Math.round(eac).toLocaleString("fr-FR")}</td>
+                      <td style={{ padding:"7px 10px", color:"var(--c-amber)" }}>{ac.toLocaleString("fr-FR")}</td>
+                      <td style={{ padding:"7px 10px", color:cv>=0?"var(--c-green)":"var(--c-red)", fontWeight:600 }}>{cv.toLocaleString("fr-FR")}</td>
+                      <td style={{ padding:"7px 10px", color:cpi>=1?"var(--c-green)":"var(--c-red)", fontWeight:700 }}>{cpi.toFixed(2)}</td>
+                      <td style={{ padding:"7px 10px", color:spi>=1?"var(--c-green)":"var(--c-red)", fontWeight:700 }}>{spi.toFixed(2)}</td>
+                      <td style={{ padding:"7px 10px", color:eac<=t.bac?"var(--c-green)":"var(--c-red)" }}>{Math.round(eac).toLocaleString("fr-FR")}</td>
                     </tr>
                   )
                 })}
               </tbody>
               <tfoot>
                 <tr style={{ background:"var(--bg-card2)", borderTop:"2px solid #2563eb", fontWeight:700 }}>
-                  <td colSpan={2} style={{ padding:"8px 10px", color:"#60a5fa", fontSize:13 }}>TOTAL</td>
-                  <td style={{ padding:"8px 10px", color:"#f59e0b" }}>{totalBAC.toLocaleString("fr-FR")}</td>
-                  <td style={{ padding:"8px 10px", color:"#3b82f6" }}>{totalPV.toLocaleString("fr-FR")}</td>
+                  <td colSpan={2} style={{ padding:"8px 10px", color:"var(--c-blue)", fontSize:13 }}>TOTAL</td>
+                  <td style={{ padding:"8px 10px", color:"var(--c-amber)" }}>{totalBAC.toLocaleString("fr-FR")}</td>
+                  <td style={{ padding:"8px 10px", color:"var(--c-blue)" }}>{totalPV.toLocaleString("fr-FR")}</td>
                   <td style={{ padding:"8px 10px", color:"var(--primary-light)" }}>{totalEV.toLocaleString("fr-FR")}</td>
-                  <td style={{ padding:"8px 10px", color:"#f59e0b" }}>{totalAC.toLocaleString("fr-FR")}</td>
-                  <td style={{ padding:"8px 10px", color:CV>=0?"#22c55e":"#ef4444" }}>{CV.toLocaleString("fr-FR")}</td>
-                  <td style={{ padding:"8px 10px", color:CPI>=1?"#22c55e":"#ef4444" }}>{CPI.toFixed(2)}</td>
-                  <td style={{ padding:"8px 10px", color:SPI>=1?"#22c55e":"#ef4444" }}>{SPI.toFixed(2)}</td>
-                  <td style={{ padding:"8px 10px", color:EAC<=totalBAC?"#22c55e":"#ef4444" }}>{Math.round(EAC).toLocaleString("fr-FR")}</td>
+                  <td style={{ padding:"8px 10px", color:"var(--c-amber)" }}>{totalAC.toLocaleString("fr-FR")}</td>
+                  <td style={{ padding:"8px 10px", color:CV>=0?"var(--c-green)":"var(--c-red)" }}>{CV.toLocaleString("fr-FR")}</td>
+                  <td style={{ padding:"8px 10px", color:CPI>=1?"var(--c-green)":"var(--c-red)" }}>{CPI.toFixed(2)}</td>
+                  <td style={{ padding:"8px 10px", color:SPI>=1?"var(--c-green)":"var(--c-red)" }}>{SPI.toFixed(2)}</td>
+                  <td style={{ padding:"8px 10px", color:EAC<=totalBAC?"var(--c-green)":"var(--c-red)" }}>{Math.round(EAC).toLocaleString("fr-FR")}</td>
                 </tr>
                 <tr style={{ background:"var(--bg-card)", borderTop:"1px solid var(--border)" }}>
                   <td colSpan={10} style={{ padding:"10px 14px" }}>
                     <div style={{ display:"flex", gap:24, fontSize:11, color:"var(--text-3)" }}>
-                      <span>ETC : <strong style={{ color:"var(--border)" }}>{fmt(ETC)}</strong></span>
-                      <span>TCPI : <strong style={{ color:TCPI<=1?"#22c55e":"#ef4444" }}>{TCPI.toFixed(2)}</strong></span>
-                      <span>Écart BAC : <strong style={{ color:EAC<=totalBAC?"#22c55e":"#ef4444" }}>{fmt(EAC-totalBAC)}</strong></span>
+                      <span>ETC : <strong style={{ color:"var(--text-1)" }}>{fmt(ETC)}</strong></span>
+                      <span>TCPI : <strong style={{ color:TCPI<=1?"var(--c-green)":"var(--c-red)" }}>{TCPI.toFixed(2)}</strong></span>
+                      <span>Écart BAC : <strong style={{ color:EAC<=totalBAC?"var(--c-green)":"var(--c-red)" }}>{fmt(EAC-totalBAC)}</strong></span>
                     </div>
                   </td>
                 </tr>
@@ -438,7 +438,7 @@ export default function BudgetEVMPage() {
                 <YAxis tick={{ fill:"var(--text-3)", fontSize:11 }} tickFormatter={v => `${(v/1000).toFixed(0)}k`}/>
                 <Tooltip
                   contentStyle={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:8 }}
-                  labelStyle={{ color:"var(--border)", fontWeight:600 }}
+                  labelStyle={{ color:"var(--text-1)", fontWeight:600 }}
                   formatter={(v: any, name: any) => [v ? `${v.toLocaleString("fr-FR")} €` : "–", name]}
                 />
                 <Legend wrapperStyle={{ fontSize:12 }}/>
@@ -460,7 +460,7 @@ export default function BudgetEVMPage() {
                 { label:"Estimate to Complete", value:fmt(ETC), sub:"Reste à dépenser", color:"#60a5fa" },
                 { label:"TCPI", value:TCPI.toFixed(2), sub:"Efficacité requise", color:TCPI<=1?"#22c55e":"#ef4444" },
               ].map(item => (
-                <div key={item.label} style={{ background:"#0a0f1a", border:`1px solid ${item.color}33`, borderRadius:8, padding:"10px 12px" }}>
+                <div key={item.label} style={{ background:"var(--bg-card2)", border:`1px solid ${item.color}33`, borderRadius:8, padding:"10px 12px" }}>
                   <p style={{ fontSize:10, color:"var(--text-3)", marginBottom:4 }}>{item.label}</p>
                   <p style={{ fontSize:18, fontWeight:700, color:item.color }}>{item.value}</p>
                   <p style={{ fontSize:10, color:item.color, opacity:0.7 }}>{item.sub}</p>

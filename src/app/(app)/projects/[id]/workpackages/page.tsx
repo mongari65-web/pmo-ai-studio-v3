@@ -303,7 +303,7 @@ export default function WorkPackagesPage() {
                   {activities.length>0 ? activities.map((a,i)=>(
                     <div key={i} style={{ display:"flex",alignItems:"flex-start",gap:5 }}>
                       <span style={{ fontSize:10,fontWeight:700,color:pc,minWidth:14,marginTop:editing?4:1 }}>{i+1}.</span>
-                      {editing ? <div style={{ display:"flex",gap:4,flex:1 }}><input value={a} onChange={e=>{const arr=[...(draft?.activities??[])];arr[i]=e.target.value;setDraftField("activities",arr)}} style={{ flex:1,fontSize:11,border:"1px solid var(--primary)",borderRadius:4,padding:"2px 6px",background:"var(--bg)",color:"var(--text-1)" }}/><button onClick={()=>{const arr=[...(draft?.activities??[])];arr.splice(i,1);setDraftField("activities",arr)}} style={{ background:"transparent",border:"none",cursor:"pointer",color:"#ef4444",fontSize:14,lineHeight:1 }}>×</button></div> : <span style={{ fontSize:11,color:"var(--text-1)",lineHeight:1.4,padding:"3px 8px",background:"var(--bg)",borderRadius:5,border:"1px solid var(--border)",flex:1 }}>{a}</span>}
+                      {editing ? <div style={{ display:"flex",gap:4,flex:1 }}><input value={a} onChange={e=>{const arr=[...(draft?.activities??[])];arr[i]=e.target.value;setDraftField("activities",arr)}} style={{ flex:1,fontSize:11,border:"1px solid var(--primary)",borderRadius:4,padding:"2px 6px",background:"var(--bg)",color:"var(--text-1)" }}/><button onClick={()=>{const arr=[...(draft?.activities??[])];arr.splice(i,1);setDraftField("activities",arr)}} style={{ background:"transparent",border:"none",cursor:"pointer",color:"var(--c-red)",fontSize:14,lineHeight:1 }}>×</button></div> : <span style={{ fontSize:11,color:"var(--text-1)",lineHeight:1.4,padding:"3px 8px",background:"var(--bg)",borderRadius:5,border:"1px solid var(--border)",flex:1 }}>{a}</span>}
                     </div>
                   )) : <span style={{ fontSize:11,color:"var(--text-3)",fontStyle:"italic" }}>Aucune activité</span>}
                 </div>
@@ -376,9 +376,9 @@ export default function WorkPackagesPage() {
         }))}>
         {/* Boutons actions */}
         <div style={{ display:"flex", gap:8, marginBottom:16 }}>
-          <button onClick={addEmptyWp} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"rgba(34,197,94,0.12)", border:"1px solid rgba(34,197,94,0.3)", borderRadius:"var(--r8)", fontSize:12, fontWeight:600, color:"#22c55e", cursor:"pointer" }}>+ Nouveau WP</button>
+          <button onClick={addEmptyWp} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"rgba(34,197,94,0.12)", border:"1px solid rgba(34,197,94,0.3)", borderRadius:"var(--r8)", fontSize:12, fontWeight:600, color:"var(--c-green)", cursor:"pointer" }}>+ Nouveau WP</button>
           {wp && <button onClick={()=>cloneWp(wp)} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"rgba(47,111,237,0.12)", border:"1px solid rgba(47,111,237,0.3)", borderRadius:"var(--r8)", fontSize:12, fontWeight:600, color:"var(--primary-light)", cursor:"pointer" }}>⧉ Cloner ce WP</button>}
-          {wp && <button onClick={()=>deleteWp(wp.id)} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"rgba(239,68,68,0.12)", border:"1px solid rgba(239,68,68,0.3)", borderRadius:"var(--r8)", fontSize:12, fontWeight:600, color:"#ef4444", cursor:"pointer" }}><Emo e="🗑"/> Supprimer</button>}
+          {wp && <button onClick={()=>deleteWp(wp.id)} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"rgba(239,68,68,0.12)", border:"1px solid rgba(239,68,68,0.3)", borderRadius:"var(--r8)", fontSize:12, fontWeight:600, color:"var(--c-red)", cursor:"pointer" }}><Emo e="🗑"/> Supprimer</button>}
         </div>
 
         {wps.length===0 && !loading && (

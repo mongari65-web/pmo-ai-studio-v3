@@ -376,7 +376,7 @@ export default function PERTPage() {
                 height={Math.max(500, Math.max(...computed.map(t=>t.y), 0) + 160)}
                 onMouseMove={onSVGMouseMove} onMouseUp={onSVGMouseUp}
                 onMouseDown={onSVGMouseDown} onWheel={onWheel}>
-                <rect width="100%" height="100%" fill="#0f172a"/>
+                <rect width="100%" height="100%" fill="var(--bg-card)"/>
                 {/* Grille */}
                 <defs>
                   <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
@@ -412,7 +412,7 @@ export default function PERTPage() {
             {selectedTask && (
               <div style={{ padding:"12px 16px", borderTop:"1px solid var(--border)", background:selectedTask.critical?"rgba(239,68,68,0.05)":"var(--bg)", display:"flex", gap:20, flexWrap:"wrap", alignItems:"center" }}>
                 <div>
-                  <p style={{ fontSize:13, fontWeight:700, color:selectedTask.critical?"#dc2626":"var(--text-1)", margin:0 }}>{selectedTask.id} — {selectedTask.name}</p>
+                  <p style={{ fontSize:13, fontWeight:700, color:selectedTask.critical?"var(--c-red)":"var(--text-1)", margin:0 }}>{selectedTask.id} — {selectedTask.name}</p>
                   <p style={{ fontSize:11, color:"var(--text-3)", margin:"2px 0 0" }}>Durée : {selectedTask.duration}j · Dépend de : {selectedTask.deps.join(", ")||"—"}</p>
                 </div>
                 {[
@@ -442,8 +442,8 @@ export default function PERTPage() {
             {/* Résumé */}
             <div style={{ background:"rgba(239,68,68,0.05)", border:"2px solid #ef4444", borderRadius:12, padding:"16px 20px" }}>
               <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:12 }}>
-                <AlertTriangle size={18} style={{ color:"#ef4444" }}/>
-                <h3 style={{ fontSize:14, fontWeight:700, color:"#ef4444", margin:0 }}>Chemin Critique — Durée projet : {projectDuration}j</h3>
+                <AlertTriangle size={18} style={{ color:"var(--c-red)" }}/>
+                <h3 style={{ fontSize:14, fontWeight:700, color:"var(--c-red)", margin:0 }}>Chemin Critique — Durée projet : {projectDuration}j</h3>
               </div>
               <div style={{ display:"flex", gap:6, flexWrap:"wrap", alignItems:"center" }}>
                 {criticalPath.map((t, i) => (
@@ -451,7 +451,7 @@ export default function PERTPage() {
                     <div style={{ background:"#ef4444", borderRadius:8, padding:"4px 12px", fontSize:12, fontWeight:700, color:"#fff" }}>
                       {t.id}<br/><span style={{ fontSize:10, fontWeight:400 }}>{t.name.slice(0,12)}</span>
                     </div>
-                    {i < criticalPath.length-1 && <span style={{ color:"#ef4444", fontSize:16, fontWeight:700 }}>→</span>}
+                    {i < criticalPath.length-1 && <span style={{ color:"var(--c-red)", fontSize:16, fontWeight:700 }}>→</span>}
                   </div>
                 ))}
               </div>
@@ -466,12 +466,12 @@ export default function PERTPage() {
                   {criticalPath.map((t, i) => (
                     <div key={t.id} style={{ background:"rgba(239,68,68,0.08)", border:"1px solid rgba(239,68,68,0.3)", borderRadius:8, padding:"10px 12px", position:"relative" }}>
                       <div style={{ position:"absolute", top:-22, left:"50%", transform:"translateX(-50%)", width:14, height:14, borderRadius:"50%", background:"#ef4444", border:"2px solid var(--bg-card)" }}/>
-                      <div style={{ fontSize:11, fontWeight:700, color:"#ef4444", marginBottom:4 }}>{t.id} — {t.name}</div>
+                      <div style={{ fontSize:11, fontWeight:700, color:"var(--c-red)", marginBottom:4 }}>{t.id} — {t.name}</div>
                       <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:3, fontSize:10 }}>
-                        <div style={{ color:"var(--text-3)" }}>Début: <span style={{ color:"#3b82f6", fontWeight:600 }}>{t.est}j</span></div>
-                        <div style={{ color:"var(--text-3)" }}>Fin: <span style={{ color:"#3b82f6", fontWeight:600 }}>{t.eft}j</span></div>
-                        <div style={{ color:"var(--text-3)" }}>Durée: <span style={{ color:"#ef4444", fontWeight:700 }}>{t.duration}j</span></div>
-                        <div style={{ color:"var(--text-3)" }}>Marge: <span style={{ color:"#ef4444", fontWeight:700 }}>0j <Emo e="⚠️" size={13}/></span></div>
+                        <div style={{ color:"var(--text-3)" }}>Début: <span style={{ color:"var(--c-blue)", fontWeight:600 }}>{t.est}j</span></div>
+                        <div style={{ color:"var(--text-3)" }}>Fin: <span style={{ color:"var(--c-blue)", fontWeight:600 }}>{t.eft}j</span></div>
+                        <div style={{ color:"var(--text-3)" }}>Durée: <span style={{ color:"var(--c-red)", fontWeight:700 }}>{t.duration}j</span></div>
+                        <div style={{ color:"var(--text-3)" }}>Marge: <span style={{ color:"var(--c-red)", fontWeight:700 }}>0j <Emo e="⚠️" size={13}/></span></div>
                       </div>
                     </div>
                   ))}
@@ -485,8 +485,8 @@ export default function PERTPage() {
               <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:8 }}>
                 {computed.filter(t => !t.critical).sort((a,b) => b.slack-a.slack).map(t => (
                   <div key={t.id} style={{ background:"rgba(34,197,94,0.06)", border:"1px solid rgba(34,197,94,0.2)", borderRadius:8, padding:"10px 12px" }}>
-                    <div style={{ fontSize:11, fontWeight:700, color:"#22c55e", marginBottom:4 }}>{t.id} — {t.name}</div>
-                    <div style={{ fontSize:10, color:"var(--text-3)" }}>Durée: {t.duration}j · Marge libre: <span style={{ color:"#22c55e", fontWeight:700 }}>{t.slack}j</span></div>
+                    <div style={{ fontSize:11, fontWeight:700, color:"var(--c-green)", marginBottom:4 }}>{t.id} — {t.name}</div>
+                    <div style={{ fontSize:10, color:"var(--text-3)" }}>Durée: {t.duration}j · Marge libre: <span style={{ color:"var(--c-green)", fontWeight:700 }}>{t.slack}j</span></div>
                   </div>
                 ))}
               </div>
@@ -536,31 +536,31 @@ export default function PERTPage() {
                             </>
                           ) : (
                             <>
-                              <td style={{ padding:"8px 10px", fontWeight:700, color:task.critical?"#ef4444":"#185FA5" }}>{task.id}</td>
+                              <td style={{ padding:"8px 10px", fontWeight:700, color:task.critical?"var(--c-red)":"#185FA5" }}>{task.id}</td>
                               <td style={{ padding:"8px 10px", color:"var(--text-1)", fontWeight:500 }}>{task.name}</td>
-                              <td style={{ padding:"8px 10px", fontWeight:700, color:task.critical?"#ef4444":"var(--text-1)" }}>{task.duration}j</td>
-                              <td style={{ padding:"8px 10px", color:"#22c55e" }}>{task.optimistic??"-"}j</td>
-                              <td style={{ padding:"8px 10px", color:"#f59e0b" }}>{task.pessimistic??"-"}j</td>
+                              <td style={{ padding:"8px 10px", fontWeight:700, color:task.critical?"var(--c-red)":"var(--text-1)" }}>{task.duration}j</td>
+                              <td style={{ padding:"8px 10px", color:"var(--c-green)" }}>{task.optimistic??"-"}j</td>
+                              <td style={{ padding:"8px 10px", color:"var(--c-amber)" }}>{task.pessimistic??"-"}j</td>
                               <td style={{ padding:"8px 10px", color:"var(--text-3)", fontSize:11 }}>{task.deps.join(", ")||"—"}</td>
-                              <td style={{ padding:"8px 10px", color:"#3b82f6", fontWeight:600 }}>{task.est}</td>
-                              <td style={{ padding:"8px 10px", color:"#3b82f6", fontWeight:600 }}>{task.eft}</td>
+                              <td style={{ padding:"8px 10px", color:"var(--c-blue)", fontWeight:600 }}>{task.est}</td>
+                              <td style={{ padding:"8px 10px", color:"var(--c-blue)", fontWeight:600 }}>{task.eft}</td>
                               <td style={{ padding:"8px 10px" }}>
-                                <span style={{ fontSize:11, padding:"2px 8px", borderRadius:8, background:task.critical?"rgba(239,68,68,0.1)":"rgba(34,197,94,0.1)", color:task.critical?"#ef4444":"#22c55e", fontWeight:600 }}>
+                                <span style={{ fontSize:11, padding:"2px 8px", borderRadius:8, background:task.critical?"rgba(239,68,68,0.1)":"rgba(34,197,94,0.1)", color:task.critical?"var(--c-red)":"var(--c-green)", fontWeight:600 }}>
                                   {task.critical?"CRIT.":task.slack+"j"}
                                 </span>
                               </td>
                               <td style={{ padding:"8px 10px" }}>
                                 <div style={{ display:"flex", gap:4, flexWrap:"wrap" }}>
-                                  {task.fastTrack && <span style={{ fontSize:9, padding:"1px 6px", borderRadius:6, background:"rgba(245,158,11,0.15)", color:"#f59e0b", fontWeight:600 }}>FT</span>}
-                                  {(task.crashCost??0)>0 && <span style={{ fontSize:9, padding:"1px 6px", borderRadius:6, background:"rgba(239,68,68,0.15)", color:"#ef4444", fontWeight:600 }}>CR +{(task.crashCost??0).toLocaleString()}€</span>}
+                                  {task.fastTrack && <span style={{ fontSize:9, padding:"1px 6px", borderRadius:6, background:"rgba(245,158,11,0.15)", color:"var(--c-amber)", fontWeight:600 }}>FT</span>}
+                                  {(task.crashCost??0)>0 && <span style={{ fontSize:9, padding:"1px 6px", borderRadius:6, background:"rgba(239,68,68,0.15)", color:"var(--c-red)", fontWeight:600 }}>CR +{(task.crashCost??0).toLocaleString()}€</span>}
                                 </div>
                               </td>
                               <td style={{ padding:"8px 10px" }}>
                                 <div style={{ display:"flex", gap:3 }}>
                                   <button onClick={() => { setEditId(task.id); setEditBuf({...task}) }} style={{ padding:"3px 6px", background:"transparent", border:"1px solid var(--border)", borderRadius:5, cursor:"pointer", color:"var(--text-3)" }}><Pencil size={11}/></button>
-                                  <button onClick={() => setFtTask(ftTask===task.id?null:task.id)} title="Fast Track" style={{ padding:"3px 6px", background:task.fastTrack?"rgba(245,158,11,0.15)":"transparent", border:"1px solid "+(task.fastTrack?"#f59e0b":"var(--border)"), borderRadius:5, cursor:"pointer", color:task.fastTrack?"#f59e0b":"var(--text-3)" }}><GitMerge size={11}/></button>
-                                  <button onClick={() => setCrashTask(crashTask===task.id?null:task.id)} title="Crashing" style={{ padding:"3px 6px", background:(task.crashCost??0)>0?"rgba(239,68,68,0.1)":"transparent", border:"1px solid "+((task.crashCost??0)>0?"#ef4444":"var(--border)"), borderRadius:5, cursor:"pointer", color:(task.crashCost??0)>0?"#ef4444":"var(--text-3)" }}><Zap size={11}/></button>
-                                  <button onClick={() => deleteTask(task.id)} style={{ padding:"3px 6px", background:"transparent", border:"1px solid rgba(239,68,68,0.3)", borderRadius:5, cursor:"pointer", color:"#ef4444" }}><Trash2 size={11}/></button>
+                                  <button onClick={() => setFtTask(ftTask===task.id?null:task.id)} title="Fast Track" style={{ padding:"3px 6px", background:task.fastTrack?"rgba(245,158,11,0.15)":"transparent", border:"1px solid "+(task.fastTrack?"#f59e0b":"var(--border)"), borderRadius:5, cursor:"pointer", color:task.fastTrack?"var(--c-amber)":"var(--text-3)" }}><GitMerge size={11}/></button>
+                                  <button onClick={() => setCrashTask(crashTask===task.id?null:task.id)} title="Crashing" style={{ padding:"3px 6px", background:(task.crashCost??0)>0?"rgba(239,68,68,0.1)":"transparent", border:"1px solid "+((task.crashCost??0)>0?"#ef4444":"var(--border)"), borderRadius:5, cursor:"pointer", color:(task.crashCost??0)>0?"var(--c-red)":"var(--text-3)" }}><Zap size={11}/></button>
+                                  <button onClick={() => deleteTask(task.id)} style={{ padding:"3px 6px", background:"transparent", border:"1px solid rgba(239,68,68,0.3)", borderRadius:5, cursor:"pointer", color:"var(--c-red)" }}><Trash2 size={11}/></button>
                                 </div>
                               </td>
                             </>
@@ -577,11 +577,11 @@ export default function PERTPage() {
             {ftTask && (
               <div style={{ background:"rgba(245,158,11,0.08)", border:"2px solid #f59e0b", borderRadius:12, padding:"16px 20px" }}>
                 <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:10 }}>
-                  <GitMerge size={16} style={{ color:"#f59e0b" }}/>
-                  <h4 style={{ fontSize:13, fontWeight:700, color:"#f59e0b", margin:0 }}>Fast Tracking — {ftTask}</h4>
+                  <GitMerge size={16} style={{ color:"var(--c-amber)" }}/>
+                  <h4 style={{ fontSize:13, fontWeight:700, color:"var(--c-amber)", margin:0 }}>Fast Tracking — {ftTask}</h4>
                 </div>
                 <p style={{ fontSize:12, color:"var(--text-2)", margin:"0 0 12px", lineHeight:1.5 }}>
-                  Paralléliser cette tâche avec sa/ses prédécesseur(s) pour réduire la durée du projet. <strong style={{ color:"#f59e0b" }}>Risque accru</strong> — nécessite coordination renforcée.
+                  Paralléliser cette tâche avec sa/ses prédécesseur(s) pour réduire la durée du projet. <strong style={{ color:"var(--c-amber)" }}>Risque accru</strong> — nécessite coordination renforcée.
                 </p>
                 <div style={{ display:"flex", gap:8 }}>
                   <button onClick={() => applyFastTrack(ftTask)} style={{ padding:"7px 18px", background:"#f59e0b", color:"#fff", border:"none", borderRadius:8, fontSize:12, fontWeight:600, cursor:"pointer" }}>
@@ -598,11 +598,11 @@ export default function PERTPage() {
             {crashTask && (
               <div style={{ background:"rgba(239,68,68,0.08)", border:"2px solid #ef4444", borderRadius:12, padding:"16px 20px" }}>
                 <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:10 }}>
-                  <Zap size={16} style={{ color:"#ef4444" }}/>
-                  <h4 style={{ fontSize:13, fontWeight:700, color:"#ef4444", margin:0 }}>Crashing — {crashTask}</h4>
+                  <Zap size={16} style={{ color:"var(--c-red)" }}/>
+                  <h4 style={{ fontSize:13, fontWeight:700, color:"var(--c-red)", margin:0 }}>Crashing — {crashTask}</h4>
                 </div>
                 <p style={{ fontSize:12, color:"var(--text-2)", margin:"0 0 12px", lineHeight:1.5 }}>
-                  Ajouter des ressources pour réduire la durée de cette tâche. <strong style={{ color:"#ef4444" }}>Coût supplémentaire</strong> — à appliquer en priorité sur le chemin critique.
+                  Ajouter des ressources pour réduire la durée de cette tâche. <strong style={{ color:"var(--c-red)" }}>Coût supplémentaire</strong> — à appliquer en priorité sur le chemin critique.
                 </p>
                 <div style={{ display:"flex", gap:12, alignItems:"flex-end", flexWrap:"wrap" }}>
                   <div>
@@ -662,7 +662,7 @@ export default function PERTPage() {
             {/* Guide Fast Track / Crashing */}
             <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:12 }}>
               <div style={{ background:"rgba(245,158,11,0.06)", border:"1px solid rgba(245,158,11,0.3)", borderRadius:10, padding:"14px 16px" }}>
-                <p style={{ fontSize:12, fontWeight:700, color:"#f59e0b", margin:"0 0 6px", display:"flex", alignItems:"center", gap:6 }}>
+                <p style={{ fontSize:12, fontWeight:700, color:"var(--c-amber)", margin:"0 0 6px", display:"flex", alignItems:"center", gap:6 }}>
                   <GitMerge size={14}/> Fast Tracking (PMI 7th ed.)
                 </p>
                 <p style={{ fontSize:11, color:"var(--text-2)", margin:0, lineHeight:1.6 }}>
@@ -670,7 +670,7 @@ export default function PERTPage() {
                 </p>
               </div>
               <div style={{ background:"rgba(239,68,68,0.06)", border:"1px solid rgba(239,68,68,0.3)", borderRadius:10, padding:"14px 16px" }}>
-                <p style={{ fontSize:12, fontWeight:700, color:"#ef4444", margin:"0 0 6px", display:"flex", alignItems:"center", gap:6 }}>
+                <p style={{ fontSize:12, fontWeight:700, color:"var(--c-red)", margin:"0 0 6px", display:"flex", alignItems:"center", gap:6 }}>
                   <Zap size={14}/> Crashing (PMI 7th ed.)
                 </p>
                 <p style={{ fontSize:11, color:"var(--text-2)", margin:0, lineHeight:1.6 }}>

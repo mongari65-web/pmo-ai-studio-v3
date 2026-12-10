@@ -145,7 +145,7 @@ export default function ShareProjectsPage() {
                   <h3 style={{ fontSize:14, fontWeight:700, color:"var(--text-1)", margin:0 }}>
                     1. Choisir un membre
                   </h3>
-                  {selMember && <span style={{ marginLeft:"auto", fontSize:11, padding:"2px 8px", borderRadius:6, background:"#22c55e22", color:"#22c55e", fontWeight:600 }}>✓ Sélectionné</span>}
+                  {selMember && <span style={{ marginLeft:"auto", fontSize:11, padding:"2px 8px", borderRadius:6, background:"#22c55e22", color:"var(--c-green)", fontWeight:600 }}>✓ Sélectionné</span>}
                 </div>
 
                 {/* Search membres */}
@@ -161,7 +161,7 @@ export default function ShareProjectsPage() {
                   style={{ width:"100%", marginBottom:10, padding:"8px", borderRadius:8, border:"1px solid var(--border)", background:"transparent", color:"var(--primary-light)", fontSize:12, fontWeight:600, cursor:"pointer" }}>
                   Rechercher par e-mail
                 </button>
-                {lookupMsg && <p style={{ fontSize:11, color:"#f59e0b", margin:"0 0 10px" }}>{lookupMsg}</p>}
+                {lookupMsg && <p style={{ fontSize:11, color:"var(--c-amber)", margin:"0 0 10px" }}>{lookupMsg}</p>}
 
                 {/* Liste membres */}
                 <div style={{ maxHeight:320, overflowY:"auto", display:"flex", flexDirection:"column", gap:6 }}>
@@ -225,7 +225,7 @@ export default function ShareProjectsPage() {
                   2. Choisir les projets
                 </h3>
                 {selProjects.length > 0 && (
-                  <span style={{ marginLeft:"auto", fontSize:11, padding:"2px 8px", borderRadius:6, background:"#3b82f622", color:"#3b82f6", fontWeight:600 }}>
+                  <span style={{ marginLeft:"auto", fontSize:11, padding:"2px 8px", borderRadius:6, background:"#3b82f622", color:"var(--c-blue)", fontWeight:600 }}>
                     {selProjects.length} sélectionné(s)
                   </span>
                 )}

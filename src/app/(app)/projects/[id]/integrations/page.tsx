@@ -131,9 +131,9 @@ export default function IntegrationsPage() {
                     <span style={{ fontSize:24 }}><EText size={26}>{src.icon}</EText></span>
                     <div>
                       <div style={{ fontSize:13, fontWeight:800, color:"var(--text-1)" }}>{src.name}</div>
-                      {imp && <div style={{ fontSize:9, color:"#22c55e", fontWeight:600 }}><Emo e="✅"/> Importé le {imp.date?.split("T")[0]}</div>}
+                      {imp && <div style={{ fontSize:9, color:"var(--c-green)", fontWeight:600 }}><Emo e="✅"/> Importé le {imp.date?.split("T")[0]}</div>}
                     </div>
-                    {imp && <Check size={14} style={{ color:"#22c55e", marginLeft:"auto" }}/>}
+                    {imp && <Check size={14} style={{ color:"var(--c-green)", marginLeft:"auto" }}/>}
                   </div>
                   <p style={{ fontSize:11, color:"var(--text-2)", margin:"0 0 10px", lineHeight:1.4 }}>{src.desc}</p>
                   <div style={{ display:"flex", gap:4, flexWrap:"wrap" }}>
@@ -168,7 +168,7 @@ export default function IntegrationsPage() {
                           <p style={{ fontSize:10, color:"var(--text-3)", margin:"4px 0 0" }}>Colonnes attendues : name, start, end, progress, responsible, phase</p>
                         </div>
                         {csvFile && (
-                          <div style={{ marginTop:8, padding:"6px 10px", background:"rgba(34,197,94,0.08)", borderRadius:6, fontSize:11, color:"#22c55e" }}>
+                          <div style={{ marginTop:8, padding:"6px 10px", background:"rgba(34,197,94,0.08)", borderRadius:6, fontSize:11, color:"var(--c-green)" }}>
                             <Emo e="✅"/> {csvFile.name} sélectionné ({(csvFile.size/1024).toFixed(1)} KB)
                           </div>
                         )}
@@ -200,7 +200,7 @@ export default function IntegrationsPage() {
                     {/* Guide */}
                     {src.id !== "csv" && (
                       <div style={{ marginTop:12, padding:"10px 12px", background:"rgba(245,158,11,0.06)", borderRadius:7, border:"1px solid rgba(245,158,11,0.2)" }}>
-                        <p style={{ fontSize:11, fontWeight:600, color:"#f59e0b", margin:"0 0 4px" }}><Emo e="📋"/> Comment obtenir les credentials ?</p>
+                        <p style={{ fontSize:11, fontWeight:600, color:"var(--c-amber)", margin:"0 0 4px" }}><Emo e="📋"/> Comment obtenir les credentials ?</p>
                         <p style={{ fontSize:11, color:"var(--text-2)", margin:0, lineHeight:1.5 }}>
                           {src.id==="jira"
                             ? "Jira → Paramètres compte → Sécurité → Créer un token d'API"
@@ -223,7 +223,7 @@ export default function IntegrationsPage() {
                   <span><EText>{SOURCES.find(s=>s.id===src)?.icon}</EText></span>
                   <span style={{ fontWeight:600, color:"var(--text-1)", textTransform:"capitalize" }}>{src}</span>
                   <span style={{ color:"var(--text-3)" }}>{result.date?.split("T")[0]}</span>
-                  <span style={{ marginLeft:"auto", color:"#22c55e", fontWeight:600 }}><Emo e="✅"/> Importé</span>
+                  <span style={{ marginLeft:"auto", color:"var(--c-green)", fontWeight:600 }}><Emo e="✅"/> Importé</span>
                   <Link2 size={11} style={{ color:"var(--text-3)" }}/>
                 </div>
               ))}

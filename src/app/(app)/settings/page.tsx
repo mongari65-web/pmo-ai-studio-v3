@@ -75,7 +75,7 @@ export default function SettingsPage() {
 
   const Toggle = ({ field }: { field:keyof typeof notifs }) => (
     <button onClick={() => setNotifs(p=>({...p,[field]:!p[field]}))}
-      style={{ display:"flex", alignItems:"center", gap:5, padding:"4px 12px", border:"1px solid "+(notifs[field]?"#22c55e":"var(--border)"), borderRadius:20, background:notifs[field]?"rgba(34,197,94,0.1)":"transparent", color:notifs[field]?"#22c55e":"var(--text-3)", fontSize:12, fontWeight:600, cursor:"pointer", flexShrink:0 }}>
+      style={{ display:"flex", alignItems:"center", gap:5, padding:"4px 12px", border:"1px solid "+(notifs[field]?"#22c55e":"var(--border)"), borderRadius:20, background:notifs[field]?"rgba(34,197,94,0.1)":"transparent", color:notifs[field]?"var(--c-green)":"var(--text-3)", fontSize:12, fontWeight:600, cursor:"pointer", flexShrink:0 }}>
       {notifs[field] ? <><ToggleRight size={14}/> Activé</> : <><ToggleLeft size={14}/> Désactivé</>}
     </button>
   )
@@ -105,7 +105,7 @@ export default function SettingsPage() {
               ✦ {plan.label}
             </span>
             {sub?.status==="trialing" && (
-              <div style={{ fontSize:10, color:"#f59e0b", marginTop:4 }}>Essai jusqu'au {formatDate(sub.trial_end)}</div>
+              <div style={{ fontSize:10, color:"var(--c-amber)", marginTop:4 }}>Essai jusqu'au {formatDate(sub.trial_end)}</div>
             )}
           </div>
         </div>
@@ -204,11 +204,11 @@ export default function SettingsPage() {
               </div>
             </div>
             <div style={{ background:"rgba(239,68,68,0.06)", border:"1px solid rgba(239,68,68,0.2)", borderRadius:12, padding:"16px 20px" }}>
-              <h3 style={{ fontSize:13, fontWeight:700, color:"#ef4444", margin:"0 0 8px", display:"flex", alignItems:"center", gap:6 }}>
+              <h3 style={{ fontSize:13, fontWeight:700, color:"var(--c-red)", margin:"0 0 8px", display:"flex", alignItems:"center", gap:6 }}>
                 <Trash2 size={14}/> Zone dangereuse
               </h3>
               <p style={{ fontSize:12, color:"var(--text-3)", margin:"0 0 10px" }}>La suppression de compte est irréversible. Contactez le support.</p>
-              <a href="mailto:support@pmoai.studio" style={{ fontSize:12, color:"#ef4444", textDecoration:"underline" }}>
+              <a href="mailto:support@pmoai.studio" style={{ fontSize:12, color:"var(--c-red)", textDecoration:"underline" }}>
                 Contacter le support →
               </a>
             </div>
@@ -228,10 +228,10 @@ export default function SettingsPage() {
                     <div style={{ fontSize:11, color:"var(--text-3)", marginTop:4 }}>Renouvellement le {formatDate(sub.current_period_end)}</div>
                   )}
                   {sub?.cancel_at_period_end && (
-                    <div style={{ fontSize:11, color:"#f59e0b", marginTop:4 }}>⚠️ Annulation le {formatDate(sub.current_period_end)}</div>
+                    <div style={{ fontSize:11, color:"var(--c-amber)", marginTop:4 }}>⚠️ Annulation le {formatDate(sub.current_period_end)}</div>
                   )}
                   {sub?.status==="trialing" && (
-                    <div style={{ fontSize:11, color:"#f59e0b", marginTop:4 }}>🎁 Essai jusqu'au {formatDate(sub.trial_end)}</div>
+                    <div style={{ fontSize:11, color:"var(--c-amber)", marginTop:4 }}>🎁 Essai jusqu'au {formatDate(sub.trial_end)}</div>
                   )}
                   {planId==="free" && (
                     <div style={{ fontSize:11, color:"var(--text-3)", marginTop:4 }}>1 projet · Export basique · 5 génération IA/mois</div>

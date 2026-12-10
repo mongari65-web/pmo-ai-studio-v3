@@ -117,7 +117,7 @@ export default function MembersPage() {
                       <div style={{ fontSize:13, fontWeight:600, color:"var(--text-1)", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{sp.project?.name??sp.project_id}</div>
                       <div style={{ fontSize:11, color:roleColor[sp.role]??"#64748b", fontWeight:600 }}>{sp.role} • {sp.status}</div>
                     </div>
-                    <button onClick={()=>revoke(sp.project_id)} style={{ padding:"4px 10px", borderRadius:6, border:"1px solid #ef444444", background:"rgba(239,68,68,0.08)", color:"#ef4444", fontSize:11, cursor:"pointer" }}>Révoquer</button>
+                    <button onClick={()=>revoke(sp.project_id)} style={{ padding:"4px 10px", borderRadius:6, border:"1px solid #ef444444", background:"rgba(239,68,68,0.08)", color:"var(--c-red)", fontSize:11, cursor:"pointer" }}>Révoquer</button>
                   </div>
                 ))}
                 <Link href="/share" style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:6, padding:"8px", borderRadius:8, border:"1px dashed var(--border)", color:"var(--text-3)", textDecoration:"none", fontSize:12, marginTop:4 }}>

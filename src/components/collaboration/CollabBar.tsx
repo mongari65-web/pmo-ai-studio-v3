@@ -114,7 +114,7 @@ export default function CollabBar({ projectId, toolType, projectName }: CollabBa
                   </div>
                 ) : comments.map(c => (
                   <div key={c.id} style={{ padding: "10px 16px", borderBottom: "1px solid #0a0f1a", display: "flex", gap: 10 }}>
-                    <div style={{ width: 28, height: 28, borderRadius: "50%", background: "#1e3a5f", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, color: "#60a5fa", flexShrink: 0 }}>
+                    <div style={{ width: 28, height: 28, borderRadius: "50%", background: "#1e3a5f", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, color: "var(--c-blue)", flexShrink: 0 }}>
                       {c.author_name.charAt(0).toUpperCase()}
                     </div>
                     <div style={{ flex: 1 }}>

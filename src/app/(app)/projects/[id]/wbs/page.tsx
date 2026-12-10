@@ -138,13 +138,13 @@ export default function WBSPage() {
                     <span style={{ padding:"2px 6px", borderRadius:4, fontSize:10, fontWeight:700, background:LEVEL_COLORS[item.level]+"22", color:LEVEL_COLORS[item.level] }}>N{item.level}</span>
                   </td>
                   <td style={{ padding:"8px 12px", fontSize:11, color:"var(--text-2)", maxWidth:150, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{item.deliverable}</td>
-                  <td style={{ padding:"8px 12px", fontSize:11, color:"#60a5fa" }}>{item.responsible}</td>
-                  <td style={{ padding:"8px 12px", fontSize:11, color:"#4ade80" }}>{item.duration}</td>
-                  <td style={{ padding:"8px 12px", fontSize:11, color:"#fbbf24" }}>{item.budget}</td>
+                  <td style={{ padding:"8px 12px", fontSize:11, color:"var(--c-blue)" }}>{item.responsible}</td>
+                  <td style={{ padding:"8px 12px", fontSize:11, color:"var(--c-green)" }}>{item.duration}</td>
+                  <td style={{ padding:"8px 12px", fontSize:11, color:"var(--c-amber)" }}>{item.budget}</td>
                   <td style={{ padding:"8px 12px" }}>
                     <div style={{ display:"flex", gap:4 }}>
                       <button onClick={()=>{setEditId(item.id);setEditRow({...item})}} style={{ padding:"3px 6px", background:"transparent", border:"1px solid var(--border)", borderRadius:4, cursor:"pointer", color:"var(--text-3)" }}><Pencil size={11}/></button>
-                      <button onClick={()=>saveItems(items.filter(i=>i.id!==item.id))} style={{ padding:"3px 6px", background:"transparent", border:"1px solid rgba(239,68,68,0.3)", borderRadius:4, cursor:"pointer", color:"#ef4444" }}><Trash2 size={11}/></button>
+                      <button onClick={()=>saveItems(items.filter(i=>i.id!==item.id))} style={{ padding:"3px 6px", background:"transparent", border:"1px solid rgba(239,68,68,0.3)", borderRadius:4, cursor:"pointer", color:"var(--c-red)" }}><Trash2 size={11}/></button>
                     </div>
                   </td>
                 </>
@@ -186,7 +186,7 @@ export default function WBSPage() {
             <span style={{ padding:"2px 8px", borderRadius:6, fontSize:10, fontWeight:700, background:LEVEL_COLORS[item.level]+"22", color:LEVEL_COLORS[item.level] }}>N{item.level}</span>
             <span style={{ fontFamily:"monospace", fontSize:11, color:"var(--text-3)" }}>{item.code}</span>
             <span style={{ fontSize:13, fontWeight:700, color:"var(--text-1)" }}>{item.name}</span>
-            {item.responsible && <span style={{ marginLeft:"auto", fontSize:11, color:"#60a5fa" }}><Emo e="👤"/> {item.responsible}</span>}
+            {item.responsible && <span style={{ marginLeft:"auto", fontSize:11, color:"var(--c-blue)" }}><Emo e="👤"/> {item.responsible}</span>}
           </div>
           <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10 }}>
             {[
@@ -269,10 +269,10 @@ export default function WBSPage() {
                     <>
                       <td style={{ padding:"8px 12px", fontFamily:"monospace", fontSize:11, color:"var(--text-3)" }}>{item.code}</td>
                       <td style={{ padding:"8px 12px", fontWeight:item.level===1?700:500, color:"var(--text-1)", paddingLeft:`${12+(item.level-1)*12}px`, maxWidth:200, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{item.name}</td>
-                      <td style={{ padding:"8px 12px", fontSize:11, color:"#60a5fa" }}>{item.responsible||"—"}</td>
+                      <td style={{ padding:"8px 12px", fontSize:11, color:"var(--c-blue)" }}>{item.responsible||"—"}</td>
                       <td style={{ padding:"8px 12px", fontSize:11, color:"var(--text-2)" }}>{item.startDate||"—"}</td>
                       <td style={{ padding:"8px 12px", fontSize:11, color:"var(--text-2)" }}>{item.endDate||"—"}</td>
-                      <td style={{ padding:"8px 12px", fontSize:11, color:"#4ade80" }}>{item.duration||"—"}</td>
+                      <td style={{ padding:"8px 12px", fontSize:11, color:"var(--c-green)" }}>{item.duration||"—"}</td>
                       <td style={{ padding:"8px 12px", minWidth:120 }}>
                         <div style={{ display:"flex", alignItems:"center", gap:6 }}>
                           <div style={{ flex:1, height:6, background:"var(--border)", borderRadius:3, overflow:"hidden" }}>

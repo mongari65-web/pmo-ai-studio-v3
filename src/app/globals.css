@@ -37,7 +37,42 @@
   --font-display:'Space Grotesk',sans-serif;
   --font-mono:'IBM Plex Mono',monospace;
   --shadow:0 4px 24px rgba(0,0,0,0.35);
+  /* couleurs de statut pour du TEXTE (versions plus foncées en thème clair) */
+  --c-green:#22c55e; --c-amber:#f59e0b; --c-red:#ef4444; --c-blue:#60a5fa;
 }
+/* ── Design V3 — thème clair (maquette D), appliqué dans l'app via html[data-theme="light"] ── */
+html[data-theme="light"]{
+  --bg:#F5F3EE;
+  --bg-card:#FFFFFF;
+  --bg-card2:#FAF8F3;
+  --bg-glass:rgba(27,36,51,0.04);
+  --border:#E6E1D6;
+  --border-hover:#D2CABA;
+  --primary:#0F766E;
+  --primary-light:#0F766E;
+  --primary-dark:#0B5F59;
+  --primary-glow:rgba(15,118,110,0.18);
+  --primary-bg:rgba(15,118,110,0.10);
+  --primary-t:#0F766E;
+  --blue:#2563EB;
+  --blue-glow:rgba(37,99,235,0.15);
+  --accent:#B7791F;
+  --accent-bg:rgba(183,121,31,0.12);
+  --text-1:#1B2433;
+  --text-2:#46526A;
+  --text-3:#6B7589;
+  --success:#1E8E66;
+  --success-bg:rgba(30,142,102,0.12);
+  --warning:#B7791F;
+  --warning-bg:rgba(183,121,31,0.12);
+  --danger:#C0392B;
+  --danger-b:#C0392B;
+  --danger-bg:rgba(192,57,43,0.10);
+  --shadow:0 4px 18px rgba(27,36,51,0.10);
+  --c-green:#157347; --c-amber:#A15C07; --c-red:#B3261E; --c-blue:#1D4ED8;
+}
+html[data-theme="light"] td{border-bottom-color:rgba(27,36,51,0.07)}
+html[data-theme="light"] input,html[data-theme="light"] textarea,html[data-theme="light"] select{color-scheme:light}
 html{scroll-behavior:smooth}
 body{
   font-family:var(--font-body);

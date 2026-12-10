@@ -183,7 +183,7 @@ export default function OKRPage() {
                     style={{ fontSize:11, border:"1px solid var(--border)", borderRadius:5, padding:"5px 7px", background:"var(--bg)", color:"var(--text-1)", textAlign:"center" }}/>
                   <input type="number" value={kr.weight} onChange={e=>setNewObj(p=>({...p,keyResults:p.keyResults.map(k=>k.id===kr.id?{...k,weight:+e.target.value}:k)}))} min={1} max={5} placeholder="Poids"
                     style={{ fontSize:11, border:"1px solid var(--border)", borderRadius:5, padding:"5px 7px", background:"var(--bg)", color:"var(--text-1)", textAlign:"center" }}/>
-                  <button onClick={()=>setNewObj(p=>({...p,keyResults:p.keyResults.filter(k=>k.id!==kr.id)}))} style={{ background:"transparent", border:"1px solid rgba(239,68,68,0.3)", borderRadius:5, padding:"4px 6px", cursor:"pointer", color:"#ef4444" }}><Trash2 size={10}/></button>
+                  <button onClick={()=>setNewObj(p=>({...p,keyResults:p.keyResults.filter(k=>k.id!==kr.id)}))} style={{ background:"transparent", border:"1px solid rgba(239,68,68,0.3)", borderRadius:5, padding:"4px 6px", cursor:"pointer", color:"var(--c-red)" }}><Trash2 size={10}/></button>
                 </div>
               ))}
               <button onClick={()=>setNewObj(p=>({...p,keyResults:[...p.keyResults,emptyKR()]}))} style={{ fontSize:11, color:"var(--primary-light)", background:"transparent", border:"1px dashed rgba(47,111,237,0.3)", borderRadius:6, padding:"4px 12px", cursor:"pointer" }}>
@@ -248,7 +248,7 @@ export default function OKRPage() {
                     ) : (
                       <button onClick={()=>setEditingObj(obj.id)} style={{ padding:"4px 6px", background:"transparent", border:"1px solid var(--border)", borderRadius:6, cursor:"pointer", color:"var(--text-3)" }}><Pencil size={11}/></button>
                     )}
-                    <button onClick={() => saveObjs(objectives.filter(o=>o.id!==obj.id))} style={{ padding:"4px 6px", background:"transparent", border:"1px solid rgba(239,68,68,0.3)", borderRadius:6, cursor:"pointer", color:"#ef4444" }}><Trash2 size={11}/></button>
+                    <button onClick={() => saveObjs(objectives.filter(o=>o.id!==obj.id))} style={{ padding:"4px 6px", background:"transparent", border:"1px solid rgba(239,68,68,0.3)", borderRadius:6, cursor:"pointer", color:"var(--c-red)" }}><Trash2 size={11}/></button>
                   </div>
                 </div>
                 {/* Barre globale */}

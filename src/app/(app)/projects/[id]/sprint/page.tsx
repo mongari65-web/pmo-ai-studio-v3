@@ -123,7 +123,7 @@ function VelocityChart({ sprints, avgVel }: { sprints: SprintReview[]; avgVel: n
           {/* Courbe livrés */}
           <polyline points={polyDone} fill="none" stroke="#22c55e" strokeWidth="2.5"/>
           {ptsDone.map((p,i) => (
-            <circle key={i} cx={p.x} cy={p.y} r="6" fill={p.sp.completedPoints>=p.sp.plannedPoints?"#22c55e":"#f59e0b"} stroke="#0f172a" strokeWidth="1.5"
+            <circle key={i} cx={p.x} cy={p.y} r="6" fill={p.sp.completedPoints>=p.sp.plannedPoints?"#22c55e":"#f59e0b"} stroke="var(--border)" strokeWidth="1.5"
               style={{cursor:"pointer"}}
               onMouseEnter={e => {
                 const rect = (e.currentTarget as SVGElement).getBoundingClientRect()
@@ -145,12 +145,12 @@ function VelocityChart({ sprints, avgVel }: { sprints: SprintReview[]; avgVel: n
           <div style={{position:"absolute",left:tooltip.x,top:tooltip.y,background:"var(--bg-card)",border:"1px solid rgba(47,111,237,0.4)",borderRadius:10,padding:"10px 14px",minWidth:200,zIndex:100,boxShadow:"0 8px 32px rgba(0,0,0,0.5)",pointerEvents:"none"}}>
             <div style={{fontSize:12,fontWeight:800,color:"var(--primary-light)",marginBottom:6}}>Sprint {tooltip.sprint.num} — {tooltip.sprint.goal.slice(0,30)}{tooltip.sprint.goal.length>30?"...":""}</div>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6}}>
-              <div style={{fontSize:11,color:"#3b82f6"}}><Emo e="📋"/> Planifiés<br/><strong style={{fontSize:16}}>{tooltip.sprint.plannedPoints}</strong> pts</div>
-              <div style={{fontSize:11,color:tooltip.sprint.completedPoints>=tooltip.sprint.plannedPoints?"#22c55e":"#f59e0b"}}><Emo e="✅"/> Livrés<br/><strong style={{fontSize:16}}>{tooltip.sprint.completedPoints}</strong> pts</div>
+              <div style={{fontSize:11,color:"var(--c-blue)"}}><Emo e="📋"/> Planifiés<br/><strong style={{fontSize:16}}>{tooltip.sprint.plannedPoints}</strong> pts</div>
+              <div style={{fontSize:11,color:tooltip.sprint.completedPoints>=tooltip.sprint.plannedPoints?"var(--c-green)":"var(--c-amber)"}}><Emo e="✅"/> Livrés<br/><strong style={{fontSize:16}}>{tooltip.sprint.completedPoints}</strong> pts</div>
               <div style={{fontSize:11,color:"var(--text-3)"}}><Emo e="📊"/> Stories<br/><strong style={{fontSize:14,color:"var(--text-1)"}}>{tooltip.sprint.stories.length}</strong></div>
-              <div style={{fontSize:11,color:"var(--text-3)"}}>✓ Terminées<br/><strong style={{fontSize:14,color:"#22c55e"}}>{tooltip.sprint.stories.filter(s=>s.status==="Terminé").length}</strong></div>
+              <div style={{fontSize:11,color:"var(--text-3)"}}>✓ Terminées<br/><strong style={{fontSize:14,color:"var(--c-green)"}}>{tooltip.sprint.stories.filter(s=>s.status==="Terminé").length}</strong></div>
               <div style={{fontSize:11,color:"var(--text-3)"}}><Emo e="📅"/> Dates<br/><span style={{fontSize:10,color:"var(--text-3)"}}>{tooltip.sprint.startDate?.slice(5)} → {tooltip.sprint.endDate?.slice(5)}</span></div>
-              <div style={{fontSize:11,color:tooltip.sprint.completedPoints>=tooltip.sprint.plannedPoints?"#22c55e":"#f59e0b"}}>
+              <div style={{fontSize:11,color:tooltip.sprint.completedPoints>=tooltip.sprint.plannedPoints?"var(--c-green)":"var(--c-amber)"}}>
                 <Emo e="🎯"/> Ratio<br/><strong style={{fontSize:14}}>{tooltip.sprint.plannedPoints>0?Math.round(tooltip.sprint.completedPoints/tooltip.sprint.plannedPoints*100):0}%</strong>
               </div>
             </div>
@@ -353,7 +353,7 @@ export default function SprintPage() {
                       </div>
                   </div>
                   <button onClick={()=>saveBacklog(backlog.filter((_,j)=>j!==i))}
-                    style={{background:"transparent",border:"none",cursor:"pointer",color:"#ef4444",padding:4,flexShrink:0}}>
+                    style={{background:"transparent",border:"none",cursor:"pointer",color:"var(--c-red)",padding:4,flexShrink:0}}>
                     <Trash2 size={12}/>
                   </button>
                 </div>
@@ -582,7 +582,7 @@ export default function SprintPage() {
                         <button onClick={()=>{
                           const arr=(current.retro[col.key as keyof typeof current.retro] as string[]).filter((_,j)=>j!==i)
                           saveSprints(sprints.map(sp=>sp.id!==current.id?sp:{...sp,retro:{...sp.retro,[col.key]:arr.length?arr:[""]}}))
-                        }} style={{background:"transparent",border:"none",cursor:"pointer",color:"#ef4444",padding:"0 2px"}}><Trash2 size={11}/></button>
+                        }} style={{background:"transparent",border:"none",cursor:"pointer",color:"var(--c-red)",padding:"0 2px"}}><Trash2 size={11}/></button>
                       </div>
                     ))}
                     <button onClick={()=>{
@@ -623,8 +623,8 @@ export default function SprintPage() {
                           <tr key={sp.id} style={{background:i%2===0?"var(--bg-card)":"var(--bg)",borderBottom:"1px solid var(--border)"}}>
                             <td style={{padding:"8px 12px",fontSize:12,fontWeight:700,color:"var(--primary-light)"}}>Sprint {sp.num}</td>
                             <td style={{padding:"8px 12px",fontSize:11,color:"var(--text-2)",maxWidth:200,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{sp.goal}</td>
-                            <td style={{padding:"8px 12px",fontSize:12,color:"#3b82f6",fontWeight:600}}>{sp.plannedPoints}</td>
-                            <td style={{padding:"8px 12px",fontSize:12,color:sp.completedPoints>=sp.plannedPoints?"#22c55e":"#f59e0b",fontWeight:600}}>{sp.completedPoints}</td>
+                            <td style={{padding:"8px 12px",fontSize:12,color:"var(--c-blue)",fontWeight:600}}>{sp.plannedPoints}</td>
+                            <td style={{padding:"8px 12px",fontSize:12,color:sp.completedPoints>=sp.plannedPoints?"var(--c-green)":"var(--c-amber)",fontWeight:600}}>{sp.completedPoints}</td>
                             <td style={{padding:"8px 12px"}}>
                               <div style={{display:"flex",alignItems:"center",gap:6}}>
                                 <div style={{flex:1,height:5,background:"var(--bg)",borderRadius:3,overflow:"hidden"}}>
@@ -634,17 +634,17 @@ export default function SprintPage() {
                               </div>
                             </td>
                             <td style={{padding:"8px 12px",fontSize:12,color:"var(--text-2)"}}>{sp.stories.length}</td>
-                            <td style={{padding:"8px 12px",fontSize:12,color:"#22c55e",fontWeight:600}}>{done}</td>
+                            <td style={{padding:"8px 12px",fontSize:12,color:"var(--c-green)",fontWeight:600}}>{done}</td>
                           </tr>
                         )
                       })}
                       <tr style={{background:"rgba(47,111,237,0.06)",borderTop:"2px solid var(--primary)"}}>
                         <td style={{padding:"8px 12px",fontSize:11,fontWeight:800,color:"var(--primary-light)"}} colSpan={2}>TOTAL / MOYENNE</td>
-                        <td style={{padding:"8px 12px",fontSize:12,fontWeight:700,color:"#3b82f6"}}>{sprints.reduce((s,sp)=>s+sp.plannedPoints,0)}</td>
-                        <td style={{padding:"8px 12px",fontSize:12,fontWeight:700,color:"#22c55e"}}>{totalPts}</td>
+                        <td style={{padding:"8px 12px",fontSize:12,fontWeight:700,color:"var(--c-blue)"}}>{sprints.reduce((s,sp)=>s+sp.plannedPoints,0)}</td>
+                        <td style={{padding:"8px 12px",fontSize:12,fontWeight:700,color:"var(--c-green)"}}>{totalPts}</td>
                         <td style={{padding:"8px 12px",fontSize:12,fontWeight:700,color:"var(--primary-light)"}}>{avgVel} pts/sprint</td>
                         <td style={{padding:"8px 12px",fontSize:12,fontWeight:700,color:"var(--text-1)"}}>{allStories.length}</td>
-                        <td style={{padding:"8px 12px",fontSize:12,fontWeight:700,color:"#22c55e"}}>{allStories.filter(s=>s.status==="Terminé").length}</td>
+                        <td style={{padding:"8px 12px",fontSize:12,fontWeight:700,color:"var(--c-green)"}}>{allStories.filter(s=>s.status==="Terminé").length}</td>
                       </tr>
                     </tbody>
                   </table>

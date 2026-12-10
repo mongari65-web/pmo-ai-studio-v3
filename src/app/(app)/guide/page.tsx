@@ -169,7 +169,7 @@ export default function GuidePage() {
             {scenario.questions.map(q => (
               <div key={q.id} style={{ gridColumn: q.type === "textarea" ? "1 / -1" : "auto" }}>
                 <label style={{ display:"block", fontSize:12, fontWeight:600, color:"var(--text-2)", marginBottom:5 }}>
-                  {q.label} {q.required && <span style={{ color:"#ef4444" }}>*</span>}
+                  {q.label} {q.required && <span style={{ color:"var(--c-red)" }}>*</span>}
                 </label>
                 {(q.type === "text" || q.type === "number") && (
                   <input type={q.type} value={form[q.id]??""} onChange={e=>set(q.id,e.target.value)} placeholder={q.placeholder} style={S.card}/>
@@ -229,7 +229,7 @@ export default function GuidePage() {
             </div>
           </div>
           <div style={{ background:"rgba(34,197,94,0.08)", border:"1px solid rgba(34,197,94,0.2)", borderRadius:10, padding:14, marginBottom:20 }}>
-            <p style={{ fontSize:12, color:"#22c55e", fontWeight:600, margin:"0 0 3px" }}>Ce qui va se passer :</p>
+            <p style={{ fontSize:12, color:"var(--c-green)", fontWeight:600, margin:"0 0 3px" }}>Ce qui va se passer :</p>
             <p style={{ fontSize:12, color:"var(--text-2)", margin:0, lineHeight:1.6 }}>{scenario.message}</p>
           </div>
           <div style={{ display:"flex", justifyContent:"flex-end" }}>

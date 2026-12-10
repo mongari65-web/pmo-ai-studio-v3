@@ -120,8 +120,8 @@ function MindMapSVG({ data, svgRef }: { data: MindMapData; svgRef: React.RefObje
               <path d="M 50 0 L 0 0 0 50" fill="none" stroke="var(--border)" strokeWidth="0.5"/>
             </pattern>
             <radialGradient id="centerGrad" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#1e3a5f"/>
-              <stop offset="100%" stopColor="#0f172a"/>
+              <stop offset="0%" stopColor="var(--bg-card2)"/>
+              <stop offset="100%" stopColor="var(--bg-card)"/>
             </radialGradient>
           </defs>
           <rect width="1160" height="920" fill="url(#mmgrid)" opacity="0.6"/>
@@ -158,7 +158,7 @@ function MindMapSVG({ data, svgRef }: { data: MindMapData; svgRef: React.RefObje
                         const lh = 11
                         return (
                           <>
-                            <circle cx={chx} cy={chy} r={rr} fill="#0f172a" stroke={branch.color} strokeWidth={1.2} strokeOpacity={0.7}/>
+                            <circle cx={chx} cy={chy} r={rr} fill="var(--bg-card)" stroke={branch.color} strokeWidth={1.2} strokeOpacity={0.7}/>
                             <text x={chx} y={chy - ((lines.length - 1) * lh) / 2} textAnchor="middle" dominantBaseline="middle"
                               fill="var(--text-1)" fontSize="9" fontWeight="500">
                               <title>{child.label}</title>
@@ -190,7 +190,7 @@ function MindMapSVG({ data, svgRef }: { data: MindMapData; svgRef: React.RefObje
           {/* Center */}
           <circle cx={cx} cy={cy} r={75} fill="url(#centerGrad)" stroke="var(--primary)" strokeWidth={2}/>
           <circle cx={cx} cy={cy} r={68} fill="none" stroke="var(--primary)" strokeWidth={1} strokeOpacity={0.3}/>
-          <text x={cx} y={cy - 18} textAnchor="middle" fill="#60a5fa" fontSize="12" fontWeight="700">
+          <text x={cx} y={cy - 18} textAnchor="middle" fill="var(--primary-t, var(--primary-light))" fontSize="12" fontWeight="700">
             <title>{data.center}</title>
             {wrapLabel(data.center, 20, 2).map((ln, k) => <tspan key={k} x={cx} dy={k === 0 ? 0 : 14}>{ln}</tspan>)}
           </text>

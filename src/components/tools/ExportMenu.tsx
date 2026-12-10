@@ -302,7 +302,7 @@ function SendModal({ isOpen, onClose, config }: SendModalProps) {
                 {/* Destinataire */}
                 <div>
                   <label style={{ fontSize:12, fontWeight:600, color:"var(--text-2)", display:"block", marginBottom:5 }}>
-                    Destinataire <span style={{ color:"#ef4444" }}>*</span>
+                    Destinataire <span style={{ color:"var(--c-red)" }}>*</span>
                   </label>
                   <input
                     type="email"
@@ -333,7 +333,7 @@ function SendModal({ isOpen, onClose, config }: SendModalProps) {
 
                 {/* Erreur */}
                 {step === "error" && error && (
-                  <div style={{ background:"rgba(220,38,38,0.08)", border:"1px solid rgba(220,38,38,0.25)", borderRadius:8, padding:"10px 14px", fontSize:12, color:"#dc2626", display:"flex", alignItems:"flex-start", gap:8 }}>
+                  <div style={{ background:"rgba(220,38,38,0.08)", border:"1px solid rgba(220,38,38,0.25)", borderRadius:8, padding:"10px 14px", fontSize:12, color:"var(--c-red)", display:"flex", alignItems:"flex-start", gap:8 }}>
                     <span style={{ flexShrink:0 }}>❌</span>
                     <span>{error}</span>
                   </div>

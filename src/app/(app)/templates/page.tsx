@@ -227,7 +227,7 @@ export default function TemplatesPage() {
               </div>
               <div style={{ display:"flex", gap:8, flexShrink:0 }}>
                 <div style={{ textAlign:"center", padding:"8px 16px", background:"rgba(34,197,94,0.1)", border:"1px solid rgba(34,197,94,0.2)", borderRadius:10 }}>
-                  <div style={{ fontSize:20, fontWeight:800, color:"#22c55e" }}>{readyCount}</div>
+                  <div style={{ fontSize:20, fontWeight:800, color:"var(--c-green)" }}>{readyCount}</div>
                   <div style={{ fontSize:10, color:"var(--text-3)" }}>Disponibles</div>
                 </div>
                 <div style={{ textAlign:"center", padding:"8px 16px", background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:10 }}>
@@ -307,7 +307,7 @@ export default function TemplatesPage() {
                     <div style={{ display:"flex", alignItems:"center", gap:8, flexWrap:"wrap" }}>
                       {/* Rating */}
                       <div style={{ display:"flex", alignItems:"center", gap:3 }}>
-                        {[...Array(t.rating)].map((_,i) => <Star key={i} size={10} style={{ color:"#f59e0b", fill:"#f59e0b" }}/>)}
+                        {[...Array(t.rating)].map((_,i) => <Star key={i} size={10} style={{ color:"var(--c-amber)", fill:"#f59e0b" }}/>)}
                       </div>
                       {/* Tags */}
                       {t.tags.slice(0,3).map(tag => (

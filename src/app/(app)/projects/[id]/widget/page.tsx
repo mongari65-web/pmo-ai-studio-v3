@@ -57,7 +57,7 @@ export default function WidgetPage() {
       <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"6px 12px", background:"var(--bg-card)", borderRadius:"8px 8px 0 0", border:"1px solid var(--border)" }}>
         <span style={{ fontSize:10, color:"var(--text-3)", fontFamily:"monospace" }}>{lang}</span>
         <button onClick={() => copy(code, blockId)}
-          style={{ display:"flex", alignItems:"center", gap:4, padding:"3px 8px", background:"transparent", border:"1px solid var(--border)", borderRadius:5, cursor:"pointer", color:copied===blockId?"#22c55e":"#64748b", fontSize:10 }}>
+          style={{ display:"flex", alignItems:"center", gap:4, padding:"3px 8px", background:"transparent", border:"1px solid var(--border)", borderRadius:5, cursor:"pointer", color:copied===blockId?"var(--c-green)":"#64748b", fontSize:10 }}>
           {copied===blockId ? <><Check size={10}/> Copié</> : <><Copy size={10}/> Copier</>}
         </button>
       </div>
@@ -146,7 +146,7 @@ export default function WidgetPage() {
 
           {/* Guide */}
           <div style={{ background:"rgba(59,130,246,0.06)", border:"1px solid rgba(59,130,246,0.2)", borderRadius:10, padding:"12px 16px" }}>
-            <p style={{ fontSize:12, fontWeight:700, color:"#3b82f6", margin:"0 0 8px" }}><Emo e="📋"/> Comment l'utiliser ?</p>
+            <p style={{ fontSize:12, fontWeight:700, color:"var(--c-blue)", margin:"0 0 8px" }}><Emo e="📋"/> Comment l'utiliser ?</p>
             <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:10 }}>
               {[
                 { title:"PowerPoint / Teams", desc:"Collez l'URL dans Insertion → Contenu Web (Teams) ou comme lien dans un slide" },
