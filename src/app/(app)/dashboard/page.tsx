@@ -1,4 +1,5 @@
 "use client"
+import { ChartBar, ChartLineUp, Coins, Warning } from "@phosphor-icons/react"
 import { useEffect, useState, useMemo } from "react"
 import { exportPDF } from "@/lib/exportAll"
 import EmailCaptureButton from "@/components/ui/EmailCaptureButton"
@@ -187,7 +188,7 @@ export default function DashboardPage() {
         {/* Sélecteur projet */}
         <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"12px 16px" }}>
           <div style={{ display:"flex", alignItems:"center", gap:12, flexWrap:"wrap" }}>
-            <span style={{ fontSize:11, fontWeight:600, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", flexShrink:0 }}>📊 Projet analysé :</span>
+            <span style={{ fontSize:11, fontWeight:600, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", flexShrink:0 }}><ChartBar size={22} weight="duotone" color="#5B9BFF" style={{verticalAlign:"middle",marginRight:6}}/>Projet analysé :</span>
             <div style={{ display:"flex", gap:6, flexWrap:"wrap", flex:1 }}>
               {projects.map(p => (
                 <button key={p.id} onClick={() => setSelectedId(p.id)}
@@ -224,7 +225,7 @@ export default function DashboardPage() {
               {/* Courbe S */}
               <div style={{ background:"#0f172a", border:"1px solid #1e293b", borderRadius:12, padding:"14px 18px" }}>
                 <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:10 }}>
-                  <h3 style={{ fontSize:13, fontWeight:700, color:"#f1f5f9", margin:0 }}>📈 Courbe S EVM — {selectedProject.name}</h3>
+                  <h3 style={{ fontSize:13, fontWeight:700, color:"#f1f5f9", margin:0 }}><ChartLineUp size={26} weight="duotone" color="#5B9BFF" style={{verticalAlign:"middle",marginRight:8}}/>Courbe S EVM — {selectedProject.name}</h3>
                   <div style={{ display:"flex", gap:10, fontSize:10 }}>
                     {[{c:"#3b82f6",l:"PV"},{c:"var(--primary-light)",l:"EV"},{c:"#f59e0b",l:"AC"}].map(x=>(
                       <span key={x.l} style={{ display:"flex", alignItems:"center", gap:4, color:"#94a3b8" }}>
@@ -248,7 +249,7 @@ export default function DashboardPage() {
                   </ResponsiveContainer>
                 ) : (
                   <div style={{ height:180, display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", gap:8 }}>
-                    <span style={{ fontSize:28 }}>💰</span>
+                    <Coins size={44} weight="duotone" color="#F3C969"/>
                     <p style={{ fontSize:12, color:"#475569", margin:0 }}>Aucune donnée EVM</p>
                     <Link href={`/projects/${selectedProject.id}/budget`} style={{ fontSize:11, color:"var(--primary)", textDecoration:"none", padding:"4px 12px", border:"1px solid rgba(47,111,237,0.3)", borderRadius:6 }}>
                       Générer Budget EVM →
@@ -259,7 +260,7 @@ export default function DashboardPage() {
 
               {/* Indicateurs EVM + TCPI */}
               <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-                <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:"0 0 12px" }}>📊 Indicateurs période {MONTHS[cp]}</h3>
+                <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:"0 0 12px" }}><ChartBar size={26} weight="duotone" color="#5B9BFF" style={{verticalAlign:"middle",marginRight:8}}/>Indicateurs période {MONTHS[cp]}</h3>
                 {evmTasks.length > 0 ? (
                   <>
                     <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8, marginBottom:12 }}>
@@ -294,7 +295,7 @@ export default function DashboardPage() {
               {/* RAID résumé */}
               <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
                 <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:12 }}>
-                  <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:0 }}>⚠️ RAID — Résumé</h3>
+                  <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:0 }}><Warning size={26} weight="duotone" color="#F3C969" style={{verticalAlign:"middle",marginRight:8}}/>RAID — Résumé</h3>
                   <Link href={`/projects/${selectedProject.id}/raid`} style={{ fontSize:11, color:"var(--primary-light)", textDecoration:"none" }}>Voir tout →</Link>
                 </div>
                 {raidItems.length === 0 ? (
@@ -334,7 +335,7 @@ export default function DashboardPage() {
                 </div>
                 {jalonsRetard.length > 0 && (
                   <div style={{ padding:"6px 10px", background:"rgba(239,68,68,0.08)", borderRadius:7, borderLeft:"3px solid #ef4444", marginBottom:10, fontSize:11, color:"#ef4444", fontWeight:600 }}>
-                    ⚠️ {jalonsRetard.length} jalon(s) en retard
+                    <Warning size={20} weight="duotone" color="#E5604F" style={{verticalAlign:"middle",marginRight:6}}/>{jalonsRetard.length} jalon(s) en retard
                   </div>
                 )}
                 {jalonsNext.length === 0 ? (
@@ -397,7 +398,7 @@ export default function DashboardPage() {
                   </div>
                   <div style={{ display:"flex", justifyContent:"space-between", fontSize:9, color:"var(--text-3)", marginTop:4 }}>
                     <span>{p.completion??0}%</span>
-                    {p.budget>0 && <span>💰{fmt(p.budget)}</span>}
+                    {p.budget>0 && <span style={{display:"inline-flex",alignItems:"center",gap:5}}><Coins size={20} weight="duotone" color="#F3C969"/>{fmt(p.budget)}</span>}
                   </div>
                 </button>
               ))}
