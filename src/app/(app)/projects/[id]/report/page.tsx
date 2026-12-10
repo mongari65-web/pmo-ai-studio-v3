@@ -5,6 +5,7 @@ import AppLayout from "@/components/layout/AppLayout"
 import { useProject } from "@/hooks/useProject"
 import Link from "next/link"
 import { ArrowLeft, FileText, Download, Eye, CheckSquare, Square } from "lucide-react"
+import { Emo, EText } from "@/components/ui/EmojiIcon"
 
 const SECTIONS = [
   { key: "wbs",           label: "WBS — Structure de découpage",  icon: "🗂️", desc: "Hiérarchie complète des livrables" },
@@ -78,7 +79,7 @@ export default function ReportPage() {
 
         {/* Description */}
         <div className="bg-primary/5 border border-primary/20 rounded-xl p-4">
-          <p className="text-sm text-foreground font-medium mb-1">📄 Rapport professionnel multi-outils</p>
+          <p className="text-sm text-foreground font-medium mb-1"><Emo e="📄"/> Rapport professionnel multi-outils</p>
           <p className="text-xs text-muted-foreground leading-relaxed">
             Génère un rapport PDF complet conforme standards de gestion de projet avec page de couverture, sommaire, synthèse exécutive et tous les outils sélectionnés. Prêt pour le CODIR.
           </p>
@@ -98,7 +99,7 @@ export default function ReportPage() {
             <div className="flex items-center gap-3 px-4 py-3 bg-muted/10">
               <CheckSquare size={16} className="text-green-400 flex-shrink-0"/>
               <div className="flex-1">
-                <p className="text-sm font-medium text-foreground">📊 Synthèse exécutive</p>
+                <p className="text-sm font-medium text-foreground"><Emo e="📊"/> Synthèse exécutive</p>
                 <p className="text-xs text-muted-foreground">KPIs, alertes, résumé général — toujours incluse</p>
               </div>
               <span className="text-xs text-green-400 font-medium">Obligatoire</span>
@@ -109,7 +110,7 @@ export default function ReportPage() {
                 {isSelected(s.key)
                   ? <CheckSquare size={16} className="text-primary flex-shrink-0"/>
                   : <Square size={16} className="text-muted-foreground flex-shrink-0"/>}
-                <span className="text-lg flex-shrink-0">{s.icon}</span>
+                <span className="flex-shrink-0"><EText size={22}>{s.icon}</EText></span>
                 <div className="flex-1">
                   <p className="text-sm font-medium text-foreground">{s.label}</p>
                   <p className="text-xs text-muted-foreground">{s.desc}</p>

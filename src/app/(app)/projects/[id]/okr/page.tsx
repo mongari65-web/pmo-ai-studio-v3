@@ -6,6 +6,7 @@ import ToolLayout from "@/components/tools/ToolLayout"
 import { useProject, useToolData } from "@/hooks/useProject"
 import { toast } from "sonner"
 import { Plus, Trash2, Pencil, Check, X, Target } from "lucide-react"
+import EmojiIcon, { Emo, EText } from "@/components/ui/EmojiIcon"
 
 interface KeyResult { id:string; text:string; unit:string; target:number; current:number; weight:number }
 interface Objective { id:string; title:string; description:string; owner:string; quarter:string; category:string; keyResults:KeyResult[] }
@@ -118,7 +119,7 @@ export default function OKRPage() {
             ].map(k => (
               <div key={k.label} style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:10, padding:"10px 14px", textAlign:"center" }}>
                 <div style={{ fontSize:20, fontWeight:800, color:k.color }}>{k.value}</div>
-                <div style={{ fontSize:10, color:"var(--text-3)", marginTop:2 }}>{k.label}</div>
+                <div style={{ fontSize:10, color:"var(--text-3)", marginTop:2 }}><EText size={13}>{k.label}</EText></div>
               </div>
             ))}
           </div>
@@ -230,9 +231,9 @@ export default function OKRPage() {
                       <>
                         <div style={{ fontSize:13, fontWeight:800, color:"var(--text-1)", marginBottom:2 }}>{obj.title}</div>
                         <div style={{ display:"flex", gap:8, fontSize:10, color:"var(--text-3)" }}>
-                          <span>📅 {obj.quarter}</span>
-                          <span>🏷️ {obj.category}</span>
-                          {obj.owner && <span>👤 {obj.owner}</span>}
+                          <span><Emo e="📅"/> {obj.quarter}</span>
+                          <span><Emo e="🏷️"/> {obj.category}</span>
+                          {obj.owner && <span><Emo e="👤"/> {obj.owner}</span>}
                         </div>
                       </>
                     )}
@@ -289,7 +290,7 @@ export default function OKRPage() {
 
         {objectives.length === 0 && !loading && (
           <div style={{ textAlign:"center", padding:"50px 20px" }}>
-            <div style={{ fontSize:40, marginBottom:12 }}>🎯</div>
+            <div style={{ fontSize:40, marginBottom:12 }}><EmojiIcon emoji="🎯" size={50}/></div>
             <p style={{ color:"var(--text-2)", fontSize:14 }}>Aucun OKR défini</p>
             <p style={{ color:"var(--text-3)", fontSize:12 }}>Générez ou créez vos objectifs et résultats clés</p>
           </div>

@@ -6,6 +6,7 @@ import ToolLayout from "@/components/tools/ToolLayout"
 import { useProject, useToolData } from "@/hooks/useProject"
 import { toast } from "sonner"
 import { Pencil, Trash2, Check, X } from "lucide-react"
+import EmojiIcon, { Emo, EText } from "@/components/ui/EmojiIcon"
 
 interface RAIDItem {
   id: string; category: "Risk"|"Action"|"Issue"|"Decision"
@@ -188,7 +189,7 @@ export default function RAIDPage() {
 
         {filtered.length === 0 && !loading && (
           <div style={{ textAlign: "center", padding: "60px 20px" }}>
-            <div style={{ fontSize: 40, marginBottom: 12 }}>⚠️</div>
+            <div style={{ fontSize: 40, marginBottom: 12 }}><EmojiIcon emoji="⚠️" size={50}/></div>
             <p style={{ color: "var(--text-2)", fontSize: 15 }}>Aucun élément RAID</p>
             <p style={{ color: "var(--text-3)", fontSize: 13 }}>Générez automatiquement ou ajoutez manuellement</p>
           </div>
@@ -238,7 +239,7 @@ export default function RAIDPage() {
                           {/* Catégorie */}
                           <td style={{ padding: "10px 12px", whiteSpace: "nowrap" }}>
                             <span style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "3px 10px", borderRadius: 20, background: cfg.bg, color: cfg.color, fontSize: 11, fontWeight: 700 }}>
-                              {cfg.icon} {item.category}
+                              <EText>{cfg.icon}</EText> {item.category}
                             </span>
                           </td>
                           {/* Priorité */}
@@ -255,12 +256,12 @@ export default function RAIDPage() {
                           {/* Responsable */}
                           <td style={{ padding: "10px 12px", whiteSpace: "nowrap" }}>
                             <div style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 12, color: "var(--text-2)" }}>
-                              <span>👤</span>{item.owner || "—"}
+                              <span><Emo e="👤" size={14}/></span>{item.owner || "—"}
                             </div>
                           </td>
                           {/* Échéance */}
                           <td style={{ padding: "10px 12px", whiteSpace: "nowrap", fontSize: 11, color: "var(--text-3)" }}>
-                            {item.due_date ? <span style={{ display: "flex", alignItems: "center", gap: 4 }}><span>📅</span>{item.due_date}</span> : "—"}
+                            {item.due_date ? <span style={{ display: "flex", alignItems: "center", gap: 4 }}><span><Emo e="📅" size={14}/></span>{item.due_date}</span> : "—"}
                           </td>
                           {/* Statut */}
                           <td style={{ padding: "10px 12px", whiteSpace: "nowrap" }}>
@@ -271,7 +272,7 @@ export default function RAIDPage() {
                           {/* Mitigation */}
                           <td style={{ padding: "10px 12px", maxWidth: 260 }}>
                             {item.mitigation
-                              ? <div style={{ fontSize: 11, color: "var(--text-2)", lineHeight: 1.4 }}>🛡️ {item.mitigation}</div>
+                              ? <div style={{ fontSize: 11, color: "var(--text-2)", lineHeight: 1.4 }}><Emo e="🛡️"/> {item.mitigation}</div>
                               : <span style={{ fontSize: 11, color: "var(--text-3)" }}>—</span>
                             }
                           </td>
