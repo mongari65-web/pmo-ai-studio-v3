@@ -3,7 +3,10 @@ import { requireAdmin } from "@/lib/auth/require-admin"
 import { NextRequest, NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { createAdminClient } from "@/lib/supabase/admin"
-import { PMP_QUESTIONS } from "@/lib/pmp-questions"
+import { PMP_QUESTIONS as PMP_BASE } from "@/lib/pmp-questions"
+import { PMP_QUESTIONS_AVANCEES } from "@/lib/pmp-questions-avancees"
+
+const PMP_QUESTIONS = [...PMP_BASE, ...PMP_QUESTIONS_AVANCEES]
 
 // GET            : insère les questions si la table est vide (utilisateur connecté)
 // GET ?reset=1   : ADMIN uniquement — remplace toute la banque par la version du code
