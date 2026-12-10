@@ -5,6 +5,48 @@ import AppLayout from "@/components/layout/AppLayout"
 import Link from "next/link"
 import { ArrowLeft, Users, Calendar, DollarSign, Tag, UserPlus, FileText } from "lucide-react"
 
+import { ArrowCounterClockwise, ArrowsClockwise, BookOpenText, Brain, CalendarBlank, CalendarCheck, ChartBar, ClipboardText, Coins, Database, FileText as PhFileText, Flag, Flask, FrameCorners, GearSix, GitBranch, GridFour, Kanban, LinkSimple, ListChecks, MagnifyingGlass, MapTrifold, Megaphone, Notepad, Package, PresentationChart, PushPin, Rainbow, Robot, ShareNetwork, Target, TreeStructure, TrendUp, Users as PhUsers, UsersThree, Warning, WarningOctagon } from "@phosphor-icons/react"
+
+const TOOL_ICONS: Record<string,[any,string]> = {
+  "wbs": [TreeStructure, "#5B9BFF"],
+  "workpackages": [Package, "#5B9BFF"],
+  "gantt": [CalendarBlank, "#5B9BFF"],
+  "jalons": [Flag, "#F3C969"],
+  "raid": [Warning, "#FF8A80"],
+  "budget": [Coins, "#F3C969"],
+  "mindmap": [Brain, "#B9A8FF"],
+  "documents": [PhFileText, "#B9A8FF"],
+  "pert": [ShareNetwork, "#5B9BFF"],
+  "decisions": [PushPin, "#F3C969"],
+  "communication": [Megaphone, "#5EEAD4"],
+  "swot": [MagnifyingGlass, "#B9A8FF"],
+  "okr": [Target, "#F3C969"],
+  "sprint": [ArrowsClockwise, "#7EE0A8"],
+  "members": [UsersThree, "#5EEAD4"],
+  "scrum-guide": [BookOpenText, "#7EE0A8"],
+  "fiche-mission": [ClipboardText, "#5B9BFF"],
+  "rainbow": [Rainbow, "#B9A8FF"],
+  "codir": [PresentationChart, "#5B9BFF"],
+  "integrations": [LinkSimple, "#5EEAD4"],
+  "widget": [FrameCorners, "#5EEAD4"],
+  "raci": [PhUsers, "#5EEAD4"],
+  "backlog": [ListChecks, "#7EE0A8"],
+  "kanban": [Kanban, "#7EE0A8"],
+  "velocity": [TrendUp, "#7EE0A8"],
+  "user-stories": [Notepad, "#7EE0A8"],
+  "retrospective": [ArrowCounterClockwise, "#FF8A80"],
+  "cicd": [GearSix, "#7EE0A8"],
+  "test-plan": [Flask, "#7EE0A8"],
+  "cpmai": [Robot, "#B9A8FF"],
+  "dataset": [Database, "#B9A8FF"],
+  "cartographie-si": [MapTrifold, "#5EEAD4"],
+  "matrice-time": [GridFour, "#5EEAD4"],
+  "dependances-si": [GitBranch, "#5EEAD4"],
+  "impact-retrait": [WarningOctagon, "#FF8A80"],
+  "backlog-wsjf": [ChartBar, "#5EEAD4"],
+  "roadmap-nnl": [CalendarCheck, "#5EEAD4"],
+}
+
 const TOOLS = [
   { key:"wbs",          label:"WBS Dict",      icon:"🗂️",  desc:"Structure découpage",  color:"var(--primary-light)" },
   { key:"workpackages", label:"Work Packages",  icon:"📦",  desc:"Lots de travaux",       color:"#3C3489" },
@@ -133,14 +175,17 @@ export default function ProjectPage() {
           </div>
 
           {/* Tools grid */}
-          <div style={{ background:"var(--card)", border:"1px solid var(--border)", borderRadius:"var(--r12)", padding:20, marginBottom:16 }}>
+          <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:"var(--r12)", padding:20, marginBottom:16 }}>
             <p style={{ fontSize:11, fontWeight:600, color:"var(--text-2)", textTransform:"uppercase", letterSpacing:"0.8px", margin:"0 0 14px" }}>Outils PMO</p>
             <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:10 }}>
               {TOOLS.map(tool => (
                 <Link key={tool.key} href={`/projects/${id}/${tool.key}`} style={{ display:"block", textDecoration:"none", padding:"14px", background:"var(--bg)", border:"1px solid var(--border)", borderRadius:"var(--r8)", transition:"all 0.12s" }}
-                  onMouseEnter={e=>{const el=e.currentTarget as any;el.style.borderColor=tool.color;el.style.background="#fff";el.style.boxShadow="var(--sh)"}}
-                  onMouseLeave={e=>{const el=e.currentTarget as any;el.style.borderColor="var(--border)";el.style.background="var(--bg)";el.style.boxShadow="none"}}>
-                  <div style={{ fontSize:22, marginBottom:8 }}>{tool.icon}</div>
+                  onMouseEnter={e=>{const el=e.currentTarget as any;el.style.borderColor=(TOOL_ICONS[tool.key]?.[1]??"var(--primary)");el.style.background="var(--bg-card2)";el.style.transform="translateY(-2px)"}}
+                  onMouseLeave={e=>{const el=e.currentTarget as any;el.style.borderColor="var(--border)";el.style.background="var(--bg)";el.style.transform="none"}}>
+                  {(() => { const ic = TOOL_ICONS[tool.key]; const Ic = ic?.[0]; return Ic ? (
+                    <div style={{ width:52, height:52, borderRadius:14, background:"var(--bg-card2)", border:"1px solid var(--border)", display:"flex", alignItems:"center", justifyContent:"center", marginBottom:10 }}>
+                      <Ic size={34} weight="duotone" color={ic[1]}/>
+                    </div>) : <div style={{ fontSize:22, marginBottom:8 }}>{tool.icon}</div> })()}
                   <p style={{ fontSize:12, fontWeight:600, color:"var(--text-1)", margin:"0 0 2px" }}>{tool.label}</p>
                   <p style={{ fontSize:11, color:"var(--text-3)", margin:0 }}>{tool.desc}</p>
                 </Link>
