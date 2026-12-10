@@ -6,6 +6,7 @@ import ToolLayout from "@/components/tools/ToolLayout"
 import { useProject, useToolData } from "@/hooks/useProject"
 import { toast } from "sonner"
 import { Pencil, Trash2, Check, X, Calendar, BookOpen, GitBranch } from "lucide-react"
+import EmojiIcon, { Emo, EText } from "@/components/ui/EmojiIcon"
 
 interface WBSItem {
   id: string; code: string; name: string; level: number
@@ -185,7 +186,7 @@ export default function WBSPage() {
             <span style={{ padding:"2px 8px", borderRadius:6, fontSize:10, fontWeight:700, background:LEVEL_COLORS[item.level]+"22", color:LEVEL_COLORS[item.level] }}>N{item.level}</span>
             <span style={{ fontFamily:"monospace", fontSize:11, color:"var(--text-3)" }}>{item.code}</span>
             <span style={{ fontSize:13, fontWeight:700, color:"var(--text-1)" }}>{item.name}</span>
-            {item.responsible && <span style={{ marginLeft:"auto", fontSize:11, color:"#60a5fa" }}>👤 {item.responsible}</span>}
+            {item.responsible && <span style={{ marginLeft:"auto", fontSize:11, color:"#60a5fa" }}><Emo e="👤"/> {item.responsible}</span>}
           </div>
           <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10 }}>
             {[
@@ -197,14 +198,14 @@ export default function WBSPage() {
               { label:"💰 Budget alloué",         val:item.budget },
             ].map(({label,val}) => val ? (
               <div key={label} style={{ background:"var(--bg)", borderRadius:7, padding:"8px 10px" }}>
-                <div style={{ fontSize:10, fontWeight:600, color:"var(--text-3)", marginBottom:3 }}>{label}</div>
+                <div style={{ fontSize:10, fontWeight:600, color:"var(--text-3)", marginBottom:3 }}><EText>{label}</EText></div>
                 <div style={{ fontSize:12, color:"var(--text-1)", lineHeight:1.5 }}>{val}</div>
               </div>
             ) : null)}
           </div>
           {item.notes && (
             <div style={{ marginTop:8, background:"rgba(47,111,237,0.06)", borderRadius:7, padding:"8px 10px" }}>
-              <div style={{ fontSize:10, fontWeight:600, color:"var(--text-3)", marginBottom:2 }}>📝 Notes</div>
+              <div style={{ fontSize:10, fontWeight:600, color:"var(--text-3)", marginBottom:2 }}><Emo e="📝"/> Notes</div>
               <div style={{ fontSize:12, color:"var(--text-2)" }}>{item.notes}</div>
             </div>
           )}
@@ -298,9 +299,9 @@ export default function WBSPage() {
   }
 
   const TABS = [
-    { key:"wbs",      label:"🗂️ WBS",          icon:GitBranch },
-    { key:"dict",     label:"📖 Dictionnaire",  icon:BookOpen },
-    { key:"calendar", label:"📅 Calendrier",    icon:Calendar },
+    { key:"wbs",      label:"WBS",          icon:GitBranch },
+    { key:"dict",     label:"Dictionnaire",  icon:BookOpen },
+    { key:"calendar", label:"Calendrier",    icon:Calendar },
   ] as const
 
   return (
@@ -330,7 +331,7 @@ export default function WBSPage() {
 
         {items.length===0 && !loading && (
           <div style={{ textAlign:"center", padding:"50px 20px" }}>
-            <div style={{ fontSize:48, marginBottom:12 }}>🗂️</div>
+            <div style={{ fontSize:48, marginBottom:12 }}><EmojiIcon emoji="🗂️" size={58}/></div>
             <p style={{ color:"var(--text-2)", fontSize:14, fontWeight:600, margin:"0 0 4px" }}>Aucun élément WBS</p>
             <p style={{ color:"var(--text-3)", fontSize:12 }}>Générez automatiquement ou ajoutez manuellement</p>
           </div>

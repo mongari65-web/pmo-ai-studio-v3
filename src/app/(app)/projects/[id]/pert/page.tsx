@@ -6,6 +6,7 @@ import ToolLayout from "@/components/tools/ToolLayout"
 import { useProject, useToolData } from "@/hooks/useProject"
 import { toast } from "sonner"
 import { Plus, Trash2, ZoomIn, ZoomOut, RotateCcw, GitMerge, Zap, Check, X, Pencil, AlertTriangle, Route } from "lucide-react"
+import EmojiIcon, { Emo, EText } from "@/components/ui/EmojiIcon"
 
 // ── Types ─────────────────────────────────────────────────────
 interface PERTTask {
@@ -333,14 +334,14 @@ export default function PERTPage() {
           {TABS.map(t => (
             <button key={t.id} onClick={() => setTab(t.id)}
               style={{ padding:"6px 16px", borderRadius:7, fontSize:12, fontWeight:500, cursor:"pointer", border:"none", background:tab===t.id?"var(--primary-bg)":"transparent", color:tab===t.id?"var(--primary-light)":"var(--text-2)" }}>
-              {t.label}
+              <EText>{t.label}</EText>
             </button>
           ))}
         </div>
 
         {computed.length === 0 && !loading && (
           <div style={{ textAlign:"center", padding:"60px 20px" }}>
-            <div style={{ fontSize:40, marginBottom:12 }}>🔵</div>
+            <div style={{ fontSize:40, marginBottom:12 }}><EmojiIcon emoji="🔵" size={50}/></div>
             <p style={{ color:"var(--text-2)", fontSize:15 }}>Aucun réseau PERT</p>
             <p style={{ color:"var(--text-3)", fontSize:13 }}>Cliquez sur "Générer PERT"</p>
           </div>
@@ -458,7 +459,7 @@ export default function PERTPage() {
 
             {/* Timeline chemin critique */}
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:20 }}>
-              <h4 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:"0 0 16px" }}>📅 Timeline du chemin critique</h4>
+              <h4 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:"0 0 16px" }}><Emo e="📅"/> Timeline du chemin critique</h4>
               <div style={{ position:"relative" }}>
                 <div style={{ height:3, background:"#ef4444", borderRadius:2, marginBottom:20 }}/>
                 <div style={{ display:"grid", gridTemplateColumns:"repeat("+criticalPath.length+",1fr)", gap:8 }}>
@@ -470,7 +471,7 @@ export default function PERTPage() {
                         <div style={{ color:"var(--text-3)" }}>Début: <span style={{ color:"#3b82f6", fontWeight:600 }}>{t.est}j</span></div>
                         <div style={{ color:"var(--text-3)" }}>Fin: <span style={{ color:"#3b82f6", fontWeight:600 }}>{t.eft}j</span></div>
                         <div style={{ color:"var(--text-3)" }}>Durée: <span style={{ color:"#ef4444", fontWeight:700 }}>{t.duration}j</span></div>
-                        <div style={{ color:"var(--text-3)" }}>Marge: <span style={{ color:"#ef4444", fontWeight:700 }}>0j ⚠️</span></div>
+                        <div style={{ color:"var(--text-3)" }}>Marge: <span style={{ color:"#ef4444", fontWeight:700 }}>0j <Emo e="⚠️" size={13}/></span></div>
                       </div>
                     </div>
                   ))}
@@ -480,7 +481,7 @@ export default function PERTPage() {
 
             {/* Tâches non critiques */}
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:20 }}>
-              <h4 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:"0 0 12px" }}>🟢 Tâches avec marge (non critiques)</h4>
+              <h4 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:"0 0 12px" }}><Emo e="🟢"/> Tâches avec marge (non critiques)</h4>
               <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:8 }}>
                 {computed.filter(t => !t.critical).sort((a,b) => b.slack-a.slack).map(t => (
                   <div key={t.id} style={{ background:"rgba(34,197,94,0.06)", border:"1px solid rgba(34,197,94,0.2)", borderRadius:8, padding:"10px 12px" }}>
@@ -500,7 +501,7 @@ export default function PERTPage() {
             {/* Tableau tâches */}
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, overflow:"hidden" }}>
               <div style={{ padding:"12px 16px", borderBottom:"1px solid var(--border)", display:"flex", alignItems:"center", justifyContent:"space-between" }}>
-                <h4 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:0 }}>📋 Toutes les tâches</h4>
+                <h4 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:0 }}><Emo e="📋"/> Toutes les tâches</h4>
               </div>
               <div style={{ overflowX:"auto" }}>
                 <table style={{ width:"100%", borderCollapse:"collapse", fontSize:12 }}>
@@ -615,7 +616,7 @@ export default function PERTPage() {
                       style={{ width:120, fontSize:13, fontWeight:700, border:"2px solid #ef4444", borderRadius:6, padding:"4px 8px", background:"var(--bg)", color:"var(--text-1)", textAlign:"center" }}/>
                   </div>
                   <button onClick={() => applyCrashing(crashTask)} style={{ padding:"7px 18px", background:"#ef4444", color:"#fff", border:"none", borderRadius:8, fontSize:12, fontWeight:600, cursor:"pointer" }}>
-                    ⚡ Appliquer Crashing
+                    <Emo e="⚡"/> Appliquer Crashing
                   </button>
                   <button onClick={() => setCrashTask(null)} style={{ padding:"7px 14px", background:"transparent", border:"1px solid var(--border)", borderRadius:8, fontSize:12, color:"var(--text-2)", cursor:"pointer" }}>
                     Annuler

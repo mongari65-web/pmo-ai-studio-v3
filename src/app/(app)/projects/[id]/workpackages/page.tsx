@@ -6,6 +6,7 @@ import ToolLayout from "@/components/tools/ToolLayout"
 import { useProject, useToolData } from "@/hooks/useProject"
 import { toast } from "sonner"
 import { Pencil, Check, X, ChevronLeft, ChevronRight, LayoutGrid, FileText, Table2 } from "lucide-react"
+import EmojiIcon, { Emo } from "@/components/ui/EmojiIcon"
 
 interface Contributor { profile: string; name: string; etp: number; criticality: string }
 interface WP {
@@ -135,7 +136,7 @@ export default function WorkPackagesPage() {
               </div>
               <div style={{ display:"flex", alignItems:"center", gap:4 }}>
                 <span style={{ fontSize:10, padding:"2px 7px", borderRadius:8, background:"rgba(0,0,0,0.2)", color:"#fff", fontWeight:600, whiteSpace:"nowrap" }}>{wp.phase}</span>
-                <button onClick={e=>{e.stopPropagation();deleteWp(wp.id)}} title={"Supprimer " + wp.name} style={{ background:"rgba(239,68,68,0.3)", border:"none", borderRadius:6, cursor:"pointer", color:"#fff", fontSize:12, padding:"2px 5px", lineHeight:1 }}>🗑</button>
+                <button onClick={e=>{e.stopPropagation();deleteWp(wp.id)}} title={"Supprimer " + wp.name} style={{ background:"rgba(239,68,68,0.3)", border:"none", borderRadius:6, cursor:"pointer", color:"#fff", fontSize:12, padding:"2px 5px", lineHeight:1 }}><Emo e="🗑" size={14}/></button>
               </div>
             </div>
 
@@ -172,16 +173,16 @@ export default function WorkPackagesPage() {
 
               {/* Meta infos */}
               <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:4, marginTop:"auto" }}>
-                <div style={{ fontSize:10, color:"var(--text-3)" }}>👤 <span style={{ color:"var(--text-2)" }}>{wp.responsible}</span></div>
-                <div style={{ fontSize:10, color:"var(--text-3)" }}>💰 <span style={{ color:pc, fontWeight:700 }}>{wp.budget.toLocaleString("fr-FR")}€</span></div>
-                <div style={{ fontSize:10, color:"var(--text-3)" }}>📅 {wp.start}</div>
-                <div style={{ fontSize:10, color:"var(--text-3)" }}>🏁 {wp.end}</div>
+                <div style={{ fontSize:10, color:"var(--text-3)" }}><Emo e="👤"/> <span style={{ color:"var(--text-2)" }}>{wp.responsible}</span></div>
+                <div style={{ fontSize:10, color:"var(--text-3)" }}><Emo e="💰"/> <span style={{ color:pc, fontWeight:700 }}>{wp.budget.toLocaleString("fr-FR")}€</span></div>
+                <div style={{ fontSize:10, color:"var(--text-3)" }}><Emo e="📅"/> {wp.start}</div>
+                <div style={{ fontSize:10, color:"var(--text-3)" }}><Emo e="🏁"/> {wp.end}</div>
               </div>
 
               {/* Livrables */}
               {wp.deliverables && (
                 <div style={{ fontSize:10, color:"var(--text-2)", padding:"4px 8px", background:pc+"12", borderRadius:5, borderLeft:"2px solid "+pc }}>
-                  📄 <span style={{ display:"-webkit-box", WebkitLineClamp:1, WebkitBoxOrient:"vertical", overflow:"hidden" }}>{wp.deliverables}</span>
+                  <Emo e="📄"/> <span style={{ display:"-webkit-box", WebkitLineClamp:1, WebkitBoxOrient:"vertical", overflow:"hidden" }}>{wp.deliverables}</span>
                 </div>
               )}
             </div>
@@ -377,12 +378,12 @@ export default function WorkPackagesPage() {
         <div style={{ display:"flex", gap:8, marginBottom:16 }}>
           <button onClick={addEmptyWp} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"rgba(34,197,94,0.12)", border:"1px solid rgba(34,197,94,0.3)", borderRadius:"var(--r8)", fontSize:12, fontWeight:600, color:"#22c55e", cursor:"pointer" }}>+ Nouveau WP</button>
           {wp && <button onClick={()=>cloneWp(wp)} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"rgba(47,111,237,0.12)", border:"1px solid rgba(47,111,237,0.3)", borderRadius:"var(--r8)", fontSize:12, fontWeight:600, color:"var(--primary-light)", cursor:"pointer" }}>⧉ Cloner ce WP</button>}
-          {wp && <button onClick={()=>deleteWp(wp.id)} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"rgba(239,68,68,0.12)", border:"1px solid rgba(239,68,68,0.3)", borderRadius:"var(--r8)", fontSize:12, fontWeight:600, color:"#ef4444", cursor:"pointer" }}>🗑 Supprimer</button>}
+          {wp && <button onClick={()=>deleteWp(wp.id)} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"rgba(239,68,68,0.12)", border:"1px solid rgba(239,68,68,0.3)", borderRadius:"var(--r8)", fontSize:12, fontWeight:600, color:"#ef4444", cursor:"pointer" }}><Emo e="🗑"/> Supprimer</button>}
         </div>
 
         {wps.length===0 && !loading && (
           <div style={{ textAlign:"center",padding:"60px 20px" }}>
-            <div style={{ fontSize:40,marginBottom:12 }}>📦</div>
+            <div style={{ fontSize:40,marginBottom:12 }}><EmojiIcon emoji="📦" size={50}/></div>
             <p style={{ color:"var(--text-2)",fontSize:15 }}>Aucun Work Package</p>
             <p style={{ color:"var(--text-3)",fontSize:13 }}>Cliquez sur "Générer Work Packages"</p>
           </div>
@@ -411,7 +412,7 @@ export default function WorkPackagesPage() {
                 {([["grid","🃏 Mini-cartes",LayoutGrid],["fiche","📋 Fiche",FileText],["table","📊 Tableau",Table2]] as const).map(([tab,label,Icon])=>(
                   <button key={tab} onClick={()=>setActiveTab(tab)}
                     style={{ padding:"5px 12px",borderRadius:7,fontSize:12,fontWeight:500,cursor:"pointer",border:"none",background:activeTab===tab?"var(--primary-bg)":"transparent",color:activeTab===tab?"var(--primary-light)":"var(--text-2)",display:"flex",alignItems:"center",gap:5 }}>
-                    <Icon size={13}/>{label}
+                    <Icon size={13}/>{label.replace(/^\S+\s/, "")}
                   </button>
                 ))}
               </div>
