@@ -11,6 +11,7 @@ import { createClient } from "@/lib/supabase/client"
 import AppLayout from "@/components/layout/AppLayout"
 import Link from "next/link"
 import { Plus, FolderKanban, Target, DollarSign, Bell, AlertTriangle, Clock, CheckCircle2, Wand2, ArrowRight, TrendingUp, Activity, Calendar, ChevronDown } from "lucide-react"
+import { projectColor } from "@/lib/projectColor"
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, ReferenceLine } from "recharts"
 
 // Couleur de texte lisible dans les deux thèmes pour les alertes
@@ -398,7 +399,7 @@ export default function DashboardPage() {
                     <span style={{ fontSize:12.5, fontWeight:600, color:"var(--text-1)", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap", flex:1 }}>{p.name}</span>
                   </div>
                   <div style={{ height:4, background:"var(--border)", borderRadius:2, overflow:"hidden" }}>
-                    <div style={{ width:(p.completion??0)+"%", height:"100%", background:p.color??"var(--primary)", borderRadius:2 }}/>
+                    <div style={{ width:(p.completion??0)+"%", height:"100%", background:projectColor(p), borderRadius:2 }}/>
                   </div>
                   <div style={{ display:"flex", justifyContent:"space-between", fontSize:11, color:"var(--text-3)", marginTop:4 }}>
                     <span>{p.completion??0}%</span>
