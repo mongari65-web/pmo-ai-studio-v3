@@ -18,9 +18,9 @@ interface Q {
 
 // Lots organisés par domaine (structure 2026 : Personnes / Processus / Environnement métier)
 const LEVELS = [
-  { key:"personnes",     label:"Personnes",            icon:"👥", color:"#a5b4fc", bg:"#EEEDFE", border:"var(--primary)", lots:[1, 4] },
-  { key:"processus",     label:"Processus",            icon:"⚙️", color:"#fcd34d", bg:"#FAEEDA", border:"#EF9F27", lots:[2, 5] },
-  { key:"environnement", label:"Environnement métier", icon:"🏢", color:"#6ee7b7", bg:"#EAF3DE", border:"#639922", lots:[3, 6] },
+  { key:"personnes",     label:"Personnes",            icon:"👥", color:"#7FB2FF", bg:"rgba(91,155,255,0.10)", border:"rgba(91,155,255,0.35)", lots:[1, 4] },
+  { key:"processus",     label:"Processus",            icon:"⚙️", color:"#F3C969", bg:"rgba(243,201,105,0.10)", border:"rgba(243,201,105,0.35)", lots:[2, 5] },
+  { key:"environnement", label:"Environnement métier", icon:"🏢", color:"#7EE0A8", bg:"rgba(126,224,168,0.10)", border:"rgba(126,224,168,0.35)", lots:[3, 6] },
 ]
 
 const LOT_INFO: Record<number,{domains:string[]}> = {
@@ -201,10 +201,10 @@ export default function PMPSimulatorPage() {
           <p style={{ fontSize:11, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// PRÉPARATION PMP</p>
           <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between" }}>
             <div>
-              <h1 style={{ fontSize:22, fontWeight:700, color:"var(--text-1)", margin:0 }}>🎯 Simulateur Examen PMP</h1>
+              <h1 style={{ fontFamily:"var(--font-display)", fontSize:26, fontWeight:700, color:"var(--text-1)", margin:0 }}>🎯 Simulateur Examen PMP</h1>
               <p style={{ fontSize:13, color:"var(--text-2)", margin:"4px 0 0" }}>
                 {LEVELS.reduce((n, l) => n + l.lots.length, 0) * 15} questions · 3 domaines (Personnes, Processus, Environnement métier) · approches prédictive, agile et hybride · IA et durabilité · Seuil : 61%
-                {!seeded && <span style={{ color:"#854F0B", marginLeft:8 }}>⏳ Initialisation...</span>}
+                {!seeded && <span style={{ color:"var(--accent)", marginLeft:8 }}>⏳ Initialisation...</span>}
               </p>
             </div>
             <div style={{ display:"flex", gap:8 }}>
@@ -218,7 +218,7 @@ export default function PMPSimulatorPage() {
                   <ChevronLeft size={13}/> {view === "quiz" ? "Retour aux lots (progression sauvegardée)" : "Retour aux lots"}
                 </button>
               )}
-              <Link href="/pmp-conseils" style={{ padding:"7px 14px", background:"var(--primary-bg)", border:"1px solid #B5D4F4", borderRadius:"var(--r8)", fontSize:12, color:"var(--primary-t)", textDecoration:"none", fontWeight:500 }}>
+              <Link href="/pmp-conseils" style={{ padding:"7px 14px", background:"var(--primary-bg)", border:"1px solid var(--border)", borderRadius:"var(--r8)", fontSize:12, color:"var(--primary-t)", textDecoration:"none", fontWeight:500 }}>
                 📖 Guide conseils
               </Link>
             </div>
@@ -239,7 +239,7 @@ export default function PMPSimulatorPage() {
                     </p>
                   </div>
                 </div>
-                <div style={{ padding:16, display:"grid", gridTemplateColumns:"repeat(5,1fr)", gap:10 }}>
+                <div style={{ padding:16, display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(170px,1fr))", gap:10 }}>
                   {lv.lots.map(lot => (
                     <button key={lot} onClick={() => loadLot(lot, lv.key)}
                       disabled={loadingQ || lotLocked(lot)}
@@ -282,9 +282,9 @@ export default function PMPSimulatorPage() {
                   <div style={{ height:"100%", borderRadius:3, background:levelCfg?.color, width:`${(currentIdx/questions.length)*100}%`, transition:"width 0.3s" }}/>
                 </div>
               </div>
-              <div style={{ display:"flex", alignItems:"center", gap:5, padding:"5px 12px", background:timeLeft<60?"#FCEBEB":"var(--bg)", border:`1px solid ${timeLeft<60?"#E24B4A":"var(--border)"}`, borderRadius:"var(--r8)", flexShrink:0 }}>
-                <Clock size={13} style={{ color:timeLeft<60?"#A32D2D":"var(--text-2)" }}/>
-                <span style={{ fontSize:13, fontWeight:700, fontFamily:"monospace", color:timeLeft<60?"#A32D2D":"var(--text-1)" }}>
+              <div style={{ display:"flex", alignItems:"center", gap:5, padding:"5px 12px", background:timeLeft<60?"var(--danger-bg)":"var(--bg)", border:`1px solid ${timeLeft<60?"var(--danger)":"var(--border)"}`, borderRadius:"var(--r8)", flexShrink:0 }}>
+                <Clock size={13} style={{ color:timeLeft<60?"#FFB4AB":"var(--text-2)" }}/>
+                <span style={{ fontSize:13, fontWeight:700, fontFamily:"var(--font-mono)", color:timeLeft<60?"#FFB4AB":"var(--text-1)" }}>
                   {String(mm).padStart(2,"0")}:{String(ss).padStart(2,"0")}
                 </span>
               </div>
@@ -293,8 +293,8 @@ export default function PMPSimulatorPage() {
             {/* Question */}
             <div style={{ background:"var(--bg-card)", border:`1px solid ${levelCfg?.border}`, borderRadius:"var(--r12)", padding:24 }}>
               <div style={{ display:"flex", gap:8, marginBottom:14, flexWrap:"wrap" }}>
-                                <span style={{ padding:"3px 10px", background:"#E6F1FB", color:"var(--primary-light)", borderRadius:20, fontSize:11, fontWeight:600 }}>{current.domain}</span>
-                <span style={{ padding:"3px 10px", background:"#EEEDFE", color:"#3C3489", borderRadius:20, fontSize:11, fontWeight:600 }}>{current.pmbok}</span>
+                                <span style={{ padding:"3px 10px", background:"var(--primary-bg)", color:"var(--primary-light)", borderRadius:20, fontSize:11, fontWeight:600 }}>{current.domain}</span>
+                <span style={{ padding:"3px 10px", background:"var(--accent-bg)", color:"var(--accent)", borderRadius:20, fontSize:11, fontWeight:600 }}>{current.pmbok}</span>
                 <span style={{ fontSize:11, color:"var(--text-3)", marginLeft:"auto" }}>Q{currentIdx+1}</span>
               </div>
 
@@ -310,15 +310,15 @@ export default function PMPSimulatorPage() {
                   return (
                     <button key={i} onClick={() => answer(i)} disabled={done}
                       style={{ display:"flex", alignItems:"flex-start", gap:12, padding:"12px 14px",
-                        background: done ? (ok?"rgba(34,197,94,0.15)":sel?"rgba(239,68,68,0.15)":"var(--bg)") : "var(--bg)",
-                        border: `1.5px solid ${done?(ok?"#639922":sel?"#E24B4A":"var(--border)"):"var(--border)"}`,
+                        background: done ? (ok?"var(--success-bg)":sel?"var(--danger-bg)":"var(--bg)") : "var(--bg)",
+                        border: `1.5px solid ${done?(ok?"var(--success)":sel?"var(--danger)":"var(--border)"):"var(--border)"}`,
                         borderRadius:"var(--r8)", cursor:done?"default":"pointer", textAlign:"left", transition:"all 0.12s" }}
                       onMouseEnter={e=>{ if(!done)(e.currentTarget as any).style.borderColor=levelCfg?.color }}
                       onMouseLeave={e=>{ if(!done)(e.currentTarget as any).style.borderColor="var(--border)" }}>
                       <div style={{ width:24, height:24, borderRadius:"50%", border:"2px solid currentColor", display:"flex", alignItems:"center", justifyContent:"center", fontSize:11, fontWeight:700, flexShrink:0, color:done?(ok?"#4ade80":sel?"#f87171":"var(--text-3)"):"var(--text-3)" }}>
                         {done&&ok?"✓":done&&sel?"✗":String.fromCharCode(65+i)}
                       </div>
-                      <span style={{ fontSize:13, lineHeight:1.5, color:done?(ok?"#4ade80":sel?"#f87171":"var(--text-2)"):"var(--text-1)" }}>{opt}</span>
+                      <span style={{ fontSize:13, lineHeight:1.5, color:done?(ok?"#7EE0A8":sel?"#FFB4AB":"var(--text-2)"):"var(--text-1)" }}>{opt}</span>
                     </button>
                   )
                 })}
@@ -326,9 +326,9 @@ export default function PMPSimulatorPage() {
 
               {/* Explication */}
               {showExpl && (
-                <div style={{ marginTop:16, background:"#E6F1FB", border:"1px solid #B5D4F4", borderLeft:"4px solid #185FA5", borderRadius:"var(--r8)", padding:"12px 14px" }}>
-                  <p style={{ fontSize:12, fontWeight:600, color:"#0C447C", margin:"0 0 4px" }}>💡 Explication</p>
-                  <p style={{ fontSize:12, color:"var(--primary-light)", margin:0, lineHeight:1.6 }}>{current.explanation}</p>
+                <div style={{ marginTop:16, background:"var(--primary-bg)", border:"1px solid rgba(91,155,255,0.3)", borderLeft:"4px solid var(--blue)", borderRadius:"var(--r8)", padding:"12px 14px" }}>
+                  <p style={{ fontSize:12, fontWeight:600, color:"var(--primary-light)", margin:"0 0 4px" }}>💡 Explication</p>
+                  <p style={{ fontSize:13, color:"var(--text-1)", margin:0, lineHeight:1.6 }}>{current.explanation}</p>
                 </div>
               )}
             </div>
@@ -341,7 +341,7 @@ export default function PMPSimulatorPage() {
               </button>
               {answers[current?.id] !== undefined ? (
                 <button onClick={next}
-                  style={{ display:"flex", alignItems:"center", gap:6, padding:"8px 16px", background:levelCfg?.color, color:"#fff", border:"none", borderRadius:"var(--r8)", fontSize:13, fontWeight:600, cursor:"pointer" }}>
+                  style={{ display:"flex", alignItems:"center", gap:6, padding:"8px 16px", background:levelCfg?.color, color:"#0B1220", border:"none", borderRadius:"var(--r8)", fontSize:13, fontWeight:600, cursor:"pointer" }}>
                   {currentIdx===questions.length-1?"Résultats 🏆":"Suivante"} <ChevronRight size={14}/>
                 </button>
               ) : (
@@ -362,15 +362,15 @@ export default function PMPSimulatorPage() {
             </h2>
             <p style={{ fontSize:14, color:"var(--text-2)", margin:"0 0 24px" }}>
               Lot {selectedLot} · {levelCfg?.label} ·{" "}
-              <strong style={{ fontSize:28, color:passed?"#27500A":"#A32D2D" }}>{pct}%</strong>{" "}
+              <strong style={{ fontSize:28, color:passed?"#7EE0A8":"#FFB4AB" }}>{pct}%</strong>{" "}
               ({score}/{questions.length})
             </p>
             <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:10, marginBottom:20 }}>
               {[
-                {l:"Correctes",v:score,c:"#27500A",bg:"#EAF3DE"},
-                {l:"Incorrectes",v:questions.filter(q=>answers[q.id]!==undefined&&answers[q.id]!==q.correct).length,c:"#A32D2D",bg:"#FCEBEB"},
-                {l:"Sans réponse",v:questions.filter(q=>answers[q.id]===undefined).length,c:"#854F0B",bg:"#FAEEDA"},
-                {l:"Score",v:`${pct}%`,c:passed?"#27500A":"#A32D2D",bg:passed?"#EAF3DE":"#FCEBEB"},
+                {l:"Correctes",v:score,c:"#7EE0A8",bg:"var(--success-bg)"},
+                {l:"Incorrectes",v:questions.filter(q=>answers[q.id]!==undefined&&answers[q.id]!==q.correct).length,c:"#FFB4AB",bg:"var(--danger-bg)"},
+                {l:"Sans réponse",v:questions.filter(q=>answers[q.id]===undefined).length,c:"var(--accent)",bg:"var(--accent-bg)"},
+                {l:"Score",v:`${pct}%`,c:passed?"#7EE0A8":"#FFB4AB",bg:passed?"var(--success-bg)":"var(--danger-bg)"},
               ].map(k=>(
                 <div key={k.l} style={{ background:k.bg, borderRadius:"var(--r8)", padding:12 }}>
                   <p style={{ fontSize:10, color:"var(--text-3)", margin:"0 0 4px", textTransform:"uppercase" }}>{k.l}</p>
@@ -378,8 +378,8 @@ export default function PMPSimulatorPage() {
                 </div>
               ))}
             </div>
-            <div style={{ background:passed?"#EAF3DE":"#FAEEDA", border:`1px solid ${passed?"#C0DD97":"#EF9F27"}`, borderRadius:"var(--r8)", padding:"12px 16px", marginBottom:20 }}>
-              <p style={{ fontSize:13, color:passed?"#27500A":"#854F0B", margin:0 }}>
+            <div style={{ background:passed?"var(--success-bg)":"var(--accent-bg)", border:`1px solid ${passed?"rgba(47,181,131,0.4)":"rgba(243,201,105,0.4)"}`, borderRadius:"var(--r8)", padding:"12px 16px", marginBottom:20 }}>
+              <p style={{ fontSize:13, color:passed?"#7EE0A8":"var(--accent)", margin:0 }}>
                 {passed
                   ? "✅ Seuil PMI (61%) atteint — bon travail !"
                   : "⚠️ Seuil PMI non atteint. Révisez les explications et retentez ce lot."}
@@ -387,7 +387,7 @@ export default function PMPSimulatorPage() {
             </div>
             <div style={{ display:"flex", gap:10, justifyContent:"center" }}>
               <button onClick={() => selectedLot && loadLot(selectedLot, selectedLevel!)}
-                style={{ display:"flex", alignItems:"center", gap:6, padding:"9px 18px", background:levelCfg?.color, color:"#fff", border:"none", borderRadius:"var(--r8)", fontSize:13, fontWeight:600, cursor:"pointer" }}>
+                style={{ display:"flex", alignItems:"center", gap:6, padding:"9px 18px", background:levelCfg?.color, color:"#0B1220", border:"none", borderRadius:"var(--r8)", fontSize:13, fontWeight:600, cursor:"pointer" }}>
                 <RotateCcw size={14}/> Reprendre ce lot
               </button>
               <button onClick={reset}
