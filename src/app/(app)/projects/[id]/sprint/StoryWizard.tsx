@@ -37,7 +37,7 @@ const SMART_Q = [
 
 const box: React.CSSProperties = { border: "1px solid var(--border)", borderRadius: 8, padding: "8px 10px", background: "var(--bg)", color: "var(--text-1)", fontSize: 13, width: "100%", boxSizing: "border-box" }
 const label: React.CSSProperties = { fontSize: 12, fontWeight: 700, color: "var(--text-1)", marginBottom: 4, display: "block" }
-const hint: React.CSSProperties = { fontSize: 11, color: "var(--text-3)", marginBottom: 6 }
+const hint: React.CSSProperties = { fontSize: 12.5, color: "var(--text-3)", marginBottom: 6 }
 
 const Field = ({ q, h, children }: { q: string; h?: string; children: React.ReactNode }) => (
   <div style={{ marginBottom: 12 }}>
@@ -50,7 +50,7 @@ const Choice = ({ on, onClick, title: t, sub }: { on: boolean; onClick: () => vo
   <button type="button" onClick={onClick}
     style={{ textAlign: "left", flex: 1, minWidth: 150, padding: "10px 12px", borderRadius: 10, cursor: "pointer", background: on ? "rgba(47,111,237,0.12)" : "var(--bg)", border: on ? "2px solid var(--primary)" : "1px solid var(--border)", color: "var(--text-1)" }}>
     <div style={{ fontSize: 13, fontWeight: 700 }}>{t}</div>
-    <div style={{ fontSize: 11, color: "var(--text-3)", marginTop: 3 }}>{sub}</div>
+    <div style={{ fontSize: 12.5, color: "var(--text-3)", marginTop: 3 }}>{sub}</div>
   </button>
 )
 
@@ -118,7 +118,7 @@ export default function StoryWizard({ initial, defaultSprintId, sprints, knownEp
         <div style={{ display: "flex", gap: 4, marginBottom: 16 }}>
           {STEPS.map((s, i) => (
             <button key={s} type="button" onClick={() => setStep(i)}
-              style={{ flex: 1, padding: "6px 4px", fontSize: 11, fontWeight: 700, cursor: "pointer", borderRadius: 6, border: "none", background: i === step ? "var(--primary)" : i < step ? "rgba(34,197,94,0.18)" : "var(--bg)", color: i === step ? "#fff" : "var(--text-2, var(--text-3))" }}>
+              style={{ flex: 1, padding: "6px 4px", fontSize: 12.5, fontWeight: 700, cursor: "pointer", borderRadius: 6, border: "none", background: i === step ? "var(--primary)" : i < step ? "rgba(34,197,94,0.18)" : "var(--bg)", color: i === step ? "#fff" : "var(--text-2, var(--text-3))" }}>
               {i + 1}. {s}
             </button>
           ))}
@@ -182,11 +182,11 @@ export default function StoryWizard({ initial, defaultSprintId, sprints, knownEp
                   <div key={i} style={{ border: "1px solid var(--border)", borderRadius: 10, padding: 10, marginBottom: 8 }}>
                     <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
                       <span style={{ fontSize: 12, fontWeight: 700, color: "var(--text-1)" }}>Scénario {i + 1}</span>
-                      {criteria.length > 1 && <button type="button" onClick={() => setCriteria(criteria.filter((_, j) => j !== i))} style={{ background: "transparent", border: "none", color: "var(--c-red)", cursor: "pointer", fontSize: 11 }}>Retirer</button>}
+                      {criteria.length > 1 && <button type="button" onClick={() => setCriteria(criteria.filter((_, j) => j !== i))} style={{ background: "transparent", border: "none", color: "var(--c-red)", cursor: "pointer", fontSize: 12.5 }}>Retirer</button>}
                     </div>
                     {(["given", "when", "then"] as const).map(k => (
                       <div key={k} style={{ marginBottom: 6 }}>
-                        <span style={{ fontSize: 11, color: "var(--text-3)" }}>{k === "given" ? "Étant donné (le contexte de départ)" : k === "when" ? "Quand (l'action de l'utilisateur)" : "Alors (le résultat attendu)"}</span>
+                        <span style={{ fontSize: 12.5, color: "var(--text-3)" }}>{k === "given" ? "Étant donné (le contexte de départ)" : k === "when" ? "Quand (l'action de l'utilisateur)" : "Alors (le résultat attendu)"}</span>
                         <input value={c[k]} onChange={e => setCriteria(criteria.map((r, j) => j === i ? { ...r, [k]: e.target.value } : r))} style={box} />
                       </div>
                     ))}
@@ -214,7 +214,7 @@ export default function StoryWizard({ initial, defaultSprintId, sprints, knownEp
                       style={{ width: 44, height: 40, borderRadius: 8, fontWeight: 800, cursor: "pointer", border: points === n ? "2px solid var(--primary)" : "1px solid var(--border)", background: points === n ? "rgba(47,111,237,0.15)" : "var(--bg)", color: "var(--text-1)" }}>{n}</button>
                   ))}
                 </div>
-                {points >= 13 && <div style={{ fontSize: 11, color: "var(--c-amber)", marginTop: 6 }}>Cette story est grosse : envisagez de la découper en plusieurs stories plus petites.</div>}
+                {points >= 13 && <div style={{ fontSize: 12.5, color: "var(--c-amber)", marginTop: 6 }}>Cette story est grosse : envisagez de la découper en plusieurs stories plus petites.</div>}
               </Field>
             )}
             <Field q="Contrôle SMART : cochez ce qui est vrai" h="Plus il y a de cases cochées, plus la carte est prête à être planifiée.">
@@ -242,7 +242,7 @@ export default function StoryWizard({ initial, defaultSprintId, sprints, knownEp
                 <Choice on={testType === "TDD"} onClick={() => setTestType("TDD")} title="TDD" sub="Logique technique ou calcul, testés en code par les développeurs" />
                 <Choice on={testType === "Manuel"} onClick={() => setTestType("Manuel")} title="Manuel" sub="Parcours ou affichage vérifiés à la main lors de la recette" />
               </div>
-              {!testType && <div style={{ fontSize: 11, color: "var(--text-3)", marginTop: 6 }}>Conseil : si vous avez écrit des scénarios à l'étape Critères, BDD est le choix naturel.</div>}
+              {!testType && <div style={{ fontSize: 12.5, color: "var(--text-3)", marginTop: 6 }}>Conseil : si vous avez écrit des scénarios à l'étape Critères, BDD est le choix naturel.</div>}
             </Field>
             <Field q="Où la placer ?" h="Dans le backlog produit, ou directement dans un sprint.">
               <select value={sprintId} onChange={e => setSprintId(e.target.value)} style={box}>

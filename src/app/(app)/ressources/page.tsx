@@ -105,7 +105,7 @@ export default function RessourcesPage() {
         {/* Header */}
         <div style={{display:"flex", alignItems:"flex-start", justifyContent:"space-between", marginBottom:20}}>
           <div>
-            <p style={{fontSize:10, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1.5px",
+            <p style={{fontSize:11.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1.5px",
               margin:"0 0 6px", display:"flex", alignItems:"center", gap:6}}>
               <span style={{width:16, height:1, background:"var(--primary)", display:"inline-block"}}/>
               // RESSOURCES PMO
@@ -199,7 +199,7 @@ export default function RessourcesPage() {
                       {r.prenom} {r.nom}
                     </p>
                     <p style={{fontSize:12, color:"var(--text-2)", margin:"0 0 6px"}}>{r.role}</p>
-                    <span style={{fontSize:11, fontWeight:600, padding:"2px 8px", borderRadius:20,
+                    <span style={{fontSize:12.5, fontWeight:600, padding:"2px 8px", borderRadius:20,
                       background:s.bg, color:s.color}}>● {s.label}</span>
                   </div>
                   <div style={{display:"flex", gap:4}}>
@@ -221,8 +221,8 @@ export default function RessourcesPage() {
                   {/* Disponibilité */}
                   <div style={{marginBottom:10}}>
                     <div style={{display:"flex", justifyContent:"space-between", marginBottom:4}}>
-                      <span style={{fontSize:11, color:"var(--text-3)"}}>Disponibilité</span>
-                      <span style={{fontSize:11, fontWeight:600,
+                      <span style={{fontSize:12.5, color:"var(--text-3)"}}>Disponibilité</span>
+                      <span style={{fontSize:12.5, fontWeight:600,
                         color: r.disponibilite>50?"#36B37E":r.disponibilite>0?"#FF991F":"#E24B4A"}}>
                         {r.disponibilite}%
                       </span>
@@ -242,19 +242,19 @@ export default function RessourcesPage() {
                   <div style={{display:"flex", flexDirection:"column", gap:5, marginBottom:10}}>
                     <div style={{display:"flex", alignItems:"center", gap:7}}>
                       <Mail size={11} style={{color:"var(--text-3)", flexShrink:0}}/>
-                      <span style={{fontSize:11, color:"var(--text-2)", overflow:"hidden",
+                      <span style={{fontSize:12.5, color:"var(--text-2)", overflow:"hidden",
                         textOverflow:"ellipsis", whiteSpace:"nowrap"}}>{r.email}</span>
                     </div>
                     {r.taux_journalier && (
                       <div style={{display:"flex", alignItems:"center", gap:7}}>
-                        <span style={{fontSize:11, color:"var(--text-3)"}}>💰</span>
-                        <span style={{fontSize:11, color:"var(--text-2)"}}>{r.taux_journalier}€/jour</span>
+                        <span style={{fontSize:12.5, color:"var(--text-3)"}}>💰</span>
+                        <span style={{fontSize:12.5, color:"var(--text-2)"}}>{r.taux_journalier}€/jour</span>
                       </div>
                     )}
                     {r.projet_actuel && (
                       <div style={{display:"flex", alignItems:"center", gap:7}}>
-                        <span style={{fontSize:11, color:"var(--text-3)"}}>📁</span>
-                        <span style={{fontSize:11, color:"var(--primary-light)",
+                        <span style={{fontSize:12.5, color:"var(--text-3)"}}>📁</span>
+                        <span style={{fontSize:12.5, color:"var(--primary-light)",
                           overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap"}}>
                           {r.projet_actuel}
                         </span>
@@ -265,7 +265,7 @@ export default function RessourcesPage() {
                   {/* Compétences */}
                   <div style={{display:"flex", flexWrap:"wrap", gap:4}}>
                     {r.competences.slice(0,3).map(c=>(
-                      <span key={c} style={{fontSize:10, padding:"2px 7px",
+                      <span key={c} style={{fontSize:11.5, padding:"2px 7px",
                         background:"var(--primary-bg)", color:"var(--primary-light)",
                         borderRadius:20, fontWeight:500,
                         border:"1px solid rgba(47,111,237,0.2)"}}>
@@ -273,7 +273,7 @@ export default function RessourcesPage() {
                       </span>
                     ))}
                     {r.competences.length>3 && (
-                      <span style={{fontSize:10, padding:"2px 7px",
+                      <span style={{fontSize:11.5, padding:"2px 7px",
                         background:"var(--bg)", color:"var(--text-3)",
                         borderRadius:20, border:"1px solid var(--border)"}}>
                         +{r.competences.length-3}
@@ -333,7 +333,7 @@ export default function RessourcesPage() {
                   {label:"Projet actuel", key:"projet_actuel", type:"text", ph:"Nom du projet"},
                 ].map(({label,key,type,ph})=>(
                   <div key={key}>
-                    <label style={{display:"block", fontSize:11, fontWeight:600,
+                    <label style={{display:"block", fontSize:12.5, fontWeight:600,
                       color:"var(--text-2)", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.05em"}}>
                       {label}
                     </label>
@@ -348,14 +348,14 @@ export default function RessourcesPage() {
 
                 {/* Statut */}
                 <div>
-                  <label style={{display:"block", fontSize:11, fontWeight:600, color:"var(--text-2)",
+                  <label style={{display:"block", fontSize:12.5, fontWeight:600, color:"var(--text-2)",
                     marginBottom:5, textTransform:"uppercase", letterSpacing:"0.05em"}}>Statut</label>
                   <div style={{display:"flex", gap:8}}>
                     {(["disponible","occupe","conge"] as const).map(s=>{
                       const cfg = STATUT_CFG[s]
                       return (
                         <button key={s} onClick={()=>setForm(p=>({...p,statut:s}))}
-                          style={{flex:1, padding:"7px 4px", borderRadius:"var(--r8)", fontSize:11,
+                          style={{flex:1, padding:"7px 4px", borderRadius:"var(--r8)", fontSize:12.5,
                             fontWeight:600, cursor:"pointer",
                             background: form.statut===s ? cfg.bg : "var(--bg)",
                             border:`1px solid ${form.statut===s ? cfg.color : "var(--border)"}`,
@@ -369,7 +369,7 @@ export default function RessourcesPage() {
 
                 {/* Disponibilité */}
                 <div>
-                  <label style={{display:"block", fontSize:11, fontWeight:600, color:"var(--text-2)",
+                  <label style={{display:"block", fontSize:12.5, fontWeight:600, color:"var(--text-2)",
                     marginBottom:5, textTransform:"uppercase", letterSpacing:"0.05em"}}>
                     Disponibilité : {form.disponibilite ?? 100}%
                   </label>
@@ -381,7 +381,7 @@ export default function RessourcesPage() {
 
                 {/* Compétences */}
                 <div>
-                  <label style={{display:"block", fontSize:11, fontWeight:600, color:"var(--text-2)",
+                  <label style={{display:"block", fontSize:12.5, fontWeight:600, color:"var(--text-2)",
                     marginBottom:8, textTransform:"uppercase", letterSpacing:"0.05em"}}>Compétences</label>
                   <div style={{display:"flex", flexWrap:"wrap", gap:6}}>
                     {COMPETENCES_LIST.map(comp=>{
@@ -392,7 +392,7 @@ export default function RessourcesPage() {
                             ? (p.competences??[]).filter(c=>c!==comp)
                             : [...(p.competences??[]),comp]
                           }))}
-                          style={{fontSize:11, padding:"3px 10px", borderRadius:20,
+                          style={{fontSize:12.5, padding:"3px 10px", borderRadius:20,
                             cursor:"pointer", fontWeight:500,
                             background: sel ? "var(--primary-bg)" : "var(--bg)",
                             border:`1px solid ${sel ? "var(--primary)" : "var(--border)"}`,

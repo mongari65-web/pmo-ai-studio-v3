@@ -163,7 +163,7 @@ export default function PricingPage() {
 
         {/* Header */}
         <div style={{ textAlign: "center", marginBottom: 32 }}>
-          <p style={{ fontSize: 11, color: "var(--text-3)", textTransform: "uppercase", letterSpacing: "1px", margin: "0 0 8px" }}>// ABONNEMENTS</p>
+          <p style={{ fontSize: 12.5, color: "var(--text-3)", textTransform: "uppercase", letterSpacing: "1px", margin: "0 0 8px" }}>// ABONNEMENTS</p>
           <h1 style={{ fontSize: 28, fontWeight: 800, color: "var(--text-1)", margin: "0 0 8px" }}>Choisissez votre plan</h1>
           <p style={{ fontSize: 14, color: "var(--text-2)", margin: "0 0 20px" }}>Commencez gratuitement · 7 jours d'essai sans engagement · Annulation à tout moment</p>
 
@@ -178,7 +178,7 @@ export default function PricingPage() {
                 }}>
                 {l}
                 {v === "yearly" && (
-                  <span style={{ marginLeft: 6, fontSize: 10, background: "#E3FCEF", color: "#006644", padding: "1px 6px", borderRadius: 10 }}>-20%</span>
+                  <span style={{ marginLeft: 6, fontSize: 11.5, background: "#E3FCEF", color: "#006644", padding: "1px 6px", borderRadius: 10 }}>-20%</span>
                 )}
               </button>
             ))}
@@ -205,7 +205,7 @@ export default function PricingPage() {
                     <div style={{
                       position: "absolute", top: -1, left: "50%", transform: "translateX(-50%)",
                       background: plan.popular ? "var(--primary)" : plan.color,
-                      color: "#fff", fontSize: 10, fontWeight: 700, padding: "3px 12px",
+                      color: "#fff", fontSize: 11.5, fontWeight: 700, padding: "3px 12px",
                       borderRadius: "0 0 10px 10px", whiteSpace: "nowrap",
                     }}>
                       {plan.badge}
@@ -219,13 +219,13 @@ export default function PricingPage() {
                       <span style={{ fontSize: 15, fontWeight: 800, color: plan.color, textTransform: "uppercase", letterSpacing: "1px" }}>{plan.id === "free" ? "Gratuit" : plan.id.charAt(0).toUpperCase() + plan.id.slice(1)}</span>
                     </div>
                     <div style={{ display: "flex", alignItems: "baseline", gap: 4, marginBottom: 4 }}>
-                      {price > 0 && <span style={{ fontSize: 11, color: plan.color }}>€</span>}
+                      {price > 0 && <span style={{ fontSize: 12.5, color: plan.color }}>€</span>}
                       <span style={{ fontSize: 36, fontWeight: 900, color: plan.color, lineHeight: 1 }}>{price === 0 ? "0" : price}</span>
                       {price > 0 && <span style={{ fontSize: 13, color: plan.color, opacity: 0.7 }}>/mois</span>}
                       {price === 0 && <span style={{ fontSize: 13, color: plan.color, opacity: 0.7, marginLeft: 4 }}>pour toujours</span>}
                     </div>
                     {billing === "yearly" && price > 0 && (
-                      <p style={{ fontSize: 11, color: plan.color, opacity: 0.7, margin: 0 }}>
+                      <p style={{ fontSize: 12.5, color: plan.color, opacity: 0.7, margin: 0 }}>
                         {price * 12}€/an — économisez {(plan.price_m - price) * 12}€
                       </p>
                     )}
@@ -243,7 +243,7 @@ export default function PricingPage() {
                         <span style={{ fontSize: 12, color: f.ok ? "var(--text-1)" : "var(--text-3)", lineHeight: 1.4, textDecoration: f.ok ? "none" : "line-through" }}>
                           {f.t}
                           {f.note && (
-                            <span style={{ marginLeft: 6, fontSize: 10, padding: "1px 6px", background: plan.bg, color: plan.color, borderRadius: 10, fontWeight: 600 }}>
+                            <span style={{ marginLeft: 6, fontSize: 11.5, padding: "1px 6px", background: plan.bg, color: plan.color, borderRadius: 10, fontWeight: 600 }}>
                               {f.note}
                             </span>
                           )}
@@ -294,7 +294,7 @@ export default function PricingPage() {
           {METHODS.map(m => (
             <div key={m.label} style={{ display: "flex", alignItems: "center", gap: 5 }}>
               <span style={{ fontSize: 16 }}>{m.icon}</span>
-              <span style={{ fontSize: 11, color: "var(--text-2)" }}>{m.label}</span>
+              <span style={{ fontSize: 12.5, color: "var(--text-2)" }}>{m.label}</span>
             </div>
           ))}
         </div>
@@ -313,7 +313,7 @@ export default function PricingPage() {
             ].map(([q, a]) => (
               <div key={q} style={{ padding: "10px 14px", background: "var(--bg)", borderRadius: 8 }}>
                 <p style={{ fontSize: 12, fontWeight: 600, color: "var(--text-1)", margin: "0 0 3px" }}>{q}</p>
-                <p style={{ fontSize: 11, color: "var(--text-2)", margin: 0, lineHeight: 1.5 }}>{a}</p>
+                <p style={{ fontSize: 12.5, color: "var(--text-2)", margin: 0, lineHeight: 1.5 }}>{a}</p>
               </div>
             ))}
           </div>

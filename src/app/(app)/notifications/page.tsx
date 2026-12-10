@@ -134,7 +134,7 @@ export default function NotificationsPage() {
         {/* Header */}
         <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between" }}>
           <div>
-            <p style={{ fontSize:10, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// NOTIFICATIONS</p>
+            <p style={{ fontSize:11.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// NOTIFICATIONS</p>
             <h1 style={{ fontSize:22, fontWeight:800, color:"var(--text-1)", margin:0 }}>Centre de notifications</h1>
           </div>
           <button onClick={loadAll} style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 12px", border:"1px solid var(--border)", borderRadius:8, background:"transparent", color:"var(--text-2)", fontSize:12, cursor:"pointer" }}>
@@ -152,7 +152,7 @@ export default function NotificationsPage() {
           ].map(k => (
             <div key={k.label} style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:10, padding:"10px 14px", textAlign:"center" }}>
               <div style={{ fontSize:20, fontWeight:800, color:k.color }}>{k.value}</div>
-              <div style={{ fontSize:10, color:"var(--text-3)", marginTop:2 }}>{k.label}</div>
+              <div style={{ fontSize:11.5, color:"var(--text-3)", marginTop:2 }}>{k.label}</div>
             </div>
           ))}
         </div>
@@ -173,7 +173,7 @@ export default function NotificationsPage() {
             <div style={{ padding:"10px 16px", borderBottom:"1px solid var(--border)", display:"flex", alignItems:"center", justifyContent:"space-between" }}>
               <span style={{ fontSize:13, fontWeight:700, color:"var(--text-1)" }}>Notifications</span>
               {unread > 0 && (
-                <button onClick={markAllRead} style={{ fontSize:11, color:"var(--primary-light)", background:"transparent", border:"1px solid rgba(47,111,237,0.3)", borderRadius:6, padding:"3px 10px", cursor:"pointer" }}>
+                <button onClick={markAllRead} style={{ fontSize:12.5, color:"var(--primary-light)", background:"transparent", border:"1px solid rgba(47,111,237,0.3)", borderRadius:6, padding:"3px 10px", cursor:"pointer" }}>
                   Tout marquer lu
                 </button>
               )}
@@ -198,8 +198,8 @@ export default function NotificationsPage() {
                       <span style={{ fontSize:12, fontWeight:n.read?500:700, color:"var(--text-1)" }}>{n.title}</span>
                       {!n.read && <span style={{ width:6, height:6, borderRadius:"50%", background:"var(--primary)", flexShrink:0 }}/>}
                     </div>
-                    <p style={{ fontSize:11, color:"var(--text-2)", margin:0, lineHeight:1.4 }}>{n.message}</p>
-                    <p style={{ fontSize:10, color:"var(--text-3)", margin:"4px 0 0" }}>
+                    <p style={{ fontSize:12.5, color:"var(--text-2)", margin:0, lineHeight:1.4 }}>{n.message}</p>
+                    <p style={{ fontSize:11.5, color:"var(--text-3)", margin:"4px 0 0" }}>
                       {new Date(n.created_at).toLocaleDateString("fr-FR", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" })}
                     </p>
                   </div>
@@ -227,7 +227,7 @@ export default function NotificationsPage() {
                   <div key={p.key} style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"10px 14px", background:"var(--bg)", borderRadius:8, border:"1px solid var(--border)" }}>
                     <div>
                       <div style={{ fontSize:12, fontWeight:600, color:"var(--text-1)" }}>{p.label}</div>
-                      <div style={{ fontSize:10, color:"var(--text-3)" }}>{p.desc}</div>
+                      <div style={{ fontSize:11.5, color:"var(--text-3)" }}>{p.desc}</div>
                     </div>
                     <button onClick={() => p.set(!p.val)}
                       style={{ display:"flex", alignItems:"center", gap:5, padding:"4px 12px", border:"1px solid "+(p.val?"#22c55e":"var(--border)"), borderRadius:20, background:p.val?"rgba(34,197,94,0.1)":"transparent", color:p.val?"var(--c-green)":"var(--text-3)", fontSize:12, fontWeight:600, cursor:"pointer" }}>
@@ -242,7 +242,7 @@ export default function NotificationsPage() {
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, overflow:"hidden" }}>
               <div style={{ padding:"12px 16px", borderBottom:"1px solid var(--border)" }}>
                 <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:0 }}>📧 Envoyer un résumé maintenant</h3>
-                <p style={{ fontSize:11, color:"var(--text-3)", margin:"4px 0 0" }}>Envoie immédiatement un email de résumé pour le projet sélectionné</p>
+                <p style={{ fontSize:12.5, color:"var(--text-3)", margin:"4px 0 0" }}>Envoie immédiatement un email de résumé pour le projet sélectionné</p>
               </div>
               {projects.length === 0 ? (
                 <div style={{ padding:"30px", textAlign:"center", color:"var(--text-3)", fontSize:12 }}>Aucun projet trouvé</div>
@@ -252,7 +252,7 @@ export default function NotificationsPage() {
                   <span style={{ flex:1, fontSize:12, fontWeight:600, color:"var(--text-1)" }}>{proj.name}</span>
                   <button onClick={() => sendWeeklyEmail(proj.id, proj.name)}
                     disabled={sending===proj.id}
-                    style={{ display:"flex", alignItems:"center", gap:5, padding:"6px 14px", background:sending===proj.id?"#22c55e":"var(--primary)", color:"#fff", border:"none", borderRadius:7, fontSize:11, fontWeight:600, cursor:sending===proj.id?"not-allowed":"pointer", opacity:sending===proj.id?0.8:1, whiteSpace:"nowrap" }}>
+                    style={{ display:"flex", alignItems:"center", gap:5, padding:"6px 14px", background:sending===proj.id?"#22c55e":"var(--primary)", color:"#fff", border:"none", borderRadius:7, fontSize:12.5, fontWeight:600, cursor:sending===proj.id?"not-allowed":"pointer", opacity:sending===proj.id?0.8:1, whiteSpace:"nowrap" }}>
                     {sending===proj.id ? <><Check size={11}/> Envoyé !</> : <><Send size={11}/> Envoyer résumé</>}
                   </button>
                 </div>
@@ -262,11 +262,11 @@ export default function NotificationsPage() {
             {/* Info setup */}
             <div style={{ background:"rgba(59,130,246,0.06)", border:"1px solid rgba(59,130,246,0.2)", borderRadius:10, padding:"12px 16px" }}>
               <p style={{ fontSize:12, fontWeight:600, color:"var(--c-blue)", margin:"0 0 6px" }}>📋 Configuration requise</p>
-              <p style={{ fontSize:11, color:"var(--text-2)", margin:"0 0 4px", lineHeight:1.5 }}>Pour activer l'envoi d'emails, ajoutez dans <code style={{ background:"var(--bg)", padding:"1px 5px", borderRadius:3, fontFamily:"monospace" }}>.env.local</code> :</p>
-              <code style={{ display:"block", background:"var(--bg)", padding:"8px 10px", borderRadius:6, fontSize:11, fontFamily:"monospace", color:"var(--text-1)" }}>
+              <p style={{ fontSize:12.5, color:"var(--text-2)", margin:"0 0 4px", lineHeight:1.5 }}>Pour activer l'envoi d'emails, ajoutez dans <code style={{ background:"var(--bg)", padding:"1px 5px", borderRadius:3, fontFamily:"monospace" }}>.env.local</code> :</p>
+              <code style={{ display:"block", background:"var(--bg)", padding:"8px 10px", borderRadius:6, fontSize:12.5, fontFamily:"monospace", color:"var(--text-1)" }}>
                 RESEND_API_KEY=re_votre_cle_api
               </code>
-              <p style={{ fontSize:10, color:"var(--text-3)", margin:"6px 0 0" }}>Obtenez une clé gratuite sur <a href="https://resend.com" target="_blank" rel="noopener noreferrer" style={{ color:"var(--c-blue)" }}>resend.com</a> (3 000 emails/mois gratuits)</p>
+              <p style={{ fontSize:11.5, color:"var(--text-3)", margin:"6px 0 0" }}>Obtenez une clé gratuite sur <a href="https://resend.com" target="_blank" rel="noopener noreferrer" style={{ color:"var(--c-blue)" }}>resend.com</a> (3 000 emails/mois gratuits)</p>
             </div>
           </div>
         )}

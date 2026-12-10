@@ -136,7 +136,7 @@ export default function GuidePage() {
 
       {step === 0 && (
         <div>
-          <p style={{ fontSize:11, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:1, margin:"0 0 6px" }}>// GUIDE CP</p>
+          <p style={{ fontSize:12.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:1, margin:"0 0 6px" }}>// GUIDE CP</p>
           <h1 style={{ fontSize:26, fontWeight:800, color:"var(--text-1)", margin:"0 0 8px" }}>Quelle est votre situation ?</h1>
           <p style={{ fontSize:14, color:"var(--text-2)", lineHeight:1.7, maxWidth:620, marginBottom:28 }}>
             Votre première action en tant que CP est de qualifier votre contexte.
@@ -162,7 +162,7 @@ export default function GuidePage() {
         <div>
           <NavButtons backHref="/guide" backLabel="Choisir un scénario"/>
           <div style={{ marginBottom:24 }}>
-            <p style={{ fontSize:11, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:1, margin:0 }}>{scenario.icon} {scenario.label}</p>
+            <p style={{ fontSize:12.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:1, margin:0 }}>{scenario.icon} {scenario.label}</p>
             <h1 style={{ fontSize:22, fontWeight:800, color:"var(--text-1)", margin:"2px 0 0" }}>Contexte du projet</h1>
           </div>
           <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:16 }}>
@@ -186,7 +186,7 @@ export default function GuidePage() {
                     {q.options?.map(o => <option key={o} value={o}>{o}</option>)}
                   </select>
                 )}
-                {q.aide && <p style={{ fontSize:11, color:"var(--text-3)", margin:"4px 0 0", lineHeight:1.5 }}>💡 {q.aide}</p>}
+                {q.aide && <p style={{ fontSize:12.5, color:"var(--text-3)", margin:"4px 0 0", lineHeight:1.5 }}>💡 {q.aide}</p>}
               </div>
             ))}
           </div>
@@ -194,7 +194,7 @@ export default function GuidePage() {
             <p style={{ fontSize:12, color:"var(--text-2)", margin:"0 0 6px", fontWeight:600 }}>Outils générés :</p>
             <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
               {scenario.outils.map(o => (
-                <span key={o} style={{ background:"rgba(47,111,237,0.15)", border:"1px solid rgba(47,111,237,0.3)", borderRadius:6, padding:"2px 10px", fontSize:11, color:"var(--primary-light)", textTransform:"uppercase", fontWeight:600 }}>{o}</span>
+                <span key={o} style={{ background:"rgba(47,111,237,0.15)", border:"1px solid rgba(47,111,237,0.3)", borderRadius:6, padding:"2px 10px", fontSize:12.5, color:"var(--primary-light)", textTransform:"uppercase", fontWeight:600 }}>{o}</span>
               ))}
             </div>
           </div>
@@ -222,7 +222,7 @@ export default function GuidePage() {
             <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8 }}>
               {scenario.questions.filter(q => form[q.id]).map(q => (
                 <div key={q.id} style={{ background:"rgba(255,255,255,0.03)", borderRadius:8, padding:"7px 10px" }}>
-                  <div style={{ fontSize:10, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:0.5, marginBottom:2 }}>{q.label}</div>
+                  <div style={{ fontSize:11.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:0.5, marginBottom:2 }}>{q.label}</div>
                   <div style={{ fontSize:12, color:"var(--text-1)", fontWeight:500 }}>{form[q.id]}</div>
                 </div>
               ))}

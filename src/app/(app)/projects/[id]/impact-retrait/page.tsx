@@ -70,16 +70,16 @@ export default function ImpactRetraitPage() {
                 <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-start", marginBottom:10 }}>
                   <div>
                     <h3 style={{ fontSize:14, fontWeight:800, color:"var(--text-1)", margin:0 }}>{f.application}</h3>
-                    <span style={{ fontSize:10, padding:"2px 8px", borderRadius:20, fontWeight:700, color:RISK_COLOR[f.niveauRisque], background:RISK_COLOR[f.niveauRisque]+"18" }}>Risque {f.niveauRisque}</span>
+                    <span style={{ fontSize:11.5, padding:"2px 8px", borderRadius:20, fontWeight:700, color:RISK_COLOR[f.niveauRisque], background:RISK_COLOR[f.niveauRisque]+"18" }}>Risque {f.niveauRisque}</span>
                   </div>
                   <button onClick={()=>deleteFiche(f.id)} style={{ background:"transparent", border:"none", cursor:"pointer", color:"var(--text-3)" }}><Trash2 size={12}/></button>
                 </div>
                 <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8 }}>
-                  <div><div style={{ fontSize:10, color:"var(--text-3)", textTransform:"uppercase" }}>Utilisateurs impactés</div><div style={{ fontSize:12, color:"var(--text-1)" }}>{f.utilisateursImpactes}</div></div>
-                  <div><div style={{ fontSize:10, color:"var(--text-3)", textTransform:"uppercase" }}>Données à migrer</div><div style={{ fontSize:12, color:"var(--text-1)" }}>{f.donneesAMigrer}</div></div>
-                  <div><div style={{ fontSize:10, color:"var(--text-3)", textTransform:"uppercase" }}>Applications dépendantes</div><div style={{ fontSize:12, color:"var(--text-1)" }}>{f.applicationsDependantes}</div></div>
-                  <div><div style={{ fontSize:10, color:"var(--text-3)", textTransform:"uppercase" }}>Responsable / Date cible</div><div style={{ fontSize:12, color:"var(--text-1)" }}>{f.responsable} — {f.dateCible}</div></div>
-                  <div style={{ gridColumn:"1 / -1" }}><div style={{ fontSize:10, color:"var(--text-3)", textTransform:"uppercase" }}>Plan de bascule</div><div style={{ fontSize:12, color:"var(--text-1)", lineHeight:1.5 }}>{f.planBascule}</div></div>
+                  <div><div style={{ fontSize:11.5, color:"var(--text-3)", textTransform:"uppercase" }}>Utilisateurs impactés</div><div style={{ fontSize:12, color:"var(--text-1)" }}>{f.utilisateursImpactes}</div></div>
+                  <div><div style={{ fontSize:11.5, color:"var(--text-3)", textTransform:"uppercase" }}>Données à migrer</div><div style={{ fontSize:12, color:"var(--text-1)" }}>{f.donneesAMigrer}</div></div>
+                  <div><div style={{ fontSize:11.5, color:"var(--text-3)", textTransform:"uppercase" }}>Applications dépendantes</div><div style={{ fontSize:12, color:"var(--text-1)" }}>{f.applicationsDependantes}</div></div>
+                  <div><div style={{ fontSize:11.5, color:"var(--text-3)", textTransform:"uppercase" }}>Responsable / Date cible</div><div style={{ fontSize:12, color:"var(--text-1)" }}>{f.responsable} — {f.dateCible}</div></div>
+                  <div style={{ gridColumn:"1 / -1" }}><div style={{ fontSize:11.5, color:"var(--text-3)", textTransform:"uppercase" }}>Plan de bascule</div><div style={{ fontSize:12, color:"var(--text-1)", lineHeight:1.5 }}>{f.planBascule}</div></div>
                 </div>
               </div>
             ))}

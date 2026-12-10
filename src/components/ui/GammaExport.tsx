@@ -236,7 +236,7 @@ export default function GammaExport({ type, projectName, data }: GammaExportProp
                 <div style={{ fontSize:16, fontWeight:800, color:"var(--text-1)", display:"flex", alignItems:"center", gap:8 }}>
                   <Sparkles size={18} style={{ color:"var(--primary-light)" }}/> Export vers Gamma AI
                 </div>
-                <div style={{ fontSize:11, color:"var(--text-3)", marginTop:2 }}>{getDocType(type)} · {projectName}</div>
+                <div style={{ fontSize:12.5, color:"var(--text-3)", marginTop:2 }}>{getDocType(type)} · {projectName}</div>
               </div>
               <button onClick={() => setOpen(false)} style={{ background:"transparent", border:"none", cursor:"pointer", color:"var(--text-3)" }}><X size={18}/></button>
             </div>
@@ -254,8 +254,8 @@ export default function GammaExport({ type, projectName, data }: GammaExportProp
 
             {/* Prompt */}
             <div style={{ flex:1, overflow:"hidden", display:"flex", flexDirection:"column", gap:8 }}>
-              <div style={{ fontSize:11, fontWeight:600, color:"var(--text-2)" }}>Prompt optimisé pour Gamma :</div>
-              <div style={{ flex:1, overflowY:"auto", background:"var(--bg)", border:"1px solid var(--border)", borderRadius:8, padding:"12px", fontSize:11, color:"var(--text-2)", lineHeight:1.6, fontFamily:"monospace", whiteSpace:"pre-wrap", maxHeight:300 }}>
+              <div style={{ fontSize:12.5, fontWeight:600, color:"var(--text-2)" }}>Prompt optimisé pour Gamma :</div>
+              <div style={{ flex:1, overflowY:"auto", background:"var(--bg)", border:"1px solid var(--border)", borderRadius:8, padding:"12px", fontSize:12.5, color:"var(--text-2)", lineHeight:1.6, fontFamily:"monospace", whiteSpace:"pre-wrap", maxHeight:300 }}>
                 {prompt}
               </div>
             </div>

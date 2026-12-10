@@ -104,7 +104,7 @@ function MindMapSVG({ data, svgRef }: { data: MindMapData; svgRef: React.RefObje
 
       {/* Zoom level */}
       <div style={{position:"absolute",top:12,left:12,zIndex:10}}>
-        <span style={{background:"var(--bg-card)",border:"1px solid var(--border)",borderRadius:8,padding:"5px 10px",fontSize:11,color:"var(--text-3)",fontFamily:"var(--font-mono)"}}>
+        <span style={{background:"var(--bg-card)",border:"1px solid var(--border)",borderRadius:8,padding:"5px 10px",fontSize:12.5,color:"var(--text-3)",fontFamily:"var(--font-mono)"}}>
           {Math.round(transform.scale * 100)}% · Molette pour zoomer · Clic+glisser pour déplacer
         </span>
       </div>

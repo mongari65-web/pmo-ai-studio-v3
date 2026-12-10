@@ -94,7 +94,7 @@ export default function AdminNotificationsPage() {
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             {/* Cible */}
             <div>
-              <label style={{ fontSize: 11, fontWeight: 600, color: "var(--text-3)", textTransform: "uppercase", letterSpacing: "0.5px", display: "block", marginBottom: 6 }}>Cible</label>
+              <label style={{ fontSize: 12.5, fontWeight: 600, color: "var(--text-3)", textTransform: "uppercase", letterSpacing: "0.5px", display: "block", marginBottom: 6 }}>Cible</label>
               <div style={{ display: "flex", gap: 6 }}>
                 {[
                   { id: "all",     label: "Tous", icon: "👥" },
@@ -104,7 +104,7 @@ export default function AdminNotificationsPage() {
                   { id: "premium", label: "Premium", icon: "👑" },
                 ].map(t => (
                   <button key={t.id} onClick={() => setTarget(t.id)}
-                    style={{ padding:"5px 12px", borderRadius:20, fontSize:11, fontWeight:500, cursor:"pointer", border:"1px solid "+(target===t.id?"var(--primary)":"var(--border)"), background:target===t.id?"var(--primary-bg)":"transparent", color:target===t.id?"var(--primary-light)":"var(--text-3)" }}>
+                    style={{ padding:"5px 12px", borderRadius:20, fontSize:12.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(target===t.id?"var(--primary)":"var(--border)"), background:target===t.id?"var(--primary-bg)":"transparent", color:target===t.id?"var(--primary-light)":"var(--text-3)" }}>
                     {t.icon} {t.label}
                   </button>
                 ))}
@@ -113,11 +113,11 @@ export default function AdminNotificationsPage() {
 
             {/* Type */}
             <div>
-              <label style={{ fontSize: 11, fontWeight: 600, color: "var(--text-3)", textTransform: "uppercase", letterSpacing: "0.5px", display: "block", marginBottom: 6 }}>Type</label>
+              <label style={{ fontSize: 12.5, fontWeight: 600, color: "var(--text-3)", textTransform: "uppercase", letterSpacing: "0.5px", display: "block", marginBottom: 6 }}>Type</label>
               <div style={{ display: "flex", gap: 6 }}>
                 {NOTIF_TYPES.map(t => (
                   <button key={t.id} onClick={() => setType(t.id)}
-                    style={{ padding:"5px 12px", borderRadius:20, fontSize:11, fontWeight:500, cursor:"pointer", border:"1px solid "+(type===t.id?t.color:"var(--border)"), background:type===t.id?t.bg:"transparent", color:type===t.id?t.color:"var(--text-3)" }}>
+                    style={{ padding:"5px 12px", borderRadius:20, fontSize:12.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(type===t.id?t.color:"var(--border)"), background:type===t.id?t.bg:"transparent", color:type===t.id?t.color:"var(--text-3)" }}>
                     {t.label}
                   </button>
                 ))}
@@ -126,14 +126,14 @@ export default function AdminNotificationsPage() {
 
             {/* Titre */}
             <div>
-              <label style={{ fontSize: 11, fontWeight: 600, color: "var(--text-3)", textTransform: "uppercase", letterSpacing: "0.5px", display: "block", marginBottom: 6 }}>Titre *</label>
+              <label style={{ fontSize: 12.5, fontWeight: 600, color: "var(--text-3)", textTransform: "uppercase", letterSpacing: "0.5px", display: "block", marginBottom: 6 }}>Titre *</label>
               <input value={title} onChange={e => setTitle(e.target.value)} placeholder="Ex: Nouvelle fonctionnalité disponible !"
                 style={{ width: "100%", padding: "8px 12px", border: "1px solid var(--border)", borderRadius: 8, background: "var(--bg)", color: "var(--text-1)", fontSize: 13, boxSizing: "border-box" }}/>
             </div>
 
             {/* Message */}
             <div>
-              <label style={{ fontSize: 11, fontWeight: 600, color: "var(--text-3)", textTransform: "uppercase", letterSpacing: "0.5px", display: "block", marginBottom: 6 }}>Message *</label>
+              <label style={{ fontSize: 12.5, fontWeight: 600, color: "var(--text-3)", textTransform: "uppercase", letterSpacing: "0.5px", display: "block", marginBottom: 6 }}>Message *</label>
               <textarea value={message} onChange={e => setMessage(e.target.value)} rows={4}
                 placeholder="Décrivez votre message..."
                 style={{ width: "100%", padding: "8px 12px", border: "1px solid var(--border)", borderRadius: 8, background: "var(--bg)", color: "var(--text-1)", fontSize: 13, resize: "vertical", boxSizing: "border-box" }}/>
@@ -161,7 +161,7 @@ export default function AdminNotificationsPage() {
               <div style={{ background: notifTypeCfg.bg, border: "1px solid "+notifTypeCfg.color+"44", borderRadius: 10, padding: "12px 14px", borderLeft: "3px solid "+notifTypeCfg.color }}>
                 <div style={{ fontSize: 13, fontWeight: 700, color: notifTypeCfg.color, marginBottom: 4 }}>{title || "Titre de la notification"}</div>
                 <div style={{ fontSize: 12, color: "var(--text-2)", lineHeight: 1.5 }}>{message || "Votre message apparaîtra ici..."}</div>
-                <div style={{ fontSize: 10, color: "var(--text-3)", marginTop: 8 }}>Cible : {target === "all" ? "Tous les utilisateurs" : "Plan "+target}</div>
+                <div style={{ fontSize: 11.5, color: "var(--text-3)", marginTop: 8 }}>Cible : {target === "all" ? "Tous les utilisateurs" : "Plan "+target}</div>
               </div>
             </div>
           )}
@@ -177,12 +177,12 @@ export default function AdminNotificationsPage() {
                 <div key={log.id} style={{ padding: "10px 0", borderBottom: "1px solid var(--border)" }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 3 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                      <span style={{ fontSize: 10, padding: "1px 7px", borderRadius: 8, background: cfg.bg, color: cfg.color, fontWeight: 600 }}>{cfg.label}</span>
+                      <span style={{ fontSize: 11.5, padding: "1px 7px", borderRadius: 8, background: cfg.bg, color: cfg.color, fontWeight: 600 }}>{cfg.label}</span>
                       <span style={{ fontSize: 12, fontWeight: 600, color: "var(--text-1)" }}>{log.title}</span>
                     </div>
-                    <span style={{ fontSize: 10, color: "var(--text-3)" }}>👥 {log.sent_count}</span>
+                    <span style={{ fontSize: 11.5, color: "var(--text-3)" }}>👥 {log.sent_count}</span>
                   </div>
-                  <div style={{ fontSize: 11, color: "var(--text-3)" }}>
+                  <div style={{ fontSize: 12.5, color: "var(--text-3)" }}>
                     {new Date(log.created_at).toLocaleDateString("fr-FR", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" })} · Cible: {log.target}
                   </div>
                 </div>

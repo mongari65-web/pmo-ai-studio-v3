@@ -116,7 +116,7 @@ export default function TimelinePage() {
         {/* Header */}
         <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", flexWrap:"wrap", gap:10 }}>
           <div>
-            <p style={{ fontSize:10, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// TIMELINE</p>
+            <p style={{ fontSize:11.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// TIMELINE</p>
             <h1 style={{ fontSize:22, fontWeight:800, color:"var(--text-1)", margin:0 }}>Timeline Multi-Projets</h1>
             <p style={{ fontSize:13, color:"var(--text-3)", margin:"4px 0 0" }}>Vue Gantt globale — tous projets sur une seule timeline</p>
           </div>
@@ -139,7 +139,7 @@ export default function TimelinePage() {
             ].map(k => (
               <div key={k.label} style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:10, padding:"10px 14px", textAlign:"center" }}>
                 <div style={{ fontSize:20, fontWeight:800, color:k.color }}>{k.value}</div>
-                <div style={{ fontSize:10, color:"var(--text-3)", marginTop:2 }}>{k.label}</div>
+                <div style={{ fontSize:11.5, color:"var(--text-3)", marginTop:2 }}>{k.label}</div>
               </div>
             ))}
           </div>
@@ -151,7 +151,7 @@ export default function TimelinePage() {
           <div style={{ display:"flex", gap:4, flexWrap:"wrap" }}>
             {projects.map(p => (
               <button key={p.id} onClick={() => setFilterProject(fp => fp.includes(p.id) ? fp.filter(x=>x!==p.id) : [...fp,p.id])}
-                style={{ display:"flex", alignItems:"center", gap:5, padding:"4px 10px", borderRadius:20, fontSize:11, fontWeight:500, cursor:"pointer",
+                style={{ display:"flex", alignItems:"center", gap:5, padding:"4px 10px", borderRadius:20, fontSize:12.5, fontWeight:500, cursor:"pointer",
                   border:"1px solid "+(filterProject.includes(p.id)?p.color:"var(--border)"),
                   background:filterProject.includes(p.id)?p.color+"22":"transparent",
                   color:filterProject.includes(p.id)?p.color:"var(--text-3)" }}>
@@ -162,16 +162,16 @@ export default function TimelinePage() {
 
           <div style={{ marginLeft:"auto", display:"flex", gap:6 }}>
             <button onClick={() => setShowCritical(!showCritical)}
-              style={{ padding:"5px 12px", borderRadius:20, fontSize:11, fontWeight:500, cursor:"pointer", border:"1px solid "+(showCritical?"#ef4444":"var(--border)"), background:showCritical?"rgba(239,68,68,0.1)":"transparent", color:showCritical?"var(--c-red)":"var(--text-3)" }}>
+              style={{ padding:"5px 12px", borderRadius:20, fontSize:12.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(showCritical?"#ef4444":"var(--border)"), background:showCritical?"rgba(239,68,68,0.1)":"transparent", color:showCritical?"var(--c-red)":"var(--text-3)" }}>
               🔴 Critiques seulement
             </button>
             <div style={{ display:"flex", gap:3, background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:7, padding:2 }}>
               <button onClick={() => setZoom(z=>Math.min(10,z+1))} style={{ padding:"3px 8px", borderRadius:5, border:"none", background:"transparent", cursor:"pointer", color:"var(--text-2)" }}><ZoomIn size={13}/></button>
-              <span style={{ fontSize:10, color:"var(--text-3)", padding:"3px 4px", alignSelf:"center" }}>{zoom}px/j</span>
+              <span style={{ fontSize:11.5, color:"var(--text-3)", padding:"3px 4px", alignSelf:"center" }}>{zoom}px/j</span>
               <button onClick={() => setZoom(z=>Math.max(1,z-1))} style={{ padding:"3px 8px", borderRadius:5, border:"none", background:"transparent", cursor:"pointer", color:"var(--text-2)" }}><ZoomOut size={13}/></button>
             </div>
             <button onClick={() => { setZoom(3); scrollRef.current?.scrollTo({ left: Math.max(0,todayLeft-200), behavior:"smooth" }) }}
-              style={{ padding:"5px 10px", borderRadius:7, fontSize:11, border:"1px solid var(--border)", background:"transparent", cursor:"pointer", color:"var(--text-2)", display:"flex", alignItems:"center", gap:4 }}>
+              style={{ padding:"5px 10px", borderRadius:7, fontSize:12.5, border:"1px solid var(--border)", background:"transparent", cursor:"pointer", color:"var(--text-2)", display:"flex", alignItems:"center", gap:4 }}>
               <RotateCcw size={11}/> Aujourd'hui
             </button>
           </div>
@@ -194,7 +194,7 @@ export default function TimelinePage() {
               <div style={{ width:LABEL_W, flexShrink:0, borderRight:"2px solid var(--border)", zIndex:10 }}>
                 {/* Header */}
                 <div style={{ height:HEADER_H, background:"var(--bg)", borderBottom:"2px solid var(--border)", display:"flex", alignItems:"flex-end", padding:"0 12px 8px" }}>
-                  <span style={{ fontSize:10, fontWeight:700, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px" }}>Projet / Tâche</span>
+                  <span style={{ fontSize:11.5, fontWeight:700, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px" }}>Projet / Tâche</span>
                 </div>
 
                 {/* Lignes projets et tâches */}
@@ -209,14 +209,14 @@ export default function TimelinePage() {
                         {isCollapsed ? <ChevronRight size={12} style={{ color:proj.color, flexShrink:0 }}/> : <ChevronDown size={12} style={{ color:proj.color, flexShrink:0 }}/>}
                         <span style={{ fontSize:14 }}>{proj.icon}</span>
                         <span style={{ fontSize:12, fontWeight:700, color:proj.color, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap", flex:1 }}>{proj.name}</span>
-                        <span style={{ fontSize:10, color:proj.color, flexShrink:0 }}>{proj.completion}%</span>
+                        <span style={{ fontSize:11.5, color:proj.color, flexShrink:0 }}>{proj.completion}%</span>
                       </div>
                       {/* Lignes tâches */}
                       {!isCollapsed && tasks.map(task => (
                         <div key={task.id} style={{ height:ROW_H, display:"flex", alignItems:"center", gap:6, padding:"0 12px 0 28px", borderBottom:"1px solid var(--border)", background:"var(--bg-card)" }}>
                           {task.critical && <span style={{ fontSize:8, color:"var(--c-red)", flexShrink:0 }}>●</span>}
-                          <span style={{ fontSize:11, color:"var(--text-1)", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap", flex:1 }} title={task.name}>{task.name}</span>
-                          <span style={{ fontSize:9, color:"var(--text-3)", flexShrink:0 }}>{task.progress}%</span>
+                          <span style={{ fontSize:12.5, color:"var(--text-1)", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap", flex:1 }} title={task.name}>{task.name}</span>
+                          <span style={{ fontSize:11, color:"var(--text-3)", flexShrink:0 }}>{task.progress}%</span>
                         </div>
                       ))}
                     </div>
@@ -232,7 +232,7 @@ export default function TimelinePage() {
                   <div style={{ height:HEADER_H, position:"relative", background:"var(--bg)", borderBottom:"2px solid var(--border)" }}>
                     {monthCols.map((m,i) => (
                       <div key={i} style={{ position:"absolute", left:m.left, width:m.width, height:"100%", borderRight:"1px solid var(--border)", display:"flex", alignItems:"center", justifyContent:"center" }}>
-                        <span style={{ fontSize:10, fontWeight:600, color:"var(--text-3)", textTransform:"uppercase" }}>{m.label}</span>
+                        <span style={{ fontSize:11.5, fontWeight:600, color:"var(--text-3)", textTransform:"uppercase" }}>{m.label}</span>
                       </div>
                     ))}
                     {/* Ligne aujourd'hui */}
@@ -287,22 +287,22 @@ export default function TimelinePage() {
 
             {/* Légende */}
             <div style={{ padding:"8px 16px", borderTop:"1px solid var(--border)", background:"var(--bg)", display:"flex", gap:20, flexWrap:"wrap", alignItems:"center" }}>
-              <span style={{ fontSize:10, fontWeight:600, color:"var(--text-3)" }}>Légende :</span>
+              <span style={{ fontSize:11.5, fontWeight:600, color:"var(--text-3)" }}>Légende :</span>
               {[
                 { color:"#ef4444", label:"Chemin critique" },
                 { color:"#22c55e", label:"Tâche normale" },
                 { color:"#f59e0b", label:"En retard" },
               ].map(l => (
-                <div key={l.label} style={{ display:"flex", alignItems:"center", gap:5, fontSize:10, color:"var(--text-2)" }}>
+                <div key={l.label} style={{ display:"flex", alignItems:"center", gap:5, fontSize:11.5, color:"var(--text-2)" }}>
                   <div style={{ width:20, height:8, borderRadius:2, background:l.color+"44", border:"1px solid "+l.color }}/>
                   {l.label}
                 </div>
               ))}
-              <div style={{ display:"flex", alignItems:"center", gap:5, fontSize:10, color:"var(--text-2)" }}>
+              <div style={{ display:"flex", alignItems:"center", gap:5, fontSize:11.5, color:"var(--text-2)" }}>
                 <div style={{ width:2, height:14, background:"#ef4444" }}/>
                 Aujourd'hui
               </div>
-              <span style={{ fontSize:10, color:"var(--text-3)", marginLeft:"auto" }}>Survol = détail · Scroll horizontal = navigation · Zoom +/-</span>
+              <span style={{ fontSize:11.5, color:"var(--text-3)", marginLeft:"auto" }}>Survol = détail · Scroll horizontal = navigation · Zoom +/-</span>
             </div>
           </div>
         )}

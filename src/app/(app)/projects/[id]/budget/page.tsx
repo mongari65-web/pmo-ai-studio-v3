@@ -36,12 +36,12 @@ function KPIBadge({ label, value, sub, color, good }: any) {
   const Icon = good === null ? Minus : good ? TrendingUp : TrendingDown
   return (
     <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:10, padding:"10px 14px", minWidth:100 }}>
-      <p style={{ fontSize:10, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:1, marginBottom:4 }}>{label}</p>
+      <p style={{ fontSize:11.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:1, marginBottom:4 }}>{label}</p>
       <div style={{ display:"flex", alignItems:"flex-end", justifyContent:"space-between" }}>
         <p style={{ fontSize:20, fontWeight:700, color }}>{value}</p>
         <Icon size={16} color={color}/>
       </div>
-      {sub && <p style={{ fontSize:10, color:"var(--text-2)", marginTop:2 }}>{sub}</p>}
+      {sub && <p style={{ fontSize:11.5, color:"var(--text-2)", marginTop:2 }}>{sub}</p>}
     </div>
   )
 }
@@ -179,7 +179,7 @@ export default function BudgetEVMPage() {
       <div>
         <div style={{ background:"var(--bg-card)", border:`1px solid ${typeColor}33`, borderRadius:8, padding:"10px 14px", marginBottom:12 }}>
           <p style={{ fontSize:12, color: typeColor, fontWeight:600 }}>{typeLabel}</p>
-          <p style={{ fontSize:11, color:"var(--text-3)", marginTop:2 }}>
+          <p style={{ fontSize:12.5, color:"var(--text-3)", marginTop:2 }}>
             {type === "pv" ? "Budget cumulatif prévu à chaque période — calculé depuis le BAC." :
              type === "ev" ? "Valeur du travail réellement accompli à chaque période." :
              "Coût réel engagé à chaque période."}
@@ -189,11 +189,11 @@ export default function BudgetEVMPage() {
           <table style={{ width:"100%", borderCollapse:"collapse", fontSize:12 }}>
             <thead>
               <tr style={{ background:"linear-gradient(135deg,#1d4ed8,#2563eb)" }}>
-                <th style={{ padding:"8px 10px", textAlign:"left", color:"#fff", fontSize:11, width:60 }}>WBS</th>
-                <th style={{ padding:"8px 10px", textAlign:"left", color:"#fff", fontSize:11, minWidth:160 }}>Tâche</th>
-                <th style={{ padding:"8px 10px", textAlign:"right", color:"var(--c-amber)", fontSize:11, width:70 }}>TBC</th>
+                <th style={{ padding:"8px 10px", textAlign:"left", color:"#fff", fontSize:12.5, width:60 }}>WBS</th>
+                <th style={{ padding:"8px 10px", textAlign:"left", color:"#fff", fontSize:12.5, minWidth:160 }}>Tâche</th>
+                <th style={{ padding:"8px 10px", textAlign:"right", color:"var(--c-amber)", fontSize:12.5, width:70 }}>TBC</th>
                 {MONTHS.map((m,i) => (
-                  <th key={m} style={{ padding:"8px 6px", textAlign:"right", fontSize:10, width:58,
+                  <th key={m} style={{ padding:"8px 6px", textAlign:"right", fontSize:11.5, width:58,
                     color: i === cp ? "#60a5fa" : "#94a3b8",
                     background: i === cp ? "rgba(59,130,246,0.15)" : "transparent" }}>
                     {m}
@@ -221,7 +221,7 @@ export default function BudgetEVMPage() {
                           placeholder="–"
                           style={{
                             width:"100%", background:"transparent", border:"none", outline:"none",
-                            textAlign:"right", fontSize:11, padding:"2px 4px", borderRadius:4,
+                            textAlign:"right", fontSize:12.5, padding:"2px 4px", borderRadius:4,
                             color: val > 0 ? (mi===cp ? "#60a5fa" : "#94a3b8") : "#334155",
                             cursor:"text"
                           }}
@@ -242,7 +242,7 @@ export default function BudgetEVMPage() {
                   {grandTotal.toLocaleString("fr-FR")}
                 </td>
                 {totals.map((t,i) => (
-                  <td key={i} style={{ padding:"8px 6px", textAlign:"right", fontWeight:700, fontSize:11,
+                  <td key={i} style={{ padding:"8px 6px", textAlign:"right", fontWeight:700, fontSize:12.5,
                     color: i===cp ? "var(--c-blue)" : "var(--text-2)",
                     background: i===cp ? "rgba(59,130,246,0.15)" : "transparent" }}>
                     {t > 0 ? t.toLocaleString("fr-FR") : "–"}
@@ -348,14 +348,14 @@ export default function BudgetEVMPage() {
               </div>
               <div style={{ textAlign:"right" }}>
                 <p style={{ fontSize:12, color:"var(--c-blue)", fontWeight:600 }}>Période : {MONTHS[cp]}</p>
-                <p style={{ fontSize:11, color:"var(--text-2)" }}>{new Date().toLocaleDateString("fr-FR")}</p>
+                <p style={{ fontSize:12.5, color:"var(--text-2)" }}>{new Date().toLocaleDateString("fr-FR")}</p>
               </div>
             </div>
             <table style={{ width:"100%", borderCollapse:"collapse", fontSize:12 }}>
               <thead>
                 <tr style={{ background:"linear-gradient(135deg,#1d4ed8,#2563eb)" }}>
                   {["WBS","Tâche","BAC","PV","EV","AC","CV","CPI","SPI","EAC"].map(h => (
-                    <th key={h} style={{ padding:"8px 10px", textAlign:"left", color:"#fff", fontSize:10, fontWeight:700 }}>{h}</th>
+                    <th key={h} style={{ padding:"8px 10px", textAlign:"left", color:"#fff", fontSize:11.5, fontWeight:700 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -394,7 +394,7 @@ export default function BudgetEVMPage() {
                 </tr>
                 <tr style={{ background:"var(--bg-card)", borderTop:"1px solid var(--border)" }}>
                   <td colSpan={10} style={{ padding:"10px 14px" }}>
-                    <div style={{ display:"flex", gap:24, fontSize:11, color:"var(--text-3)" }}>
+                    <div style={{ display:"flex", gap:24, fontSize:12.5, color:"var(--text-3)" }}>
                       <span>ETC : <strong style={{ color:"var(--text-1)" }}>{fmt(ETC)}</strong></span>
                       <span>TCPI : <strong style={{ color:TCPI<=1?"var(--c-green)":"var(--c-red)" }}>{TCPI.toFixed(2)}</strong></span>
                       <span>Écart BAC : <strong style={{ color:EAC<=totalBAC?"var(--c-green)":"var(--c-red)" }}>{fmt(EAC-totalBAC)}</strong></span>
@@ -415,7 +415,7 @@ export default function BudgetEVMPage() {
           <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:20 }}>
             <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:16 }}>
               <p style={{ fontSize:14, fontWeight:700, color:"var(--text-1)" }}>Courbe S — EVM dynamique</p>
-              <p style={{ fontSize:11, color:"var(--text-2)" }}>Mise à jour automatique à chaque saisie</p>
+              <p style={{ fontSize:12.5, color:"var(--text-2)" }}>Mise à jour automatique à chaque saisie</p>
             </div>
             <ResponsiveContainer width="100%" height={380}>
               <AreaChart data={curveData} margin={{ top:10, right:30, left:20, bottom:10 }}>
@@ -434,17 +434,17 @@ export default function BudgetEVMPage() {
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border)"/>
-                <XAxis dataKey="name" tick={{ fill:"var(--text-3)", fontSize:11 }}/>
-                <YAxis tick={{ fill:"var(--text-3)", fontSize:11 }} tickFormatter={v => `${(v/1000).toFixed(0)}k`}/>
+                <XAxis dataKey="name" tick={{ fill:"var(--text-3)", fontSize:12.5 }}/>
+                <YAxis tick={{ fill:"var(--text-3)", fontSize:12.5 }} tickFormatter={v => `${(v/1000).toFixed(0)}k`}/>
                 <Tooltip
                   contentStyle={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:8 }}
                   labelStyle={{ color:"var(--text-1)", fontWeight:600 }}
                   formatter={(v: any, name: any) => [v ? `${v.toLocaleString("fr-FR")} €` : "–", name]}
                 />
                 <Legend wrapperStyle={{ fontSize:12 }}/>
-                <ReferenceLine y={totalBAC} stroke="var(--text-3)" strokeDasharray="6 3" label={{ value:`BAC ${fmt(totalBAC)}`, position:"right", fill:"var(--text-3)", fontSize:10 }}/>
-                <ReferenceLine y={EAC} stroke="var(--primary-dark)" strokeDasharray="4 2" label={{ value:`EAC ${fmt(EAC)}`, position:"right", fill:"var(--primary-dark)", fontSize:10 }}/>
-                <ReferenceLine x={MONTHS[cp]} stroke="var(--primary)" strokeWidth={2} label={{ value:"Auj.", position:"top", fill:"#60a5fa", fontSize:10 }}/>
+                <ReferenceLine y={totalBAC} stroke="var(--text-3)" strokeDasharray="6 3" label={{ value:`BAC ${fmt(totalBAC)}`, position:"right", fill:"var(--text-3)", fontSize:11.5 }}/>
+                <ReferenceLine y={EAC} stroke="var(--primary-dark)" strokeDasharray="4 2" label={{ value:`EAC ${fmt(EAC)}`, position:"right", fill:"var(--primary-dark)", fontSize:11.5 }}/>
+                <ReferenceLine x={MONTHS[cp]} stroke="var(--primary)" strokeWidth={2} label={{ value:"Auj.", position:"top", fill:"#60a5fa", fontSize:11.5 }}/>
                 <Area type="monotone" dataKey="BAC" stroke="var(--text-3)" strokeDasharray="4 4" strokeWidth={1} fill="none" name="BAC (Baseline)"/>
                 <Area type="monotone" dataKey="PV" stroke="#3b82f6" strokeWidth={2.5} fill="url(#pvG)" name="PV Planifié" dot={false}/>
                 <Area type="monotone" dataKey="EV" stroke="var(--primary-light)" strokeWidth={2.5} fill="url(#evG)" name="EV Acquis" connectNulls={false} dot={{ r:4, fill:"var(--primary-light)" }}/>
@@ -461,9 +461,9 @@ export default function BudgetEVMPage() {
                 { label:"TCPI", value:TCPI.toFixed(2), sub:"Efficacité requise", color:TCPI<=1?"#22c55e":"#ef4444" },
               ].map(item => (
                 <div key={item.label} style={{ background:"var(--bg-card2)", border:`1px solid ${item.color}33`, borderRadius:8, padding:"10px 12px" }}>
-                  <p style={{ fontSize:10, color:"var(--text-3)", marginBottom:4 }}>{item.label}</p>
+                  <p style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:4 }}>{item.label}</p>
                   <p style={{ fontSize:18, fontWeight:700, color:item.color }}>{item.value}</p>
-                  <p style={{ fontSize:10, color:item.color, opacity:0.7 }}>{item.sub}</p>
+                  <p style={{ fontSize:11.5, color:item.color, opacity:0.7 }}>{item.sub}</p>
                 </div>
               ))}
             </div>

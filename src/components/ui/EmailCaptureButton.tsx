@@ -105,7 +105,7 @@ export default function EmailCaptureButton({ captureId, title, projectName }: Pr
                 </div>
                 <div>
                   <h3 style={{ fontSize:14, fontWeight:800, color:"var(--text-1)", margin:0 }}>Envoyer par email</h3>
-                  <p style={{ fontSize:11, color:"var(--text-3)", margin:0 }}>{title}{projectName ? ` — ${projectName}` : ""}</p>
+                  <p style={{ fontSize:12.5, color:"var(--text-3)", margin:0 }}>{title}{projectName ? ` — ${projectName}` : ""}</p>
                 </div>
               </div>
               <button onClick={reset} style={{ background:"none", border:"none", cursor:"pointer", color:"var(--text-3)", padding:4 }}>

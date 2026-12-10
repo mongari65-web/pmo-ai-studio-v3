@@ -25,7 +25,7 @@ export function LogoHorizontal({ dark = true }: { dark?: boolean }) {
       <LogoIcon size={44}/>
       <div>
         <div style={{ fontSize:20, fontWeight:900, color:dark?"#f1f5f9":"#0F172A", lineHeight:1.2 }}>PMO AI Studio</div>
-        <div style={{ fontSize:11, fontWeight:500, color:dark?"#64748b":"#64748b", lineHeight:1 }}>Le copilote IA des Chefs de Projet</div>
+        <div style={{ fontSize:12.5, fontWeight:500, color:dark?"#64748b":"#64748b", lineHeight:1 }}>Le copilote IA des Chefs de Projet</div>
       </div>
     </div>
   )

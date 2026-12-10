@@ -87,7 +87,7 @@ export default function SettingsPage() {
         <BackButton href="/dashboard"/>
         {/* Header */}
         <div>
-          <p style={{ fontSize:10, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// COMPTE</p>
+          <p style={{ fontSize:11.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// COMPTE</p>
           <h1 style={{ fontSize:22, fontWeight:800, color:"var(--text-1)", margin:0 }}>Paramètres</h1>
         </div>
 
@@ -101,11 +101,11 @@ export default function SettingsPage() {
             <div style={{ fontSize:12, color:"var(--text-3)", marginTop:2 }}>{profile.email}</div>
           </div>
           <div style={{ textAlign:"right" }}>
-            <span style={{ fontSize:11, padding:"4px 14px", borderRadius:20, background:plan.bg, color:plan.color, fontWeight:700, border:"1px solid "+plan.border }}>
+            <span style={{ fontSize:12.5, padding:"4px 14px", borderRadius:20, background:plan.bg, color:plan.color, fontWeight:700, border:"1px solid "+plan.border }}>
               ✦ {plan.label}
             </span>
             {sub?.status==="trialing" && (
-              <div style={{ fontSize:10, color:"var(--c-amber)", marginTop:4 }}>Essai jusqu'au {formatDate(sub.trial_end)}</div>
+              <div style={{ fontSize:11.5, color:"var(--c-amber)", marginTop:4 }}>Essai jusqu'au {formatDate(sub.trial_end)}</div>
             )}
           </div>
         </div>
@@ -128,16 +128,16 @@ export default function SettingsPage() {
             </h3>
             <div style={{ display:"flex", flexDirection:"column", gap:12 }}>
               <div>
-                <label style={{ fontSize:11, fontWeight:600, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", display:"block", marginBottom:5 }}>Nom complet</label>
+                <label style={{ fontSize:12.5, fontWeight:600, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", display:"block", marginBottom:5 }}>Nom complet</label>
                 <input value={profile.full_name} onChange={e=>setProfile(p=>({...p,full_name:e.target.value}))}
                   placeholder="Votre nom"
                   style={{ width:"100%", fontSize:13, border:"1px solid var(--border)", borderRadius:8, padding:"9px 12px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box", outline:"none" }}/>
               </div>
               <div>
-                <label style={{ fontSize:11, fontWeight:600, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", display:"block", marginBottom:5 }}>Email</label>
+                <label style={{ fontSize:12.5, fontWeight:600, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", display:"block", marginBottom:5 }}>Email</label>
                 <input value={profile.email} disabled
                   style={{ width:"100%", fontSize:13, border:"1px solid var(--border)", borderRadius:8, padding:"9px 12px", background:"var(--bg)", color:"var(--text-3)", boxSizing:"border-box", opacity:0.7 }}/>
-                <div style={{ fontSize:10, color:"var(--text-3)", marginTop:4 }}>L'email ne peut pas être modifié</div>
+                <div style={{ fontSize:11.5, color:"var(--text-3)", marginTop:4 }}>L'email ne peut pas être modifié</div>
               </div>
               <button onClick={saveProfile} disabled={saving}
                 style={{ display:"flex", alignItems:"center", gap:6, padding:"9px 18px", background:"var(--primary)", color:"#fff", border:"none", borderRadius:8, fontSize:12, fontWeight:600, cursor:"pointer", width:"fit-content", opacity:saving?0.7:1 }}>
@@ -164,7 +164,7 @@ export default function SettingsPage() {
                 <div key={n.key} style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"10px 14px", background:"var(--bg)", borderRadius:8, border:"1px solid var(--border)" }}>
                   <div>
                     <div style={{ fontSize:13, fontWeight:500, color:"var(--text-1)" }}>{n.label}</div>
-                    <div style={{ fontSize:11, color:"var(--text-3)", marginTop:2 }}>{n.desc}</div>
+                    <div style={{ fontSize:12.5, color:"var(--text-3)", marginTop:2 }}>{n.desc}</div>
                   </div>
                   <Toggle field={n.key as keyof typeof notifs}/>
                 </div>
@@ -197,7 +197,7 @@ export default function SettingsPage() {
                   { label:"Dernière connexion", value:user?.last_sign_in_at ? new Date(user.last_sign_in_at).toLocaleDateString("fr-FR") : "—" },
                 ].map(i => (
                   <div key={i.label} style={{ padding:"10px 12px", background:"var(--bg)", borderRadius:8, border:"1px solid var(--border)" }}>
-                    <div style={{ fontSize:10, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", marginBottom:3 }}>{i.label}</div>
+                    <div style={{ fontSize:11.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", marginBottom:3 }}>{i.label}</div>
                     <div style={{ fontSize:12, fontWeight:600, color:"var(--text-1)", fontFamily:i.label==="ID Compte"?"monospace":"inherit" }}>{i.value}</div>
                   </div>
                 ))}
@@ -222,19 +222,19 @@ export default function SettingsPage() {
             <div style={{ background:plan.bg, border:"2px solid "+plan.border, borderRadius:12, padding:"18px 20px" }}>
               <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between" }}>
                 <div>
-                  <div style={{ fontSize:11, color:plan.color, fontWeight:600, textTransform:"uppercase", letterSpacing:"1px", marginBottom:4 }}>Plan actuel</div>
+                  <div style={{ fontSize:12.5, color:plan.color, fontWeight:600, textTransform:"uppercase", letterSpacing:"1px", marginBottom:4 }}>Plan actuel</div>
                   <div style={{ fontSize:24, fontWeight:900, color:plan.color }}>✦ {plan.label}</div>
                   {sub?.current_period_end && !sub?.cancel_at_period_end && (
-                    <div style={{ fontSize:11, color:"var(--text-3)", marginTop:4 }}>Renouvellement le {formatDate(sub.current_period_end)}</div>
+                    <div style={{ fontSize:12.5, color:"var(--text-3)", marginTop:4 }}>Renouvellement le {formatDate(sub.current_period_end)}</div>
                   )}
                   {sub?.cancel_at_period_end && (
-                    <div style={{ fontSize:11, color:"var(--c-amber)", marginTop:4 }}>⚠️ Annulation le {formatDate(sub.current_period_end)}</div>
+                    <div style={{ fontSize:12.5, color:"var(--c-amber)", marginTop:4 }}>⚠️ Annulation le {formatDate(sub.current_period_end)}</div>
                   )}
                   {sub?.status==="trialing" && (
-                    <div style={{ fontSize:11, color:"var(--c-amber)", marginTop:4 }}>🎁 Essai jusqu'au {formatDate(sub.trial_end)}</div>
+                    <div style={{ fontSize:12.5, color:"var(--c-amber)", marginTop:4 }}>🎁 Essai jusqu'au {formatDate(sub.trial_end)}</div>
                   )}
                   {planId==="free" && (
-                    <div style={{ fontSize:11, color:"var(--text-3)", marginTop:4 }}>1 projet · Export basique · 5 génération IA/mois</div>
+                    <div style={{ fontSize:12.5, color:"var(--text-3)", marginTop:4 }}>1 projet · Export basique · 5 génération IA/mois</div>
                   )}
                 </div>
                 <div>
@@ -261,7 +261,7 @@ export default function SettingsPage() {
               ].map(s => (
                 <div key={s.label} style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:10, padding:"12px 14px", textAlign:"center" }}>
                   <div style={{ fontSize:14, fontWeight:800, color:s.color }}>{s.value}</div>
-                  <div style={{ fontSize:10, color:"var(--text-3)", marginTop:3, textTransform:"uppercase", letterSpacing:"0.5px" }}>{s.label}</div>
+                  <div style={{ fontSize:11.5, color:"var(--text-3)", marginTop:3, textTransform:"uppercase", letterSpacing:"0.5px" }}>{s.label}</div>
                 </div>
               ))}
             </div>
@@ -269,7 +269,7 @@ export default function SettingsPage() {
             {planId==="free" && (
               <div style={{ background:"rgba(47,111,237,0.06)", border:"1px solid rgba(47,111,237,0.2)", borderRadius:10, padding:"12px 16px", textAlign:"center" }}>
                 <p style={{ fontSize:12, color:"var(--primary-light)", margin:"0 0 8px", fontWeight:600 }}>🚀 Passez au plan Pro</p>
-                <p style={{ fontSize:11, color:"var(--text-3)", margin:"0 0 10px" }}>150 générations IA/mois · 20 projets · Tous les outils PMO · Export PDF/Word</p>
+                <p style={{ fontSize:12.5, color:"var(--text-3)", margin:"0 0 10px" }}>150 générations IA/mois · 20 projets · Tous les outils PMO · Export PDF/Word</p>
                 <a href="/pricing" style={{ fontSize:12, color:"var(--primary-light)", textDecoration:"none", fontWeight:600 }}>Voir les plans →</a>
               </div>
             )}

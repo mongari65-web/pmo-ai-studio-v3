@@ -36,7 +36,7 @@ export default function CollabBar({ projectId, toolType, projectName }: CollabBa
                 width: 28, height: 28, borderRadius: "50%",
                 background: u.color, border: "2px solid #0a0f1a",
                 display: "flex", alignItems: "center", justifyContent: "center",
-                fontSize: 11, fontWeight: 700, color: "#fff",
+                fontSize: 12.5, fontWeight: 700, color: "#fff",
                 marginLeft: i > 0 ? -8 : 0, zIndex: 4-i,
                 cursor: "default", position: "relative"
               }} title={`${u.user_name} · ${u.tool}`}>
@@ -48,11 +48,11 @@ export default function CollabBar({ projectId, toolType, projectName }: CollabBa
                 width: 28, height: 28, borderRadius: "50%",
                 background: "#1e293b", border: "2px solid #0a0f1a",
                 display: "flex", alignItems: "center", justifyContent: "center",
-                fontSize: 10, color: "#64748b", marginLeft: -8
+                fontSize: 11.5, color: "#64748b", marginLeft: -8
               }}>+{onlineUsers.length - 4}</div>
             )}
           </div>
-          <span style={{ fontSize: 11, color: "#64748b", marginLeft: 6 }}>
+          <span style={{ fontSize: 12.5, color: "#64748b", marginLeft: 6 }}>
             {totalOnline} en ligne
           </span>
         </div>
@@ -69,7 +69,7 @@ export default function CollabBar({ projectId, toolType, projectName }: CollabBa
           cursor: "pointer", fontSize: 12
         }}>
         <MessageSquare size={13}/>
-        {comments.length > 0 && <span style={{ background: "#2563eb", color: "#fff", borderRadius: 10, padding: "0 5px", fontSize: 10 }}>{comments.length}</span>}
+        {comments.length > 0 && <span style={{ background: "#2563eb", color: "#fff", borderRadius: 10, padding: "0 5px", fontSize: 11.5 }}>{comments.length}</span>}
         <span>Commentaires</span>
       </button>
 
@@ -114,13 +114,13 @@ export default function CollabBar({ projectId, toolType, projectName }: CollabBa
                   </div>
                 ) : comments.map(c => (
                   <div key={c.id} style={{ padding: "10px 16px", borderBottom: "1px solid #0a0f1a", display: "flex", gap: 10 }}>
-                    <div style={{ width: 28, height: 28, borderRadius: "50%", background: "#1e3a5f", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, color: "var(--c-blue)", flexShrink: 0 }}>
+                    <div style={{ width: 28, height: 28, borderRadius: "50%", background: "#1e3a5f", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12.5, fontWeight: 700, color: "var(--c-blue)", flexShrink: 0 }}>
                       {c.author_name.charAt(0).toUpperCase()}
                     </div>
                     <div style={{ flex: 1 }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
                         <span style={{ fontSize: 12, fontWeight: 600, color: "#e2e8f0" }}>{c.author_name}</span>
-                        <span style={{ fontSize: 10, color: "#475569" }}>
+                        <span style={{ fontSize: 11.5, color: "#475569" }}>
                           {new Date(c.created_at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}
                         </span>
                       </div>
@@ -153,14 +153,14 @@ export default function CollabBar({ projectId, toolType, projectName }: CollabBa
                 <div style={{ padding: "24px 16px", textAlign: "center", color: "#475569", fontSize: 13 }}>Aucune activité récente</div>
               ) : activities.map(a => (
                 <div key={a.id} style={{ padding: "10px 16px", borderBottom: "1px solid #0a0f1a", display: "flex", gap: 10, alignItems: "flex-start" }}>
-                  <div style={{ width: 28, height: 28, borderRadius: "50%", background: "#1e293b", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, color: "#94a3b8", flexShrink: 0 }}>
+                  <div style={{ width: 28, height: 28, borderRadius: "50%", background: "#1e293b", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12.5, fontWeight: 700, color: "#94a3b8", flexShrink: 0 }}>
                     {a.user_name?.charAt(0)?.toUpperCase() ?? "?"}
                   </div>
                   <div style={{ flex: 1 }}>
                     <p style={{ fontSize: 12, color: "#94a3b8", margin: 0, lineHeight: 1.5 }}>
                       <span style={{ color: "#e2e8f0", fontWeight: 600 }}>{a.user_name}</span> {a.action}
                     </p>
-                    <span style={{ fontSize: 10, color: "#475569" }}>
+                    <span style={{ fontSize: 11.5, color: "#475569" }}>
                       {new Date(a.created_at).toLocaleString("fr-FR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}
                     </span>
                   </div>

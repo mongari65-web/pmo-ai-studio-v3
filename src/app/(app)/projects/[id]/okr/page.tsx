@@ -119,7 +119,7 @@ export default function OKRPage() {
             ].map(k => (
               <div key={k.label} style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:10, padding:"10px 14px", textAlign:"center" }}>
                 <div style={{ fontSize:20, fontWeight:800, color:k.color }}>{k.value}</div>
-                <div style={{ fontSize:10, color:"var(--text-3)", marginTop:2 }}><EText size={13}>{k.label}</EText></div>
+                <div style={{ fontSize:11.5, color:"var(--text-3)", marginTop:2 }}><EText size={13}>{k.label}</EText></div>
               </div>
             ))}
           </div>
@@ -130,7 +130,7 @@ export default function OKRPage() {
           <div style={{ display:"flex", gap:4 }}>
             {["all",...QUARTERS].map(q => (
               <button key={q} onClick={() => setFilterQ(q)}
-                style={{ padding:"5px 12px", borderRadius:20, fontSize:11, fontWeight:500, cursor:"pointer", border:"1px solid "+(filterQ===q?"var(--primary)":"var(--border)"), background:filterQ===q?"var(--primary-bg)":"transparent", color:filterQ===q?"var(--primary-light)":"var(--text-3)" }}>
+                style={{ padding:"5px 12px", borderRadius:20, fontSize:12.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(filterQ===q?"var(--primary)":"var(--border)"), background:filterQ===q?"var(--primary-bg)":"transparent", color:filterQ===q?"var(--primary-light)":"var(--text-3)" }}>
                 {q==="all"?"Tous":q}
               </button>
             ))}
@@ -150,43 +150,43 @@ export default function OKRPage() {
                 { label:"Responsable", field:"owner", placeholder:"Nom" },
               ].map(f => (
                 <div key={f.field}>
-                  <div style={{ fontSize:10, color:"var(--text-3)", marginBottom:3 }}>{f.label}</div>
+                  <div style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:3 }}>{f.label}</div>
                   <input value={(newObj as any)[f.field]} onChange={e=>setNewObj(p=>({...p,[f.field]:e.target.value}))} placeholder={f.placeholder}
-                    style={{ width:"100%", fontSize:11, border:"1px solid var(--border)", borderRadius:6, padding:"6px 8px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box" }}/>
+                    style={{ width:"100%", fontSize:12.5, border:"1px solid var(--border)", borderRadius:6, padding:"6px 8px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box" }}/>
                 </div>
               ))}
               <div>
-                <div style={{ fontSize:10, color:"var(--text-3)", marginBottom:3 }}>Trimestre</div>
-                <select value={newObj.quarter} onChange={e=>setNewObj(p=>({...p,quarter:e.target.value}))} style={{ width:"100%", fontSize:11, border:"1px solid var(--border)", borderRadius:6, padding:"6px 8px", background:"var(--bg)", color:"var(--text-1)" }}>
+                <div style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:3 }}>Trimestre</div>
+                <select value={newObj.quarter} onChange={e=>setNewObj(p=>({...p,quarter:e.target.value}))} style={{ width:"100%", fontSize:12.5, border:"1px solid var(--border)", borderRadius:6, padding:"6px 8px", background:"var(--bg)", color:"var(--text-1)" }}>
                   {QUARTERS.map(q=><option key={q}>{q}</option>)}
                 </select>
               </div>
               <div>
-                <div style={{ fontSize:10, color:"var(--text-3)", marginBottom:3 }}>Catégorie</div>
-                <select value={newObj.category} onChange={e=>setNewObj(p=>({...p,category:e.target.value}))} style={{ width:"100%", fontSize:11, border:"1px solid var(--border)", borderRadius:6, padding:"6px 8px", background:"var(--bg)", color:"var(--text-1)" }}>
+                <div style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:3 }}>Catégorie</div>
+                <select value={newObj.category} onChange={e=>setNewObj(p=>({...p,category:e.target.value}))} style={{ width:"100%", fontSize:12.5, border:"1px solid var(--border)", borderRadius:6, padding:"6px 8px", background:"var(--bg)", color:"var(--text-1)" }}>
                   {CATEGORIES.map(c=><option key={c}>{c}</option>)}
                 </select>
               </div>
             </div>
             {/* KRs */}
             <div style={{ marginBottom:10 }}>
-              <div style={{ fontSize:11, fontWeight:600, color:"var(--text-2)", marginBottom:6 }}>Key Results</div>
+              <div style={{ fontSize:12.5, fontWeight:600, color:"var(--text-2)", marginBottom:6 }}>Key Results</div>
               {newObj.keyResults.map((kr,i) => (
                 <div key={kr.id} style={{ display:"grid", gridTemplateColumns:"2fr 60px 80px 80px 60px auto", gap:6, marginBottom:6, alignItems:"center" }}>
                   <input value={kr.text} onChange={e=>setNewObj(p=>({...p,keyResults:p.keyResults.map(k=>k.id===kr.id?{...k,text:e.target.value}:k)}))} placeholder={"KR "+(i+1)+" — Résultat mesurable"}
-                    style={{ fontSize:11, border:"1px solid var(--border)", borderRadius:5, padding:"5px 7px", background:"var(--bg)", color:"var(--text-1)" }}/>
+                    style={{ fontSize:12.5, border:"1px solid var(--border)", borderRadius:5, padding:"5px 7px", background:"var(--bg)", color:"var(--text-1)" }}/>
                   <input value={kr.unit} onChange={e=>setNewObj(p=>({...p,keyResults:p.keyResults.map(k=>k.id===kr.id?{...k,unit:e.target.value}:k)}))} placeholder="Unité"
-                    style={{ fontSize:11, border:"1px solid var(--border)", borderRadius:5, padding:"5px 7px", background:"var(--bg)", color:"var(--text-1)", textAlign:"center" }}/>
+                    style={{ fontSize:12.5, border:"1px solid var(--border)", borderRadius:5, padding:"5px 7px", background:"var(--bg)", color:"var(--text-1)", textAlign:"center" }}/>
                   <input type="number" value={kr.target} onChange={e=>setNewObj(p=>({...p,keyResults:p.keyResults.map(k=>k.id===kr.id?{...k,target:+e.target.value}:k)}))} placeholder="Cible"
-                    style={{ fontSize:11, border:"1px solid var(--border)", borderRadius:5, padding:"5px 7px", background:"var(--bg)", color:"var(--text-1)", textAlign:"center" }}/>
+                    style={{ fontSize:12.5, border:"1px solid var(--border)", borderRadius:5, padding:"5px 7px", background:"var(--bg)", color:"var(--text-1)", textAlign:"center" }}/>
                   <input type="number" value={kr.current} onChange={e=>setNewObj(p=>({...p,keyResults:p.keyResults.map(k=>k.id===kr.id?{...k,current:+e.target.value}:k)}))} placeholder="Actuel"
-                    style={{ fontSize:11, border:"1px solid var(--border)", borderRadius:5, padding:"5px 7px", background:"var(--bg)", color:"var(--text-1)", textAlign:"center" }}/>
+                    style={{ fontSize:12.5, border:"1px solid var(--border)", borderRadius:5, padding:"5px 7px", background:"var(--bg)", color:"var(--text-1)", textAlign:"center" }}/>
                   <input type="number" value={kr.weight} onChange={e=>setNewObj(p=>({...p,keyResults:p.keyResults.map(k=>k.id===kr.id?{...k,weight:+e.target.value}:k)}))} min={1} max={5} placeholder="Poids"
-                    style={{ fontSize:11, border:"1px solid var(--border)", borderRadius:5, padding:"5px 7px", background:"var(--bg)", color:"var(--text-1)", textAlign:"center" }}/>
+                    style={{ fontSize:12.5, border:"1px solid var(--border)", borderRadius:5, padding:"5px 7px", background:"var(--bg)", color:"var(--text-1)", textAlign:"center" }}/>
                   <button onClick={()=>setNewObj(p=>({...p,keyResults:p.keyResults.filter(k=>k.id!==kr.id)}))} style={{ background:"transparent", border:"1px solid rgba(239,68,68,0.3)", borderRadius:5, padding:"4px 6px", cursor:"pointer", color:"var(--c-red)" }}><Trash2 size={10}/></button>
                 </div>
               ))}
-              <button onClick={()=>setNewObj(p=>({...p,keyResults:[...p.keyResults,emptyKR()]}))} style={{ fontSize:11, color:"var(--primary-light)", background:"transparent", border:"1px dashed rgba(47,111,237,0.3)", borderRadius:6, padding:"4px 12px", cursor:"pointer" }}>
+              <button onClick={()=>setNewObj(p=>({...p,keyResults:[...p.keyResults,emptyKR()]}))} style={{ fontSize:12.5, color:"var(--primary-light)", background:"transparent", border:"1px dashed rgba(47,111,237,0.3)", borderRadius:6, padding:"4px 12px", cursor:"pointer" }}>
                 + Ajouter un KR
               </button>
             </div>
@@ -216,13 +216,13 @@ export default function OKRPage() {
                           style={{ fontSize:12, border:"1px solid var(--primary)", borderRadius:5, padding:"4px 8px", background:"var(--bg)", color:"var(--text-1)", width:"100%" }}/>
                         <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:5 }}>
                           <input value={obj.owner} onChange={e=>saveObjs(objectives.map(o=>o.id===obj.id?{...o,owner:e.target.value}:o))} placeholder="Responsable"
-                            style={{ fontSize:11, border:"1px solid var(--border)", borderRadius:5, padding:"3px 7px", background:"var(--bg)", color:"var(--text-1)" }}/>
+                            style={{ fontSize:12.5, border:"1px solid var(--border)", borderRadius:5, padding:"3px 7px", background:"var(--bg)", color:"var(--text-1)" }}/>
                           <select value={obj.quarter} onChange={e=>saveObjs(objectives.map(o=>o.id===obj.id?{...o,quarter:e.target.value}:o))}
-                            style={{ fontSize:11, border:"1px solid var(--border)", borderRadius:5, padding:"3px 5px", background:"var(--bg)", color:"var(--text-1)" }}>
+                            style={{ fontSize:12.5, border:"1px solid var(--border)", borderRadius:5, padding:"3px 5px", background:"var(--bg)", color:"var(--text-1)" }}>
                             {QUARTERS.map(q=><option key={q}>{q}</option>)}
                           </select>
                           <select value={obj.category} onChange={e=>saveObjs(objectives.map(o=>o.id===obj.id?{...o,category:e.target.value}:o))}
-                            style={{ fontSize:11, border:"1px solid var(--border)", borderRadius:5, padding:"3px 5px", background:"var(--bg)", color:"var(--text-1)" }}>
+                            style={{ fontSize:12.5, border:"1px solid var(--border)", borderRadius:5, padding:"3px 5px", background:"var(--bg)", color:"var(--text-1)" }}>
                             {CATEGORIES.map(c=><option key={c}>{c}</option>)}
                           </select>
                         </div>
@@ -230,7 +230,7 @@ export default function OKRPage() {
                     ) : (
                       <>
                         <div style={{ fontSize:13, fontWeight:800, color:"var(--text-1)", marginBottom:2 }}>{obj.title}</div>
-                        <div style={{ display:"flex", gap:8, fontSize:10, color:"var(--text-3)" }}>
+                        <div style={{ display:"flex", gap:8, fontSize:11.5, color:"var(--text-3)" }}>
                           <span><Emo e="📅"/> {obj.quarter}</span>
                           <span><Emo e="🏷️"/> {obj.category}</span>
                           {obj.owner && <span><Emo e="👤"/> {obj.owner}</span>}
@@ -240,7 +240,7 @@ export default function OKRPage() {
                   </div>
                   <div style={{ textAlign:"center", flexShrink:0 }}>
                     <div style={{ fontSize:22, fontWeight:900, color:pColor }}>{pct}%</div>
-                    <div style={{ fontSize:9, color:"var(--text-3)" }}>progression</div>
+                    <div style={{ fontSize:11, color:"var(--text-3)" }}>progression</div>
                   </div>
                   <div style={{ display:"flex", gap:4, flexShrink:0 }}>
                     {editingObj===obj.id ? (
@@ -262,22 +262,22 @@ export default function OKRPage() {
                     const kColor = progressColor(kPct)
                     return (
                       <div key={kr.id} style={{ display:"flex", alignItems:"center", gap:10, padding:"6px 0", borderBottom:ki<obj.keyResults.length-1?"1px solid var(--border)":"none" }}>
-                        <span style={{ fontSize:10, fontWeight:700, color:"var(--text-3)", flexShrink:0, minWidth:28 }}>KR{ki+1}</span>
+                        <span style={{ fontSize:11.5, fontWeight:700, color:"var(--text-3)", flexShrink:0, minWidth:28 }}>KR{ki+1}</span>
                         {editingObj===obj.id ? (
                           <input value={kr.text} onChange={e=>saveObjs(objectives.map(o=>o.id!==obj.id?o:{...o,keyResults:o.keyResults.map(k=>k.id===kr.id?{...k,text:e.target.value}:k)}))}
-                            style={{ flex:1, fontSize:11, border:"1px solid var(--border)", borderRadius:5, padding:"2px 6px", background:"var(--bg)", color:"var(--text-1)" }}/>
+                            style={{ flex:1, fontSize:12.5, border:"1px solid var(--border)", borderRadius:5, padding:"2px 6px", background:"var(--bg)", color:"var(--text-1)" }}/>
                         ) : (
-                          <span style={{ flex:1, fontSize:11, color:"var(--text-1)" }}>{kr.text}</span>
+                          <span style={{ flex:1, fontSize:12.5, color:"var(--text-1)" }}>{kr.text}</span>
                         )}
                         <div style={{ display:"flex", alignItems:"center", gap:6, flexShrink:0 }}>
                           <input type="number" value={kr.current} min={0} max={kr.target}
                             onChange={e => updateKRCurrent(obj.id, kr.id, +e.target.value)}
                             style={{ width:72, fontSize:14, fontWeight:800, border:"2px solid "+kColor, borderRadius:6, padding:"4px 8px", background:"var(--bg-card)", color:kColor, textAlign:"center", cursor:"text" }}/>
-                          <span style={{ fontSize:10, color:"var(--text-3)" }}>/ {kr.target} {kr.unit}</span>
+                          <span style={{ fontSize:11.5, color:"var(--text-3)" }}>/ {kr.target} {kr.unit}</span>
                           <div style={{ width:60, height:5, background:"var(--bg-card)", borderRadius:3, overflow:"hidden" }}>
                             <div style={{ width:kPct+"%", height:"100%", background:kColor, borderRadius:3 }}/>
                           </div>
-                          <span style={{ fontSize:10, fontWeight:700, color:kColor, minWidth:30 }}>{kPct}%</span>
+                          <span style={{ fontSize:11.5, fontWeight:700, color:kColor, minWidth:30 }}>{kPct}%</span>
                         </div>
                       </div>
                     )

@@ -61,7 +61,7 @@ export default function AdminStatsPage() {
           <div key={k.label} style={{ ...card(), borderLeft: `3px solid ${k.bl}`, display: 'flex', alignItems: 'center', gap: 12 }}>
             <div style={{ width: 38, height: 38, borderRadius: 8, background: `${k.bl}22`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, flexShrink: 0 }}>{k.icon}</div>
             <div>
-              <p style={{ fontSize: 10, color: 'var(--text-3)', margin: 0, textTransform: 'uppercase' }}>{k.label}</p>
+              <p style={{ fontSize: 11.5, color: 'var(--text-3)', margin: 0, textTransform: 'uppercase' }}>{k.label}</p>
               <p style={{ fontSize: 22, fontWeight: 800, color: k.color, margin: '2px 0 0', lineHeight: 1 }}>{k.value}</p>
             </div>
           </div>
@@ -111,7 +111,7 @@ export default function AdminStatsPage() {
             ].map(r => (
               <div key={r.label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 12px', background: 'var(--bg)', borderRadius: 8, border: '1px solid var(--border)' }}>
                 <span style={{ fontSize: 12, color: 'var(--text-2)' }}>{r.icon} {r.label}</span>
-                <span style={{ fontSize: 11, color: 'var(--text-3)', fontWeight: 600 }}>{r.value}</span>
+                <span style={{ fontSize: 12.5, color: 'var(--text-3)', fontWeight: 600 }}>{r.value}</span>
               </div>
             ))}
           </div>
@@ -128,7 +128,7 @@ export default function AdminStatsPage() {
           <div key={k.label} style={{ ...card(), display: 'flex', alignItems: 'center', gap: 14 }}>
             <div style={{ width: 40, height: 40, borderRadius: 10, background: `${k.color}22`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20 }}>{k.icon}</div>
             <div>
-              <p style={{ fontSize: 10, color: 'var(--text-3)', margin: 0, textTransform: 'uppercase' }}>{k.label}</p>
+              <p style={{ fontSize: 11.5, color: 'var(--text-3)', margin: 0, textTransform: 'uppercase' }}>{k.label}</p>
               <p style={{ fontSize: 24, fontWeight: 800, color: k.color, margin: '2px 0 0', lineHeight: 1 }}>{k.value}</p>
             </div>
           </div>
