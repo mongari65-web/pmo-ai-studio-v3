@@ -54,14 +54,14 @@ export default function WidgetPage() {
 
   const CodeBlock = ({ code, id: blockId, lang }: { code:string; id:string; lang:string }) => (
     <div style={{ position:"relative" }}>
-      <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"6px 12px", background:"#0f172a", borderRadius:"8px 8px 0 0", border:"1px solid #1e293b" }}>
-        <span style={{ fontSize:10, color:"#64748b", fontFamily:"monospace" }}>{lang}</span>
+      <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"6px 12px", background:"var(--bg-card)", borderRadius:"8px 8px 0 0", border:"1px solid var(--border)" }}>
+        <span style={{ fontSize:10, color:"var(--text-3)", fontFamily:"monospace" }}>{lang}</span>
         <button onClick={() => copy(code, blockId)}
-          style={{ display:"flex", alignItems:"center", gap:4, padding:"3px 8px", background:"transparent", border:"1px solid #1e293b", borderRadius:5, cursor:"pointer", color:copied===blockId?"#22c55e":"#64748b", fontSize:10 }}>
+          style={{ display:"flex", alignItems:"center", gap:4, padding:"3px 8px", background:"transparent", border:"1px solid var(--border)", borderRadius:5, cursor:"pointer", color:copied===blockId?"#22c55e":"#64748b", fontSize:10 }}>
           {copied===blockId ? <><Check size={10}/> Copié</> : <><Copy size={10}/> Copier</>}
         </button>
       </div>
-      <pre style={{ background:"#0a0f1a", borderRadius:"0 0 8px 8px", border:"1px solid #1e293b", borderTop:"none", padding:"12px", fontSize:11, color:"#e2e8f0", overflowX:"auto", margin:0, fontFamily:"monospace", lineHeight:1.6 }}>{code}</pre>
+      <pre style={{ background:"#0a0f1a", borderRadius:"0 0 8px 8px", border:"1px solid var(--border)", borderTop:"none", padding:"12px", fontSize:11, color:"#e2e8f0", overflowX:"auto", margin:0, fontFamily:"monospace", lineHeight:1.6 }}>{code}</pre>
     </div>
   )
 

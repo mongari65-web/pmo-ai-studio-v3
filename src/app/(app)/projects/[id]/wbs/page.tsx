@@ -25,7 +25,7 @@ const LEVEL_BG: Record<number, string> = {
   1: "rgba(30,64,175,0.08)", 2: "rgba(124,58,237,0.06)", 3: "rgba(5,150,105,0.05)", 4: "rgba(217,119,6,0.05)"
 }
 const STATUS_CFG: Record<string, {color:string; bg:string}> = {
-  "Non démarré": { color:"#64748b", bg:"rgba(100,116,139,0.1)" },
+  "Non démarré": { color:"var(--text-3)", bg:"rgba(100,116,139,0.1)" },
   "En cours":    { color:"#3b82f6", bg:"rgba(59,130,246,0.1)" },
   "Terminé":     { color:"#22c55e", bg:"rgba(34,197,94,0.1)" },
   "En retard":   { color:"#ef4444", bg:"rgba(239,68,68,0.1)" },

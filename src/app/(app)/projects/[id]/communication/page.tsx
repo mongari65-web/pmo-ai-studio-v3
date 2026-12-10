@@ -83,7 +83,7 @@ export default function CommunicationPage() {
     { key:"HL", inf:"Élevée", int:"Moyen",  label:"Garder satisfaits",  color:"#f59e0b", bg:"rgba(245,158,11,0.08)", desc:"Informer régulièrement" },
     { key:"LH", inf:"Moyenne",int:"Élevé",  label:"Garder informés",    color:"#3b82f6", bg:"rgba(59,130,246,0.08)", desc:"Consulter souvent" },
     { key:"LL", inf:"Moyenne",int:"Moyen",  label:"Surveiller",         color:"#22c55e", bg:"rgba(34,197,94,0.08)",  desc:"Communication minimale" },
-    { key:"FL", inf:"Faible", int:"Faible", label:"Surveiller",         color:"#64748b", bg:"rgba(100,116,139,0.08)",desc:"Informer ponctuellement" },
+    { key:"FL", inf:"Faible", int:"Faible", label:"Surveiller",         color:"var(--text-3)", bg:"rgba(100,116,139,0.08)",desc:"Informer ponctuellement" },
   ]
 
   return (

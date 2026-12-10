@@ -118,7 +118,7 @@ function PERTCircle({ task, selected, onSelect, onDrag, dragging }: any) {
       <text y={R+14} textAnchor="middle" fontSize="9" fill={task.critical?critColor:normColor} fontWeight="600">
         {task.name.length > 14 ? task.name.slice(0,13)+"…" : task.name}
       </text>
-      <text y={R+25} textAnchor="middle" fontSize="9" fill="#94a3b8">{task.duration}j · m:{task.slack}j</text>
+      <text y={R+25} textAnchor="middle" fontSize="9" fill="var(--text-2)">{task.duration}j · m:{task.slack}j</text>
 
       {/* Badge critique */}
       {task.critical && (
@@ -370,7 +370,7 @@ export default function PERTPage() {
             </div>
 
             {/* SVG */}
-            <div style={{ overflow:"auto", background:"#0f172a", cursor:isPanning?"grabbing":"default" }}>
+            <div style={{ overflow:"auto", background:"var(--bg-card)", cursor:isPanning?"grabbing":"default" }}>
               <svg ref={svgRef}
                 width={Math.max(1200, computed.length * 180)}
                 height={Math.max(500, Math.max(...computed.map(t=>t.y), 0) + 160)}
@@ -380,7 +380,7 @@ export default function PERTPage() {
                 {/* Grille */}
                 <defs>
                   <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" strokeWidth="0.5"/>
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--border)" strokeWidth="0.5"/>
                   </pattern>
                 </defs>
                 <rect width="100%" height="100%" fill="url(#grid)"/>
@@ -430,8 +430,8 @@ export default function PERTPage() {
               </div>
             )}
 
-            <div style={{ padding:"6px 12px", background:"#0f172a", borderTop:"1px solid #1e293b" }}>
-              <span style={{ fontSize:10, color:"#475569" }}>Molette = zoom · Glisser fond = déplacer · Cliquer cercle = détail · Glisser cercle = repositionner</span>
+            <div style={{ padding:"6px 12px", background:"var(--bg-card)", borderTop:"1px solid var(--border)" }}>
+              <span style={{ fontSize:10, color:"var(--text-3)" }}>Molette = zoom · Glisser fond = déplacer · Cliquer cercle = détail · Glisser cercle = repositionner</span>
             </div>
           </div>
         )}

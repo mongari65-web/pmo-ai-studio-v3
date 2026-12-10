@@ -86,7 +86,7 @@ function MindMapSVG({ data, svgRef }: { data: MindMapData; svgRef: React.RefObje
           {/* Background */}
           <defs>
             <pattern id="mmgrid" width="50" height="50" patternUnits="userSpaceOnUse">
-              <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#1e293b" strokeWidth="0.5"/>
+              <path d="M 50 0 L 0 0 0 50" fill="none" stroke="var(--border)" strokeWidth="0.5"/>
             </pattern>
             <radialGradient id="centerGrad" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stopColor="#1e3a5f"/>
@@ -137,7 +137,7 @@ function MindMapSVG({ data, svgRef }: { data: MindMapData; svgRef: React.RefObje
                     fill={branch.color + "1a"} stroke={branch.color} strokeWidth={isH ? 2.5 : 1.5}
                     style={{ transition: "all 0.2s", filter: isH ? `drop-shadow(0 0 8px ${branch.color}88)` : "none" }}/>
                   <text x={bx} y={by - 8} textAnchor="middle" fontSize="20" dominantBaseline="middle">{emoji}</text>
-                  <text x={bx} y={by + 16} textAnchor="middle" fill="#f1f5f9" fontSize="10" fontWeight="700">
+                  <text x={bx} y={by + 16} textAnchor="middle" fill="var(--text-1)" fontSize="10" fontWeight="700">
                     {branch.label?.length > 13 ? branch.label.slice(0,12)+"…" : branch.label}
                   </text>
                 </g>
@@ -151,8 +151,8 @@ function MindMapSVG({ data, svgRef }: { data: MindMapData; svgRef: React.RefObje
           <text x={cx} y={cy - 12} textAnchor="middle" fill="#60a5fa" fontSize="12" fontWeight="700">
             {data.center?.length > 18 ? data.center.slice(0,17)+"…" : data.center}
           </text>
-          <text x={cx} y={cy + 8} textAnchor="middle" fill="#475569" fontSize="9">Mind Map</text>
-          <text x={cx} y={cy + 22} textAnchor="middle" fill="#334155" fontSize="8">PMO AI Studio</text>
+          <text x={cx} y={cy + 8} textAnchor="middle" fill="var(--text-3)" fontSize="9">Mind Map</text>
+          <text x={cx} y={cy + 22} textAnchor="middle" fill="var(--border)" fontSize="8">PMO AI Studio</text>
         </svg>
       </div>
     </div>

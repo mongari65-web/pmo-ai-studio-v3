@@ -208,9 +208,9 @@ export default function RAIDPage() {
               </thead>
               <tbody>
                 {filtered.map((item, idx) => {
-                  const cfg = CAT[item.category] ?? { color: "#64748b", bg: "rgba(100,116,139,0.1)", icon: "📋", label: item.category }
-                  const pri = PRI[item.priority] ?? { color: "#64748b", bg: "rgba(100,116,139,0.1)" }
-                  const sta = STA[item.status]   ?? { color: "#64748b", bg: "rgba(100,116,139,0.1)" }
+                  const cfg = CAT[item.category] ?? { color: "var(--text-3)", bg: "rgba(100,116,139,0.1)", icon: "📋", label: item.category }
+                  const pri = PRI[item.priority] ?? { color: "var(--text-3)", bg: "rgba(100,116,139,0.1)" }
+                  const sta = STA[item.status]   ?? { color: "var(--text-3)", bg: "rgba(100,116,139,0.1)" }
                   const isEditing = editId === item.id && editRow
 
                   return (
