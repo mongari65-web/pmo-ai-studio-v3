@@ -31,10 +31,9 @@ export default function ShareProjectsPage() {
     const load = async () => {
       const { data: { user } } = await supabase.auth.getUser()
       setCurrentUser(user)
-      // Charger membres inscrits
+      // Collaborateurs déjà connus (plus de liste complète des inscrits)
       const res = await fetch("/api/share-projects")
       const data = await res.json()
-      // Filtrer soi-même
       setMembers((data.members ?? []).filter((m: Member) => m.id !== user?.id))
       // Charger mes projets
       const { data: projs } = await supabase
@@ -45,6 +44,19 @@ export default function ShareProjectsPage() {
     }
     load()
   }, [])
+
+  const [lookupMsg, setLookupMsg] = useState("")
+  const lookupByEmail = async () => {
+    const q = search.trim().toLowerCase()
+    setLookupMsg("")
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q)) { setLookupMsg("Saisissez l'e-mail complet du collaborateur"); return }
+    const res = await fetch("/api/share-projects?email=" + encodeURIComponent(q))
+    const d = await res.json()
+    if (!res.ok) { setLookupMsg(d.error ?? "Erreur"); return }
+    if (!d.member) { setLookupMsg("Aucun compte avec cet e-mail. Il doit d'abord s'inscrire."); return }
+    setMembers(prev => prev.some(m => m.id === d.member.id) ? prev : [d.member, ...prev])
+    setSelMember(d.member)
+  }
 
   const toggleProject = (pid: string) => {
     setSelProjects(prev =>
@@ -116,9 +128,9 @@ export default function ShareProjectsPage() {
                 style={{ padding:"10px 24px", borderRadius:10, border:"1px solid var(--border)", background:"transparent", color:"var(--text-1)", fontSize:13, fontWeight:600, cursor:"pointer" }}>
                 Nouveau partage
               </button>
-              <button onClick={() => window.location.href = "/clients"}
+              <button onClick={() => window.location.href = "/members"}
                 style={{ padding:"10px 24px", borderRadius:10, border:"none", background:"linear-gradient(135deg,#1e40af,#3b82f6)", color:"#fff", fontSize:13, fontWeight:600, cursor:"pointer" }}>
-                Voir les membres
+                Voir mes collaborateurs
               </button>
             </div>
           </div>
@@ -140,14 +152,21 @@ export default function ShareProjectsPage() {
                 <div style={{ position:"relative", marginBottom:12 }}>
                   <Search size={13} style={{ position:"absolute", left:10, top:"50%", transform:"translateY(-50%)", color:"var(--text-3)" }}/>
                   <input value={search} onChange={e=>setSearch(e.target.value)}
-                    placeholder="Rechercher un membre..."
+                    onKeyDown={e=>{ if(e.key==="Enter") lookupByEmail() }}
+                    placeholder="E-mail complet du collaborateur..."
                     style={{ width:"100%", padding:"8px 10px 8px 30px", borderRadius:8, border:"1px solid var(--border)", background:"var(--bg)", color:"var(--text-1)", fontSize:13, outline:"none", boxSizing:"border-box" }}/>
                 </div>
+
+                <button onClick={lookupByEmail}
+                  style={{ width:"100%", marginBottom:10, padding:"8px", borderRadius:8, border:"1px solid var(--border)", background:"transparent", color:"var(--primary-light)", fontSize:12, fontWeight:600, cursor:"pointer" }}>
+                  Rechercher par e-mail
+                </button>
+                {lookupMsg && <p style={{ fontSize:11, color:"#f59e0b", margin:"0 0 10px" }}>{lookupMsg}</p>}
 
                 {/* Liste membres */}
                 <div style={{ maxHeight:320, overflowY:"auto", display:"flex", flexDirection:"column", gap:6 }}>
                   {filteredMembers.length === 0 && (
-                    <p style={{ fontSize:12, color:"var(--text-3)", textAlign:"center", padding:"20px 0" }}>Aucun membre trouvé</p>
+                    <p style={{ fontSize:12, color:"var(--text-3)", textAlign:"center", padding:"20px 0" }}>Aucun collaborateur pour le moment : cherchez-en un par e-mail</p>
                   )}
                   {filteredMembers.map(m => (
                     <button key={m.id} onClick={()=>setSelMember(m)}
