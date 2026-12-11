@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react"
 import { LogoIcon } from "@/components/ui/LogoSVG"
 import Sidebar from "@/components/layout/Sidebar"
 import { useTheme } from "@/hooks/useTheme"
-import { Sun, Moon } from "@phosphor-icons/react"
+import { Sun, Moon, CaretUp, CaretDown } from "@phosphor-icons/react"
 
 const INSPIRE = [
   "Un bon CP anticipe, il ne subit pas.",
@@ -59,29 +59,44 @@ const S: Record<string,string> = {
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const { theme, toggle: toggleTheme } = useTheme()
+  // En-tête : grand (photo entière) ou réduit (bande fine) — choix mémorisé
+  const [collapsed, setCollapsed] = useState(false)
+  useEffect(() => { try { setCollapsed(localStorage.getItem("pmo-banner") === "min") } catch {} }, [])
+  const toggleBanner = () => setCollapsed(c => { const n = !c; try { localStorage.setItem("pmo-banner", n ? "min" : "max") } catch {} return n })
+  const dotColor = collapsed ? "#2F6FED" : "#E8C26A"
   return (
     <div style={{ display:"flex", height:"100vh", background:"var(--bg)", overflow:"hidden" }}>
       <div className="no-print"><Sidebar/></div>
       <div style={{ flex:1, display:"flex", flexDirection:"column", overflow:"hidden" }}>
-        <div className="no-print" style={{ position:"relative", width:"100%", height:130, flexShrink:0, overflow:"hidden" }}>
-          <img src="/banner.jpg" alt="" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", objectPosition:"center 35%", filter:"brightness(0.58) saturate(1.1)" }}/>
-          <div style={{ position:"absolute", inset:0, background:"linear-gradient(90deg,rgba(12,68,124,0.90) 0%,rgba(12,68,124,0.42) 45%,rgba(24,95,165,0.68) 100%)" }}/>
-          <div style={{ position:"absolute", inset:0, display:"flex", alignItems:"center", justifyContent:"space-between", padding:"0 28px" }}>
+        <div className="no-print" style={collapsed
+          ? { position:"relative", width:"100%", height:130, flexShrink:0, overflow:"hidden" }
+          : { position:"relative", width:"100%", aspectRatio:"3.232 / 1", minHeight:340, maxHeight:440, flexShrink:0, overflow:"hidden", background:"linear-gradient(90deg,#7B5EFF 0%,#3B82F6 70%)" }}>
+          {collapsed ? (
+            <>
+              <img src="/banner-header.jpg" alt="" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", objectPosition:"center 55%", filter:"brightness(0.7) saturate(1.1)" }}/>
+              <div style={{ position:"absolute", inset:0, background:"linear-gradient(90deg,rgba(123,94,255,0.92) 0%,rgba(59,130,246,0.55) 50%,rgba(59,130,246,0.75) 100%)" }}/>
+            </>
+          ) : (
+            <img src="/banner-header.jpg" alt="Pilotage de projet : ville, transports, industrie et salle de pilotage" style={{ position:"absolute", top:0, right:0, width:"55%", height:"100%", objectFit:"cover", borderLeft:"4px solid #fff" }}/>
+          )}
+          <div style={collapsed
+            ? { position:"absolute", inset:0, display:"flex", alignItems:"center", justifyContent:"space-between", padding:"0 28px" }
+            : { position:"absolute", top:0, left:0, bottom:0, width:"45%", display:"flex", flexDirection:"column", alignItems:"flex-start", justifyContent:"center", gap:16, padding:"0 28px" }}>
             <div style={{ display:"flex", alignItems:"center", gap:14 }}>
-              <div style={{ width:46, height:46, flexShrink:0 }}><LogoIcon size={46}/></div>
+              <div style={{ width:collapsed?46:84, height:collapsed?46:84, flexShrink:0 }}><LogoIcon size={collapsed?46:84}/></div>
               <div>
                 <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:4 }}>
                   <div style={{ fontSize:20, fontWeight:700, color:"#fff" }}>PMO AI Studio</div>
                   <div style={{ background:"rgba(47,111,237,0.25)", border:"1px solid rgba(47,111,237,0.5)", borderRadius:4, padding:"1px 7px", fontSize:10, color:"#A9C8FF" }}>standards de gestion de projet</div>
                 </div>
                 <div style={{ fontSize:15, fontWeight:500, color:"#E0DEFF", letterSpacing:"0.3px", marginBottom:6 }}>
-                  {"Pilotez"}<span style={{ color:"#2F6FED" }}>.</span>{" Apprenez"}<span style={{ color:"#2F6FED" }}>.</span>{" Excellez"}<span style={{ color:"#2F6FED" }}>.</span>
+                  {"Pilotez"}<span style={{ color:dotColor }}>.</span>{" Apprenez"}<span style={{ color:dotColor }}>.</span>{" Excellez"}<span style={{ color:dotColor }}>.</span>
                 </div>
                 <InspirePhrase/>
               </div>
             </div>
-            <div style={{ display:"flex", flexDirection:"column", alignItems:"flex-end", gap:8 }}>
-              <div style={{ display:"flex", alignItems:"center", gap:10 }}>
+            <div style={{ display:"flex", flexDirection:"column", alignItems:collapsed?"flex-end":"flex-start", gap:8 }}>
+              <div style={{ display:"flex", alignItems:"center", gap:10, flexWrap:"wrap" }}>
                 <button onClick={toggleTheme} title={theme==="light"?"Passer en thème sombre":"Passer en thème clair"} aria-label="Changer de thème"
                   style={{ display:"flex", alignItems:"center", gap:8, height:40, padding:"0 14px", marginRight:10, borderRadius:10, background:"rgba(232,194,106,0.2)", border:"1.5px solid #E8C26A", color:"#F3D58A", fontSize:13, fontWeight:600, cursor:"pointer", fontFamily:"inherit", transition:"all 0.2s" }}
                   onMouseEnter={e=>{e.currentTarget.style.background="rgba(232,194,106,0.36)"}}
@@ -125,6 +140,13 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               ))}
               </div>
             </div>
+          </div>
+          <button onClick={toggleBanner} title={collapsed?"Agrandir l'en-tête":"Réduire l'en-tête"} aria-label={collapsed?"Agrandir l'en-tête":"Réduire l'en-tête"}
+            style={{ position:"absolute", bottom:14, right:14, width:34, height:34, borderRadius:"50%", background:"rgba(11,18,32,0.7)", border:"1px solid rgba(255,255,255,0.5)", color:"#fff", display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer" }}>
+            {collapsed ? <CaretDown size={18} weight="bold"/> : <CaretUp size={18} weight="bold"/>}
+          </button>
+          <div style={{ position:"absolute", left:0, right:0, bottom:0, height:6, display:"flex" }}>
+            {["#ef4444","#f59e0b","#22c55e","#3b82f6","#ec4899"].map(c => <div key={c} style={{ flex:1, background:c }}/>)}
           </div>
         </div>
         <main style={{ flex:1, overflowY:"auto", background:"var(--bg)" }}>{children}</main>
