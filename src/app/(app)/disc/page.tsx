@@ -3,6 +3,7 @@ import BackButton from "@/components/ui/BackButton"
 import { useState } from "react"
 import AppLayout from "@/components/layout/AppLayout"
 import { Brain, ChevronRight, RotateCcw, Loader2, Download } from "lucide-react"
+import { Emo, EText } from "@/components/ui/EmojiIcon"
 
 const QUESTIONS = [
   { id:1,  q:"Face à un défi professionnel, votre premier réflexe ?",
@@ -174,7 +175,7 @@ function ProfileCard({ discKey, score, total, isPrimary, isSecondary }: {
       {/* Header */}
       <div style={{ padding:"14px 16px 10px", background:cfg.gradient }}>
         <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:6 }}>
-          <span style={{ fontSize:22 }}>{cfg.emoji}</span>
+          <span style={{ fontSize:22 }}><Emo e={cfg.emoji} size={22}/></span>
           <h3 style={{ fontSize:16, fontWeight:800, color:"#fff", margin:0, textTransform:"uppercase", letterSpacing:"1px" }}>{cfg.label}</h3>
         </div>
         {/* Barre de score */}
@@ -319,12 +320,12 @@ Style : direct, factuel, positif. Pas de score scientifique.`}]
                   <div key={key} style={{ border:`2px solid ${cfg.border}`, borderRadius:12, overflow:"hidden" }}>
                     <div style={{ padding:"12px 14px", background:cfg.gradient }}>
                       <div style={{ display:"flex", alignItems:"center", gap:8 }}>
-                        <span style={{ fontSize:24 }}>{cfg.emoji}</span>
+                        <span style={{ fontSize:24 }}><Emo e={cfg.emoji} size={24}/></span>
                         <h3 style={{ fontSize:15, fontWeight:800, color:"#fff", margin:0, textTransform:"uppercase", letterSpacing:"1px" }}>{cfg.label}</h3>
                       </div>
                     </div>
                     <div style={{ padding:"10px 14px", background:cfg.bg }}>
-                      <p style={{ fontSize:12.5, color:cfg.color, fontWeight:600, margin:"0 0 3px" }}>⭐ Valeurs :</p>
+                      <p style={{ fontSize:12.5, color:cfg.color, fontWeight:600, margin:"0 0 3px" }}><EText>⭐ Valeurs :</EText></p>
                       <p style={{ fontSize:12.5, color:"#2C3E50", margin:"0 0 5px" }}>{cfg.valeurs.split(",").slice(0,3).join(", ")}...</p>
                       <div style={{ display:"flex", flexWrap:"wrap", gap:3 }}>
                         {cfg.mots.slice(0,3).map(m=>(
@@ -341,7 +342,7 @@ Style : direct, factuel, positif. Pas de score scientifique.`}]
             <div style={{ display:"flex", justifyContent:"space-around", marginBottom:16, background:"var(--card)", border:"1px solid var(--border)", borderRadius:10, padding:"10px 16px" }}>
               {[["🎯","RÉSULTATS","D + C"],["😊","RELATIONS","I + S"],["⬆️","EXTRAVERSION","D + I"],["⬇️","INTROVERSION","S + C"]].map(([e,l,p])=>(
                 <div key={l} style={{ textAlign:"center" }}>
-                  <div style={{ fontSize:18 }}>{e}</div>
+                  <div style={{ fontSize:18 }}><Emo e={e} size={18}/></div>
                   <div style={{ fontSize:11.5, fontWeight:700, color:"var(--text-1)" }}>{l}</div>
                   <div style={{ fontSize:11, color:"var(--text-3)" }}>{p}</div>
                 </div>
@@ -350,10 +351,10 @@ Style : direct, factuel, positif. Pas de score scientifique.`}]
 
             <button onClick={()=>setStep("quiz")}
               style={{ width:"100%", padding:"14px", background:"linear-gradient(135deg,#2C3E50,#3498DB)", color:"#fff", border:"none", borderRadius:10, fontSize:15, fontWeight:700, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", gap:8 }}>
-              🚀 Démarrer l'analyse — 20 questions <ChevronRight size={16}/>
+              <EText>🚀 Démarrer l'analyse — 20 questions</EText> <ChevronRight size={16}/>
             </button>
             <p style={{ textAlign:"center", fontSize:12.5, color:"var(--text-3)", marginTop:8 }}>
-              ⚠️ DISC n'est pas un diagnostic psychologique · Résultat = hypothèse comportementale
+              <EText>⚠️ DISC n'est pas un diagnostic psychologique · Résultat = hypothèse comportementale</EText>
             </p>
           </div>
         )}

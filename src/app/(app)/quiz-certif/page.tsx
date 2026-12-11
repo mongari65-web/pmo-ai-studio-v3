@@ -5,6 +5,7 @@ import AppLayout from "@/components/layout/AppLayout"
 import { createClient } from "@/lib/supabase/client"
 import Link from "next/link"
 import { Clock, RotateCcw, ChevronRight, Target, Trophy, BookOpen, Zap } from "lucide-react"
+import { Emo, EText } from "@/components/ui/EmojiIcon"
 
 interface Q {
   id:number; domain:string; pmbok:string; level:string
@@ -145,13 +146,13 @@ export default function QuizPMIPage() {
             {/* Historique */}
             {history.length > 0 && (
               <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-                <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:"0 0 10px" }}>📊 Historique récent</h3>
+                <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:"0 0 10px" }}><EText>📊 Historique récent</EText></h3>
                 <div style={{ display:"flex", flexDirection:"column", gap:6 }}>
                   {history.slice(0,5).map((h,i) => {
                     const p = Math.round(h.score/h.total*100)
                     return (
                       <div key={i} style={{ display:"flex", alignItems:"center", gap:10, padding:"6px 10px", background:"var(--bg)", borderRadius:7, border:"1px solid var(--border)" }}>
-                        <span style={{ fontSize:14 }}>{DOMAINS.find(d=>d.key===h.domain)?.emoji||"🎲"}</span>
+                        <span style={{ fontSize:14 }}><Emo e={DOMAINS.find(d=>d.key===h.domain)?.emoji||"🎲"} size={14}/></span>
                         <span style={{ fontSize:12.5, fontWeight:500, color:"var(--text-2)", flex:1 }}>{h.domain}</span>
                         <span style={{ fontSize:11.5, color:"var(--text-3)" }}>{h.date}</span>
                         <span style={{ fontSize:12, fontWeight:800, color:p>=80?"var(--c-green)":p>=60?"var(--c-amber)":"var(--c-red)" }}>{h.score}/{h.total}</span>
@@ -225,7 +226,7 @@ export default function QuizPMIPage() {
             {showExplanation && (
               <div style={{ background:selected===q.correct?"rgba(34,197,94,0.08)":"rgba(239,68,68,0.08)", border:"1px solid "+(selected===q.correct?"rgba(34,197,94,0.3)":"rgba(239,68,68,0.3)"), borderRadius:10, padding:"12px 14px" }}>
                 <p style={{ fontSize:12, fontWeight:700, color:selected===q.correct?"var(--c-green)":"var(--c-red)", margin:"0 0 4px" }}>
-                  {selected===q.correct?"✅ Bonne réponse !":"❌ Mauvaise réponse"}
+                  <EText>{selected===q.correct?"✅ Bonne réponse !":"❌ Mauvaise réponse"}</EText>
                 </p>
                 <p style={{ fontSize:12, color:"var(--text-1)", margin:0, lineHeight:1.6 }}>{q.explanation}</p>
               </div>
@@ -245,7 +246,7 @@ export default function QuizPMIPage() {
           <div style={{ display:"flex", flexDirection:"column", gap:14 }}>
             {/* Score principal */}
             <div style={{ background:pct>=80?"rgba(34,197,94,0.08)":pct>=60?"rgba(245,158,11,0.08)":"rgba(239,68,68,0.08)", border:"2px solid "+(pct>=80?"#22c55e":pct>=60?"#f59e0b":"#ef4444"), borderRadius:14, padding:"24px", textAlign:"center" }}>
-              <div style={{ fontSize:48, marginBottom:8 }}>{pct>=80?"🏆":pct>=60?"👍":"📚"}</div>
+              <div style={{ fontSize:48, marginBottom:8 }}><Emo e={pct>=80?"🏆":pct>=60?"👍":"📚"} size={48}/></div>
               <div style={{ fontSize:40, fontWeight:900, color:pct>=80?"var(--c-green)":pct>=60?"var(--c-amber)":"var(--c-red)", lineHeight:1 }}>{score}/{questions.length}</div>
               <div style={{ fontSize:18, fontWeight:700, color:"var(--text-1)", marginTop:4 }}>{pct}%</div>
               <div style={{ fontSize:14, color:"var(--text-2)", marginTop:8 }}>
@@ -256,12 +257,12 @@ export default function QuizPMIPage() {
 
             {/* Détail par question */}
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-              <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:"0 0 12px" }}>📋 Détail des réponses</h3>
+              <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:"0 0 12px" }}><EText>📋 Détail des réponses</EText></h3>
               {questions.map((q,i) => {
                 const ok = answers[i] === q.correct
                 return (
                   <div key={i} style={{ padding:"8px 10px", background:ok?"rgba(34,197,94,0.06)":"rgba(239,68,68,0.06)", borderRadius:8, marginBottom:6, borderLeft:"3px solid "+(ok?"#22c55e":"#ef4444") }}>
-                    <div style={{ fontSize:12.5, fontWeight:600, color:"var(--text-1)", marginBottom:3 }}>{ok?"✅":"❌"} Q{i+1}. {q.question.slice(0,80)}…</div>
+                    <div style={{ fontSize:12.5, fontWeight:600, color:"var(--text-1)", marginBottom:3 }}><Emo e={ok?"✅":"❌"}/> Q{i+1}. {q.question.slice(0,80)}…</div>
                     {!ok && (
                       <div style={{ fontSize:11.5, color:"var(--text-2)" }}>
                         Votre réponse : <span style={{ color:"var(--c-red)" }}>{q.options[answers[i]??0]}</span> · Bonne réponse : <span style={{ color:"var(--c-green)" }}>{q.options[q.correct]}</span>
