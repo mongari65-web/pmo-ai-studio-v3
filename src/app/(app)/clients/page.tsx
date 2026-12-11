@@ -33,7 +33,7 @@ export default function ClientsPage() {
   }
 
   const inp:React.CSSProperties={width:"100%",padding:"10px 14px",background:"var(--bg-card2)",border:"1px solid var(--border)",borderRadius:"var(--r8)",color:"var(--text-1)",fontSize:13,outline:"none",boxSizing:"border-box"}
-  const lbl=(t:string)=><label style={{display:"block",fontSize:12.5,fontWeight:600,color:"var(--text-2)",marginBottom:6,textTransform:"uppercase",letterSpacing:"0.05em"}}>{t}</label>
+  const lbl=(t:string)=><label style={{display:"block",fontSize:13.5,fontWeight:600,color:"var(--text-2)",marginBottom:6,textTransform:"uppercase",letterSpacing:"0.05em"}}>{t}</label>
 
   return (
     <AppLayout>
@@ -42,7 +42,7 @@ export default function ClientsPage() {
 
         <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",marginBottom:20}}>
           <div>
-            <p style={{fontSize:11.5,color:"var(--text-3)",textTransform:"uppercase",letterSpacing:"1.5px",margin:"0 0 6px",display:"flex",alignItems:"center",gap:6}}>
+            <p style={{fontSize:13,color:"var(--text-3)",textTransform:"uppercase",letterSpacing:"1.5px",margin:"0 0 6px",display:"flex",alignItems:"center",gap:6}}>
               <span style={{width:16,height:1,background:"var(--primary)",display:"inline-block"}}/>// PORTFOLIO
             </p>
             <h1 style={{fontSize:22,fontWeight:800,color:"var(--text-1)",margin:"0 0 4px",display:"flex",alignItems:"center",gap:10}}>
@@ -64,7 +64,7 @@ export default function ClientsPage() {
             {label:"CA total",value:`${clients.reduce((a,c)=>a+c.ca,0).toLocaleString()}€`,color:"#FF991F"},
           ].map(k=>(
             <div key={k.label} style={{background:"var(--bg-card)",border:"1px solid var(--border)",borderRadius:"var(--r12)",padding:"16px 18px"}}>
-              <p style={{fontSize:12,color:"var(--text-2)",margin:"0 0 6px"}}>{k.label}</p>
+              <p style={{fontSize:13,color:"var(--text-2)",margin:"0 0 6px"}}>{k.label}</p>
               <p style={{fontSize:28,fontWeight:800,color:k.color,margin:0}}>{k.value}</p>
             </div>
           ))}
@@ -110,16 +110,16 @@ export default function ClientsPage() {
                   </div>
                 </div>
                 <h3 style={{fontSize:14,fontWeight:700,color:"var(--text-1)",margin:"0 0 4px"}}>{c.nom}</h3>
-                <p style={{fontSize:12,color:"var(--text-3)",margin:"0 0 10px"}}>{c.secteur}</p>
+                <p style={{fontSize:13,color:"var(--text-3)",margin:"0 0 10px"}}>{c.secteur}</p>
                 <div style={{display:"flex",flexDirection:"column",gap:5,marginBottom:12}}>
-                  {c.contact&&<div style={{display:"flex",alignItems:"center",gap:6}}><Users size={11} style={{color:"var(--text-3)"}}/><span style={{fontSize:12.5,color:"var(--text-2)"}}>{c.contact}</span></div>}
-                  {c.email&&<div style={{display:"flex",alignItems:"center",gap:6}}><Mail size={11} style={{color:"var(--text-3)"}}/><span style={{fontSize:12.5,color:"var(--text-2)"}}>{c.email}</span></div>}
-                  {c.telephone&&<div style={{display:"flex",alignItems:"center",gap:6}}><Phone size={11} style={{color:"var(--text-3)"}}/><span style={{fontSize:12.5,color:"var(--text-2)"}}>{c.telephone}</span></div>}
+                  {c.contact&&<div style={{display:"flex",alignItems:"center",gap:6}}><Users size={11} style={{color:"var(--text-3)"}}/><span style={{fontSize:13.5,color:"var(--text-2)"}}>{c.contact}</span></div>}
+                  {c.email&&<div style={{display:"flex",alignItems:"center",gap:6}}><Mail size={11} style={{color:"var(--text-3)"}}/><span style={{fontSize:13.5,color:"var(--text-2)"}}>{c.email}</span></div>}
+                  {c.telephone&&<div style={{display:"flex",alignItems:"center",gap:6}}><Phone size={11} style={{color:"var(--text-3)"}}/><span style={{fontSize:13.5,color:"var(--text-2)"}}>{c.telephone}</span></div>}
                 </div>
                 <div style={{display:"flex",gap:8,paddingTop:10,borderTop:"1px solid var(--border)"}}>
-                  <span style={{fontSize:12.5,color:"var(--text-3)"}}>{c.projets} projet{c.projets>1?"s":""}</span>
-                  <span style={{fontSize:12.5,color:"#FF991F",fontWeight:600}}>{c.ca.toLocaleString()}€ CA</span>
-                  <span style={{marginLeft:"auto",fontSize:11.5,padding:"1px 8px",borderRadius:20,background:c.statut==="actif"?"rgba(54,179,126,0.12)":"rgba(90,95,128,0.12)",color:c.statut==="actif"?"#36B37E":"var(--text-3)",fontWeight:600}}>
+                  <span style={{fontSize:13.5,color:"var(--text-3)"}}>{c.projets} projet{c.projets>1?"s":""}</span>
+                  <span style={{fontSize:13.5,color:"#FF991F",fontWeight:600}}>{c.ca.toLocaleString()}€ CA</span>
+                  <span style={{marginLeft:"auto",fontSize:13,padding:"1px 8px",borderRadius:20,background:c.statut==="actif"?"rgba(54,179,126,0.12)":"rgba(90,95,128,0.12)",color:c.statut==="actif"?"#36B37E":"var(--text-3)",fontWeight:600}}>
                     {c.statut==="actif"?"Actif":"Inactif"}
                   </span>
                 </div>

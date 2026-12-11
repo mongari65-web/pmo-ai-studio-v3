@@ -41,7 +41,7 @@ export default function ArticleFeedback({ slug }: { slug: string }) {
     <div style={{ marginTop:24, padding:"24px", background:"rgba(34,197,94,0.08)", border:"1px solid rgba(34,197,94,0.3)", borderRadius:14, textAlign:"center" }}>
       <div style={{ fontSize:40, marginBottom:8 }}>🎉</div>
       <div style={{ fontSize:16, fontWeight:700, color:"var(--c-green)", marginBottom:4 }}>Merci pour votre feedback !</div>
-      <div style={{ fontSize:12, color:"var(--text-3)" }}>Votre avis nous aide à améliorer nos articles.</div>
+      <div style={{ fontSize:13, color:"var(--text-3)" }}>Votre avis nous aide à améliorer nos articles.</div>
       <div style={{ marginTop:12, display:"flex", justifyContent:"center", gap:4 }}>
         {[1,2,3,4,5].map(i => <span key={i} style={{ fontSize:24, color:i<=rating?"var(--c-amber)":"#334155" }}>★</span>)}
       </div>
@@ -51,16 +51,16 @@ export default function ArticleFeedback({ slug }: { slug: string }) {
   return (
     <div style={{ marginTop:24, padding:"20px 24px", background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:14 }}>
       <div style={{ fontSize:15, fontWeight:700, color:"var(--text-1)", marginBottom:4 }}>📝 Cet article vous a été utile ?</div>
-      <div style={{ fontSize:12, color:"var(--text-3)", marginBottom:16 }}>Votre avis nous aide à améliorer le contenu PMO AI Studio</div>
+      <div style={{ fontSize:13, color:"var(--text-3)", marginBottom:16 }}>Votre avis nous aide à améliorer le contenu PMO AI Studio</div>
 
       {/* Non connecté */}
       {!user && (
         <div style={{ padding:"14px 16px", background:"rgba(47,111,237,0.06)", border:"1px solid rgba(47,111,237,0.2)", borderRadius:10 }}>
-          <div style={{ fontSize:12, fontWeight:600, color:"var(--text-1)", marginBottom:6 }}>🔒 Connectez-vous pour laisser un avis</div>
-          <div style={{ fontSize:12.5, color:"var(--text-3)", marginBottom:10 }}>Créez un compte gratuit — aucune carte bancaire requise.</div>
+          <div style={{ fontSize:13, fontWeight:600, color:"var(--text-1)", marginBottom:6 }}>🔒 Connectez-vous pour laisser un avis</div>
+          <div style={{ fontSize:13.5, color:"var(--text-3)", marginBottom:10 }}>Créez un compte gratuit — aucune carte bancaire requise.</div>
           <div style={{ display:"flex", gap:8 }}>
-            <Link href="/auth/register" style={{ padding:"6px 14px", background:"var(--primary)", color:"#fff", borderRadius:7, fontSize:12.5, fontWeight:700, textDecoration:"none" }}>Créer un compte gratuit →</Link>
-            <Link href="/auth/login" style={{ padding:"6px 14px", background:"transparent", border:"1px solid var(--border)", color:"var(--text-2)", borderRadius:7, fontSize:12.5, textDecoration:"none" }}>Se connecter</Link>
+            <Link href="/auth/register" style={{ padding:"6px 14px", background:"var(--primary)", color:"#fff", borderRadius:7, fontSize:13.5, fontWeight:700, textDecoration:"none" }}>Créer un compte gratuit →</Link>
+            <Link href="/auth/login" style={{ padding:"6px 14px", background:"transparent", border:"1px solid var(--border)", color:"var(--text-2)", borderRadius:7, fontSize:13.5, textDecoration:"none" }}>Se connecter</Link>
           </div>
         </div>
       )}
@@ -68,8 +68,8 @@ export default function ArticleFeedback({ slug }: { slug: string }) {
       {/* Email non vérifié */}
       {user && !emailVerified && (
         <div style={{ padding:"14px 16px", background:"rgba(245,158,11,0.08)", border:"1px solid rgba(245,158,11,0.3)", borderRadius:10 }}>
-          <div style={{ fontSize:12, fontWeight:600, color:"var(--c-amber)", marginBottom:4 }}>📧 Vérifiez votre email pour laisser un avis</div>
-          <div style={{ fontSize:12.5, color:"var(--text-3)" }}>Un email de confirmation vous a été envoyé. Cliquez sur le lien pour activer votre compte.</div>
+          <div style={{ fontSize:13, fontWeight:600, color:"var(--c-amber)", marginBottom:4 }}>📧 Vérifiez votre email pour laisser un avis</div>
+          <div style={{ fontSize:13.5, color:"var(--text-3)" }}>Un email de confirmation vous a été envoyé. Cliquez sur le lien pour activer votre compte.</div>
         </div>
       )}
 
@@ -91,7 +91,7 @@ export default function ArticleFeedback({ slug }: { slug: string }) {
             <div style={{ marginBottom:12 }}>
               <textarea value={comment} onChange={e => setComment(e.target.value)}
                 placeholder="Un commentaire ? Une suggestion ? (optionnel)" rows={3}
-                style={{ width:"100%", fontSize:12, border:"1px solid var(--border)", borderRadius:8, padding:"8px 12px", background:"var(--bg)", color:"var(--text-1)", resize:"vertical", outline:"none", boxSizing:"border-box", lineHeight:1.5 }}/>
+                style={{ width:"100%", fontSize:13, border:"1px solid var(--border)", borderRadius:8, padding:"8px 12px", background:"var(--bg)", color:"var(--text-1)", resize:"vertical", outline:"none", boxSizing:"border-box", lineHeight:1.5 }}/>
             </div>
           )}
           {rating > 0 && (

@@ -93,12 +93,12 @@ export default async function EmbedPage({ params }: { params: { id: string } }) 
         {/* Header */}
         <div className="header">
           <div>
-            <div style={{ fontSize:11, color:"#475569", marginBottom:2 }}>PMO AI STUDIO</div>
+            <div style={{ fontSize:12, color:"#475569", marginBottom:2 }}>PMO AI STUDIO</div>
             <div className="project-name">{project.icon||"📁"} {project.name}</div>
           </div>
           <div style={{ textAlign:"right" }}>
             <div className="rag">{ragLabel}</div>
-            <div style={{ fontSize:11, color:"#64748b" }}>{new Date().toLocaleDateString("fr-FR")}</div>
+            <div style={{ fontSize:12, color:"#64748b" }}>{new Date().toLocaleDateString("fr-FR")}</div>
           </div>
         </div>
 

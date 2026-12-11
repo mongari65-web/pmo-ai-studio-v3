@@ -50,7 +50,7 @@ export default function ChangelogPage() {
   return (
     <PublicLayout>
     <div style={{ maxWidth:800, margin:"0 auto", padding:"40px 24px", fontFamily:"Arial, sans-serif", color:"#f1f5f9", background:"#0f172a", minHeight:"100vh" }}>
-      <a href="/" style={{ fontSize:12, color:"var(--primary)", textDecoration:"none" }}>← Retour</a>
+      <a href="/" style={{ fontSize:13, color:"var(--primary)", textDecoration:"none" }}>← Retour</a>
       <h1 style={{ fontSize:28, fontWeight:800, margin:"20px 0 4px" }}>Changelog</h1>
       <p style={{ fontSize:14, color:"#64748b", marginBottom:40 }}>Historique des versions et nouvelles fonctionnalités</p>
 
@@ -61,8 +61,8 @@ export default function ChangelogPage() {
             <div style={{ position:"absolute", left:8, top:4, width:18, height:18, borderRadius:"50%", background:ri===0?"var(--primary)":"#1e293b", border:"2px solid "+(ri===0?"var(--primary)":"#334155") }}/>
             <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:12 }}>
               <span style={{ fontSize:18, fontWeight:800, color:"#f1f5f9" }}>{r.version}</span>
-              <span style={{ fontSize:12.5, padding:"2px 8px", borderRadius:20, background:"#1e293b", color:"#64748b" }}>{r.date}</span>
-              {r.tag && <span style={{ fontSize:12.5, padding:"2px 10px", borderRadius:20, background:"rgba(47,111,237,0.2)", color:"var(--primary-light)", fontWeight:600 }}>{r.tag}</span>}
+              <span style={{ fontSize:13.5, padding:"2px 8px", borderRadius:20, background:"#1e293b", color:"#64748b" }}>{r.date}</span>
+              {r.tag && <span style={{ fontSize:13.5, padding:"2px 10px", borderRadius:20, background:"rgba(47,111,237,0.2)", color:"var(--primary-light)", fontWeight:600 }}>{r.tag}</span>}
             </div>
             <div style={{ background:"#1e293b", borderRadius:10, padding:"14px 16px" }}>
               {r.items.map((item,i) => (

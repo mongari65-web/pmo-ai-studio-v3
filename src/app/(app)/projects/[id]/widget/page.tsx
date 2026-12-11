@@ -55,13 +55,13 @@ export default function WidgetPage() {
   const CodeBlock = ({ code, id: blockId, lang }: { code:string; id:string; lang:string }) => (
     <div style={{ position:"relative" }}>
       <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"6px 12px", background:"var(--bg-card)", borderRadius:"8px 8px 0 0", border:"1px solid var(--border)" }}>
-        <span style={{ fontSize:11.5, color:"var(--text-3)", fontFamily:"monospace" }}>{lang}</span>
+        <span style={{ fontSize:13, color:"var(--text-3)", fontFamily:"monospace" }}>{lang}</span>
         <button onClick={() => copy(code, blockId)}
-          style={{ display:"flex", alignItems:"center", gap:4, padding:"3px 8px", background:"transparent", border:"1px solid var(--border)", borderRadius:5, cursor:"pointer", color:copied===blockId?"var(--c-green)":"#64748b", fontSize:11.5 }}>
+          style={{ display:"flex", alignItems:"center", gap:4, padding:"3px 8px", background:"transparent", border:"1px solid var(--border)", borderRadius:5, cursor:"pointer", color:copied===blockId?"var(--c-green)":"#64748b", fontSize:13 }}>
           {copied===blockId ? <><Check size={10}/> Copié</> : <><Copy size={10}/> Copier</>}
         </button>
       </div>
-      <pre style={{ background:"#0a0f1a", borderRadius:"0 0 8px 8px", border:"1px solid var(--border)", borderTop:"none", padding:"12px", fontSize:12.5, color:"#e2e8f0", overflowX:"auto", margin:0, fontFamily:"monospace", lineHeight:1.6 }}>{code}</pre>
+      <pre style={{ background:"#0a0f1a", borderRadius:"0 0 8px 8px", border:"1px solid var(--border)", borderTop:"none", padding:"12px", fontSize:13.5, color:"#e2e8f0", overflowX:"auto", margin:0, fontFamily:"monospace", lineHeight:1.6 }}>{code}</pre>
     </div>
   )
 
@@ -78,16 +78,16 @@ export default function WidgetPage() {
             <div style={{ display:"flex", gap:8, flexWrap:"wrap" }}>
               {SIZES.map(s => (
                 <button key={s.label} onClick={() => setSize({ w:s.w, h:s.h })}
-                  style={{ padding:"6px 14px", borderRadius:8, fontSize:12.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(size.w===s.w?"var(--primary)":"var(--border)"), background:size.w===s.w?"var(--primary-bg)":"transparent", color:size.w===s.w?"var(--primary-light)":"var(--text-3)" }}>
-                  {s.label} <span style={{ fontSize:11.5, opacity:0.7 }}>({s.w}×{s.h})</span>
+                  style={{ padding:"6px 14px", borderRadius:8, fontSize:13.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(size.w===s.w?"var(--primary)":"var(--border)"), background:size.w===s.w?"var(--primary-bg)":"transparent", color:size.w===s.w?"var(--primary-light)":"var(--text-3)" }}>
+                  {s.label} <span style={{ fontSize:13, opacity:0.7 }}>({s.w}×{s.h})</span>
                 </button>
               ))}
               <div style={{ display:"flex", gap:6, alignItems:"center" }}>
                 <input type="number" value={size.w} onChange={e=>setSize(p=>({...p,w:+e.target.value}))} min={200} max={800}
-                  style={{ width:70, fontSize:12.5, border:"1px solid var(--border)", borderRadius:6, padding:"5px 7px", background:"var(--bg)", color:"var(--text-1)", textAlign:"center" }}/>
-                <span style={{ fontSize:12.5, color:"var(--text-3)" }}>×</span>
+                  style={{ width:70, fontSize:13.5, border:"1px solid var(--border)", borderRadius:6, padding:"5px 7px", background:"var(--bg)", color:"var(--text-1)", textAlign:"center" }}/>
+                <span style={{ fontSize:13.5, color:"var(--text-3)" }}>×</span>
                 <input type="number" value={size.h} onChange={e=>setSize(p=>({...p,h:+e.target.value}))} min={150} max={600}
-                  style={{ width:70, fontSize:12.5, border:"1px solid var(--border)", borderRadius:6, padding:"5px 7px", background:"var(--bg)", color:"var(--text-1)", textAlign:"center" }}/>
+                  style={{ width:70, fontSize:13.5, border:"1px solid var(--border)", borderRadius:6, padding:"5px 7px", background:"var(--bg)", color:"var(--text-1)", textAlign:"center" }}/>
               </div>
             </div>
           </div>
@@ -98,11 +98,11 @@ export default function WidgetPage() {
               <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:0 }}><Emo e="👁️"/> Aperçu du widget</h3>
               <div style={{ display:"flex", gap:6 }}>
                 <a href={embedUrl} target="_blank" rel="noopener noreferrer"
-                  style={{ display:"flex", alignItems:"center", gap:5, padding:"5px 10px", border:"1px solid var(--border)", borderRadius:7, fontSize:12.5, color:"var(--text-2)", textDecoration:"none" }}>
+                  style={{ display:"flex", alignItems:"center", gap:5, padding:"5px 10px", border:"1px solid var(--border)", borderRadius:7, fontSize:13.5, color:"var(--text-2)", textDecoration:"none" }}>
                   <ExternalLink size={11}/> Ouvrir
                 </a>
                 <button onClick={() => setPreview(!preview)}
-                  style={{ display:"flex", alignItems:"center", gap:5, padding:"5px 10px", border:"1px solid "+(preview?"var(--primary)":"var(--border)"), borderRadius:7, fontSize:12.5, color:preview?"var(--primary-light)":"var(--text-2)", background:preview?"var(--primary-bg)":"transparent", cursor:"pointer" }}>
+                  style={{ display:"flex", alignItems:"center", gap:5, padding:"5px 10px", border:"1px solid "+(preview?"var(--primary)":"var(--border)"), borderRadius:7, fontSize:13.5, color:preview?"var(--primary-light)":"var(--text-2)", background:preview?"var(--primary-bg)":"transparent", cursor:"pointer" }}>
                   <Monitor size={11}/> {preview?"Masquer":"Afficher"} l'aperçu
                 </button>
               </div>
@@ -117,8 +117,8 @@ export default function WidgetPage() {
             {!preview && (
               <div style={{ padding:"20px", background:"var(--bg)", borderRadius:8, textAlign:"center", border:"2px dashed var(--border)" }}>
                 <Monitor size={24} style={{ color:"var(--text-3)", margin:"0 auto 8px", display:"block" }}/>
-                <p style={{ fontSize:12, color:"var(--text-3)", margin:0 }}>Cliquez sur "Afficher l'aperçu" pour voir le widget</p>
-                <p style={{ fontSize:11.5, color:"var(--text-3)", margin:"4px 0 0" }}>Taille : {size.w}×{size.h}px</p>
+                <p style={{ fontSize:13, color:"var(--text-3)", margin:0 }}>Cliquez sur "Afficher l'aperçu" pour voir le widget</p>
+                <p style={{ fontSize:13, color:"var(--text-3)", margin:"4px 0 0" }}>Taille : {size.w}×{size.h}px</p>
               </div>
             )}
           </div>
@@ -130,15 +130,15 @@ export default function WidgetPage() {
             </h3>
             <div style={{ display:"flex", flexDirection:"column", gap:14 }}>
               <div>
-                <div style={{ fontSize:12.5, fontWeight:600, color:"var(--text-2)", marginBottom:6 }}><Emo e="📄"/> HTML / SharePoint / Site web</div>
+                <div style={{ fontSize:13.5, fontWeight:600, color:"var(--text-2)", marginBottom:6 }}><Emo e="📄"/> HTML / SharePoint / Site web</div>
                 <CodeBlock code={htmlCode} id="html" lang="html"/>
               </div>
               <div>
-                <div style={{ fontSize:12.5, fontWeight:600, color:"var(--text-2)", marginBottom:6 }}><Emo e="🔗"/> URL directe (PowerPoint / Teams)</div>
+                <div style={{ fontSize:13.5, fontWeight:600, color:"var(--text-2)", marginBottom:6 }}><Emo e="🔗"/> URL directe (PowerPoint / Teams)</div>
                 <CodeBlock code={embedUrl} id="url" lang="url"/>
               </div>
               <div>
-                <div style={{ fontSize:12.5, fontWeight:600, color:"var(--text-2)", marginBottom:6 }}><Emo e="📝"/> Markdown (Notion / GitHub)</div>
+                <div style={{ fontSize:13.5, fontWeight:600, color:"var(--text-2)", marginBottom:6 }}><Emo e="📝"/> Markdown (Notion / GitHub)</div>
                 <CodeBlock code={markdownCode} id="md" lang="markdown"/>
               </div>
             </div>
@@ -146,14 +146,14 @@ export default function WidgetPage() {
 
           {/* Guide */}
           <div style={{ background:"rgba(59,130,246,0.06)", border:"1px solid rgba(59,130,246,0.2)", borderRadius:10, padding:"12px 16px" }}>
-            <p style={{ fontSize:12, fontWeight:700, color:"var(--c-blue)", margin:"0 0 8px" }}><Emo e="📋"/> Comment l'utiliser ?</p>
+            <p style={{ fontSize:13, fontWeight:700, color:"var(--c-blue)", margin:"0 0 8px" }}><Emo e="📋"/> Comment l'utiliser ?</p>
             <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:10 }}>
               {[
                 { title:"PowerPoint / Teams", desc:"Collez l'URL dans Insertion → Contenu Web (Teams) ou comme lien dans un slide" },
                 { title:"SharePoint / Intranet", desc:"Ajoutez un composant WebPart 'Contenu incorporé' et collez le code HTML" },
                 { title:"Notion / GitHub", desc:"Collez le code Markdown ou utilisez le bloc /embed avec l'URL directe" },
               ].map(g => (
-                <div key={g.title} style={{ fontSize:12.5, color:"var(--text-2)" }}>
+                <div key={g.title} style={{ fontSize:13.5, color:"var(--text-2)" }}>
                   <div style={{ fontWeight:700, color:"var(--text-1)", marginBottom:3 }}>{g.title}</div>
                   <div style={{ lineHeight:1.5, color:"var(--text-3)" }}>{g.desc}</div>
                 </div>

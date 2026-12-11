@@ -42,7 +42,7 @@ export default function QuotaBadge() {
       background:bg, borderRadius:"var(--r8)", border:`1px solid ${color}44` }}>
       <Zap size={13} style={{ color }}/>
       <div>
-        <span style={{ fontSize:12.5, fontWeight:600, color }}>
+        <span style={{ fontSize:13.5, fontWeight:600, color }}>
           {quota.current}/{quota.limit} IA
         </span>
         <div style={{ width:60, height:3, background:"rgba(0,0,0,0.1)", borderRadius:2, marginTop:2 }}>
@@ -50,7 +50,7 @@ export default function QuotaBadge() {
         </div>
       </div>
       {pct >= 90 && quota.plan !== "team" && (
-        <Link href="/pricing" style={{ fontSize:11.5, color, fontWeight:700, textDecoration:"none",
+        <Link href="/pricing" style={{ fontSize:13, color, fontWeight:700, textDecoration:"none",
           background:"rgba(255,255,255,0.5)", padding:"1px 6px", borderRadius:10 }}>
           ↑ Upgrade
         </Link>

@@ -124,7 +124,7 @@ export default function AdminEmailsPage() {
 
   const card = (extra?: React.CSSProperties): React.CSSProperties => ({ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 12, padding: 20, ...extra })
   const inp: React.CSSProperties = { width: '100%', padding: '8px 10px', background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: 8, fontSize: 13, color: 'var(--text-1)', boxSizing: 'border-box' }
-  const lbl: React.CSSProperties = { fontSize: 12.5, color: 'var(--text-3)', display: 'block', marginBottom: 5, textTransform: 'uppercase', letterSpacing: '0.05em' }
+  const lbl: React.CSSProperties = { fontSize: 13.5, color: 'var(--text-3)', display: 'block', marginBottom: 5, textTransform: 'uppercase', letterSpacing: '0.05em' }
 
   const currentType = BROADCAST_TYPES.find(t => t.value === bType)
 
@@ -139,7 +139,7 @@ export default function AdminEmailsPage() {
       )
       case 'upsell_pro': return (
         <div style={{background:'rgba(47,111,237,0.06)',border:'1px solid rgba(47,111,237,0.2)',borderRadius:8,padding:12}}>
-          <p style={{fontSize:12,color:'var(--text-2)',margin:0}}>📣 Email upsell automatique — ciblé sur les utilisateurs Free. Le contenu est pré-rempli avec les avantages du plan Pro.</p>
+          <p style={{fontSize:13,color:'var(--text-2)',margin:0}}>📣 Email upsell automatique — ciblé sur les utilisateurs Free. Le contenu est pré-rempli avec les avantages du plan Pro.</p>
         </div>
       )
       case 'feedback_response': return (
@@ -161,7 +161,7 @@ export default function AdminEmailsPage() {
       )
       case 'weekly_digest': return (
         <div style={{background:'rgba(245,158,11,0.06)',border:'1px solid rgba(245,158,11,0.2)',borderRadius:8,padding:12}}>
-          <p style={{fontSize:12,color:'var(--text-2)',margin:0}}>📊 Le digest hebdomadaire récupère automatiquement les données de chaque utilisateur (projets actifs, quota IA utilisé) et génère un email personnalisé.</p>
+          <p style={{fontSize:13,color:'var(--text-2)',margin:0}}>📊 Le digest hebdomadaire récupère automatiquement les données de chaque utilisateur (projets actifs, quota IA utilisé) et génère un email personnalisé.</p>
         </div>
       )
       default: return null
@@ -175,9 +175,9 @@ export default function AdminEmailsPage() {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div>
           <h1 style={{ fontSize: 22, fontWeight: 800, color: 'var(--text-1)', margin: 0 }}>📧 Notifications Email</h1>
-          <p style={{ fontSize: 12, color: 'var(--text-3)', margin: '4px 0 0' }}>Resend · pmoai.studio · 100 derniers logs</p>
+          <p style={{ fontSize: 13, color: 'var(--text-3)', margin: '4px 0 0' }}>Resend · pmoai.studio · 100 derniers logs</p>
         </div>
-        <button onClick={loadData} style={{ padding: '8px 14px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 8, fontSize: 12, color: 'var(--text-2)', cursor: 'pointer' }}>
+        <button onClick={loadData} style={{ padding: '8px 14px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 8, fontSize: 13, color: 'var(--text-2)', cursor: 'pointer' }}>
           🔄 Actualiser
         </button>
       </div>
@@ -193,7 +193,7 @@ export default function AdminEmailsPage() {
           <div key={k.label} style={{ ...card(), borderLeft: `3px solid ${k.bl}`, display: 'flex', alignItems: 'center', gap: 14 }}>
             <div style={{ width: 42, height: 42, borderRadius: 10, background: k.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, flexShrink: 0 }}>{k.icon}</div>
             <div>
-              <p style={{ fontSize: 12.5, color: 'var(--text-3)', margin: 0, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{k.label}</p>
+              <p style={{ fontSize: 13.5, color: 'var(--text-3)', margin: 0, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{k.label}</p>
               <p style={{ fontSize: 26, fontWeight: 800, color: k.color, margin: '2px 0 0', lineHeight: 1 }}>{k.value}</p>
             </div>
           </div>
@@ -212,7 +212,7 @@ export default function AdminEmailsPage() {
               background: tab === t.id ? '#3b82f6' : 'transparent',
               color: tab === t.id ? '#fff' : 'var(--text-2)', transition: 'all 0.15s' }}>
             <p style={{ margin: 0, fontWeight: 700, fontSize: 13 }}>{t.label}</p>
-            <p style={{ margin: 0, fontSize: 11.5, opacity: 0.7 }}>{t.desc}</p>
+            <p style={{ margin: 0, fontSize: 13, opacity: 0.7 }}>{t.desc}</p>
           </button>
         ))}
       </div>
@@ -270,7 +270,7 @@ export default function AdminEmailsPage() {
           {/* Panel info */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <div style={card()}>
-              <p style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-1)', margin: '0 0 10px' }}>ℹ️ {currentType?.label}</p>
+              <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-1)', margin: '0 0 10px' }}>ℹ️ {currentType?.label}</p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                 {[
                   { label: 'Cible par défaut', value: currentType?.targets.join(', ') || 'all' },
@@ -279,26 +279,26 @@ export default function AdminEmailsPage() {
                   { label: 'Logging', value: 'Automatique' },
                 ].map(r => (
                   <div key={r.label} style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', borderBottom: '1px solid var(--border)' }}>
-                    <span style={{ fontSize: 12.5, color: 'var(--text-3)' }}>{r.label}</span>
-                    <span style={{ fontSize: 12.5, color: 'var(--text-1)', fontWeight: 600 }}>{r.value}</span>
+                    <span style={{ fontSize: 13.5, color: 'var(--text-3)' }}>{r.label}</span>
+                    <span style={{ fontSize: 13.5, color: 'var(--text-1)', fontWeight: 600 }}>{r.value}</span>
                   </div>
                 ))}
               </div>
             </div>
 
             <div style={card()}>
-              <p style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-1)', margin: '0 0 10px' }}>📊 Stats 7 jours</p>
+              <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-1)', margin: '0 0 10px' }}>📊 Stats 7 jours</p>
               {stats.length === 0 ? (
-                <p style={{ fontSize: 12, color: 'var(--text-3)', textAlign: 'center', padding: '10px 0' }}>Aucune donnée</p>
+                <p style={{ fontSize: 13, color: 'var(--text-3)', textAlign: 'center', padding: '10px 0' }}>Aucune donnée</p>
               ) : stats.slice(0, 5).map(s => {
                 const m = TYPE_META[s.email_type] ?? { label: s.email_type, color: '#64748b', bg: 'rgba(100,116,139,0.1)', border: 'rgba(100,116,139,0.3)' }
                 return (
                   <div key={s.email_type} style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-                    <span style={{ fontSize: 11.5, padding: '2px 8px', borderRadius: 20, background: m.bg, color: m.color, border: `1px solid ${m.border}`, flexShrink: 0, minWidth: 70, textAlign: 'center' }}>{m.label}</span>
+                    <span style={{ fontSize: 13, padding: '2px 8px', borderRadius: 20, background: m.bg, color: m.color, border: `1px solid ${m.border}`, flexShrink: 0, minWidth: 70, textAlign: 'center' }}>{m.label}</span>
                     <div style={{ flex: 1, height: 4, background: 'var(--border)', borderRadius: 2 }}>
                       <div style={{ width: `${s.success_rate}%`, height: '100%', background: m.color, borderRadius: 2 }} />
                     </div>
-                    <span style={{ fontSize: 11.5, color: 'var(--text-3)', minWidth: 24, textAlign: 'right' }}>{s.total_sent}</span>
+                    <span style={{ fontSize: 13, color: 'var(--text-3)', minWidth: 24, textAlign: 'right' }}>{s.total_sent}</span>
                   </div>
                 )
               })}
@@ -332,7 +332,7 @@ export default function AdminEmailsPage() {
               {sending ? '⏳ Envoi...' : '📤 Envoyer le test'}
             </button>
             {testResult && (
-              <div style={{ padding: '10px 14px', borderRadius: 8, fontSize: 12,
+              <div style={{ padding: '10px 14px', borderRadius: 8, fontSize: 13,
                 background: testResult.success ? 'rgba(34,197,94,0.08)' : 'rgba(239,68,68,0.08)',
                 border: `1px solid ${testResult.success ? 'rgba(34,197,94,0.2)' : 'rgba(239,68,68,0.2)'}`,
                 color: testResult.success ? '#22c55e' : '#ef4444' }}>
@@ -352,8 +352,8 @@ export default function AdminEmailsPage() {
                 { label: 'API Key', value: 'Configurée', ok: true },
               ].map(r => (
                 <div key={r.label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 12px', background: 'var(--bg)', borderRadius: 8, border: '1px solid var(--border)' }}>
-                  <span style={{ fontSize: 12, color: 'var(--text-2)' }}>{r.label}</span>
-                  <span style={{ fontSize: 12, fontWeight: 600, color: r.ok ? '#22c55e' : '#f59e0b' }}>
+                  <span style={{ fontSize: 13, color: 'var(--text-2)' }}>{r.label}</span>
+                  <span style={{ fontSize: 13, fontWeight: 600, color: r.ok ? '#22c55e' : '#f59e0b' }}>
                     {r.ok ? '✓' : '⏳'} {r.value}
                   </span>
                 </div>
@@ -371,7 +371,7 @@ export default function AdminEmailsPage() {
             <div style={{ display: 'flex', gap: 6 }}>
               {(['all','sent','failed'] as const).map(f => (
                 <button key={f} onClick={() => setFilter(f)}
-                  style={{ padding: '5px 12px', borderRadius: 20, fontSize: 12.5, border: filter === f ? 'none' : '1px solid var(--border)',
+                  style={{ padding: '5px 12px', borderRadius: 20, fontSize: 13.5, border: filter === f ? 'none' : '1px solid var(--border)',
                     cursor: 'pointer', fontWeight: 600, background: filter === f ? '#3b82f6' : 'var(--bg)', color: filter === f ? '#fff' : 'var(--text-2)' }}>
                   {f === 'all' ? 'Tous' : f === 'sent' ? '✅ Succès' : '❌ Échecs'}
                 </button>
@@ -384,11 +384,11 @@ export default function AdminEmailsPage() {
             <div style={{ textAlign: 'center', padding: '40px', color: 'var(--text-3)', fontSize: 13 }}>Aucun log — envoyez un email de test</div>
           ) : (
             <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
                 <thead>
                   <tr style={{ borderBottom: '1px solid var(--border)' }}>
                     {['Type','Destinataire','Sujet','Statut','Date'].map((h,i) => (
-                      <th key={h} style={{ padding: '8px 10px', textAlign: i >= 3 ? 'center' : 'left', color: 'var(--text-3)', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase' }}>{h}</th>
+                      <th key={h} style={{ padding: '8px 10px', textAlign: i >= 3 ? 'center' : 'left', color: 'var(--text-3)', fontWeight: 600, fontSize: 13, textTransform: 'uppercase' }}>{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -398,7 +398,7 @@ export default function AdminEmailsPage() {
                     return (
                       <tr key={log.id} style={{ borderBottom: '1px solid var(--border)', background: i % 2 === 0 ? 'transparent' : 'rgba(255,255,255,0.02)' }}>
                         <td style={{ padding: '10px' }}>
-                          <span style={{ fontSize: 11.5, fontWeight: 600, padding: '3px 8px', borderRadius: 20, background: m.bg, color: m.color, border: `1px solid ${m.border}`, whiteSpace: 'nowrap' }}>{m.label}</span>
+                          <span style={{ fontSize: 13, fontWeight: 600, padding: '3px 8px', borderRadius: 20, background: m.bg, color: m.color, border: `1px solid ${m.border}`, whiteSpace: 'nowrap' }}>{m.label}</span>
                         </td>
                         <td style={{ padding: '10px', color: 'var(--text-2)', maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{log.recipient}</td>
                         <td style={{ padding: '10px', color: 'var(--text-3)', maxWidth: 220, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{log.subject.replace('[TEST] ','').replace('[PREVIEW] ','')}</td>

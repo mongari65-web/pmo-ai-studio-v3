@@ -45,9 +45,9 @@ export default function AdminStatsPage() {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div>
           <h1 style={{ fontSize: 22, fontWeight: 800, color: 'var(--text-1)', margin: 0 }}>📊 Statistiques & Trafic</h1>
-          <p style={{ fontSize: 12, color: 'var(--text-3)', margin: '4px 0 0' }}>Métriques utilisateurs + Vercel Analytics</p>
+          <p style={{ fontSize: 13, color: 'var(--text-3)', margin: '4px 0 0' }}>Métriques utilisateurs + Vercel Analytics</p>
         </div>
-        <button onClick={load} style={{ padding: '8px 14px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 8, fontSize: 12, color: 'var(--text-2)', cursor: 'pointer' }}>🔄 Actualiser</button>
+        <button onClick={load} style={{ padding: '8px 14px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 8, fontSize: 13, color: 'var(--text-2)', cursor: 'pointer' }}>🔄 Actualiser</button>
       </div>
 
       {/* KPIs utilisateurs */}
@@ -61,7 +61,7 @@ export default function AdminStatsPage() {
           <div key={k.label} style={{ ...card(), borderLeft: `3px solid ${k.bl}`, display: 'flex', alignItems: 'center', gap: 12 }}>
             <div style={{ width: 38, height: 38, borderRadius: 8, background: `${k.bl}22`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, flexShrink: 0 }}>{k.icon}</div>
             <div>
-              <p style={{ fontSize: 11.5, color: 'var(--text-3)', margin: 0, textTransform: 'uppercase' }}>{k.label}</p>
+              <p style={{ fontSize: 13, color: 'var(--text-3)', margin: 0, textTransform: 'uppercase' }}>{k.label}</p>
               <p style={{ fontSize: 22, fontWeight: 800, color: k.color, margin: '2px 0 0', lineHeight: 1 }}>{k.value}</p>
             </div>
           </div>
@@ -82,8 +82,8 @@ export default function AdminStatsPage() {
             return (
               <div key={r.label} style={{ marginBottom: 10 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                  <span style={{ fontSize: 12, color: 'var(--text-2)', fontWeight: 600 }}>{r.label}</span>
-                  <span style={{ fontSize: 12, color: 'var(--text-3)' }}>{r.value} ({pct}%)</span>
+                  <span style={{ fontSize: 13, color: 'var(--text-2)', fontWeight: 600 }}>{r.label}</span>
+                  <span style={{ fontSize: 13, color: 'var(--text-3)' }}>{r.value} ({pct}%)</span>
                 </div>
                 <div style={{ height: 6, background: 'var(--border)', borderRadius: 3 }}>
                   <div style={{ width: `${pct}%`, height: '100%', background: r.color, borderRadius: 3, transition: 'width 0.5s' }} />
@@ -97,7 +97,7 @@ export default function AdminStatsPage() {
           <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-1)', margin: '0 0 14px' }}>🌐 Vercel Analytics</p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <div style={{ padding: '14px', background: 'var(--bg)', borderRadius: 10, border: '1px solid var(--border)', textAlign: 'center' }}>
-              <p style={{ fontSize: 12, color: 'var(--text-3)', margin: '0 0 8px' }}>Accéder au dashboard Analytics complet</p>
+              <p style={{ fontSize: 13, color: 'var(--text-3)', margin: '0 0 8px' }}>Accéder au dashboard Analytics complet</p>
               <a href="https://vercel.com/mongari65s-projects/pmo-ai-studio-v3/analytics" target="_blank" rel="noopener noreferrer"
                 style={{ display: 'inline-block', padding: '10px 20px', background: 'linear-gradient(135deg,#000,#333)', color: '#fff', borderRadius: 8, fontSize: 13, fontWeight: 700, textDecoration: 'none' }}>
                 ▲ Ouvrir Vercel Analytics →
@@ -110,8 +110,8 @@ export default function AdminStatsPage() {
               { label: 'Appareils', value: 'Mobile vs Desktop', icon: '📱' },
             ].map(r => (
               <div key={r.label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 12px', background: 'var(--bg)', borderRadius: 8, border: '1px solid var(--border)' }}>
-                <span style={{ fontSize: 12, color: 'var(--text-2)' }}>{r.icon} {r.label}</span>
-                <span style={{ fontSize: 12.5, color: 'var(--text-3)', fontWeight: 600 }}>{r.value}</span>
+                <span style={{ fontSize: 13, color: 'var(--text-2)' }}>{r.icon} {r.label}</span>
+                <span style={{ fontSize: 13.5, color: 'var(--text-3)', fontWeight: 600 }}>{r.value}</span>
               </div>
             ))}
           </div>
@@ -128,7 +128,7 @@ export default function AdminStatsPage() {
           <div key={k.label} style={{ ...card(), display: 'flex', alignItems: 'center', gap: 14 }}>
             <div style={{ width: 40, height: 40, borderRadius: 10, background: `${k.color}22`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20 }}>{k.icon}</div>
             <div>
-              <p style={{ fontSize: 11.5, color: 'var(--text-3)', margin: 0, textTransform: 'uppercase' }}>{k.label}</p>
+              <p style={{ fontSize: 13, color: 'var(--text-3)', margin: 0, textTransform: 'uppercase' }}>{k.label}</p>
               <p style={{ fontSize: 24, fontWeight: 800, color: k.color, margin: '2px 0 0', lineHeight: 1 }}>{k.value}</p>
             </div>
           </div>

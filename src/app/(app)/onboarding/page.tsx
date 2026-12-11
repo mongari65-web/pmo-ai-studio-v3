@@ -132,7 +132,7 @@ export default function OnboardingPage() {
         <div style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:6, marginBottom:32 }}>
           {STEPS.map((s,i) => (
             <div key={s.id} style={{ display:"flex", alignItems:"center", gap:6 }}>
-              <div style={{ width:28, height:28, borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", fontSize:12.5, fontWeight:700,
+              <div style={{ width:28, height:28, borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", fontSize:13.5, fontWeight:700,
                 background:i<step?"var(--primary)":i===step?"rgba(47,111,237,0.2)":"var(--bg-card)",
                 border:"2px solid "+(i<=step?"var(--primary)":"var(--bg-card2)"),
                 color:i<step?"#fff":i===step?"var(--primary-light)":"#475569" }}>
@@ -165,8 +165,8 @@ export default function OnboardingPage() {
                 ].map(f => (
                   <div key={f.icon} style={{ background:"var(--bg-card2)", borderRadius:10, padding:"12px 10px", textAlign:"center" }}>
                     <div style={{ fontSize:20, marginBottom:4 }}><Emo e={f.icon} size={20}/></div>
-                    <div style={{ fontSize:12.5, fontWeight:700, color:"var(--text-1)" }}>{f.label}</div>
-                    <div style={{ fontSize:11.5, color:"var(--text-3)" }}>{f.desc}</div>
+                    <div style={{ fontSize:13.5, fontWeight:700, color:"var(--text-1)" }}>{f.label}</div>
+                    <div style={{ fontSize:13, color:"var(--text-3)" }}>{f.desc}</div>
                   </div>
                 ))}
               </div>
@@ -180,18 +180,18 @@ export default function OnboardingPage() {
                 { label:"Votre prénom", field:"name", placeholder:"Ex: Abdelhafid" },
               ].map(f => (
                 <div key={f.field}>
-                  <label style={{ fontSize:12.5, color:"var(--text-3)", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>{f.label}</label>
+                  <label style={{ fontSize:13.5, color:"var(--text-3)", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>{f.label}</label>
                   <input value={(profile as any)[f.field]} onChange={e=>setProfile(p=>({...p,[f.field]:e.target.value}))} placeholder={f.placeholder} style={inp}/>
                 </div>
               ))}
               <div>
-                <label style={{ fontSize:12.5, color:"var(--text-3)", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Rôle</label>
+                <label style={{ fontSize:13.5, color:"var(--text-3)", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Rôle</label>
                 <select value={profile.role} onChange={e=>setProfile(p=>({...p,role:e.target.value}))} style={inp}>
                   {["Chef de Projet","PMO","Scrum Master","Product Owner","Directeur de Projet","Consultant IT"].map(r=><option key={r}>{r}</option>)}
                 </select>
               </div>
               <div>
-                <label style={{ fontSize:12.5, color:"var(--text-3)", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Expérience</label>
+                <label style={{ fontSize:13.5, color:"var(--text-3)", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Expérience</label>
                 <select value={profile.experience} onChange={e=>setProfile(p=>({...p,experience:e.target.value}))} style={inp}>
                   {["< 2 ans","2-5 ans","5-10 ans","10-15 ans","> 15 ans"].map(r=><option key={r}>{r}</option>)}
                 </select>
@@ -203,38 +203,38 @@ export default function OnboardingPage() {
           {step === 2 && (
             <div style={{ display:"flex", flexDirection:"column", gap:12 }}>
               <div>
-                <label style={{ fontSize:12.5, color:"var(--text-3)", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Nom du projet *</label>
+                <label style={{ fontSize:13.5, color:"var(--text-3)", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Nom du projet *</label>
                 <input value={project.name} onChange={e=>setProject(p=>({...p,name:e.target.value}))} placeholder="Ex: Migration JBOSS EAP" style={inp}/>
               </div>
               <div>
-                <label style={{ fontSize:12.5, color:"var(--text-3)", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Type de projet</label>
+                <label style={{ fontSize:13.5, color:"var(--text-3)", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Type de projet</label>
                 <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:8 }}>
                   {PROJECT_TYPES.map(t => (
                     <button key={t.id} onClick={()=>setProject(p=>({...p,type:t.id}))}
                       style={{ padding:"8px", borderRadius:8, border:"2px solid "+(project.type===t.id?t.color:"var(--text-1)"), background:project.type===t.id?t.color+"22":"transparent", cursor:"pointer", textAlign:"center" }}>
                       <div style={{ fontSize:18 }}><Emo e={t.icon} size={18}/></div>
-                      <div style={{ fontSize:11.5, color:project.type===t.id?t.color:"var(--text-3)", fontWeight:600, marginTop:2 }}>{t.label}</div>
+                      <div style={{ fontSize:13, color:project.type===t.id?t.color:"var(--text-3)", fontWeight:600, marginTop:2 }}>{t.label}</div>
                     </button>
                   ))}
                 </div>
               </div>
               <div>
-                <label style={{ fontSize:12.5, color:"var(--text-3)", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Description (optionnel)</label>
+                <label style={{ fontSize:13.5, color:"var(--text-3)", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Description (optionnel)</label>
                 <textarea value={project.description} onChange={e=>setProject(p=>({...p,description:e.target.value}))} rows={3}
                   placeholder="Contexte, objectifs, enjeux..."
                   style={{ ...inp, resize:"vertical" }}/>
               </div>
               <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:10 }}>
                 <div>
-                  <label style={{ fontSize:12.5, color:"var(--text-3)", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Budget (€)</label>
+                  <label style={{ fontSize:13.5, color:"var(--text-3)", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Budget (€)</label>
                   <input type="number" value={project.budget||""} onChange={e=>setProject(p=>({...p,budget:+e.target.value}))} placeholder="200000" style={inp}/>
                 </div>
                 <div>
-                  <label style={{ fontSize:12.5, color:"var(--text-3)", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Date début</label>
+                  <label style={{ fontSize:13.5, color:"var(--text-3)", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Date début</label>
                   <input type="date" value={project.start} onChange={e=>setProject(p=>({...p,start:e.target.value}))} style={inp}/>
                 </div>
                 <div>
-                  <label style={{ fontSize:12.5, color:"var(--text-3)", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Date fin</label>
+                  <label style={{ fontSize:13.5, color:"var(--text-3)", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Date fin</label>
                   <input type="date" value={project.end} onChange={e=>setProject(p=>({...p,end:e.target.value}))} style={inp}/>
                 </div>
               </div>
@@ -244,7 +244,7 @@ export default function OnboardingPage() {
           {/* ── Step 3 : Tools ── */}
           {step === 3 && (
             <div>
-              <p style={{ fontSize:12, color:"var(--text-3)", margin:"0 0 14px", textAlign:"center" }}>Sélectionnez les outils à générer automatiquement (max 3)</p>
+              <p style={{ fontSize:13, color:"var(--text-3)", margin:"0 0 14px", textAlign:"center" }}>Sélectionnez les outils à générer automatiquement (max 3)</p>
               <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:8 }}>
                 {TOOL_OPTIONS.map(t => {
                   const sel = tools.includes(t.id)
@@ -253,13 +253,13 @@ export default function OnboardingPage() {
                       style={{ padding:"12px 8px", borderRadius:10, border:"2px solid "+(sel?"var(--primary)":"var(--border)"), background:sel?"rgba(47,111,237,0.15)":"transparent", cursor:"pointer", textAlign:"center", position:"relative" }}>
                       {sel && <div style={{ position:"absolute", top:6, right:6, width:14, height:14, borderRadius:"50%", background:"var(--primary)", display:"flex", alignItems:"center", justifyContent:"center" }}><Check size={8} style={{ color:"#fff" }}/></div>}
                       <div style={{ fontSize:22, marginBottom:4 }}><Emo e={t.icon} size={22}/></div>
-                      <div style={{ fontSize:12.5, fontWeight:700, color:sel?"var(--primary-light)":"var(--text-2)" }}>{t.label}</div>
-                      <div style={{ fontSize:11, color:"#475569" }}>{t.desc}</div>
+                      <div style={{ fontSize:13.5, fontWeight:700, color:sel?"var(--primary-light)":"var(--text-2)" }}>{t.label}</div>
+                      <div style={{ fontSize:12, color:"#475569" }}>{t.desc}</div>
                     </button>
                   )
                 })}
               </div>
-              <p style={{ fontSize:11.5, color:"#475569", textAlign:"center", marginTop:10 }}>
+              <p style={{ fontSize:13, color:"#475569", textAlign:"center", marginTop:10 }}>
                 {tools.length} outil{tools.length>1?"s":""} sélectionné{tools.length>1?"s":""} · Génération ~{tools.length*15}s
               </p>
             </div>
@@ -279,8 +279,8 @@ export default function OnboardingPage() {
                   return (
                     <div key={t} style={{ display:"flex", alignItems:"center", gap:8, padding:"6px 10px", background:"var(--bg-card2)", borderRadius:7 }}>
                       <span style={{ fontSize:14 }}><Emo e={tool?.icon ?? ""} size={14}/></span>
-                      <span style={{ fontSize:12, color:"var(--text-2)" }}>{tool?.label}</span>
-                      <span style={{ marginLeft:"auto", fontSize:11.5, color:"var(--primary)" }}>→ Génération IA</span>
+                      <span style={{ fontSize:13, color:"var(--text-2)" }}>{tool?.label}</span>
+                      <span style={{ marginLeft:"auto", fontSize:13, color:"var(--primary)" }}>→ Génération IA</span>
                     </div>
                   )
                 })}
@@ -293,7 +293,7 @@ export default function OnboardingPage() {
             <div style={{ textAlign:"center" }}>
               <div style={{ fontSize:48, marginBottom:12 }}><Emo e="🎉" size={48}/></div>
               <p style={{ fontSize:14, color:"var(--c-green)", fontWeight:700, marginBottom:8 }}>Projet créé avec succès !</p>
-              <p style={{ fontSize:12, color:"var(--text-3)", marginBottom:20 }}>
+              <p style={{ fontSize:13, color:"var(--text-3)", marginBottom:20 }}>
                 {tools.length} outils générés et prêts à utiliser.
               </p>
             </div>
@@ -330,7 +330,7 @@ export default function OnboardingPage() {
           </div>
 
           {step === 0 && (
-            <button onClick={() => router.push("/dashboard")} style={{ width:"100%", marginTop:10, padding:"8px", background:"transparent", border:"none", cursor:"pointer", fontSize:12, color:"#475569" }}>
+            <button onClick={() => router.push("/dashboard")} style={{ width:"100%", marginTop:10, padding:"8px", background:"transparent", border:"none", cursor:"pointer", fontSize:13, color:"#475569" }}>
               Passer l'introduction →
             </button>
           )}

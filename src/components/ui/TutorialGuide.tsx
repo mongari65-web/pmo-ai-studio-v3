@@ -111,7 +111,7 @@ export default function TutorialGuide({ onApplyExample, onClose }: TutorialProps
 
   if (!open) return (
     <button onClick={() => setOpen(true)}
-      style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"rgba(245,158,11,0.1)", border:"1px solid rgba(245,158,11,0.3)", borderRadius:8, fontSize:12, fontWeight:600, color:"var(--c-amber)", cursor:"pointer", marginBottom:16 }}>
+      style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"rgba(245,158,11,0.1)", border:"1px solid rgba(245,158,11,0.3)", borderRadius:8, fontSize:13, fontWeight:600, color:"var(--c-amber)", cursor:"pointer", marginBottom:16 }}>
       <Lightbulb size={13}/> Afficher le guide d'utilisation
     </button>
   )
@@ -126,7 +126,7 @@ export default function TutorialGuide({ onApplyExample, onClose }: TutorialProps
           <div style={{ display:"flex", alignItems:"center", gap:8 }}>
             <Lightbulb size={16} style={{ color:"var(--c-amber)" }}/>
             <span style={{ fontSize:14, fontWeight:700, color:"var(--text-1)" }}>Guide d'utilisation — Comment créer votre projet</span>
-            <span style={{ fontSize:11.5, padding:"2px 8px", borderRadius:20, background:"rgba(245,158,11,0.15)", color:"var(--c-amber)", fontWeight:700 }}>
+            <span style={{ fontSize:13, padding:"2px 8px", borderRadius:20, background:"rgba(245,158,11,0.15)", color:"var(--c-amber)", fontWeight:700 }}>
               Étape {step+1}/{STEPS.length}
             </span>
           </div>
@@ -143,20 +143,20 @@ export default function TutorialGuide({ onApplyExample, onClose }: TutorialProps
             {/* Gauche — contenu */}
             <div>
               <h3 style={{ fontSize:15, fontWeight:700, color:"var(--text-1)", margin:"0 0 8px" }}>{STEPS[step].title}</h3>
-              <p style={{ fontSize:12, color:"var(--text-2)", margin:"0 0 10px", lineHeight:1.6 }}>{STEPS[step].desc}</p>
+              <p style={{ fontSize:13, color:"var(--text-2)", margin:"0 0 10px", lineHeight:1.6 }}>{STEPS[step].desc}</p>
               <div style={{ padding:"8px 12px", background:"rgba(245,158,11,0.08)", borderRadius:8, borderLeft:"3px solid #f59e0b", marginBottom:10 }}>
-                <div style={{ fontSize:11.5, fontWeight:700, color:"var(--c-amber)", marginBottom:3 }}>💡 CONSEIL</div>
-                <p style={{ fontSize:12.5, color:"var(--text-2)", margin:0, lineHeight:1.5 }}>{STEPS[step].tip}</p>
+                <div style={{ fontSize:13, fontWeight:700, color:"var(--c-amber)", marginBottom:3 }}>💡 CONSEIL</div>
+                <p style={{ fontSize:13.5, color:"var(--text-2)", margin:0, lineHeight:1.5 }}>{STEPS[step].tip}</p>
               </div>
               <div style={{ padding:"8px 12px", background:"rgba(34,197,94,0.06)", borderRadius:8, borderLeft:"3px solid #22c55e" }}>
-                <div style={{ fontSize:11.5, fontWeight:700, color:"var(--c-green)", marginBottom:3 }}>📌 EXEMPLE</div>
-                <p style={{ fontSize:12.5, color:"var(--text-2)", margin:0, lineHeight:1.5 }}>{STEPS[step].example}</p>
+                <div style={{ fontSize:13, fontWeight:700, color:"var(--c-green)", marginBottom:3 }}>📌 EXEMPLE</div>
+                <p style={{ fontSize:13.5, color:"var(--text-2)", margin:0, lineHeight:1.5 }}>{STEPS[step].example}</p>
               </div>
             </div>
 
             {/* Droite — exemples à appliquer */}
             <div>
-              <div style={{ fontSize:12.5, fontWeight:700, color:"var(--text-2)", marginBottom:8, textTransform:"uppercase", letterSpacing:"0.5px" }}>
+              <div style={{ fontSize:13.5, fontWeight:700, color:"var(--text-2)", marginBottom:8, textTransform:"uppercase", letterSpacing:"0.5px" }}>
                 📋 Exemples prêts à l'emploi — cliquez pour pré-remplir
               </div>
               <div style={{ display:"flex", flexDirection:"column", gap:6 }}>
@@ -166,29 +166,29 @@ export default function TutorialGuide({ onApplyExample, onClose }: TutorialProps
                     onMouseEnter={e => { (e.currentTarget as any).style.borderColor="var(--primary)"; (e.currentTarget as any).style.background="rgba(47,111,237,0.06)" }}
                     onMouseLeave={e => { (e.currentTarget as any).style.borderColor="var(--border)"; (e.currentTarget as any).style.background="var(--bg-card)" }}>
                     <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:4 }}>
-                      <div style={{ fontSize:12, fontWeight:700, color:"var(--text-1)" }}>{ex.name.slice(0,35)}...</div>
+                      <div style={{ fontSize:13, fontWeight:700, color:"var(--text-1)" }}>{ex.name.slice(0,35)}...</div>
                       <div style={{ display:"flex", gap:4 }}>
                         <button onClick={(e) => { e.stopPropagation(); setPreview(preview===key?null:key) }}
-                          style={{ background:"transparent", border:"1px solid var(--border)", borderRadius:5, padding:"2px 7px", fontSize:11.5, color:"var(--text-3)", cursor:"pointer", display:"flex", alignItems:"center", gap:3 }}>
+                          style={{ background:"transparent", border:"1px solid var(--border)", borderRadius:5, padding:"2px 7px", fontSize:13, color:"var(--text-3)", cursor:"pointer", display:"flex", alignItems:"center", gap:3 }}>
                           <Eye size={9}/> Voir
                         </button>
                         <button onClick={() => { onApplyExample(ex); onClose() }}
-                          style={{ background:"var(--primary)", border:"none", borderRadius:5, padding:"2px 10px", fontSize:11.5, color:"#fff", cursor:"pointer", fontWeight:600 }}>
+                          style={{ background:"var(--primary)", border:"none", borderRadius:5, padding:"2px 10px", fontSize:13, color:"#fff", cursor:"pointer", fontWeight:600 }}>
                           Utiliser →
                         </button>
                       </div>
                     </div>
                     <div style={{ display:"flex", gap:5 }}>
-                      <span style={{ fontSize:11, padding:"1px 6px", borderRadius:4, background:"rgba(47,111,237,0.15)", color:"var(--primary-light)" }}>{ex.methodology}</span>
-                      <span style={{ fontSize:11, padding:"1px 6px", borderRadius:4, background:"rgba(34,197,94,0.1)", color:"var(--c-green)" }}>{ex.sector}</span>
-                      <span style={{ fontSize:11, padding:"1px 6px", borderRadius:4, background:"rgba(245,158,11,0.1)", color:"var(--c-amber)" }}>{(+ex.budget/1000).toFixed(0)}k€</span>
+                      <span style={{ fontSize:12, padding:"1px 6px", borderRadius:4, background:"rgba(47,111,237,0.15)", color:"var(--primary-light)" }}>{ex.methodology}</span>
+                      <span style={{ fontSize:12, padding:"1px 6px", borderRadius:4, background:"rgba(34,197,94,0.1)", color:"var(--c-green)" }}>{ex.sector}</span>
+                      <span style={{ fontSize:12, padding:"1px 6px", borderRadius:4, background:"rgba(245,158,11,0.1)", color:"var(--c-amber)" }}>{(+ex.budget/1000).toFixed(0)}k€</span>
                     </div>
                     {/* Preview résultat attendu */}
                     {preview === key && (
                       <div style={{ marginTop:8, padding:"8px 10px", background:"rgba(34,197,94,0.06)", borderRadius:7, borderLeft:"2px solid #22c55e" }}>
-                        <div style={{ fontSize:11, fontWeight:700, color:"var(--c-green)", marginBottom:4 }}>✅ RÉSULTAT ATTENDU :</div>
+                        <div style={{ fontSize:12, fontWeight:700, color:"var(--c-green)", marginBottom:4 }}>✅ RÉSULTAT ATTENDU :</div>
                         {ex.result.map((r,i) => (
-                          <div key={i} style={{ fontSize:11.5, color:"var(--text-2)", display:"flex", gap:5, marginBottom:2 }}>
+                          <div key={i} style={{ fontSize:13, color:"var(--text-2)", display:"flex", gap:5, marginBottom:2 }}>
                             <CheckCircle2 size={9} style={{ color:"var(--c-green)", flexShrink:0, marginTop:1 }}/>
                             {r}
                           </div>
@@ -213,18 +213,18 @@ export default function TutorialGuide({ onApplyExample, onClose }: TutorialProps
             <div style={{ display:"flex", gap:8 }}>
               {step > 0 && (
                 <button onClick={() => setStep(s => s-1)}
-                  style={{ display:"flex", alignItems:"center", gap:5, padding:"6px 14px", background:"transparent", border:"1px solid var(--border)", borderRadius:7, fontSize:12, color:"var(--text-2)", cursor:"pointer" }}>
+                  style={{ display:"flex", alignItems:"center", gap:5, padding:"6px 14px", background:"transparent", border:"1px solid var(--border)", borderRadius:7, fontSize:13, color:"var(--text-2)", cursor:"pointer" }}>
                   <ChevronLeft size={12}/> Précédent
                 </button>
               )}
               {step < STEPS.length-1 ? (
                 <button onClick={() => setStep(s => s+1)}
-                  style={{ display:"flex", alignItems:"center", gap:5, padding:"6px 14px", background:"var(--primary)", border:"none", borderRadius:7, fontSize:12, color:"#fff", cursor:"pointer", fontWeight:600 }}>
+                  style={{ display:"flex", alignItems:"center", gap:5, padding:"6px 14px", background:"var(--primary)", border:"none", borderRadius:7, fontSize:13, color:"#fff", cursor:"pointer", fontWeight:600 }}>
                   Suivant <ChevronRight size={12}/>
                 </button>
               ) : (
                 <button onClick={() => { setOpen(false); onClose() }}
-                  style={{ display:"flex", alignItems:"center", gap:5, padding:"6px 14px", background:"#22c55e", border:"none", borderRadius:7, fontSize:12, color:"#fff", cursor:"pointer", fontWeight:600 }}>
+                  style={{ display:"flex", alignItems:"center", gap:5, padding:"6px 14px", background:"#22c55e", border:"none", borderRadius:7, fontSize:13, color:"#fff", cursor:"pointer", fontWeight:600 }}>
                   <CheckCircle2 size={12}/> Compris, je crée mon projet !
                 </button>
               )}

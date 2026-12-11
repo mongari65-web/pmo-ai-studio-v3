@@ -220,7 +220,7 @@ export default function GammaExport({ type, projectName, data }: GammaExportProp
     <>
       {/* Bouton déclencheur */}
       <button onClick={() => setOpen(true)}
-        style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"linear-gradient(135deg,rgba(47,111,237,0.15),rgba(99,153,34,0.1))", border:"1px solid rgba(47,111,237,0.4)", borderRadius:8, fontSize:12, fontWeight:600, color:"var(--primary-light)", cursor:"pointer", whiteSpace:"nowrap" }}>
+        style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"linear-gradient(135deg,rgba(47,111,237,0.15),rgba(99,153,34,0.1))", border:"1px solid rgba(47,111,237,0.4)", borderRadius:8, fontSize:13, fontWeight:600, color:"var(--primary-light)", cursor:"pointer", whiteSpace:"nowrap" }}>
         <Sparkles size={13}/> Export Gamma AI
       </button>
 
@@ -236,15 +236,15 @@ export default function GammaExport({ type, projectName, data }: GammaExportProp
                 <div style={{ fontSize:16, fontWeight:800, color:"var(--text-1)", display:"flex", alignItems:"center", gap:8 }}>
                   <Sparkles size={18} style={{ color:"var(--primary-light)" }}/> Export vers Gamma AI
                 </div>
-                <div style={{ fontSize:12.5, color:"var(--text-3)", marginTop:2 }}>{getDocType(type)} · {projectName}</div>
+                <div style={{ fontSize:13.5, color:"var(--text-3)", marginTop:2 }}>{getDocType(type)} · {projectName}</div>
               </div>
               <button onClick={() => setOpen(false)} style={{ background:"transparent", border:"none", cursor:"pointer", color:"var(--text-3)" }}><X size={18}/></button>
             </div>
 
             {/* Instructions */}
             <div style={{ background:"rgba(47,111,237,0.06)", border:"1px solid rgba(47,111,237,0.2)", borderRadius:10, padding:"10px 14px" }}>
-              <p style={{ fontSize:12, fontWeight:600, color:"var(--primary-light)", margin:"0 0 6px" }}>📋 Comment utiliser :</p>
-              <ol style={{ margin:0, paddingLeft:18, fontSize:12, color:"var(--text-2)", lineHeight:1.8 }}>
+              <p style={{ fontSize:13, fontWeight:600, color:"var(--primary-light)", margin:"0 0 6px" }}>📋 Comment utiliser :</p>
+              <ol style={{ margin:0, paddingLeft:18, fontSize:13, color:"var(--text-2)", lineHeight:1.8 }}>
                 <li>Copiez le prompt ci-dessous</li>
                 <li>Ouvrez <a href="https://gamma.app/create" target="_blank" rel="noopener noreferrer" style={{ color:"var(--primary-light)", fontWeight:600 }}>gamma.app/create</a></li>
                 <li>Choisissez "Générer avec l'IA" → "Coller un texte"</li>
@@ -254,8 +254,8 @@ export default function GammaExport({ type, projectName, data }: GammaExportProp
 
             {/* Prompt */}
             <div style={{ flex:1, overflow:"hidden", display:"flex", flexDirection:"column", gap:8 }}>
-              <div style={{ fontSize:12.5, fontWeight:600, color:"var(--text-2)" }}>Prompt optimisé pour Gamma :</div>
-              <div style={{ flex:1, overflowY:"auto", background:"var(--bg)", border:"1px solid var(--border)", borderRadius:8, padding:"12px", fontSize:12.5, color:"var(--text-2)", lineHeight:1.6, fontFamily:"monospace", whiteSpace:"pre-wrap", maxHeight:300 }}>
+              <div style={{ fontSize:13.5, fontWeight:600, color:"var(--text-2)" }}>Prompt optimisé pour Gamma :</div>
+              <div style={{ flex:1, overflowY:"auto", background:"var(--bg)", border:"1px solid var(--border)", borderRadius:8, padding:"12px", fontSize:13.5, color:"var(--text-2)", lineHeight:1.6, fontFamily:"monospace", whiteSpace:"pre-wrap", maxHeight:300 }}>
                 {prompt}
               </div>
             </div>

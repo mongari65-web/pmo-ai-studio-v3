@@ -112,7 +112,7 @@ export default function DecisionsPage() {
             ].map(k => (
               <div key={k.label} style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:10, padding:"10px 14px", textAlign:"center" }}>
                 <div style={{ fontSize:20, fontWeight:800, color:k.color }}>{k.value}</div>
-                <div style={{ fontSize:11.5, color:"var(--text-3)", marginTop:2 }}>{k.label}</div>
+                <div style={{ fontSize:13, color:"var(--text-3)", marginTop:2 }}>{k.label}</div>
               </div>
             ))}
           </div>
@@ -123,7 +123,7 @@ export default function DecisionsPage() {
           <div style={{ display:"flex", gap:4 }}>
             {["all","Ouverte","En cours","Appliquée","Annulée"].map(s => (
               <button key={s} onClick={() => setFilterStatus(s)}
-                style={{ padding:"5px 12px", borderRadius:20, fontSize:12.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(filterStatus===s?"var(--primary)":"var(--border)"), background:filterStatus===s?"var(--primary-bg)":"transparent", color:filterStatus===s?"var(--primary-light)":"var(--text-3)" }}>
+                style={{ padding:"5px 12px", borderRadius:20, fontSize:13.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(filterStatus===s?"var(--primary)":"var(--border)"), background:filterStatus===s?"var(--primary-bg)":"transparent", color:filterStatus===s?"var(--primary-light)":"var(--text-3)" }}>
                 {s==="all"?"Tous statuts":s}
               </button>
             ))}
@@ -131,7 +131,7 @@ export default function DecisionsPage() {
           <div style={{ display:"flex", gap:4 }}>
             {["all","Critique","Élevé","Moyen","Faible"].map(i => (
               <button key={i} onClick={() => setFilterImpact(i)}
-                style={{ padding:"5px 12px", borderRadius:20, fontSize:12.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(filterImpact===i?"var(--primary)":"var(--border)"), background:filterImpact===i?"var(--primary-bg)":"transparent", color:filterImpact===i?"var(--primary-light)":"var(--text-3)" }}>
+                style={{ padding:"5px 12px", borderRadius:20, fontSize:13.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(filterImpact===i?"var(--primary)":"var(--border)"), background:filterImpact===i?"var(--primary-bg)":"transparent", color:filterImpact===i?"var(--primary-light)":"var(--text-3)" }}>
                 {i==="all"?"Tous impacts":i}
               </button>
             ))}
@@ -141,11 +141,11 @@ export default function DecisionsPage() {
         {/* Tableau */}
         {filtered.length > 0 && (
           <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, overflow:"hidden", marginBottom:16 }}>
-            <table style={{ width:"100%", borderCollapse:"collapse", fontSize:12 }}>
+            <table style={{ width:"100%", borderCollapse:"collapse", fontSize:13 }}>
               <thead>
                 <tr style={{ background:"var(--bg)" }}>
                   {["Num","Date","Titre + Décision","Impact","Responsable","Échéance","Statut","Actions"].map(h => (
-                    <th key={h} style={{ padding:"10px 12px", textAlign:"left", fontSize:11.5, fontWeight:700, color:"var(--text-3)", borderBottom:"2px solid var(--border)", textTransform:"uppercase", whiteSpace:"nowrap" }}>{h}</th>
+                    <th key={h} style={{ padding:"10px 12px", textAlign:"left", fontSize:13, fontWeight:700, color:"var(--text-3)", borderBottom:"2px solid var(--border)", textTransform:"uppercase", whiteSpace:"nowrap" }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -159,28 +159,28 @@ export default function DecisionsPage() {
                       {isEditing ? (
                         <>
                           <td style={{ padding:"8px 10px" }}>
-                            <span style={{ fontSize:11.5, fontWeight:700, color:"var(--primary-light)" }}>{item.num}</span>
+                            <span style={{ fontSize:13, fontWeight:700, color:"var(--primary-light)" }}>{item.num}</span>
                           </td>
                           <td style={{ padding:"8px 10px" }}>
-                            <input type="date" value={editBuf.date??""} onChange={e=>setEditBuf(p=>({...p,date:e.target.value}))} style={{ width:110, fontSize:12.5, border:"1px solid var(--primary)", borderRadius:5, padding:"2px 5px", background:"var(--bg)", color:"var(--text-1)" }}/>
+                            <input type="date" value={editBuf.date??""} onChange={e=>setEditBuf(p=>({...p,date:e.target.value}))} style={{ width:110, fontSize:13.5, border:"1px solid var(--primary)", borderRadius:5, padding:"2px 5px", background:"var(--bg)", color:"var(--text-1)" }}/>
                           </td>
                           <td style={{ padding:"8px 10px" }}>
-                            <input value={editBuf.title??""} onChange={e=>setEditBuf(p=>({...p,title:e.target.value}))} style={{ width:"100%", fontSize:12.5, border:"1px solid var(--primary)", borderRadius:5, padding:"3px 6px", background:"var(--bg)", color:"var(--text-1)", marginBottom:4 }}/>
-                            <textarea value={editBuf.decision??""} onChange={e=>setEditBuf(p=>({...p,decision:e.target.value}))} rows={2} style={{ width:"100%", fontSize:11.5, border:"1px solid var(--border)", borderRadius:5, padding:"3px 6px", background:"var(--bg)", color:"var(--text-2)", resize:"none" }}/>
+                            <input value={editBuf.title??""} onChange={e=>setEditBuf(p=>({...p,title:e.target.value}))} style={{ width:"100%", fontSize:13.5, border:"1px solid var(--primary)", borderRadius:5, padding:"3px 6px", background:"var(--bg)", color:"var(--text-1)", marginBottom:4 }}/>
+                            <textarea value={editBuf.decision??""} onChange={e=>setEditBuf(p=>({...p,decision:e.target.value}))} rows={2} style={{ width:"100%", fontSize:13, border:"1px solid var(--border)", borderRadius:5, padding:"3px 6px", background:"var(--bg)", color:"var(--text-2)", resize:"none" }}/>
                           </td>
                           <td style={{ padding:"8px 10px" }}>
-                            <select value={editBuf.impact??""} onChange={e=>setEditBuf(p=>({...p,impact:e.target.value as any}))} style={{ fontSize:12.5, border:"1px solid var(--border)", borderRadius:5, padding:"2px 5px", background:"var(--bg)", color:"var(--text-1)" }}>
+                            <select value={editBuf.impact??""} onChange={e=>setEditBuf(p=>({...p,impact:e.target.value as any}))} style={{ fontSize:13.5, border:"1px solid var(--border)", borderRadius:5, padding:"2px 5px", background:"var(--bg)", color:"var(--text-1)" }}>
                               {["Critique","Élevé","Moyen","Faible"].map(v=><option key={v}>{v}</option>)}
                             </select>
                           </td>
                           <td style={{ padding:"8px 10px" }}>
-                            <input value={editBuf.owner??""} onChange={e=>setEditBuf(p=>({...p,owner:e.target.value}))} style={{ width:100, fontSize:12.5, border:"1px solid var(--border)", borderRadius:5, padding:"2px 5px", background:"var(--bg)", color:"var(--text-1)" }}/>
+                            <input value={editBuf.owner??""} onChange={e=>setEditBuf(p=>({...p,owner:e.target.value}))} style={{ width:100, fontSize:13.5, border:"1px solid var(--border)", borderRadius:5, padding:"2px 5px", background:"var(--bg)", color:"var(--text-1)" }}/>
                           </td>
                           <td style={{ padding:"8px 10px" }}>
-                            <input type="date" value={editBuf.deadline??""} onChange={e=>setEditBuf(p=>({...p,deadline:e.target.value}))} style={{ width:110, fontSize:12.5, border:"1px solid var(--border)", borderRadius:5, padding:"2px 5px", background:"var(--bg)", color:"var(--text-1)" }}/>
+                            <input type="date" value={editBuf.deadline??""} onChange={e=>setEditBuf(p=>({...p,deadline:e.target.value}))} style={{ width:110, fontSize:13.5, border:"1px solid var(--border)", borderRadius:5, padding:"2px 5px", background:"var(--bg)", color:"var(--text-1)" }}/>
                           </td>
                           <td style={{ padding:"8px 10px" }}>
-                            <select value={editBuf.status??""} onChange={e=>setEditBuf(p=>({...p,status:e.target.value as any}))} style={{ fontSize:12.5, border:"1px solid var(--border)", borderRadius:5, padding:"2px 5px", background:"var(--bg)", color:"var(--text-1)" }}>
+                            <select value={editBuf.status??""} onChange={e=>setEditBuf(p=>({...p,status:e.target.value as any}))} style={{ fontSize:13.5, border:"1px solid var(--border)", borderRadius:5, padding:"2px 5px", background:"var(--bg)", color:"var(--text-1)" }}>
                               {["Ouverte","En cours","Appliquée","Annulée"].map(v=><option key={v}>{v}</option>)}
                             </select>
                           </td>
@@ -194,20 +194,20 @@ export default function DecisionsPage() {
                       ) : (
                         <>
                           <td style={{ padding:"8px 12px" }}>
-                            <span style={{ fontSize:11.5, fontWeight:700, color:"var(--primary-light)", fontFamily:"monospace" }}>{item.num}</span>
+                            <span style={{ fontSize:13, fontWeight:700, color:"var(--primary-light)", fontFamily:"monospace" }}>{item.num}</span>
                           </td>
-                          <td style={{ padding:"8px 12px", fontSize:12.5, color:"var(--text-3)", whiteSpace:"nowrap" }}>{item.date}</td>
+                          <td style={{ padding:"8px 12px", fontSize:13.5, color:"var(--text-3)", whiteSpace:"nowrap" }}>{item.date}</td>
                           <td style={{ padding:"8px 12px", maxWidth:320 }}>
-                            <div style={{ fontSize:12, fontWeight:700, color:"var(--text-1)", marginBottom:3 }}>{item.title}</div>
-                            {item.decision && <div style={{ fontSize:12.5, color:"var(--text-2)", lineHeight:1.4 }}>{item.decision.slice(0,120)}{item.decision.length>120?"…":""}</div>}
+                            <div style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", marginBottom:3 }}>{item.title}</div>
+                            {item.decision && <div style={{ fontSize:13.5, color:"var(--text-2)", lineHeight:1.4 }}>{item.decision.slice(0,120)}{item.decision.length>120?"…":""}</div>}
                           </td>
                           <td style={{ padding:"8px 12px" }}>
-                            <span style={{ fontSize:11.5, padding:"2px 8px", borderRadius:6, background:imp.bg, color:imp.color, fontWeight:600 }}>{item.impact}</span>
+                            <span style={{ fontSize:13, padding:"2px 8px", borderRadius:6, background:imp.bg, color:imp.color, fontWeight:600 }}>{item.impact}</span>
                           </td>
-                          <td style={{ padding:"8px 12px", fontSize:12.5, color:"var(--text-2)" }}>{item.owner||"—"}</td>
-                          <td style={{ padding:"8px 12px", fontSize:12.5, color:"var(--text-3)", whiteSpace:"nowrap" }}>{item.deadline||"—"}</td>
+                          <td style={{ padding:"8px 12px", fontSize:13.5, color:"var(--text-2)" }}>{item.owner||"—"}</td>
+                          <td style={{ padding:"8px 12px", fontSize:13.5, color:"var(--text-3)", whiteSpace:"nowrap" }}>{item.deadline||"—"}</td>
                           <td style={{ padding:"8px 12px" }}>
-                            <span style={{ fontSize:11.5, padding:"2px 8px", borderRadius:6, background:sta.bg, color:sta.color, fontWeight:600 }}>{item.status}</span>
+                            <span style={{ fontSize:13, padding:"2px 8px", borderRadius:6, background:sta.bg, color:sta.color, fontWeight:600 }}>{item.status}</span>
                           </td>
                           <td style={{ padding:"8px 12px" }}>
                             <div style={{ display:"flex", gap:4 }}>
@@ -229,7 +229,7 @@ export default function DecisionsPage() {
           <div style={{ textAlign:"center", padding:"50px 20px" }}>
             <div style={{ fontSize:40, marginBottom:12 }}>📌</div>
             <p style={{ color:"var(--text-2)", fontSize:14 }}>Aucune décision enregistrée</p>
-            <p style={{ color:"var(--text-3)", fontSize:12 }}>Générez ou ajoutez votre première décision</p>
+            <p style={{ color:"var(--text-3)", fontSize:13 }}>Générez ou ajoutez votre première décision</p>
           </div>
         )}
 
@@ -238,32 +238,32 @@ export default function DecisionsPage() {
           <h4 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:"0 0 12px" }}>+ Ajouter une décision</h4>
           <div style={{ display:"grid", gridTemplateColumns:"1fr 2fr 2fr 1fr 1fr 120px 120px", gap:8, alignItems:"flex-end" }}>
             <div>
-              <div style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:3 }}>Date</div>
-              <input type="date" value={newItem.date} onChange={e=>setNewItem(p=>({...p,date:e.target.value}))} style={{ width:"100%", fontSize:12.5, border:"1px solid var(--border)", borderRadius:6, padding:"6px 8px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box" }}/>
+              <div style={{ fontSize:13, color:"var(--text-3)", marginBottom:3 }}>Date</div>
+              <input type="date" value={newItem.date} onChange={e=>setNewItem(p=>({...p,date:e.target.value}))} style={{ width:"100%", fontSize:13.5, border:"1px solid var(--border)", borderRadius:6, padding:"6px 8px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box" }}/>
             </div>
             <div>
-              <div style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:3 }}>Titre *</div>
-              <input value={newItem.title} onChange={e=>setNewItem(p=>({...p,title:e.target.value}))} placeholder="Titre de la décision" style={{ width:"100%", fontSize:12.5, border:"1px solid var(--border)", borderRadius:6, padding:"6px 8px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box" }}/>
+              <div style={{ fontSize:13, color:"var(--text-3)", marginBottom:3 }}>Titre *</div>
+              <input value={newItem.title} onChange={e=>setNewItem(p=>({...p,title:e.target.value}))} placeholder="Titre de la décision" style={{ width:"100%", fontSize:13.5, border:"1px solid var(--border)", borderRadius:6, padding:"6px 8px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box" }}/>
             </div>
             <div>
-              <div style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:3 }}>Décision prise</div>
-              <input value={newItem.decision} onChange={e=>setNewItem(p=>({...p,decision:e.target.value}))} placeholder="Description de la décision" style={{ width:"100%", fontSize:12.5, border:"1px solid var(--border)", borderRadius:6, padding:"6px 8px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box" }}/>
+              <div style={{ fontSize:13, color:"var(--text-3)", marginBottom:3 }}>Décision prise</div>
+              <input value={newItem.decision} onChange={e=>setNewItem(p=>({...p,decision:e.target.value}))} placeholder="Description de la décision" style={{ width:"100%", fontSize:13.5, border:"1px solid var(--border)", borderRadius:6, padding:"6px 8px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box" }}/>
             </div>
             <div>
-              <div style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:3 }}>Impact</div>
-              <select value={newItem.impact} onChange={e=>setNewItem(p=>({...p,impact:e.target.value as any}))} style={{ width:"100%", fontSize:12.5, border:"1px solid var(--border)", borderRadius:6, padding:"6px 8px", background:"var(--bg)", color:"var(--text-1)" }}>
+              <div style={{ fontSize:13, color:"var(--text-3)", marginBottom:3 }}>Impact</div>
+              <select value={newItem.impact} onChange={e=>setNewItem(p=>({...p,impact:e.target.value as any}))} style={{ width:"100%", fontSize:13.5, border:"1px solid var(--border)", borderRadius:6, padding:"6px 8px", background:"var(--bg)", color:"var(--text-1)" }}>
                 {["Critique","Élevé","Moyen","Faible"].map(v=><option key={v}>{v}</option>)}
               </select>
             </div>
             <div>
-              <div style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:3 }}>Responsable</div>
-              <input value={newItem.owner} onChange={e=>setNewItem(p=>({...p,owner:e.target.value}))} placeholder="Nom" style={{ width:"100%", fontSize:12.5, border:"1px solid var(--border)", borderRadius:6, padding:"6px 8px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box" }}/>
+              <div style={{ fontSize:13, color:"var(--text-3)", marginBottom:3 }}>Responsable</div>
+              <input value={newItem.owner} onChange={e=>setNewItem(p=>({...p,owner:e.target.value}))} placeholder="Nom" style={{ width:"100%", fontSize:13.5, border:"1px solid var(--border)", borderRadius:6, padding:"6px 8px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box" }}/>
             </div>
             <div>
-              <div style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:3 }}>Échéance</div>
-              <input type="date" value={newItem.deadline} onChange={e=>setNewItem(p=>({...p,deadline:e.target.value}))} style={{ width:"100%", fontSize:12.5, border:"1px solid var(--border)", borderRadius:6, padding:"6px 8px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box" }}/>
+              <div style={{ fontSize:13, color:"var(--text-3)", marginBottom:3 }}>Échéance</div>
+              <input type="date" value={newItem.deadline} onChange={e=>setNewItem(p=>({...p,deadline:e.target.value}))} style={{ width:"100%", fontSize:13.5, border:"1px solid var(--border)", borderRadius:6, padding:"6px 8px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box" }}/>
             </div>
-            <button onClick={addItem} style={{ padding:"7px 14px", background:"var(--primary)", color:"#fff", border:"none", borderRadius:8, fontSize:12, fontWeight:600, cursor:"pointer", display:"flex", alignItems:"center", gap:5, whiteSpace:"nowrap" }}>
+            <button onClick={addItem} style={{ padding:"7px 14px", background:"var(--primary)", color:"#fff", border:"none", borderRadius:8, fontSize:13, fontWeight:600, cursor:"pointer", display:"flex", alignItems:"center", gap:5, whiteSpace:"nowrap" }}>
               <Plus size={13}/> Ajouter
             </button>
           </div>

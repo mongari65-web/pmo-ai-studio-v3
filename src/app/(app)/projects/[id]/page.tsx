@@ -126,7 +126,7 @@ export default function ProjectPage() {
           <div style={{ position:"absolute", right:-20, top:-20, width:120, height:120, borderRadius:"50%", background:`${color}18` }}/>
           <div style={{ position:"absolute", right:80, bottom:-40, width:80, height:80, borderRadius:"50%", background:`${color}12` }}/>
 
-          <Link href="/dashboard" style={{ display:"inline-flex", alignItems:"center", gap:6, fontSize:12.5, color:"var(--text-2)", textDecoration:"none", marginBottom:12 }}>
+          <Link href="/dashboard" style={{ display:"inline-flex", alignItems:"center", gap:6, fontSize:13.5, color:"var(--text-2)", textDecoration:"none", marginBottom:12 }}>
             <ArrowLeft size={12}/> Tableau de bord
           </Link>
 
@@ -139,21 +139,21 @@ export default function ProjectPage() {
               <div>
                 <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:4 }}>
                   <h1 style={{ fontSize:18, fontWeight:700, color:"var(--text-1)", margin:0 }}>{project.name}</h1>
-                  <span style={{ fontSize:11.5, padding:"2px 8px", background:`${color}18`, color, border:`1px solid ${color}33`, borderRadius:20, fontWeight:600 }}>
+                  <span style={{ fontSize:13, padding:"2px 8px", background:`${color}18`, color, border:`1px solid ${color}33`, borderRadius:20, fontWeight:600 }}>
                     {project.methodology ?? "PMI/PMBOK"}
                   </span>
-                  <span style={{ fontSize:11.5, padding:"2px 8px", background:"#EAF3DE", color:"#27500A", border:"1px solid #C0DD97", borderRadius:20, fontWeight:600 }}>
+                  <span style={{ fontSize:13, padding:"2px 8px", background:"#EAF3DE", color:"#27500A", border:"1px solid #C0DD97", borderRadius:20, fontWeight:600 }}>
                     ● En ligne
                   </span>
                 </div>
                 {project.description && (
-                  <p style={{ fontSize:12, color:"var(--text-2)", margin:"0 0 8px", maxWidth:600, lineHeight:1.5 }}>{project.description}</p>
+                  <p style={{ fontSize:13, color:"var(--text-2)", margin:"0 0 8px", maxWidth:600, lineHeight:1.5 }}>{project.description}</p>
                 )}
                 <div style={{ display:"flex", gap:14, flexWrap:"wrap" }}>
-                  {project.client && <span style={{ display:"flex", alignItems:"center", gap:4, fontSize:12.5, color:"var(--text-2)" }}><Tag size={11}/> {project.client}</span>}
-                  {project.start_date && <span style={{ display:"flex", alignItems:"center", gap:4, fontSize:12.5, color:"var(--text-2)" }}><Calendar size={11}/> {new Date(project.start_date).toLocaleDateString("fr-FR")} → {project.end_date?new Date(project.end_date).toLocaleDateString("fr-FR"):"?"}</span>}
-                  {project.budget>0 && <span style={{ display:"flex", alignItems:"center", gap:4, fontSize:12.5, color:"#27500A", fontWeight:500 }}><DollarSign size={11}/> {parseFloat(project.budget).toLocaleString("fr-FR")} €</span>}
-                  {project.team?.length>0 && <span style={{ display:"flex", alignItems:"center", gap:4, fontSize:12.5, color:"var(--text-2)" }}><Users size={11}/> {project.team.length} membres</span>}
+                  {project.client && <span style={{ display:"flex", alignItems:"center", gap:4, fontSize:13.5, color:"var(--text-2)" }}><Tag size={11}/> {project.client}</span>}
+                  {project.start_date && <span style={{ display:"flex", alignItems:"center", gap:4, fontSize:13.5, color:"var(--text-2)" }}><Calendar size={11}/> {new Date(project.start_date).toLocaleDateString("fr-FR")} → {project.end_date?new Date(project.end_date).toLocaleDateString("fr-FR"):"?"}</span>}
+                  {project.budget>0 && <span style={{ display:"flex", alignItems:"center", gap:4, fontSize:13.5, color:"#27500A", fontWeight:500 }}><DollarSign size={11}/> {parseFloat(project.budget).toLocaleString("fr-FR")} €</span>}
+                  {project.team?.length>0 && <span style={{ display:"flex", alignItems:"center", gap:4, fontSize:13.5, color:"var(--text-2)" }}><Users size={11}/> {project.team.length} membres</span>}
                 </div>
               </div>
             </div>
@@ -170,7 +170,7 @@ export default function ProjectPage() {
                   {project.completion??0}%
                 </div>
               </div>
-              <p style={{ fontSize:11.5, color:"var(--text-3)", marginTop:4 }}>Avancement</p>
+              <p style={{ fontSize:13, color:"var(--text-3)", marginTop:4 }}>Avancement</p>
             </div>
           </div>
         </div>
@@ -178,11 +178,11 @@ export default function ProjectPage() {
         <div style={{ padding:"20px 28px" }}>
           {/* Actions */}
           <div style={{ display:"flex", justifyContent:"flex-end", gap:8, marginBottom:16 }}>
-            <Link href={`/projects/${id}/rainbow`} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"rgba(124,58,237,0.15)", border:"1px solid rgba(124,58,237,0.3)", borderRadius:"var(--r8)", fontSize:12, color:"var(--primary-light)", textDecoration:"none", fontWeight:600 }}>🌈 RAINBOW</Link>
-            <Link href={`/projects/${id}/report`} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"var(--primary-bg)", border:"1px solid #B5D4F4", borderRadius:"var(--r8)", fontSize:12, color:"var(--primary-t)", textDecoration:"none", fontWeight:500 }}>
+            <Link href={`/projects/${id}/rainbow`} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"rgba(124,58,237,0.15)", border:"1px solid rgba(124,58,237,0.3)", borderRadius:"var(--r8)", fontSize:13, color:"var(--primary-light)", textDecoration:"none", fontWeight:600 }}>🌈 RAINBOW</Link>
+            <Link href={`/projects/${id}/report`} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"var(--primary-bg)", border:"1px solid #B5D4F4", borderRadius:"var(--r8)", fontSize:13, color:"var(--primary-t)", textDecoration:"none", fontWeight:500 }}>
               <FileText size={13}/> Rapport PDF
             </Link>
-            <Link href={`/projects/${id}/members`} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:"var(--r8)", fontSize:12, color:"var(--text-1)", textDecoration:"none" }}>
+            <Link href={`/projects/${id}/members`} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:"var(--r8)", fontSize:13, color:"var(--text-1)", textDecoration:"none" }}>
               <UserPlus size={13}/> Gérer les membres
             </Link>
           </div>
@@ -227,15 +227,15 @@ export default function ProjectPage() {
             <div style={{ background:"var(--card)", border:"1px solid var(--border)", borderRadius:"var(--r12)", padding:"14px 20px" }}>
               <div style={{ display:"flex", alignItems:"center", gap:6, marginBottom:10 }}>
                 <Users size={13} style={{ color:"var(--text-2)" }}/>
-                <p style={{ fontSize:12.5, fontWeight:600, color:"var(--text-2)", textTransform:"uppercase", letterSpacing:"0.8px", margin:0 }}>Équipe · {project.team.length} membres</p>
+                <p style={{ fontSize:13.5, fontWeight:600, color:"var(--text-2)", textTransform:"uppercase", letterSpacing:"0.8px", margin:0 }}>Équipe · {project.team.length} membres</p>
               </div>
               <div style={{ display:"flex", flexWrap:"wrap", gap:8 }}>
                 {project.team.map((m:string) => (
                   <div key={m} style={{ display:"flex", alignItems:"center", gap:7, padding:"5px 10px", background:"var(--bg)", border:"1px solid var(--border)", borderRadius:20 }}>
-                    <div style={{ width:22, height:22, borderRadius:"50%", background:"var(--primary-bg)", border:"1px solid #B5D4F4", display:"flex", alignItems:"center", justifyContent:"center", fontSize:11.5, fontWeight:700, color:"var(--primary-t)" }}>
+                    <div style={{ width:22, height:22, borderRadius:"50%", background:"var(--primary-bg)", border:"1px solid #B5D4F4", display:"flex", alignItems:"center", justifyContent:"center", fontSize:13, fontWeight:700, color:"var(--primary-t)" }}>
                       {m.charAt(0).toUpperCase()}
                     </div>
-                    <span style={{ fontSize:12.5, color:"var(--text-1)" }}>{m}</span>
+                    <span style={{ fontSize:13.5, color:"var(--text-1)" }}>{m}</span>
                   </div>
                 ))}
               </div>

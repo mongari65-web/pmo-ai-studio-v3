@@ -165,7 +165,7 @@ export default function PMPConseils() {
         {/* Header */}
         <div style={{ display:"flex", alignItems:"flex-start", justifyContent:"space-between", marginBottom:24 }}>
           <div>
-            <p style={{ fontSize:12.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// PRÉPARATION PMP</p>
+            <p style={{ fontSize:13.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// PRÉPARATION PMP</p>
             <h1 style={{ fontSize:22, fontWeight:700, color:"var(--text-1)", margin:"0 0 6px", display:"flex", alignItems:"center", gap:10 }}>
               📖 Guide de l'examen PMP
             </h1>
@@ -207,7 +207,7 @@ export default function PMPConseils() {
                 </div>
                 <div>
                   <h2 style={{ fontSize:18, fontWeight:700, color:active.color, margin:"0 0 2px" }}>{active.title}</h2>
-                  <p style={{ fontSize:12, color:active.color, opacity:0.7, margin:0 }}>
+                  <p style={{ fontSize:13, color:active.color, opacity:0.7, margin:0 }}>
                     {active.content.reduce((s,c) => s + c.items.length, 0)} points clés
                   </p>
                 </div>
@@ -235,24 +235,24 @@ export default function PMPConseils() {
 
             {/* CTA */}
             <div style={{ padding:"16px 24px", borderTop:"1px solid var(--border)", background:"var(--bg)", display:"flex", alignItems:"center", justifyContent:"space-between" }}>
-              <p style={{ fontSize:12, color:"var(--text-3)", margin:0 }}>
+              <p style={{ fontSize:13, color:"var(--text-3)", margin:0 }}>
                 Section {SECTIONS.findIndex(s=>s.id===activeSection)+1} / {SECTIONS.length}
               </p>
               <div style={{ display:"flex", gap:8 }}>
                 {SECTIONS.findIndex(s=>s.id===activeSection) > 0 && (
                   <button onClick={() => setActiveSection(SECTIONS[SECTIONS.findIndex(s=>s.id===activeSection)-1].id)}
-                    style={{ padding:"7px 14px", background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:"var(--r8)", fontSize:12, color:"var(--text-2)", cursor:"pointer" }}>
+                    style={{ padding:"7px 14px", background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:"var(--r8)", fontSize:13, color:"var(--text-2)", cursor:"pointer" }}>
                     ← Précédent
                   </button>
                 )}
                 {SECTIONS.findIndex(s=>s.id===activeSection) < SECTIONS.length-1 && (
                   <button onClick={() => setActiveSection(SECTIONS[SECTIONS.findIndex(s=>s.id===activeSection)+1].id)}
-                    style={{ padding:"7px 14px", background:"var(--primary)", border:"none", borderRadius:"var(--r8)", fontSize:12, fontWeight:600, color:"#fff", cursor:"pointer" }}>
+                    style={{ padding:"7px 14px", background:"var(--primary)", border:"none", borderRadius:"var(--r8)", fontSize:13, fontWeight:600, color:"#fff", cursor:"pointer" }}>
                     Suivant →
                   </button>
                 )}
                 <Link href="/pmp-simulator"
-                  style={{ padding:"7px 14px", background:active.bg, border:`1px solid ${active.color}44`, borderRadius:"var(--r8)", fontSize:12, fontWeight:600, color:active.color, textDecoration:"none" }}>
+                  style={{ padding:"7px 14px", background:active.bg, border:`1px solid ${active.color}44`, borderRadius:"var(--r8)", fontSize:13, fontWeight:600, color:active.color, textDecoration:"none" }}>
                   🎯 S'entraîner
                 </Link>
               </div>

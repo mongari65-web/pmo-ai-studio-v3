@@ -64,7 +64,7 @@ export default function AdminSubscriptionsPage() {
           <h1 style={{ fontSize: 22, fontWeight: 800, color: "var(--text-1)", margin: 0 }}>💳 Abonnements</h1>
           <p style={{ fontSize: 13, color: "var(--text-3)", margin: "4px 0 0" }}>Gestion des abonnements Stripe</p>
         </div>
-        <button onClick={loadSubs} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", border:"1px solid var(--border)", borderRadius:8, background:"transparent", color:"var(--text-2)", fontSize:12, cursor:"pointer" }}>
+        <button onClick={loadSubs} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", border:"1px solid var(--border)", borderRadius:8, background:"transparent", color:"var(--text-2)", fontSize:13, cursor:"pointer" }}>
           <RefreshCw size={13}/> Actualiser
         </button>
       </div>
@@ -81,7 +81,7 @@ export default function AdminSubscriptionsPage() {
         ].map(k => (
           <div key={k.label} style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 10, padding: "12px 14px", textAlign: "center" }}>
             <div style={{ fontSize: 20, fontWeight: 800, color: k.color }}>{k.value}</div>
-            <div style={{ fontSize: 11.5, color: "var(--text-3)", marginTop: 2 }}>{k.label}</div>
+            <div style={{ fontSize: 13, color: "var(--text-3)", marginTop: 2 }}>{k.label}</div>
           </div>
         ))}
       </div>
@@ -89,11 +89,11 @@ export default function AdminSubscriptionsPage() {
       {/* Filtres + recherche */}
       <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
         <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Rechercher par email ou nom..."
-          style={{ flex: 1, minWidth: 200, padding: "7px 12px", border: "1px solid var(--border)", borderRadius: 8, background: "var(--bg)", color: "var(--text-1)", fontSize: 12 }}/>
+          style={{ flex: 1, minWidth: 200, padding: "7px 12px", border: "1px solid var(--border)", borderRadius: 8, background: "var(--bg)", color: "var(--text-1)", fontSize: 13 }}/>
         <div style={{ display: "flex", gap: 4 }}>
           {["all","active","trialing","past_due","starter","pro","premium"].map(f => (
             <button key={f} onClick={() => setFilter(f)}
-              style={{ padding:"5px 12px", borderRadius:20, fontSize:12.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(filter===f?"var(--primary)":"var(--border)"), background:filter===f?"var(--primary-bg)":"transparent", color:filter===f?"var(--primary-light)":"var(--text-3)" }}>
+              style={{ padding:"5px 12px", borderRadius:20, fontSize:13.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(filter===f?"var(--primary)":"var(--border)"), background:filter===f?"var(--primary-bg)":"transparent", color:filter===f?"var(--primary-light)":"var(--text-3)" }}>
               {f === "all" ? "Tous" : f}
             </button>
           ))}
@@ -102,11 +102,11 @@ export default function AdminSubscriptionsPage() {
 
       {/* Tableau */}
       <div style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 12, overflow: "hidden" }}>
-        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
+        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
           <thead>
             <tr style={{ background: "var(--bg)" }}>
               {["Utilisateur", "Plan", "Statut", "Montant", "Renouvellement", "Annulation", "Stripe ID", ""].map(h => (
-                <th key={h} style={{ padding: "10px 12px", textAlign: "left", fontSize: 11.5, fontWeight: 700, color: "var(--text-3)", borderBottom: "2px solid var(--border)", textTransform: "uppercase", whiteSpace: "nowrap" }}>{h}</th>
+                <th key={h} style={{ padding: "10px 12px", textAlign: "left", fontSize: 13, fontWeight: 700, color: "var(--text-3)", borderBottom: "2px solid var(--border)", textTransform: "uppercase", whiteSpace: "nowrap" }}>{h}</th>
               ))}
             </tr>
           </thead>
@@ -121,35 +121,35 @@ export default function AdminSubscriptionsPage() {
               return (
                 <tr key={sub.id} style={{ borderBottom: "1px solid var(--border)", background: idx%2===0?"var(--bg-card)":"var(--bg)" }}>
                   <td style={{ padding: "10px 12px" }}>
-                    <div style={{ fontWeight: 600, color: "var(--text-1)", fontSize: 12 }}>{sub.profile?.full_name || "—"}</div>
-                    <div style={{ fontSize: 11.5, color: "var(--text-3)" }}>{sub.profile?.email || sub.user_id.slice(0,8)}</div>
+                    <div style={{ fontWeight: 600, color: "var(--text-1)", fontSize: 13 }}>{sub.profile?.full_name || "—"}</div>
+                    <div style={{ fontSize: 13, color: "var(--text-3)" }}>{sub.profile?.email || sub.user_id.slice(0,8)}</div>
                   </td>
                   <td style={{ padding: "10px 12px" }}>
-                    <span style={{ padding: "2px 10px", borderRadius: 20, background: planCfg.bg, color: planCfg.color, fontSize: 12.5, fontWeight: 700 }}>
+                    <span style={{ padding: "2px 10px", borderRadius: 20, background: planCfg.bg, color: planCfg.color, fontSize: 13.5, fontWeight: 700 }}>
                       {sub.plan}
                     </span>
                   </td>
                   <td style={{ padding: "10px 12px" }}>
-                    <span style={{ padding: "2px 10px", borderRadius: 20, background: statusCfg.bg, color: statusCfg.color, fontSize: 12.5, fontWeight: 600 }}>
+                    <span style={{ padding: "2px 10px", borderRadius: 20, background: statusCfg.bg, color: statusCfg.color, fontSize: 13.5, fontWeight: 600 }}>
                       {statusCfg.label}
                     </span>
                   </td>
                   <td style={{ padding: "10px 12px", fontWeight: 700, color: planCfg.color }}>{planCfg.amount}€/mois</td>
-                  <td style={{ padding: "10px 12px", color: "var(--text-3)", fontSize: 12.5 }}>
+                  <td style={{ padding: "10px 12px", color: "var(--text-3)", fontSize: 13.5 }}>
                     {sub.current_period_end ? new Date(sub.current_period_end).toLocaleDateString("fr-FR") : "—"}
                   </td>
                   <td style={{ padding: "10px 12px" }}>
                     {sub.cancel_at_period_end
-                      ? <span style={{ fontSize: 11.5, padding: "1px 7px", borderRadius: 6, background: "rgba(249,115,22,0.1)", color: "var(--c-amber)", fontWeight: 600 }}>⚠️ En cours</span>
-                      : <span style={{ fontSize: 11.5, color: "var(--text-3)" }}>—</span>
+                      ? <span style={{ fontSize: 13, padding: "1px 7px", borderRadius: 6, background: "rgba(249,115,22,0.1)", color: "var(--c-amber)", fontWeight: 600 }}>⚠️ En cours</span>
+                      : <span style={{ fontSize: 13, color: "var(--text-3)" }}>—</span>
                     }
                   </td>
-                  <td style={{ padding: "10px 12px", fontFamily: "monospace", fontSize: 11.5, color: "var(--text-3)" }}>
+                  <td style={{ padding: "10px 12px", fontFamily: "monospace", fontSize: 13, color: "var(--text-3)" }}>
                     {sub.stripe_subscription_id?.slice(0, 20)}...
                   </td>
                   <td style={{ padding: "10px 12px" }}>
                     <a href={"https://dashboard.stripe.com/test/subscriptions/"+sub.stripe_subscription_id} target="_blank" rel="noopener noreferrer"
-                      style={{ display:"flex", alignItems:"center", gap:4, fontSize:12.5, color:"var(--primary-light)", textDecoration:"none" }}>
+                      style={{ display:"flex", alignItems:"center", gap:4, fontSize:13.5, color:"var(--primary-light)", textDecoration:"none" }}>
                       <ExternalLink size={11}/> Stripe
                     </a>
                   </td>

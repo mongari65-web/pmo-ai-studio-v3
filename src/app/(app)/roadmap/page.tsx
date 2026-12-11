@@ -161,7 +161,7 @@ export default function RoadmapPage() {
     planned:   items.filter(i=>i.status==="planned").length,
   }
 
-  const inp = { width:"100%", fontSize:12.5, border:"1px solid var(--border)", borderRadius:6, padding:"6px 8px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box" as const }
+  const inp = { width:"100%", fontSize:13.5, border:"1px solid var(--border)", borderRadius:6, padding:"6px 8px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box" as const }
 
   return (
     <AppLayout>
@@ -171,18 +171,18 @@ export default function RoadmapPage() {
         {/* Header */}
         <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between" }}>
           <div>
-            <p style={{ fontSize:11.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// ROADMAP</p>
+            <p style={{ fontSize:13, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// ROADMAP</p>
             <h1 style={{ fontSize:22, fontWeight:800, color:"var(--text-1)", margin:0 }}>Feuille de Route Produit</h1>
             <p style={{ fontSize:13, color:"var(--text-3)", margin:"4px 0 0" }}>Vision trimestrielle — planification stratégique</p>
           </div>
           <div style={{ display:"flex", gap:8 }}>
-            <button onClick={loadData} style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 12px", border:"1px solid var(--border)", borderRadius:8, background:"transparent", color:"var(--text-2)", fontSize:12, cursor:"pointer" }}>
+            <button onClick={loadData} style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 12px", border:"1px solid var(--border)", borderRadius:8, background:"transparent", color:"var(--text-2)", fontSize:13, cursor:"pointer" }}>
               <RefreshCw size={13}/>
             </button>
-            <button onClick={() => { setShowAI(!showAI); setShowForm(false) }} style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 14px", background:"var(--accent-bg, rgba(183,121,31,0.12))", color:"var(--accent, #B7791F)", border:"1px solid var(--accent, #B7791F)", borderRadius:8, fontSize:12, fontWeight:600, cursor:"pointer" }}>
+            <button onClick={() => { setShowAI(!showAI); setShowForm(false) }} style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 14px", background:"var(--accent-bg, rgba(183,121,31,0.12))", color:"var(--accent, #B7791F)", border:"1px solid var(--accent, #B7791F)", borderRadius:8, fontSize:13, fontWeight:600, cursor:"pointer" }}>
               <Sparkles size={13}/> Générer avec l'IA
             </button>
-            <button onClick={() => { setShowForm(!showForm); setShowAI(false) }} style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 14px", background:"var(--primary)", color:"#fff", border:"none", borderRadius:8, fontSize:12, fontWeight:600, cursor:"pointer" }}>
+            <button onClick={() => { setShowForm(!showForm); setShowAI(false) }} style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 14px", background:"var(--primary)", color:"#fff", border:"none", borderRadius:8, fontSize:13, fontWeight:600, cursor:"pointer" }}>
               <Plus size={13}/> Ajouter
             </button>
           </div>
@@ -198,7 +198,7 @@ export default function RoadmapPage() {
           ].map((k, ki) => (
             <div key={ki} style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:10, padding:"10px 14px", textAlign:"center" }}>
               <div style={{ fontSize:20, fontWeight:800, color:k.color }}>{k.value}</div>
-              <div style={{ fontSize:11.5, color:"var(--text-3)", marginTop:2 }}>{k.label}</div>
+              <div style={{ fontSize:13, color:"var(--text-3)", marginTop:2 }}>{k.label}</div>
             </div>
           ))}
         </div>
@@ -207,30 +207,30 @@ export default function RoadmapPage() {
         {showAI && (
           <div style={{ background:"var(--bg-card)", border:"1px solid var(--accent, #B7791F)", borderRadius:12, padding:16 }}>
             <h4 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:"0 0 6px", display:"flex", alignItems:"center", gap:6 }}><Sparkles size={14}/> Générer une roadmap avec l'IA</h4>
-            <p style={{ fontSize:12.5, color:"var(--text-2)", margin:"0 0 12px", lineHeight:1.5 }}>
+            <p style={{ fontSize:13.5, color:"var(--text-2)", margin:"0 0 12px", lineHeight:1.5 }}>
               Décrivez ce que vous voulez planifier : l'IA propose une dizaine d'éléments répartis par trimestre. Vous pourrez ensuite les modifier, les supprimer ou en ajouter à la main.
             </p>
             <div style={{ marginBottom:8 }}>
-              <div style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:3 }}>Objectif et contexte *</div>
+              <div style={{ fontSize:13, color:"var(--text-3)", marginBottom:3 }}>Objectif et contexte *</div>
               <textarea value={aiContext} onChange={e=>setAiContext(e.target.value)} rows={4} style={{ ...inp, resize:"vertical" }}
                 placeholder={"Exemple : Rationaliser le portefeuille applicatif d'un organisme public (120 applications), migrer 30 applications vers le cloud, mettre en place un référentiel unique et former les équipes. Équipe de 8 personnes, budget limité."}/>
             </div>
             <div style={{ display:"grid", gridTemplateColumns:"2fr 1fr", gap:8, marginBottom:8 }}>
-              <div><div style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:3 }}>Projet lié (facultatif)</div>
+              <div><div style={{ fontSize:13, color:"var(--text-3)", marginBottom:3 }}>Projet lié (facultatif)</div>
                 <select value={aiProject} onChange={e=>setAiProject(e.target.value)} style={inp}>
                   <option value="">— Aucun —</option>
                   {projects.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></div>
-              <div><div style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:3 }}>Horizon</div>
+              <div><div style={{ fontSize:13, color:"var(--text-3)", marginBottom:3 }}>Horizon</div>
                 <select value={aiHorizon} onChange={e=>setAiHorizon(+e.target.value)} style={inp}>
                   {[2,3,4,6].map(n=><option key={n} value={n}>{n} trimestres</option>)}</select></div>
             </div>
-            <label style={{ display:"flex", alignItems:"center", gap:6, fontSize:12, color:"var(--text-2)", marginBottom:12, cursor:"pointer" }}>
+            <label style={{ display:"flex", alignItems:"center", gap:6, fontSize:13, color:"var(--text-2)", marginBottom:12, cursor:"pointer" }}>
               <input type="checkbox" checked={aiReplace} onChange={e=>setAiReplace(e.target.checked)}/> Remplacer ma roadmap actuelle (sinon, les éléments sont ajoutés)
             </label>
             <div style={{ display:"flex", gap:8 }}>
-              <button onClick={generateAI} disabled={aiLoading} style={{ padding:"7px 18px", background:"var(--primary)", color:"#fff", border:"none", borderRadius:8, fontSize:12, fontWeight:600, cursor:aiLoading?"wait":"pointer", opacity:aiLoading?0.7:1 }}>
+              <button onClick={generateAI} disabled={aiLoading} style={{ padding:"7px 18px", background:"var(--primary)", color:"#fff", border:"none", borderRadius:8, fontSize:13, fontWeight:600, cursor:aiLoading?"wait":"pointer", opacity:aiLoading?0.7:1 }}>
                 {aiLoading ? "Génération en cours…" : "Générer ma roadmap"}</button>
-              <button onClick={() => setShowAI(false)} style={{ padding:"7px 14px", background:"transparent", border:"1px solid var(--border)", borderRadius:8, fontSize:12, color:"var(--text-2)", cursor:"pointer" }}>Annuler</button>
+              <button onClick={() => setShowAI(false)} style={{ padding:"7px 14px", background:"transparent", border:"1px solid var(--border)", borderRadius:8, fontSize:13, color:"var(--text-2)", cursor:"pointer" }}>Annuler</button>
             </div>
           </div>
         )}
@@ -240,34 +240,34 @@ export default function RoadmapPage() {
             <h4 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:"0 0 8px" }}>+ Nouvel élément de roadmap</h4>
             <div style={{ display:"flex", gap:8, alignItems:"flex-start", background:"var(--bg-card2)", border:"1px solid var(--border)", borderRadius:8, padding:"8px 10px", marginBottom:12 }}>
               <Info size={14} style={{ color:"var(--primary)", flexShrink:0, marginTop:2 }}/>
-              <p style={{ fontSize:12, color:"var(--text-2)", margin:0, lineHeight:1.5 }}>
+              <p style={{ fontSize:13, color:"var(--text-2)", margin:0, lineHeight:1.5 }}>
                 Un élément = un livrable ou un chantier que vous prévoyez de réaliser. Donnez-lui un titre court (verbe + objet, par ex. « Migrer l'annuaire vers le cloud »), choisissez le trimestre visé, puis précisez son importance et où il en est. La description sert à expliquer le quoi et le pourquoi en une ou deux phrases.
               </p>
             </div>
             <div style={{ display:"grid", gridTemplateColumns:"2fr 1fr 1fr 1fr 1fr", gap:8, marginBottom:8 }}>
-              <div><div style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:3 }}>Titre *</div>
+              <div><div style={{ fontSize:13, color:"var(--text-3)", marginBottom:3 }}>Titre *</div>
                 <input value={newItem.title} onChange={e=>setNewItem(p=>({...p,title:e.target.value}))} placeholder="Ex. Migrer l'annuaire vers le cloud" style={inp}/></div>
-              <div><div style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:3 }}>Trimestre</div>
+              <div><div style={{ fontSize:13, color:"var(--text-3)", marginBottom:3 }}>Trimestre</div>
                 <select value={newItem.quarter} onChange={e=>setNewItem(p=>({...p,quarter:e.target.value}))} style={inp}>
-                  {QUARTERS.map(q=><option key={q}>{q}</option>)}</select><div style={{ fontSize:11, color:"var(--text-3)", marginTop:3 }}>Période visée pour la livraison</div></div>
-              <div><div style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:3 }}>Catégorie</div>
+                  {QUARTERS.map(q=><option key={q}>{q}</option>)}</select><div style={{ fontSize:12, color:"var(--text-3)", marginTop:3 }}>Période visée pour la livraison</div></div>
+              <div><div style={{ fontSize:13, color:"var(--text-3)", marginBottom:3 }}>Catégorie</div>
                 <select value={newItem.category} onChange={e=>setNewItem(p=>({...p,category:e.target.value}))} style={inp}>
-                  {CATEGORIES.map(c=><option key={c}>{c}</option>)}</select><div style={{ fontSize:11, color:"var(--text-3)", marginTop:3 }}>{CAT_HINT[newItem.category]}</div></div>
-              <div><div style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:3 }}>Priorité</div>
+                  {CATEGORIES.map(c=><option key={c}>{c}</option>)}</select><div style={{ fontSize:12, color:"var(--text-3)", marginTop:3 }}>{CAT_HINT[newItem.category]}</div></div>
+              <div><div style={{ fontSize:13, color:"var(--text-3)", marginBottom:3 }}>Priorité</div>
                 <select value={newItem.priority} onChange={e=>setNewItem(p=>({...p,priority:e.target.value as any}))} style={inp}>
-                  <option value="high">Haute</option><option value="medium">Moyenne</option><option value="low">Faible</option></select><div style={{ fontSize:11, color:"var(--text-3)", marginTop:3 }}>{PRI_HINT[newItem.priority]}</div></div>
-              <div><div style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:3 }}>Statut</div>
+                  <option value="high">Haute</option><option value="medium">Moyenne</option><option value="low">Faible</option></select><div style={{ fontSize:12, color:"var(--text-3)", marginTop:3 }}>{PRI_HINT[newItem.priority]}</div></div>
+              <div><div style={{ fontSize:13, color:"var(--text-3)", marginBottom:3 }}>Statut</div>
                 <select value={newItem.status} onChange={e=>setNewItem(p=>({...p,status:e.target.value as any}))} style={inp}>
-                  <option value="planned">Planifié</option><option value="in-progress">En cours</option><option value="done">Terminé</option></select><div style={{ fontSize:11, color:"var(--text-3)", marginTop:3 }}>{STATUS_HINT[newItem.status]}</div></div>
+                  <option value="planned">Planifié</option><option value="in-progress">En cours</option><option value="done">Terminé</option></select><div style={{ fontSize:12, color:"var(--text-3)", marginTop:3 }}>{STATUS_HINT[newItem.status]}</div></div>
             </div>
             <div style={{ marginBottom:8 }}>
-              <div style={{ fontSize:11.5, color:"var(--text-3)", marginBottom:3 }}>Description</div>
+              <div style={{ fontSize:13, color:"var(--text-3)", marginBottom:3 }}>Description</div>
               <textarea value={newItem.description} onChange={e=>setNewItem(p=>({...p,description:e.target.value}))} rows={2} placeholder="Ex. Déplacer l'annuaire interne vers un service cloud pour supprimer le serveur vieillissant et fiabiliser les connexions."
                 style={{ ...inp, resize:"vertical" }}/>
             </div>
             <div style={{ display:"flex", gap:8 }}>
-              <button onClick={addItem} style={{ padding:"7px 18px", background:"var(--primary)", color:"#fff", border:"none", borderRadius:8, fontSize:12, fontWeight:600, cursor:"pointer" }}>✓ Ajouter</button>
-              <button onClick={() => { setShowForm(false); setNewItem(empty()) }} style={{ padding:"7px 14px", background:"transparent", border:"1px solid var(--border)", borderRadius:8, fontSize:12, color:"var(--text-2)", cursor:"pointer" }}>Annuler</button>
+              <button onClick={addItem} style={{ padding:"7px 18px", background:"var(--primary)", color:"#fff", border:"none", borderRadius:8, fontSize:13, fontWeight:600, cursor:"pointer" }}>✓ Ajouter</button>
+              <button onClick={() => { setShowForm(false); setNewItem(empty()) }} style={{ padding:"7px 14px", background:"transparent", border:"1px solid var(--border)", borderRadius:8, fontSize:13, color:"var(--text-2)", cursor:"pointer" }}>Annuler</button>
             </div>
           </div>
         )}
@@ -277,7 +277,7 @@ export default function RoadmapPage() {
           <div style={{ display:"flex", gap:4 }}>
             {["all",...QUARTERS].map(q => (
               <button key={q} onClick={()=>setFilterQ(q)}
-                style={{ padding:"5px 12px", borderRadius:20, fontSize:12.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(filterQ===q?"var(--primary)":"var(--border)"), background:filterQ===q?"var(--primary-bg)":"transparent", color:filterQ===q?"var(--primary-light)":"var(--text-3)" }}>
+                style={{ padding:"5px 12px", borderRadius:20, fontSize:13.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(filterQ===q?"var(--primary)":"var(--border)"), background:filterQ===q?"var(--primary-bg)":"transparent", color:filterQ===q?"var(--primary-light)":"var(--text-3)" }}>
                 {q==="all"?"Tous":q}
               </button>
             ))}
@@ -287,7 +287,7 @@ export default function RoadmapPage() {
               const cfg = STATUS_CFG[s as keyof typeof STATUS_CFG]
               return (
                 <button key={s} onClick={()=>setFilterStatus(s)}
-                  style={{ padding:"5px 12px", borderRadius:20, fontSize:12.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(filterStatus===s?(cfg?.color||"var(--primary)"):"var(--border)"), background:filterStatus===s?(cfg?.bg||"var(--primary-bg)"):"transparent", color:filterStatus===s?(cfg?.color||"var(--primary-light)"):"var(--text-3)" }}>
+                  style={{ padding:"5px 12px", borderRadius:20, fontSize:13.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(filterStatus===s?(cfg?.color||"var(--primary)"):"var(--border)"), background:filterStatus===s?(cfg?.bg||"var(--primary-bg)"):"transparent", color:filterStatus===s?(cfg?.color||"var(--primary-light)"):"var(--text-3)" }}>
                   {s==="all"?"Tous statuts":<><Emo e={cfg?.emoji ?? ""}/> {cfg?.label}</>}
                 </button>
               )
@@ -300,7 +300,7 @@ export default function RoadmapPage() {
           <div style={{ textAlign:"center", padding:"60px 20px" }}>
             <div style={{ fontSize:40, marginBottom:12 }}>🗺️</div>
             <p style={{ color:"var(--text-2)", fontSize:14 }}>Roadmap vide</p>
-            <p style={{ color:"var(--text-3)", fontSize:12 }}>Deux façons de démarrer : « Générer avec l'IA » pour obtenir une première roadmap en quelques secondes, ou « Ajouter » pour saisir vos éléments un par un.</p>
+            <p style={{ color:"var(--text-3)", fontSize:13 }}>Deux façons de démarrer : « Générer avec l'IA » pour obtenir une première roadmap en quelques secondes, ou « Ajouter » pour saisir vos éléments un par un.</p>
           </div>
         ) : (
           <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:14 }}>
@@ -309,7 +309,7 @@ export default function RoadmapPage() {
                 {/* Header trimestre */}
                 <div style={{ padding:"10px 14px", borderBottom:"1px solid var(--border)", background:"rgba(47,111,237,0.06)", display:"flex", alignItems:"center", justifyContent:"space-between" }}>
                   <span style={{ fontSize:13, fontWeight:800, color:"var(--primary-light)" }}>{quarter}</span>
-                  <span style={{ fontSize:11.5, padding:"1px 8px", borderRadius:8, background:"var(--primary-bg)", color:"var(--primary-light)", fontWeight:600 }}>{byQuarter[quarter].length}</span>
+                  <span style={{ fontSize:13, padding:"1px 8px", borderRadius:8, background:"var(--primary-bg)", color:"var(--primary-light)", fontWeight:600 }}>{byQuarter[quarter].length}</span>
                 </div>
 
                 {/* Items */}
@@ -340,17 +340,17 @@ export default function RoadmapPage() {
                         ) : (
                           <>
                             <div style={{ display:"flex", alignItems:"flex-start", gap:6, marginBottom:5 }}>
-                              <span style={{ fontSize:12, fontWeight:700, color:"var(--text-1)", flex:1, lineHeight:1.3 }}>{item.title}</span>
+                              <span style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", flex:1, lineHeight:1.3 }}>{item.title}</span>
                               <div style={{ display:"flex", gap:3, flexShrink:0 }}>
                                 <button onClick={() => setEditId(item.id)} style={{ padding:"2px 5px", background:"transparent", border:"1px solid var(--border)", borderRadius:4, cursor:"pointer", color:"var(--text-3)" }}><Pencil size={9}/></button>
                                 <button onClick={() => saveItems(items.filter(i=>i.id!==item.id))} style={{ padding:"2px 5px", background:"transparent", border:"1px solid rgba(239,68,68,0.3)", borderRadius:4, cursor:"pointer", color:"var(--c-red)" }}><Trash2 size={9}/></button>
                               </div>
                             </div>
-                            {item.description && <p style={{ fontSize:11.5, color:"var(--text-3)", margin:"0 0 6px", lineHeight:1.4 }}>{item.description.slice(0,80)}{item.description.length>80?"…":""}</p>}
+                            {item.description && <p style={{ fontSize:13, color:"var(--text-3)", margin:"0 0 6px", lineHeight:1.4 }}>{item.description.slice(0,80)}{item.description.length>80?"…":""}</p>}
                             <div style={{ display:"flex", gap:4, flexWrap:"wrap" }}>
-                              <span style={{ fontSize:11, padding:"1px 6px", borderRadius:4, background:sta.bg, color:sta.color, fontWeight:600 }}><Emo e={sta.emoji}/> {sta.label}</span>
-                              <span style={{ fontSize:11, padding:"1px 6px", borderRadius:4, background:pri.bg, color:pri.color, fontWeight:600 }}>{pri.label}</span>
-                              <span style={{ fontSize:11, padding:"1px 6px", borderRadius:4, background:"var(--bg-card)", color:"var(--text-3)", border:"1px solid var(--border)" }}>{item.category}</span>
+                              <span style={{ fontSize:12, padding:"1px 6px", borderRadius:4, background:sta.bg, color:sta.color, fontWeight:600 }}><Emo e={sta.emoji}/> {sta.label}</span>
+                              <span style={{ fontSize:12, padding:"1px 6px", borderRadius:4, background:pri.bg, color:pri.color, fontWeight:600 }}>{pri.label}</span>
+                              <span style={{ fontSize:12, padding:"1px 6px", borderRadius:4, background:"var(--bg-card)", color:"var(--text-3)", border:"1px solid var(--border)" }}>{item.category}</span>
                             </div>
                           </>
                         )}

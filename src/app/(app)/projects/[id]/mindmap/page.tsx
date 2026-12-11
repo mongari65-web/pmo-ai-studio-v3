@@ -104,7 +104,7 @@ function MindMapSVG({ data, svgRef }: { data: MindMapData; svgRef: React.RefObje
 
       {/* Zoom level */}
       <div style={{position:"absolute",top:12,left:12,zIndex:10}}>
-        <span style={{background:"var(--bg-card)",border:"1px solid var(--border)",borderRadius:8,padding:"5px 10px",fontSize:12.5,color:"var(--text-3)",fontFamily:"var(--font-mono)"}}>
+        <span style={{background:"var(--bg-card)",border:"1px solid var(--border)",borderRadius:8,padding:"5px 10px",fontSize:13.5,color:"var(--text-3)",fontFamily:"var(--font-mono)"}}>
           {Math.round(transform.scale * 100)}% · Molette pour zoomer · Clic+glisser pour déplacer
         </span>
       </div>
@@ -259,12 +259,12 @@ export default function MindMapPage() {
           <div style={{display:"flex",flexDirection:"column",gap:12}}>
             <div style={{display:"flex"}}>
               {mmData.branches?.map(b => (
-                <div key={b.id} style={{display:"inline-flex", padding:"4px 12px", borderRadius:20, margin:4, border:`1px solid ${b.color}44`, background:b.color+"11", color:b.color, fontSize:12, fontWeight:500}}>
+                <div key={b.id} style={{display:"inline-flex", padding:"4px 12px", borderRadius:20, margin:4, border:`1px solid ${b.color}44`, background:b.color+"11", color:b.color, fontSize:13, fontWeight:500}}>
                   {b.label}
                 </div>
               ))}
               <button onClick={() => { if (svgRef.current) exportSVGasPNG(svgRef.current as any, `MindMap_${project?.name ?? "projet"}`) }}
-                style={{display:"flex",alignItems:"center",gap:6,padding:"6px 12px",background:"var(--bg-card)",color:"var(--text-2)",border:"1px solid var(--border)",borderRadius:8,fontSize:12,fontWeight:600,cursor:"pointer"}}>
+                style={{display:"flex",alignItems:"center",gap:6,padding:"6px 12px",background:"var(--bg-card)",color:"var(--text-2)",border:"1px solid var(--border)",borderRadius:8,fontSize:13,fontWeight:600,cursor:"pointer"}}>
                 <Emo e="📸"/> Export PNG
               </button>
             </div>

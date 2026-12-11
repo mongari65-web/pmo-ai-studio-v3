@@ -57,14 +57,14 @@ export default function DependancesSIPage() {
             {deps.map(d => (
               <div key={d.id} style={{ display:"flex", alignItems:"center", gap:12, padding:"12px 14px", background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:10 }}>
                 <div style={{ display:"flex", alignItems:"center", gap:8, minWidth:260 }}>
-                  <span style={{ fontSize:12, fontWeight:700, color:"var(--text-1)" }}>{d.source}</span>
+                  <span style={{ fontSize:13, fontWeight:700, color:"var(--text-1)" }}>{d.source}</span>
                   <ArrowRight size={13} style={{ color:"var(--text-3)" }}/>
-                  <span style={{ fontSize:12, fontWeight:700, color:"var(--text-1)" }}>{d.cible}</span>
+                  <span style={{ fontSize:13, fontWeight:700, color:"var(--text-1)" }}>{d.cible}</span>
                 </div>
-                <span style={{ fontSize:11.5, padding:"2px 8px", background:"rgba(47,111,237,0.12)", color:"var(--primary-light)", borderRadius:20, fontWeight:600 }}>{d.type}</span>
-                <span style={{ flex:1, fontSize:12, color:"var(--text-2)" }}>{d.description}</span>
-                <span style={{ fontSize:11.5, color:"var(--text-3)" }}>{d.frequence}</span>
-                <span style={{ fontSize:11.5, padding:"2px 8px", borderRadius:20, fontWeight:700, color:CRIT_COLOR[d.criticite], background:CRIT_COLOR[d.criticite]+"18" }}>{d.criticite}</span>
+                <span style={{ fontSize:13, padding:"2px 8px", background:"rgba(47,111,237,0.12)", color:"var(--primary-light)", borderRadius:20, fontWeight:600 }}>{d.type}</span>
+                <span style={{ flex:1, fontSize:13, color:"var(--text-2)" }}>{d.description}</span>
+                <span style={{ fontSize:13, color:"var(--text-3)" }}>{d.frequence}</span>
+                <span style={{ fontSize:13, padding:"2px 8px", borderRadius:20, fontWeight:700, color:CRIT_COLOR[d.criticite], background:CRIT_COLOR[d.criticite]+"18" }}>{d.criticite}</span>
                 <button onClick={()=>deleteDep(d.id)} style={{ background:"transparent", border:"none", cursor:"pointer", color:"var(--text-3)" }}><Trash2 size={12}/></button>
               </div>
             ))}
@@ -73,7 +73,7 @@ export default function DependancesSIPage() {
           <div style={{ textAlign:"center", padding:"50px 20px" }}>
             <div style={{ fontSize:40, marginBottom:12 }}>🔗</div>
             <p style={{ color:"var(--text-2)", fontSize:14 }}>Aucune dépendance recensée</p>
-            <p style={{ color:"var(--text-3)", fontSize:12 }}>Générez le registre à partir de votre cartographie</p>
+            <p style={{ color:"var(--text-3)", fontSize:13 }}>Générez le registre à partir de votre cartographie</p>
           </div>
         )}
       </ToolLayout>

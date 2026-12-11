@@ -75,7 +75,7 @@ export default function SettingsPage() {
 
   const Toggle = ({ field }: { field:keyof typeof notifs }) => (
     <button onClick={() => setNotifs(p=>({...p,[field]:!p[field]}))}
-      style={{ display:"flex", alignItems:"center", gap:5, padding:"4px 12px", border:"1px solid "+(notifs[field]?"#22c55e":"var(--border)"), borderRadius:20, background:notifs[field]?"rgba(34,197,94,0.1)":"transparent", color:notifs[field]?"var(--c-green)":"var(--text-3)", fontSize:12, fontWeight:600, cursor:"pointer", flexShrink:0 }}>
+      style={{ display:"flex", alignItems:"center", gap:5, padding:"4px 12px", border:"1px solid "+(notifs[field]?"#22c55e":"var(--border)"), borderRadius:20, background:notifs[field]?"rgba(34,197,94,0.1)":"transparent", color:notifs[field]?"var(--c-green)":"var(--text-3)", fontSize:13, fontWeight:600, cursor:"pointer", flexShrink:0 }}>
       {notifs[field] ? <><ToggleRight size={14}/> Activé</> : <><ToggleLeft size={14}/> Désactivé</>}
     </button>
   )
@@ -87,7 +87,7 @@ export default function SettingsPage() {
         <BackButton href="/dashboard"/>
         {/* Header */}
         <div>
-          <p style={{ fontSize:11.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// COMPTE</p>
+          <p style={{ fontSize:13, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// COMPTE</p>
           <h1 style={{ fontSize:22, fontWeight:800, color:"var(--text-1)", margin:0 }}>Paramètres</h1>
         </div>
 
@@ -98,14 +98,14 @@ export default function SettingsPage() {
           </div>
           <div style={{ flex:1 }}>
             <div style={{ fontSize:16, fontWeight:800, color:"var(--text-1)" }}>{profile.full_name||"Sans nom"}</div>
-            <div style={{ fontSize:12, color:"var(--text-3)", marginTop:2 }}>{profile.email}</div>
+            <div style={{ fontSize:13, color:"var(--text-3)", marginTop:2 }}>{profile.email}</div>
           </div>
           <div style={{ textAlign:"right" }}>
-            <span style={{ fontSize:12.5, padding:"4px 14px", borderRadius:20, background:plan.bg, color:plan.color, fontWeight:700, border:"1px solid "+plan.border }}>
+            <span style={{ fontSize:13.5, padding:"4px 14px", borderRadius:20, background:plan.bg, color:plan.color, fontWeight:700, border:"1px solid "+plan.border }}>
               ✦ {plan.label}
             </span>
             {sub?.status==="trialing" && (
-              <div style={{ fontSize:11.5, color:"var(--c-amber)", marginTop:4 }}>Essai jusqu'au {formatDate(sub.trial_end)}</div>
+              <div style={{ fontSize:13, color:"var(--c-amber)", marginTop:4 }}>Essai jusqu'au {formatDate(sub.trial_end)}</div>
             )}
           </div>
         </div>
@@ -114,7 +114,7 @@ export default function SettingsPage() {
         <div style={{ display:"flex", gap:4, background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:10, padding:4, width:"fit-content" }}>
           {TABS.map(t => (
             <button key={t.id} onClick={() => setActiveTab(t.id)}
-              style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 16px", borderRadius:7, fontSize:12, fontWeight:500, cursor:"pointer", border:"none", background:activeTab===t.id?"var(--primary-bg)":"transparent", color:activeTab===t.id?"var(--primary-light)":"var(--text-2)" }}>
+              style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 16px", borderRadius:7, fontSize:13, fontWeight:500, cursor:"pointer", border:"none", background:activeTab===t.id?"var(--primary-bg)":"transparent", color:activeTab===t.id?"var(--primary-light)":"var(--text-2)" }}>
               <t.icon size={13}/> {t.label}
             </button>
           ))}
@@ -128,19 +128,19 @@ export default function SettingsPage() {
             </h3>
             <div style={{ display:"flex", flexDirection:"column", gap:12 }}>
               <div>
-                <label style={{ fontSize:12.5, fontWeight:600, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", display:"block", marginBottom:5 }}>Nom complet</label>
+                <label style={{ fontSize:13.5, fontWeight:600, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", display:"block", marginBottom:5 }}>Nom complet</label>
                 <input value={profile.full_name} onChange={e=>setProfile(p=>({...p,full_name:e.target.value}))}
                   placeholder="Votre nom"
                   style={{ width:"100%", fontSize:13, border:"1px solid var(--border)", borderRadius:8, padding:"9px 12px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box", outline:"none" }}/>
               </div>
               <div>
-                <label style={{ fontSize:12.5, fontWeight:600, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", display:"block", marginBottom:5 }}>Email</label>
+                <label style={{ fontSize:13.5, fontWeight:600, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", display:"block", marginBottom:5 }}>Email</label>
                 <input value={profile.email} disabled
                   style={{ width:"100%", fontSize:13, border:"1px solid var(--border)", borderRadius:8, padding:"9px 12px", background:"var(--bg)", color:"var(--text-3)", boxSizing:"border-box", opacity:0.7 }}/>
-                <div style={{ fontSize:11.5, color:"var(--text-3)", marginTop:4 }}>L'email ne peut pas être modifié</div>
+                <div style={{ fontSize:13, color:"var(--text-3)", marginTop:4 }}>L'email ne peut pas être modifié</div>
               </div>
               <button onClick={saveProfile} disabled={saving}
-                style={{ display:"flex", alignItems:"center", gap:6, padding:"9px 18px", background:"var(--primary)", color:"#fff", border:"none", borderRadius:8, fontSize:12, fontWeight:600, cursor:"pointer", width:"fit-content", opacity:saving?0.7:1 }}>
+                style={{ display:"flex", alignItems:"center", gap:6, padding:"9px 18px", background:"var(--primary)", color:"#fff", border:"none", borderRadius:8, fontSize:13, fontWeight:600, cursor:"pointer", width:"fit-content", opacity:saving?0.7:1 }}>
                 <Save size={13}/> {saving?"Sauvegarde...":"Sauvegarder"}
               </button>
             </div>
@@ -164,7 +164,7 @@ export default function SettingsPage() {
                 <div key={n.key} style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"10px 14px", background:"var(--bg)", borderRadius:8, border:"1px solid var(--border)" }}>
                   <div>
                     <div style={{ fontSize:13, fontWeight:500, color:"var(--text-1)" }}>{n.label}</div>
-                    <div style={{ fontSize:12.5, color:"var(--text-3)", marginTop:2 }}>{n.desc}</div>
+                    <div style={{ fontSize:13.5, color:"var(--text-3)", marginTop:2 }}>{n.desc}</div>
                   </div>
                   <Toggle field={n.key as keyof typeof notifs}/>
                 </div>
@@ -180,8 +180,8 @@ export default function SettingsPage() {
               <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:"0 0 14px", display:"flex", alignItems:"center", gap:6 }}>
                 <Key size={14}/> Mot de passe
               </h3>
-              <p style={{ fontSize:12, color:"var(--text-3)", margin:"0 0 12px" }}>Un lien de réinitialisation sera envoyé à {profile.email}</p>
-              <button onClick={resetPassword} style={{ display:"flex", alignItems:"center", gap:6, padding:"8px 16px", border:"1px solid var(--border)", borderRadius:8, background:"transparent", color:"var(--text-1)", fontSize:12, fontWeight:500, cursor:"pointer" }}>
+              <p style={{ fontSize:13, color:"var(--text-3)", margin:"0 0 12px" }}>Un lien de réinitialisation sera envoyé à {profile.email}</p>
+              <button onClick={resetPassword} style={{ display:"flex", alignItems:"center", gap:6, padding:"8px 16px", border:"1px solid var(--border)", borderRadius:8, background:"transparent", color:"var(--text-1)", fontSize:13, fontWeight:500, cursor:"pointer" }}>
                 <Key size={12}/> Réinitialiser le mot de passe
               </button>
             </div>
@@ -197,8 +197,8 @@ export default function SettingsPage() {
                   { label:"Dernière connexion", value:user?.last_sign_in_at ? new Date(user.last_sign_in_at).toLocaleDateString("fr-FR") : "—" },
                 ].map(i => (
                   <div key={i.label} style={{ padding:"10px 12px", background:"var(--bg)", borderRadius:8, border:"1px solid var(--border)" }}>
-                    <div style={{ fontSize:11.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", marginBottom:3 }}>{i.label}</div>
-                    <div style={{ fontSize:12, fontWeight:600, color:"var(--text-1)", fontFamily:i.label==="ID Compte"?"monospace":"inherit" }}>{i.value}</div>
+                    <div style={{ fontSize:13, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", marginBottom:3 }}>{i.label}</div>
+                    <div style={{ fontSize:13, fontWeight:600, color:"var(--text-1)", fontFamily:i.label==="ID Compte"?"monospace":"inherit" }}>{i.value}</div>
                   </div>
                 ))}
               </div>
@@ -207,8 +207,8 @@ export default function SettingsPage() {
               <h3 style={{ fontSize:13, fontWeight:700, color:"var(--c-red)", margin:"0 0 8px", display:"flex", alignItems:"center", gap:6 }}>
                 <Trash2 size={14}/> Zone dangereuse
               </h3>
-              <p style={{ fontSize:12, color:"var(--text-3)", margin:"0 0 10px" }}>La suppression de compte est irréversible. Contactez le support.</p>
-              <a href="mailto:support@pmoai.studio" style={{ fontSize:12, color:"var(--c-red)", textDecoration:"underline" }}>
+              <p style={{ fontSize:13, color:"var(--text-3)", margin:"0 0 10px" }}>La suppression de compte est irréversible. Contactez le support.</p>
+              <a href="mailto:support@pmoai.studio" style={{ fontSize:13, color:"var(--c-red)", textDecoration:"underline" }}>
                 Contacter le support →
               </a>
             </div>
@@ -222,19 +222,19 @@ export default function SettingsPage() {
             <div style={{ background:plan.bg, border:"2px solid "+plan.border, borderRadius:12, padding:"18px 20px" }}>
               <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between" }}>
                 <div>
-                  <div style={{ fontSize:12.5, color:plan.color, fontWeight:600, textTransform:"uppercase", letterSpacing:"1px", marginBottom:4 }}>Plan actuel</div>
+                  <div style={{ fontSize:13.5, color:plan.color, fontWeight:600, textTransform:"uppercase", letterSpacing:"1px", marginBottom:4 }}>Plan actuel</div>
                   <div style={{ fontSize:24, fontWeight:900, color:plan.color }}>✦ {plan.label}</div>
                   {sub?.current_period_end && !sub?.cancel_at_period_end && (
-                    <div style={{ fontSize:12.5, color:"var(--text-3)", marginTop:4 }}>Renouvellement le {formatDate(sub.current_period_end)}</div>
+                    <div style={{ fontSize:13.5, color:"var(--text-3)", marginTop:4 }}>Renouvellement le {formatDate(sub.current_period_end)}</div>
                   )}
                   {sub?.cancel_at_period_end && (
-                    <div style={{ fontSize:12.5, color:"var(--c-amber)", marginTop:4 }}>⚠️ Annulation le {formatDate(sub.current_period_end)}</div>
+                    <div style={{ fontSize:13.5, color:"var(--c-amber)", marginTop:4 }}>⚠️ Annulation le {formatDate(sub.current_period_end)}</div>
                   )}
                   {sub?.status==="trialing" && (
-                    <div style={{ fontSize:12.5, color:"var(--c-amber)", marginTop:4 }}>🎁 Essai jusqu'au {formatDate(sub.trial_end)}</div>
+                    <div style={{ fontSize:13.5, color:"var(--c-amber)", marginTop:4 }}>🎁 Essai jusqu'au {formatDate(sub.trial_end)}</div>
                   )}
                   {planId==="free" && (
-                    <div style={{ fontSize:12.5, color:"var(--text-3)", marginTop:4 }}>1 projet · Export basique · 5 génération IA/mois</div>
+                    <div style={{ fontSize:13.5, color:"var(--text-3)", marginTop:4 }}>1 projet · Export basique · 5 génération IA/mois</div>
                   )}
                 </div>
                 <div>
@@ -244,7 +244,7 @@ export default function SettingsPage() {
                     </a>
                   ) : (
                     <button onClick={openPortal} disabled={portalLoading}
-                      style={{ display:"flex", alignItems:"center", gap:6, padding:"10px 16px", border:"1px solid var(--border)", borderRadius:9, background:"var(--bg-card)", color:"var(--text-1)", fontSize:12, fontWeight:500, cursor:"pointer", opacity:portalLoading?0.7:1 }}>
+                      style={{ display:"flex", alignItems:"center", gap:6, padding:"10px 16px", border:"1px solid var(--border)", borderRadius:9, background:"var(--bg-card)", color:"var(--text-1)", fontSize:13, fontWeight:500, cursor:"pointer", opacity:portalLoading?0.7:1 }}>
                       <ExternalLink size={13}/> {portalLoading?"Chargement...":"Gérer l'abonnement"}
                     </button>
                   )}
@@ -261,16 +261,16 @@ export default function SettingsPage() {
               ].map(s => (
                 <div key={s.label} style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:10, padding:"12px 14px", textAlign:"center" }}>
                   <div style={{ fontSize:14, fontWeight:800, color:s.color }}>{s.value}</div>
-                  <div style={{ fontSize:11.5, color:"var(--text-3)", marginTop:3, textTransform:"uppercase", letterSpacing:"0.5px" }}>{s.label}</div>
+                  <div style={{ fontSize:13, color:"var(--text-3)", marginTop:3, textTransform:"uppercase", letterSpacing:"0.5px" }}>{s.label}</div>
                 </div>
               ))}
             </div>
 
             {planId==="free" && (
               <div style={{ background:"rgba(47,111,237,0.06)", border:"1px solid rgba(47,111,237,0.2)", borderRadius:10, padding:"12px 16px", textAlign:"center" }}>
-                <p style={{ fontSize:12, color:"var(--primary-light)", margin:"0 0 8px", fontWeight:600 }}>🚀 Passez au plan Pro</p>
-                <p style={{ fontSize:12.5, color:"var(--text-3)", margin:"0 0 10px" }}>150 générations IA/mois · 20 projets · Tous les outils PMO · Export PDF/Word</p>
-                <a href="/pricing" style={{ fontSize:12, color:"var(--primary-light)", textDecoration:"none", fontWeight:600 }}>Voir les plans →</a>
+                <p style={{ fontSize:13, color:"var(--primary-light)", margin:"0 0 8px", fontWeight:600 }}>🚀 Passez au plan Pro</p>
+                <p style={{ fontSize:13.5, color:"var(--text-3)", margin:"0 0 10px" }}>150 générations IA/mois · 20 projets · Tous les outils PMO · Export PDF/Word</p>
+                <a href="/pricing" style={{ fontSize:13, color:"var(--primary-light)", textDecoration:"none", fontWeight:600 }}>Voir les plans →</a>
               </div>
             )}
           </div>

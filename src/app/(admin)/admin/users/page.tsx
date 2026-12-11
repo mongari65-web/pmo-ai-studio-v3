@@ -89,7 +89,7 @@ export default function AdminUsersPage() {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div>
           <h1 style={{ fontSize: 22, fontWeight: 800, color: 'var(--text-1)', margin: 0 }}>👥 Gestion Utilisateurs</h1>
-          <p style={{ fontSize: 12, color: 'var(--text-3)', margin: '4px 0 0' }}>{users.length} utilisateurs · {totalPaying} payants · {totalMrr}€ MRR</p>
+          <p style={{ fontSize: 13, color: 'var(--text-3)', margin: '4px 0 0' }}>{users.length} utilisateurs · {totalPaying} payants · {totalMrr}€ MRR</p>
         </div>
         <button onClick={load} style={{ ...inp, cursor: 'pointer' }}>🔄 Actualiser</button>
       </div>
@@ -105,7 +105,7 @@ export default function AdminUsersPage() {
           <div key={k.label} style={{ ...card(), borderLeft: `3px solid ${k.bl}`, display: 'flex', alignItems: 'center', gap: 12 }}>
             <div style={{ width: 38, height: 38, borderRadius: 8, background: `${k.bl}22`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, flexShrink: 0 }}>{k.icon}</div>
             <div>
-              <p style={{ fontSize: 11.5, color: 'var(--text-3)', margin: 0, textTransform: 'uppercase' }}>{k.label}</p>
+              <p style={{ fontSize: 13, color: 'var(--text-3)', margin: 0, textTransform: 'uppercase' }}>{k.label}</p>
               <p style={{ fontSize: 22, fontWeight: 800, color: k.color, margin: '2px 0 0', lineHeight: 1 }}>{k.value}</p>
             </div>
           </div>
@@ -122,7 +122,7 @@ export default function AdminUsersPage() {
           <option value="pro">Pro</option>
           <option value="premium">Premium</option>
         </select>
-        <span style={{ fontSize: 12, color: 'var(--text-3)', marginLeft: 'auto' }}>{filtered.length} résultats</span>
+        <span style={{ fontSize: 13, color: 'var(--text-3)', marginLeft: 'auto' }}>{filtered.length} résultats</span>
       </div>
 
       {/* Notification action */}
@@ -142,7 +142,7 @@ export default function AdminUsersPage() {
             <thead>
               <tr style={{ background: 'var(--bg)', borderBottom: '1px solid var(--border)' }}>
                 {['Utilisateur','Plan','Quota IA','Projets','Inscrit','Statut','Actions'].map((h, i) => (
-                  <th key={h} style={{ padding: '12px 14px', textAlign: i >= 5 ? 'center' : 'left', color: 'var(--text-3)', fontWeight: 600, fontSize: 11.5, textTransform: 'uppercase', letterSpacing: '0.05em', whiteSpace: 'nowrap' }}>{h}</th>
+                  <th key={h} style={{ padding: '12px 14px', textAlign: i >= 5 ? 'center' : 'left', color: 'var(--text-3)', fontWeight: 600, fontSize: 13, textTransform: 'uppercase', letterSpacing: '0.05em', whiteSpace: 'nowrap' }}>{h}</th>
                 ))}
               </tr>
             </thead>
@@ -165,13 +165,13 @@ export default function AdminUsersPage() {
                       <div>
                         <p style={{ margin: 0, fontWeight: 600, color: 'var(--text-1)', fontSize: 13 }}>
                           {user.full_name || 'Sans nom'}
-                          {user.is_admin && <span style={{ marginLeft: 6, fontSize: 11.5, background: 'rgba(239,68,68,0.1)', color: '#ef4444', padding: '1px 6px', borderRadius: 4, fontWeight: 700 }}>ADMIN</span>}
+                          {user.is_admin && <span style={{ marginLeft: 6, fontSize: 13, background: 'rgba(239,68,68,0.1)', color: '#ef4444', padding: '1px 6px', borderRadius: 4, fontWeight: 700 }}>ADMIN</span>}
                         </p>
-                        <p style={{ margin: '2px 0 0', fontSize: 12.5, color: 'var(--text-3)' }}>{user.email || user.id.slice(0, 8) + '...'}</p>
+                        <p style={{ margin: '2px 0 0', fontSize: 13.5, color: 'var(--text-3)' }}>{user.email || user.id.slice(0, 8) + '...'}</p>
                       </div>
                     </td>
                     <td style={{ padding: '12px 14px' }}>
-                      <span style={{ fontSize: 12.5, fontWeight: 700, padding: '3px 10px', borderRadius: 20, background: cfg.bg, color: cfg.color, border: `1px solid ${cfg.border}` }}>
+                      <span style={{ fontSize: 13.5, fontWeight: 700, padding: '3px 10px', borderRadius: 20, background: cfg.bg, color: cfg.color, border: `1px solid ${cfg.border}` }}>
                         {cfg.label}
                       </span>
                     </td>
@@ -180,31 +180,31 @@ export default function AdminUsersPage() {
                         <div style={{ flex: 1, height: 5, background: 'var(--border)', borderRadius: 3 }}>
                           <div style={{ width: `${pct}%`, height: '100%', background: quotaColor, borderRadius: 3 }} />
                         </div>
-                        <span style={{ fontSize: 11.5, color: 'var(--text-3)', whiteSpace: 'nowrap' }}>{used}/{limit}</span>
+                        <span style={{ fontSize: 13, color: 'var(--text-3)', whiteSpace: 'nowrap' }}>{used}/{limit}</span>
                       </div>
                     </td>
                     <td style={{ padding: '12px 14px', color: 'var(--text-2)', textAlign: 'center' }}>{user.project_count ?? 0}</td>
-                    <td style={{ padding: '12px 14px', color: 'var(--text-3)', fontSize: 12.5, whiteSpace: 'nowrap' }}>
+                    <td style={{ padding: '12px 14px', color: 'var(--text-3)', fontSize: 13.5, whiteSpace: 'nowrap' }}>
                       {new Date(user.created_at).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: '2-digit' })}
                     </td>
                     <td style={{ padding: '12px 14px', textAlign: 'center' }}>
                       {user.is_banned
-                        ? <span style={{ fontSize: 11.5, fontWeight: 700, color: '#ef4444' }}>🚫 Banni</span>
-                        : <span style={{ fontSize: 11.5, fontWeight: 700, color: '#22c55e' }}>✓ Actif</span>}
+                        ? <span style={{ fontSize: 13, fontWeight: 700, color: '#ef4444' }}>🚫 Banni</span>
+                        : <span style={{ fontSize: 13, fontWeight: 700, color: '#22c55e' }}>✓ Actif</span>}
                     </td>
                     <td style={{ padding: '12px 14px' }}>
                       <div style={{ display: 'flex', gap: 5, justifyContent: 'center', flexWrap: 'wrap' }}>
                         {/* Upgrade plan */}
                         <button
                           onClick={() => setUpgradeModal(user.id)}
-                          style={{ fontSize: 11.5, padding: '4px 8px', borderRadius: 5, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text-2)', cursor: 'pointer', whiteSpace: 'nowrap' }}>
+                          style={{ fontSize: 13, padding: '4px 8px', borderRadius: 5, border: '1px solid var(--border)', background: 'var(--bg)', color: 'var(--text-2)', cursor: 'pointer', whiteSpace: 'nowrap' }}>
                           ⬆️ Plan
                         </button>
                         {/* Reset quota */}
                         <button
                           onClick={() => doAction('reset_quota', user.id)}
                           disabled={!!actionLoading}
-                          style={{ fontSize: 11.5, padding: '4px 8px', borderRadius: 5, border: '1px solid rgba(245,158,11,0.3)', background: 'rgba(245,158,11,0.06)', color: '#f59e0b', cursor: 'pointer', whiteSpace: 'nowrap' }}>
+                          style={{ fontSize: 13, padding: '4px 8px', borderRadius: 5, border: '1px solid rgba(245,158,11,0.3)', background: 'rgba(245,158,11,0.06)', color: '#f59e0b', cursor: 'pointer', whiteSpace: 'nowrap' }}>
                           {isLoading('reset_quota') ? '⏳' : '🔄 Quota'}
                         </button>
                         {/* Ban/Unban */}
@@ -212,14 +212,14 @@ export default function AdminUsersPage() {
                           <button
                             onClick={() => doAction('unban', user.id)}
                             disabled={!!actionLoading}
-                            style={{ fontSize: 11.5, padding: '4px 8px', borderRadius: 5, border: '1px solid rgba(34,197,94,0.3)', background: 'rgba(34,197,94,0.06)', color: '#22c55e', cursor: 'pointer', whiteSpace: 'nowrap' }}>
+                            style={{ fontSize: 13, padding: '4px 8px', borderRadius: 5, border: '1px solid rgba(34,197,94,0.3)', background: 'rgba(34,197,94,0.06)', color: '#22c55e', cursor: 'pointer', whiteSpace: 'nowrap' }}>
                             {isLoading('unban') ? '⏳' : '✅ Débannir'}
                           </button>
                         ) : (
                           <button
                             onClick={() => { if (confirm(`Bannir ${user.full_name || user.email} ?`)) doAction('ban', user.id) }}
                             disabled={!!actionLoading}
-                            style={{ fontSize: 11.5, padding: '4px 8px', borderRadius: 5, border: '1px solid rgba(239,68,68,0.3)', background: 'rgba(239,68,68,0.06)', color: '#ef4444', cursor: 'pointer', whiteSpace: 'nowrap' }}>
+                            style={{ fontSize: 13, padding: '4px 8px', borderRadius: 5, border: '1px solid rgba(239,68,68,0.3)', background: 'rgba(239,68,68,0.06)', color: '#ef4444', cursor: 'pointer', whiteSpace: 'nowrap' }}>
                             {isLoading('ban') ? '⏳' : '🚫 Bannir'}
                           </button>
                         )}
@@ -240,7 +240,7 @@ export default function AdminUsersPage() {
           <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 16, padding: 28, minWidth: 320, maxWidth: 400 }}
             onClick={e => e.stopPropagation()}>
             <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-1)', margin: '0 0 16px' }}>⬆️ Changer le plan</h3>
-            <p style={{ fontSize: 12, color: 'var(--text-3)', margin: '0 0 14px' }}>
+            <p style={{ fontSize: 13, color: 'var(--text-3)', margin: '0 0 14px' }}>
               Utilisateur : <strong style={{ color: 'var(--text-1)' }}>
                 {users.find(u => u.id === upgradeModal)?.full_name || upgradeModal.slice(0, 8)}
               </strong>
