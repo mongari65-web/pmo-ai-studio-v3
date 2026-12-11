@@ -2,6 +2,8 @@
 import React, { useState, useEffect } from "react"
 import { LogoIcon } from "@/components/ui/LogoSVG"
 import Sidebar from "@/components/layout/Sidebar"
+import { useTheme } from "@/hooks/useTheme"
+import { Sun, Moon } from "@phosphor-icons/react"
 
 const INSPIRE = [
   "Un bon CP anticipe, il ne subit pas.",
@@ -56,6 +58,7 @@ const S: Record<string,string> = {
 }
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
+  const { theme, toggle: toggleTheme } = useTheme()
   return (
     <div style={{ display:"flex", height:"100vh", background:"var(--bg)", overflow:"hidden" }}>
       <div className="no-print"><Sidebar/></div>
@@ -79,6 +82,13 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             </div>
             <div style={{ display:"flex", flexDirection:"column", alignItems:"flex-end", gap:8 }}>
               <div style={{ display:"flex", alignItems:"center", gap:10 }}>
+                <button onClick={toggleTheme} title={theme==="light"?"Passer en thème sombre":"Passer en thème clair"} aria-label="Changer de thème"
+                  style={{ display:"flex", alignItems:"center", gap:8, height:40, padding:"0 14px", marginRight:10, borderRadius:10, background:"rgba(232,194,106,0.2)", border:"1.5px solid #E8C26A", color:"#F3D58A", fontSize:13, fontWeight:600, cursor:"pointer", fontFamily:"inherit", transition:"all 0.2s" }}
+                  onMouseEnter={e=>{e.currentTarget.style.background="rgba(232,194,106,0.36)"}}
+                  onMouseLeave={e=>{e.currentTarget.style.background="rgba(232,194,106,0.2)"}}>
+                  {theme==="light" ? <Moon size={24} weight="duotone"/> : <Sun size={24} weight="duotone"/>}
+                  <span>{theme==="light" ? "Thème sombre" : "Thème clair"}</span>
+                </button>
                 <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:2 }}>
                   <svg width="28" height="20" viewBox="0 0 28 20" fill="none"><path d="M2 3 L8 13 L14 17 L20 13 L26 3" stroke="#A9C8FF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><circle cx="14" cy="17" r="2" fill="#A9C8FF"/><circle cx="2" cy="3" r="1.5" fill="#2F6FED"/><circle cx="26" cy="3" r="1.5" fill="#2F6FED"/></svg>
                   <span style={{ fontSize:8, color:"rgba(255,255,255,0.45)" }}>Cycle V</span>
