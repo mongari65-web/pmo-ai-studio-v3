@@ -73,7 +73,7 @@ html[data-theme="light"]{
 }
 html[data-theme="light"] td{border-bottom-color:rgba(27,36,51,0.07)}
 html[data-theme="light"] input,html[data-theme="light"] textarea,html[data-theme="light"] select{color-scheme:light}
-html{scroll-behavior:smooth;background:var(--bg)}
+html{scroll-behavior:smooth;background:var(--bg);overflow-x:hidden;max-width:100%}
 body{
   font-family:var(--font-body);
   background:var(--bg);
