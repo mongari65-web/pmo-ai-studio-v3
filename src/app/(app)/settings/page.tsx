@@ -92,16 +92,16 @@ export default function SettingsPage() {
         </div>
 
         {/* Avatar card */}
-        <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:14, padding:"18px 20px", display:"flex", alignItems:"center", gap:16 }}>
+        <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:14, padding:"18px 20px", display:"flex", alignItems:"center", gap:16, flexWrap:"wrap" }}>
           <div style={{ width:56, height:56, borderRadius:"50%", background:"var(--primary-bg)", border:"2px solid rgba(47,111,237,0.4)", display:"flex", alignItems:"center", justifyContent:"center", fontSize:22, fontWeight:800, color:"var(--primary-light)", flexShrink:0 }}>
             {initials}
           </div>
-          <div style={{ flex:1 }}>
+          <div style={{ flex:"1 1 160px", minWidth:0 }}>
             <div style={{ fontSize:16, fontWeight:800, color:"var(--text-1)" }}>{profile.full_name||"Sans nom"}</div>
             <div style={{ fontSize:13, color:"var(--text-3)", marginTop:2 }}>{profile.email}</div>
           </div>
           <div style={{ textAlign:"right" }}>
-            <span style={{ fontSize:13.5, padding:"4px 14px", borderRadius:20, background:plan.bg, color:plan.color, fontWeight:700, border:"1px solid "+plan.border }}>
+            <span style={{ fontSize:13.5, padding:"4px 14px", borderRadius:20, whiteSpace:"nowrap", display:"inline-block", background:plan.bg, color:plan.color, fontWeight:700, border:"1px solid "+plan.border }}>
               ✦ {plan.label}
             </span>
             {sub?.status==="trialing" && (
@@ -111,10 +111,10 @@ export default function SettingsPage() {
         </div>
 
         {/* Tabs */}
-        <div style={{ display:"flex", gap:4, background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:10, padding:4, width:"fit-content" }}>
+        <div style={{ display:"flex", gap:4, background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:10, padding:4, width:"fit-content", maxWidth:"100%", overflowX:"auto" }}>
           {TABS.map(t => (
             <button key={t.id} onClick={() => setActiveTab(t.id)}
-              style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 16px", borderRadius:7, fontSize:13, fontWeight:500, cursor:"pointer", border:"none", background:activeTab===t.id?"var(--primary-bg)":"transparent", color:activeTab===t.id?"var(--primary-light)":"var(--text-2)" }}>
+              style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 16px", borderRadius:7, fontSize:13, fontWeight:500, cursor:"pointer", border:"none", flexShrink:0, whiteSpace:"nowrap", background:activeTab===t.id?"var(--primary-bg)":"transparent", color:activeTab===t.id?"var(--primary-light)":"var(--text-2)" }}>
               <t.icon size={13}/> {t.label}
             </button>
           ))}
