@@ -3,6 +3,7 @@ import BackButton from "@/components/ui/BackButton"
 import { useState, useEffect, useCallback } from "react"
 import ProGate from "@/components/ProGate"
 import AppLayout from "@/components/layout/AppLayout"
+import PageTabs from "@/components/layout/PageTabs"
 import Link from "next/link"
 import { createClient } from "@/lib/supabase/client"
 import { Clock, RotateCcw, ChevronRight, ChevronLeft } from "lucide-react"
@@ -193,6 +194,7 @@ export default function PMPSimulatorPage() {
 
   return (
     <AppLayout>
+      <PageTabs tabs={[{ href:"/simulateur-certif", label:"Simulateur d'examen" },{ href:"/quiz-certif", label:"Quiz rapide" }]}/>
     <ProGate feature="pmp-simulator" featureLabel="Simulateur PMP">
       <div style={{ padding:"24px 28px", background:"var(--bg)", minHeight:"100%" }}>
 

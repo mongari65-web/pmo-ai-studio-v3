@@ -2,6 +2,7 @@
 import BackButton from "@/components/ui/BackButton"
 import { useState, useEffect, useCallback } from "react"
 import AppLayout from "@/components/layout/AppLayout"
+import PageTabs from "@/components/layout/PageTabs"
 import { createClient } from "@/lib/supabase/client"
 import Link from "next/link"
 import { Clock, RotateCcw, ChevronRight, Target, Trophy, BookOpen, Zap } from "lucide-react"
@@ -111,6 +112,7 @@ export default function QuizPMIPage() {
 
   return (
     <AppLayout>
+      <PageTabs tabs={[{ href:"/simulateur-certif", label:"Simulateur d'examen" },{ href:"/quiz-certif", label:"Quiz rapide" }]}/>
       <div style={{ padding:"20px 24px", background:"var(--bg)", minHeight:"100%", display:"flex", flexDirection:"column", gap:16 }}>
 
         <BackButton href="/dashboard"/>

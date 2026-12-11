@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react"
 import { createClient } from "@/lib/supabase/client"
 import AppLayout from "@/components/layout/AppLayout"
+import PageTabs from "@/components/layout/PageTabs"
 import { Users, Share2, Crown, Eye, Edit3, Search, Mail, FolderOpen } from "lucide-react"
 import Link from "next/link"
 
@@ -44,6 +45,7 @@ export default function MembersPage() {
 
   return (
     <AppLayout>
+      <PageTabs tabs={[{ href:"/members", label:"Mes collaborateurs" },{ href:"/share", label:"Partager des projets" }]}/>
       <div style={{ padding:"20px 24px 32px", background:"var(--bg)", minHeight:"100%", display:"flex", flexDirection:"column", gap:20 }}>
         <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between" }}>
           <div>
