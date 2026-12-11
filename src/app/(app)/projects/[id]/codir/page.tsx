@@ -113,19 +113,19 @@ export default function CODIRPage() {
         {/* Contrôles */}
         <div style={{ display:"flex", gap:10, marginBottom:16, alignItems:"center", flexWrap:"wrap" }}>
           <div style={{ display:"flex", gap:8, alignItems:"center" }}>
-            <div style={{ fontSize:11, color:"var(--text-3)" }}>N° rapport :</div>
-            <input value={reportNum} onChange={e=>setReportNum(e.target.value)} style={{ width:60, fontSize:11, border:"1px solid var(--border)", borderRadius:6, padding:"5px 8px", background:"var(--bg)", color:"var(--text-1)" }}/>
+            <div style={{ fontSize:13, color:"var(--text-3)" }}>N° rapport :</div>
+            <input value={reportNum} onChange={e=>setReportNum(e.target.value)} style={{ width:60, fontSize:13, border:"1px solid var(--border)", borderRadius:6, padding:"5px 8px", background:"var(--bg)", color:"var(--text-1)" }}/>
           </div>
           <div style={{ display:"flex", gap:8, alignItems:"center" }}>
-            <div style={{ fontSize:11, color:"var(--text-3)" }}>Date :</div>
-            <input type="date" value={reportDate} onChange={e=>setReportDate(e.target.value)} style={{ fontSize:11, border:"1px solid var(--border)", borderRadius:6, padding:"5px 8px", background:"var(--bg)", color:"var(--text-1)" }}/>
+            <div style={{ fontSize:13, color:"var(--text-3)" }}>Date :</div>
+            <input type="date" value={reportDate} onChange={e=>setReportDate(e.target.value)} style={{ fontSize:13, border:"1px solid var(--border)", borderRadius:6, padding:"5px 8px", background:"var(--bg)", color:"var(--text-1)" }}/>
           </div>
-          <button onClick={() => setPreview(!preview)} style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 14px", border:"1px solid var(--border)", borderRadius:8, background:preview?"var(--primary-bg)":"transparent", color:preview?"var(--primary-light)":"var(--text-2)", fontSize:12, cursor:"pointer" }}>
+          <button onClick={() => setPreview(!preview)} style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 14px", border:"1px solid var(--border)", borderRadius:8, background:preview?"var(--primary-bg)":"transparent", color:preview?"var(--primary-light)":"var(--text-2)", fontSize:13.5, cursor:"pointer" }}>
             {preview?<><EyeOff size={12}/> Éditer</>:<><Eye size={12}/> Aperçu</>}
           </button>
           <GammaExport type="codir" projectName={project?.name??""} data={{ cpi, spi, rag:ragScore>=75?"VERT":ragScore>=50?"AMBRE":"ROUGE", completion:project?.completion??0, raidCrit:raidCrit.length, jalons:jalonsNext.map((j:any)=>({name:j.name,daysLeft:Math.round((new Date(j.date).getTime()-Date.now())/86400000)})) }}/>
-          <a href={`/api/export/pptx/${id}`} download style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 14px", border:"1px solid rgba(47,111,237,0.3)", borderRadius:8, background:"rgba(47,111,237,0.08)", color:"var(--primary-light)", fontSize:12, cursor:"pointer", textDecoration:"none" }}><Download size={13}/> Export PPTX</a>
-          <button onClick={print} style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 14px", border:"1px solid var(--border)", borderRadius:8, background:"transparent", color:"var(--text-2)", fontSize:12, cursor:"pointer", marginLeft:"auto" }}>
+          <a href={`/api/export/pptx/${id}`} download style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 14px", border:"1px solid rgba(47,111,237,0.3)", borderRadius:8, background:"rgba(47,111,237,0.08)", color:"var(--primary-light)", fontSize:13.5, cursor:"pointer", textDecoration:"none" }}><Download size={13}/> Export PPTX</a>
+          <button onClick={print} style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 14px", border:"1px solid var(--border)", borderRadius:8, background:"transparent", color:"var(--text-2)", fontSize:13.5, cursor:"pointer", marginLeft:"auto" }}>
             <Printer size={13}/> Imprimer / PDF
           </button>
         </div>
@@ -133,21 +133,21 @@ export default function CODIRPage() {
         {/* Édition commentaires */}
         {!preview && (
           <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px", marginBottom:16, display:"flex", flexDirection:"column", gap:10 }}>
-            <h4 style={{ fontSize:12, fontWeight:700, color:"var(--text-1)", margin:0 }}><Emo e="✏️"/> Commentaires manuels</h4>
+            <h4 style={{ fontSize:13.5, fontWeight:700, color:"var(--text-1)", margin:0 }}><Emo e="✏️"/> Commentaires manuels</h4>
             <div>
-              <div style={{ fontSize:10, color:"var(--text-3)", marginBottom:3, textTransform:"uppercase", fontWeight:600 }}>Synthèse / Faits marquants</div>
+              <div style={{ fontSize:12.5, color:"var(--text-3)", marginBottom:3, textTransform:"uppercase", fontWeight:600 }}>Synthèse / Faits marquants</div>
               <textarea value={commentary} onChange={e=>setCommentary(e.target.value)} rows={4} placeholder="Résumé de la période, faits marquants..."
-                style={{ width:"100%", fontSize:12, border:"1px solid var(--border)", borderRadius:7, padding:"8px 10px", background:"var(--bg)", color:"var(--text-1)", resize:"vertical", boxSizing:"border-box" }}/>
+                style={{ width:"100%", fontSize:13.5, border:"1px solid var(--border)", borderRadius:7, padding:"8px 10px", background:"var(--bg)", color:"var(--text-1)", resize:"vertical", boxSizing:"border-box" }}/>
             </div>
             <div>
-              <div style={{ fontSize:10, color:"var(--text-3)", marginBottom:3, textTransform:"uppercase", fontWeight:600 }}>Décisions demandées</div>
+              <div style={{ fontSize:12.5, color:"var(--text-3)", marginBottom:3, textTransform:"uppercase", fontWeight:600 }}>Décisions demandées</div>
               <textarea value={decisions} onChange={e=>setDecisions(e.target.value)} rows={3} placeholder="Une décision par ligne..."
-                style={{ width:"100%", fontSize:12, border:"1px solid var(--border)", borderRadius:7, padding:"8px 10px", background:"var(--bg)", color:"var(--text-1)", resize:"vertical", boxSizing:"border-box" }}/>
+                style={{ width:"100%", fontSize:13.5, border:"1px solid var(--border)", borderRadius:7, padding:"8px 10px", background:"var(--bg)", color:"var(--text-1)", resize:"vertical", boxSizing:"border-box" }}/>
             </div>
             <div>
-              <div style={{ fontSize:10, color:"var(--text-3)", marginBottom:3, textTransform:"uppercase", fontWeight:600 }}>Prochaines étapes</div>
+              <div style={{ fontSize:12.5, color:"var(--text-3)", marginBottom:3, textTransform:"uppercase", fontWeight:600 }}>Prochaines étapes</div>
               <textarea value={nextSteps} onChange={e=>setNextSteps(e.target.value)} rows={3} placeholder="Une action par ligne..."
-                style={{ width:"100%", fontSize:12, border:"1px solid var(--border)", borderRadius:7, padding:"8px 10px", background:"var(--bg)", color:"var(--text-1)", resize:"vertical", boxSizing:"border-box" }}/>
+                style={{ width:"100%", fontSize:13.5, border:"1px solid var(--border)", borderRadius:7, padding:"8px 10px", background:"var(--bg)", color:"var(--text-1)", resize:"vertical", boxSizing:"border-box" }}/>
             </div>
           </div>
         )}
@@ -160,14 +160,14 @@ export default function CODIRPage() {
             {/* En-tête */}
             <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-start", marginBottom:20, paddingBottom:14, borderBottom:"2px solid #1e3a5f" }}>
               <div>
-                <div style={{ fontSize:9, fontWeight:700, color:"#1e3a5f", textTransform:"uppercase", letterSpacing:"2px", marginBottom:4 }}>Rapport de Comité de Pilotage</div>
+                <div style={{ fontSize:11.5, fontWeight:700, color:"#1e3a5f", textTransform:"uppercase", letterSpacing:"2px", marginBottom:4 }}>Rapport de Comité de Pilotage</div>
                 <h1 style={{ fontSize:18, fontWeight:900, color:"#111", margin:"0 0 4px" }}>{project?.name || "Projet"}</h1>
-                <div style={{ fontSize:11, color:"#64748b" }}>{project?.description?.slice(0,100)}</div>
+                <div style={{ fontSize:13, color:"#64748b" }}>{project?.description?.slice(0,100)}</div>
               </div>
               <div style={{ textAlign:"right" }}>
                 <div style={{ fontSize:28, fontWeight:900, color:RAGc, lineHeight:1 }}>{RAGl}</div>
-                <div style={{ fontSize:10, color:"#64748b", marginTop:4 }}>Score : {ragScore}/100</div>
-                <div style={{ fontSize:10, color:"#64748b" }}>Rapport N°{reportNum} · {new Date(reportDate).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}</div>
+                <div style={{ fontSize:12.5, color:"#64748b", marginTop:4 }}>Score : {ragScore}/100</div>
+                <div style={{ fontSize:12.5, color:"#64748b" }}>Rapport N°{reportNum} · {new Date(reportDate).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}</div>
               </div>
             </div>
 
@@ -182,7 +182,7 @@ export default function CODIRPage() {
                 { label:"Risques crit",value:raidCrit.length,                  color:raidCrit.length>0?"#ef4444":"#22c55e" },
               ].map(k => (
                 <div key={k.label} style={{ background:"#f8fafc", borderRadius:7, padding:"8px 10px", textAlign:"center", border:"1px solid #e2e8f0" }}>
-                  <div style={{ fontSize:9, color:"#64748b", textTransform:"uppercase", letterSpacing:"0.5px", marginBottom:3 }}>{k.label}</div>
+                  <div style={{ fontSize:11.5, color:"#64748b", textTransform:"uppercase", letterSpacing:"0.5px", marginBottom:3 }}>{k.label}</div>
                   <div style={{ fontSize:16, fontWeight:900, color:k.color }}>{k.value}</div>
                 </div>
               ))}
@@ -192,7 +192,7 @@ export default function CODIRPage() {
             <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:16, marginBottom:16 }}>
               {/* EVM détail */}
               <div style={{ border:"1px solid #e2e8f0", borderRadius:8, overflow:"hidden" }}>
-                <div style={{ background:"#1e3a5f", color:"#fff", padding:"7px 12px", fontSize:10, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}><Emo e="📊"/> Indicateurs EVM — {MONTHS[cp]}</div>
+                <div style={{ background:"#1e3a5f", color:"#fff", padding:"7px 12px", fontSize:12.5, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}><Emo e="📊"/> Indicateurs EVM — {MONTHS[cp]}</div>
                 <div style={{ padding:"10px 12px" }}>
                   {evmTasks.length > 0 ? (
                     <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:6 }}>
@@ -204,21 +204,21 @@ export default function CODIRPage() {
                         { label:"SV — Écart délai",      value:fmtSign(sv),   color:sv>=0?"#22c55e":"#ef4444" },
                         { label:"VAC — Écart à fin",     value:fmtSign(vac),  color:vac>=0?"#22c55e":"#ef4444" },
                       ].map(m => (
-                        <div key={m.label} style={{ display:"flex", justifyContent:"space-between", padding:"3px 0", borderBottom:"1px solid #f1f5f9", fontSize:11 }}>
+                        <div key={m.label} style={{ display:"flex", justifyContent:"space-between", padding:"3px 0", borderBottom:"1px solid #f1f5f9", fontSize:13 }}>
                           <span style={{ color:"#64748b" }}>{m.label}</span>
                           <span style={{ fontWeight:700, color:m.color }}>{m.value}</span>
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <p style={{ fontSize:11, color:"#94a3b8", textAlign:"center", padding:"10px 0", margin:0 }}>Aucune donnée EVM — générez un Budget EVM</p>
+                    <p style={{ fontSize:13, color:"#94a3b8", textAlign:"center", padding:"10px 0", margin:0 }}>Aucune donnée EVM — générez un Budget EVM</p>
                   )}
                 </div>
               </div>
 
               {/* RAID résumé */}
               <div style={{ border:"1px solid #e2e8f0", borderRadius:8, overflow:"hidden" }}>
-                <div style={{ background:"#7f1d1d", color:"#fff", padding:"7px 12px", fontSize:10, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}><Emo e="⚠️"/> RAID — Risques & Actions</div>
+                <div style={{ background:"#7f1d1d", color:"#fff", padding:"7px 12px", fontSize:12.5, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}><Emo e="⚠️"/> RAID — Risques & Actions</div>
                 <div style={{ padding:"10px 12px" }}>
                   <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:6, marginBottom:10 }}>
                     {[
@@ -228,27 +228,27 @@ export default function CODIRPage() {
                     ].map(k => (
                       <div key={k.label} style={{ textAlign:"center", background:"#f8fafc", borderRadius:5, padding:"5px" }}>
                         <div style={{ fontSize:16, fontWeight:800, color:k.color }}>{k.value}</div>
-                        <div style={{ fontSize:9, color:"#64748b" }}>{k.label}</div>
+                        <div style={{ fontSize:11.5, color:"#64748b" }}>{k.label}</div>
                       </div>
                     ))}
                   </div>
                   {raidCrit.slice(0,3).map((r:any,i:number) => (
-                    <div key={i} style={{ padding:"4px 8px", background:"#fef2f2", borderRadius:5, borderLeft:"3px solid #ef4444", marginBottom:4, fontSize:10 }}>
+                    <div key={i} style={{ padding:"4px 8px", background:"#fef2f2", borderRadius:5, borderLeft:"3px solid #ef4444", marginBottom:4, fontSize:12.5 }}>
                       <span style={{ fontWeight:700, color:"#dc2626" }}>{r.title}</span>
                       {r.owner && <span style={{ color:"#64748b" }}> — {r.owner}</span>}
                     </div>
                   ))}
-                  {raidCrit.length===0 && <p style={{ fontSize:11, color:"#15803d", textAlign:"center", margin:0 }}><Emo e="✅"/> Aucun risque critique</p>}
+                  {raidCrit.length===0 && <p style={{ fontSize:13, color:"#15803d", textAlign:"center", margin:0 }}><Emo e="✅"/> Aucun risque critique</p>}
                 </div>
               </div>
             </div>
 
             {/* Jalons */}
             <div style={{ border:"1px solid #e2e8f0", borderRadius:8, overflow:"hidden", marginBottom:16 }}>
-              <div style={{ background:"#065f46", color:"#fff", padding:"7px 12px", fontSize:10, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}><Emo e="🏁"/> Jalons — Prochaines échéances</div>
+              <div style={{ background:"#065f46", color:"#fff", padding:"7px 12px", fontSize:12.5, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}><Emo e="🏁"/> Jalons — Prochaines échéances</div>
               <div style={{ padding:"10px 12px" }}>
                 {jalonsRetard.length>0 && (
-                  <div style={{ padding:"5px 10px", background:"#fef2f2", borderRadius:5, borderLeft:"3px solid #ef4444", marginBottom:8, fontSize:10, color:"#dc2626", fontWeight:700 }}>
+                  <div style={{ padding:"5px 10px", background:"#fef2f2", borderRadius:5, borderLeft:"3px solid #ef4444", marginBottom:8, fontSize:12.5, color:"#dc2626", fontWeight:700 }}>
                     <Emo e="⚠️"/> {jalonsRetard.length} jalon(s) en retard
                   </div>
                 )}
@@ -258,14 +258,14 @@ export default function CODIRPage() {
                       const daysLeft = Math.round((new Date(j.date).getTime()-Date.now())/86400000)
                       return (
                         <div key={i} style={{ padding:"6px 10px", background:"#f0fdf4", borderRadius:5, border:"1px solid #bbf7d0" }}>
-                          <div style={{ fontSize:10, fontWeight:700, color:"#065f46" }}>{j.name}</div>
-                          <div style={{ fontSize:9, color:"#64748b" }}>{j.date} · <span style={{ color:daysLeft<=7?"#dc2626":"#065f46", fontWeight:700 }}>{daysLeft}j</span></div>
+                          <div style={{ fontSize:12.5, fontWeight:700, color:"#065f46" }}>{j.name}</div>
+                          <div style={{ fontSize:11.5, color:"#64748b" }}>{j.date} · <span style={{ color:daysLeft<=7?"#dc2626":"#065f46", fontWeight:700 }}>{daysLeft}j</span></div>
                         </div>
                       )
                     })}
                   </div>
                 ) : (
-                  <p style={{ fontSize:11, color:"#94a3b8", textAlign:"center", margin:0 }}>Aucun jalon dans les 30 prochains jours</p>
+                  <p style={{ fontSize:13, color:"#94a3b8", textAlign:"center", margin:0 }}>Aucun jalon dans les 30 prochains jours</p>
                 )}
               </div>
             </div>
@@ -273,23 +273,23 @@ export default function CODIRPage() {
             {/* Commentaires */}
             {commentary && (
               <div style={{ border:"1px solid #e2e8f0", borderRadius:8, overflow:"hidden", marginBottom:16 }}>
-                <div style={{ background:"#312e81", color:"#fff", padding:"7px 12px", fontSize:10, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}><Emo e="💬"/> Synthèse — Faits marquants</div>
-                <div style={{ padding:"10px 12px", fontSize:11, lineHeight:1.6, color:"#374151", whiteSpace:"pre-line" }}>{commentary}</div>
+                <div style={{ background:"#312e81", color:"#fff", padding:"7px 12px", fontSize:12.5, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}><Emo e="💬"/> Synthèse — Faits marquants</div>
+                <div style={{ padding:"10px 12px", fontSize:13, lineHeight:1.6, color:"#374151", whiteSpace:"pre-line" }}>{commentary}</div>
               </div>
             )}
           </div>
 
           {/* PAGE 2 */}
           <div style={{ padding:"28px 32px", borderTop:"2px dashed #e2e8f0" }}>
-            <div style={{ fontSize:9, fontWeight:700, color:"#1e3a5f", textTransform:"uppercase", letterSpacing:"2px", marginBottom:16 }}>Rapport CODIR · {project?.name} · Page 2</div>
+            <div style={{ fontSize:11.5, fontWeight:700, color:"#1e3a5f", textTransform:"uppercase", letterSpacing:"2px", marginBottom:16 }}>Rapport CODIR · {project?.name} · Page 2</div>
 
             <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:16 }}>
               {/* Décisions demandées */}
               <div style={{ border:"1px solid #e2e8f0", borderRadius:8, overflow:"hidden" }}>
-                <div style={{ background:"#1e3a5f", color:"#fff", padding:"7px 12px", fontSize:10, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}><Emo e="📌"/> Décisions demandées</div>
+                <div style={{ background:"#1e3a5f", color:"#fff", padding:"7px 12px", fontSize:12.5, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}><Emo e="📌"/> Décisions demandées</div>
                 <div style={{ padding:"12px" }}>
                   {decisions ? decisions.split("\n").filter(Boolean).map((d,i) => (
-                    <div key={i} style={{ display:"flex", gap:8, marginBottom:6, padding:"5px 8px", background:"#eff6ff", borderRadius:5, borderLeft:"3px solid #3b82f6", fontSize:11 }}>
+                    <div key={i} style={{ display:"flex", gap:8, marginBottom:6, padding:"5px 8px", background:"#eff6ff", borderRadius:5, borderLeft:"3px solid #3b82f6", fontSize:13 }}>
                       <span style={{ fontWeight:700, color:"#1e40af", flexShrink:0 }}>{i+1}.</span>
                       <span style={{ color:"#374151" }}>{d}</span>
                     </div>
@@ -303,10 +303,10 @@ export default function CODIRPage() {
 
               {/* Prochaines étapes */}
               <div style={{ border:"1px solid #e2e8f0", borderRadius:8, overflow:"hidden" }}>
-                <div style={{ background:"#065f46", color:"#fff", padding:"7px 12px", fontSize:10, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}><Emo e="🎯"/> Prochaines étapes</div>
+                <div style={{ background:"#065f46", color:"#fff", padding:"7px 12px", fontSize:12.5, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}><Emo e="🎯"/> Prochaines étapes</div>
                 <div style={{ padding:"12px" }}>
                   {nextSteps ? nextSteps.split("\n").filter(Boolean).map((s,i) => (
-                    <div key={i} style={{ display:"flex", gap:8, marginBottom:6, padding:"5px 8px", background:"#f0fdf4", borderRadius:5, borderLeft:"3px solid #22c55e", fontSize:11 }}>
+                    <div key={i} style={{ display:"flex", gap:8, marginBottom:6, padding:"5px 8px", background:"#f0fdf4", borderRadius:5, borderLeft:"3px solid #22c55e", fontSize:13 }}>
                       <span style={{ fontWeight:700, color:"#065f46", flexShrink:0 }}>{i+1}.</span>
                       <span style={{ color:"#374151" }}>{s}</span>
                     </div>
@@ -321,7 +321,7 @@ export default function CODIRPage() {
 
             {/* Tableau de bord visuel */}
             <div style={{ marginTop:16, border:"1px solid #e2e8f0", borderRadius:8, overflow:"hidden" }}>
-              <div style={{ background:"#374151", color:"#fff", padding:"7px 12px", fontSize:10, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}><Emo e="📈"/> Tableau de bord synthétique</div>
+              <div style={{ background:"#374151", color:"#fff", padding:"7px 12px", fontSize:12.5, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}><Emo e="📈"/> Tableau de bord synthétique</div>
               <div style={{ padding:"12px", display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:10 }}>
                 {[
                   { label:"Avancement projet",     value:(project?.completion??0)+"%",        bar:project?.completion??0,         color:"#2563eb" },
@@ -330,7 +330,7 @@ export default function CODIRPage() {
                   { label:"Score santé global",     value:ragScore+"/100",                     bar:ragScore,                       color:RAGc },
                 ].map(k => (
                   <div key={k.label} style={{ textAlign:"center" }}>
-                    <div style={{ fontSize:9, color:"#64748b", marginBottom:4, textTransform:"uppercase", letterSpacing:"0.5px" }}>{k.label}</div>
+                    <div style={{ fontSize:11.5, color:"#64748b", marginBottom:4, textTransform:"uppercase", letterSpacing:"0.5px" }}>{k.label}</div>
                     <div style={{ fontSize:18, fontWeight:900, color:k.color, marginBottom:4 }}>{k.value}</div>
                     <div style={{ height:6, background:"#f1f5f9", borderRadius:3, overflow:"hidden" }}>
                       <div style={{ width:k.bar+"%", height:"100%", background:k.color, borderRadius:3 }}/>
@@ -341,7 +341,7 @@ export default function CODIRPage() {
             </div>
 
             {/* Pied de page */}
-            <div style={{ marginTop:20, paddingTop:12, borderTop:"1px solid #e2e8f0", display:"flex", justifyContent:"space-between", fontSize:9, color:"#94a3b8" }}>
+            <div style={{ marginTop:20, paddingTop:12, borderTop:"1px solid #e2e8f0", display:"flex", justifyContent:"space-between", fontSize:11.5, color:"#94a3b8" }}>
               <span>Document confidentiel — {project?.name}</span>
               <span>Rapport N°{reportNum} · Généré par PMO AI Studio · {new Date(reportDate).toLocaleDateString("fr-FR")}</span>
               <span>Page 2/2</span>

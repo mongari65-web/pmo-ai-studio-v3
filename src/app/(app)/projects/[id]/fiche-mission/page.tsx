@@ -135,9 +135,9 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
     toast.success("Fiche copiée dans le presse-papiers")
   }
 
-  const inp = { width:"100%", fontSize:12, border:"1px solid var(--border)", borderRadius:7, padding:"7px 10px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box" as const }
+  const inp = { width:"100%", fontSize:13.5, border:"1px solid var(--border)", borderRadius:7, padding:"7px 10px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box" as const }
   const textarea = { ...inp, resize:"vertical" as const }
-  const lbl = (t:string) => <div style={{ fontSize:10, fontWeight:600, color:"var(--text-3)", textTransform:"uppercase" as const, letterSpacing:"0.5px", marginBottom:4 }}>{t}</div>
+  const lbl = (t:string) => <div style={{ fontSize:12.5, fontWeight:600, color:"var(--text-3)", textTransform:"uppercase" as const, letterSpacing:"0.5px", marginBottom:4 }}>{t}</div>
 
   const toRows = () => [{ Titre:fiche.intitule, Client:fiche.client, Chef:fiche.chefProjet, Budget:fiche.budget, Durée:fiche.duree }]
 
@@ -150,14 +150,14 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
 
         {/* Actions */}
         <div style={{ display:"flex", gap:8, marginBottom:16, justifyContent:"flex-end" }}>
-          <button onClick={() => setPreview(!preview)} style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 14px", border:"1px solid var(--border)", borderRadius:8, background:preview?"var(--primary-bg)":"transparent", color:preview?"var(--primary-light)":"var(--text-2)", fontSize:12, cursor:"pointer", fontWeight:500 }}>
+          <button onClick={() => setPreview(!preview)} style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 14px", border:"1px solid var(--border)", borderRadius:8, background:preview?"var(--primary-bg)":"transparent", color:preview?"var(--primary-light)":"var(--text-2)", fontSize:13.5, cursor:"pointer", fontWeight:500 }}>
             <EText>{preview ? "✏️ Éditer" : "👁️ Aperçu"}</EText>
           </button>
           <GammaExport type="fiche-mission" projectName={project?.name??""} data={{ fiche, description:project?.description }}/>
-          <button onClick={copyText} style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 14px", border:"1px solid var(--border)", borderRadius:8, background:"transparent", color:"var(--text-2)", fontSize:12, cursor:"pointer" }}>
+          <button onClick={copyText} style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 14px", border:"1px solid var(--border)", borderRadius:8, background:"transparent", color:"var(--text-2)", fontSize:13.5, cursor:"pointer" }}>
             <Copy size={13}/> Copier
           </button>
-          <button onClick={() => window.print()} style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 14px", border:"1px solid var(--border)", borderRadius:8, background:"transparent", color:"var(--text-2)", fontSize:12, cursor:"pointer" }}>
+          <button onClick={() => window.print()} style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 14px", border:"1px solid var(--border)", borderRadius:8, background:"transparent", color:"var(--text-2)", fontSize:13.5, cursor:"pointer" }}>
             <Printer size={13}/> Imprimer
           </button>
         </div>
@@ -169,10 +169,10 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
             <div style={{ borderBottom:"3px solid #1e3a5f", paddingBottom:16, marginBottom:20 }}>
               <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-start" }}>
                 <div>
-                  <div style={{ fontSize:10, fontWeight:700, color:"#1e3a5f", textTransform:"uppercase", letterSpacing:"2px", marginBottom:4 }}>Fiche de Mission</div>
+                  <div style={{ fontSize:12.5, fontWeight:700, color:"#1e3a5f", textTransform:"uppercase", letterSpacing:"2px", marginBottom:4 }}>Fiche de Mission</div>
                   <h1 style={{ fontSize:20, fontWeight:900, color:"#111", margin:0, lineHeight:1.2 }}>{fiche.intitule||"[Intitulé de la mission]"}</h1>
                 </div>
-                <div style={{ textAlign:"right", fontSize:11, color:"#64748b" }}>
+                <div style={{ textAlign:"right", fontSize:13, color:"#64748b" }}>
                   <div><strong>Code :</strong> {fiche.codeMission||"—"}</div>
                   <div><strong>Version :</strong> {fiche.version}</div>
                   <div><strong>Date :</strong> {fiche.dateCreation}</div>
@@ -182,23 +182,23 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
 
             {/* Bandeau client */}
             <div style={{ background:"#1e3a5f", color:"#fff", padding:"10px 16px", borderRadius:6, marginBottom:20, display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:16 }}>
-              <div><div style={{ fontSize:9, color:"#94a3b8", textTransform:"uppercase", letterSpacing:"1px" }}>Client</div><div style={{ fontSize:13, fontWeight:700 }}>{fiche.client||"—"}</div></div>
-              <div><div style={{ fontSize:9, color:"#94a3b8", textTransform:"uppercase", letterSpacing:"1px" }}>Direction</div><div style={{ fontSize:13, fontWeight:700 }}>{fiche.direction||"—"}</div></div>
-              <div><div style={{ fontSize:9, color:"#94a3b8", textTransform:"uppercase", letterSpacing:"1px" }}>Chef de Projet</div><div style={{ fontSize:13, fontWeight:700 }}>{fiche.chefProjet||"—"}</div></div>
+              <div><div style={{ fontSize:11.5, color:"#94a3b8", textTransform:"uppercase", letterSpacing:"1px" }}>Client</div><div style={{ fontSize:14, fontWeight:700 }}>{fiche.client||"—"}</div></div>
+              <div><div style={{ fontSize:11.5, color:"#94a3b8", textTransform:"uppercase", letterSpacing:"1px" }}>Direction</div><div style={{ fontSize:14, fontWeight:700 }}>{fiche.direction||"—"}</div></div>
+              <div><div style={{ fontSize:11.5, color:"#94a3b8", textTransform:"uppercase", letterSpacing:"1px" }}>Chef de Projet</div><div style={{ fontSize:14, fontWeight:700 }}>{fiche.chefProjet||"—"}</div></div>
             </div>
 
             {/* Sections */}
             {[
-              { title:"Contexte & Enjeux", content: <><p style={{ margin:"0 0 8px", fontSize:12, lineHeight:1.6 }}>{fiche.contexte||"—"}</p>{fiche.enjeux && <><strong style={{ fontSize:11 }}>Enjeux :</strong><p style={{ margin:"4px 0 0", fontSize:12, lineHeight:1.6 }}>{fiche.enjeux}</p></>}</> },
-              { title:"Périmètre", content: <><p style={{ margin:0, fontSize:12, lineHeight:1.6 }}><strong>Inclus :</strong> {fiche.perimetre||"—"}</p>{fiche.horsPerimetre && <p style={{ margin:"4px 0 0", fontSize:12, lineHeight:1.6 }}><strong>Exclus :</strong> {fiche.horsPerimetre}</p>}</> },
-              { title:"Objectifs", content: <><p style={{ margin:"0 0 6px", fontSize:12, lineHeight:1.6 }}><strong>Principal :</strong> {fiche.objectifPrincipal||"—"}</p>{fiche.objectifsSecondaires.filter(Boolean).length > 0 && <ul style={{ margin:0, paddingLeft:18 }}>{fiche.objectifsSecondaires.filter(Boolean).map((o,i) => <li key={i} style={{ fontSize:12, lineHeight:1.6, marginBottom:2 }}>{o}</li>)}</ul>}</> },
-              { title:"Livrables", content: <table style={{ width:"100%", borderCollapse:"collapse", fontSize:11 }}><thead><tr style={{ background:"#f8fafc" }}>{["Livrable","Échéance","Format"].map(h=><th key={h} style={{ padding:"6px 10px", textAlign:"left", fontWeight:700, color:"#1e3a5f", borderBottom:"1px solid #e2e8f0" }}>{h}</th>)}</tr></thead><tbody>{fiche.livrables.filter(l=>l.titre).map((l,i)=><tr key={i}><td style={{ padding:"5px 10px", borderBottom:"1px solid #f1f5f9" }}>{l.titre}</td><td style={{ padding:"5px 10px", borderBottom:"1px solid #f1f5f9" }}>{l.echeance}</td><td style={{ padding:"5px 10px", borderBottom:"1px solid #f1f5f9" }}>{l.format}</td></tr>)}</tbody></table> },
-              { title:"Ressources & Budget", content: <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:12, fontSize:12 }}><div><strong>Équipe :</strong> {fiche.equipe||"—"}</div><div><strong>Budget :</strong> {fiche.budget||"—"}</div><div><strong>Durée :</strong> {fiche.duree||"—"}</div><div><strong>Commanditaire :</strong> {fiche.commanditaire||"—"}</div></div> },
-              { title:"Gouvernance", content: <div style={{ fontSize:12, lineHeight:1.6 }}><p style={{ margin:"0 0 4px" }}><strong>Instances :</strong> {fiche.instances||"—"}</p><p style={{ margin:"0 0 4px" }}><strong>Fréquence :</strong> {fiche.frequence||"—"}</p><p style={{ margin:0 }}><strong>Escalade :</strong> {fiche.escalade||"—"}</p></div> },
-              { title:"Contraintes & Risques", content: <><p style={{ margin:"0 0 4px", fontSize:12, lineHeight:1.6 }}><strong>Contraintes :</strong> {fiche.contraintes||"—"}</p><p style={{ margin:0, fontSize:12, lineHeight:1.6 }}><strong>Risques principaux :</strong> {fiche.risquesPrincipaux||"—"}</p></> },
+              { title:"Contexte & Enjeux", content: <><p style={{ margin:"0 0 8px", fontSize:13.5, lineHeight:1.6 }}>{fiche.contexte||"—"}</p>{fiche.enjeux && <><strong style={{ fontSize:13 }}>Enjeux :</strong><p style={{ margin:"4px 0 0", fontSize:13.5, lineHeight:1.6 }}>{fiche.enjeux}</p></>}</> },
+              { title:"Périmètre", content: <><p style={{ margin:0, fontSize:13.5, lineHeight:1.6 }}><strong>Inclus :</strong> {fiche.perimetre||"—"}</p>{fiche.horsPerimetre && <p style={{ margin:"4px 0 0", fontSize:13.5, lineHeight:1.6 }}><strong>Exclus :</strong> {fiche.horsPerimetre}</p>}</> },
+              { title:"Objectifs", content: <><p style={{ margin:"0 0 6px", fontSize:13.5, lineHeight:1.6 }}><strong>Principal :</strong> {fiche.objectifPrincipal||"—"}</p>{fiche.objectifsSecondaires.filter(Boolean).length > 0 && <ul style={{ margin:0, paddingLeft:18 }}>{fiche.objectifsSecondaires.filter(Boolean).map((o,i) => <li key={i} style={{ fontSize:13.5, lineHeight:1.6, marginBottom:2 }}>{o}</li>)}</ul>}</> },
+              { title:"Livrables", content: <table style={{ width:"100%", borderCollapse:"collapse", fontSize:13 }}><thead><tr style={{ background:"#f8fafc" }}>{["Livrable","Échéance","Format"].map(h=><th key={h} style={{ padding:"6px 10px", textAlign:"left", fontWeight:700, color:"#1e3a5f", borderBottom:"1px solid #e2e8f0" }}>{h}</th>)}</tr></thead><tbody>{fiche.livrables.filter(l=>l.titre).map((l,i)=><tr key={i}><td style={{ padding:"5px 10px", borderBottom:"1px solid #f1f5f9" }}>{l.titre}</td><td style={{ padding:"5px 10px", borderBottom:"1px solid #f1f5f9" }}>{l.echeance}</td><td style={{ padding:"5px 10px", borderBottom:"1px solid #f1f5f9" }}>{l.format}</td></tr>)}</tbody></table> },
+              { title:"Ressources & Budget", content: <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:12, fontSize:13.5 }}><div><strong>Équipe :</strong> {fiche.equipe||"—"}</div><div><strong>Budget :</strong> {fiche.budget||"—"}</div><div><strong>Durée :</strong> {fiche.duree||"—"}</div><div><strong>Commanditaire :</strong> {fiche.commanditaire||"—"}</div></div> },
+              { title:"Gouvernance", content: <div style={{ fontSize:13.5, lineHeight:1.6 }}><p style={{ margin:"0 0 4px" }}><strong>Instances :</strong> {fiche.instances||"—"}</p><p style={{ margin:"0 0 4px" }}><strong>Fréquence :</strong> {fiche.frequence||"—"}</p><p style={{ margin:0 }}><strong>Escalade :</strong> {fiche.escalade||"—"}</p></div> },
+              { title:"Contraintes & Risques", content: <><p style={{ margin:"0 0 4px", fontSize:13.5, lineHeight:1.6 }}><strong>Contraintes :</strong> {fiche.contraintes||"—"}</p><p style={{ margin:0, fontSize:13.5, lineHeight:1.6 }}><strong>Risques principaux :</strong> {fiche.risquesPrincipaux||"—"}</p></> },
             ].map(s => (
               <div key={s.title} style={{ marginBottom:16 }}>
-                <div style={{ fontSize:11, fontWeight:800, color:"#1e3a5f", textTransform:"uppercase", letterSpacing:"1px", borderLeft:"3px solid #1e3a5f", paddingLeft:8, marginBottom:8 }}>{s.title}</div>
+                <div style={{ fontSize:13, fontWeight:800, color:"#1e3a5f", textTransform:"uppercase", letterSpacing:"1px", borderLeft:"3px solid #1e3a5f", paddingLeft:8, marginBottom:8 }}>{s.title}</div>
                 {s.content}
               </div>
             ))}
@@ -206,14 +206,14 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
             {/* Signature */}
             <div style={{ borderTop:"2px solid #1e3a5f", marginTop:24, paddingTop:16, display:"grid", gridTemplateColumns:"1fr 1fr", gap:20 }}>
               <div>
-                <div style={{ fontSize:10, fontWeight:700, color:"#1e3a5f", textTransform:"uppercase", letterSpacing:"1px", marginBottom:6 }}>Commanditaire</div>
-                <div style={{ fontSize:12 }}>{fiche.commanditaire||"_______________"}</div>
-                <div style={{ marginTop:20, borderTop:"1px solid #cbd5e1", paddingTop:4, fontSize:10, color:"#94a3b8" }}>Signature & Date</div>
+                <div style={{ fontSize:12.5, fontWeight:700, color:"#1e3a5f", textTransform:"uppercase", letterSpacing:"1px", marginBottom:6 }}>Commanditaire</div>
+                <div style={{ fontSize:13.5 }}>{fiche.commanditaire||"_______________"}</div>
+                <div style={{ marginTop:20, borderTop:"1px solid #cbd5e1", paddingTop:4, fontSize:12.5, color:"#94a3b8" }}>Signature & Date</div>
               </div>
               <div>
-                <div style={{ fontSize:10, fontWeight:700, color:"#1e3a5f", textTransform:"uppercase", letterSpacing:"1px", marginBottom:6 }}>Chef de Projet</div>
-                <div style={{ fontSize:12 }}>{fiche.chefProjet||"_______________"}</div>
-                <div style={{ marginTop:20, borderTop:"1px solid #cbd5e1", paddingTop:4, fontSize:10, color:"#94a3b8" }}>Signature & Date</div>
+                <div style={{ fontSize:12.5, fontWeight:700, color:"#1e3a5f", textTransform:"uppercase", letterSpacing:"1px", marginBottom:6 }}>Chef de Projet</div>
+                <div style={{ fontSize:13.5 }}>{fiche.chefProjet||"_______________"}</div>
+                <div style={{ marginTop:20, borderTop:"1px solid #cbd5e1", paddingTop:4, fontSize:12.5, color:"#94a3b8" }}>Signature & Date</div>
               </div>
             </div>
           </div>
@@ -222,7 +222,7 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
           <div style={{ display:"flex", flexDirection:"column", gap:14 }}>
             {/* Identification */}
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-              <h3 style={{ fontSize:12, fontWeight:700, color:"var(--primary-light)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}>🆔 Identification</h3>
+              <h3 style={{ fontSize:13.5, fontWeight:700, color:"var(--primary-light)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}>🆔 Identification</h3>
               <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr 1fr", gap:10 }}>
                 {[["codeMission","Code mission"],["version","Version"],["dateCreation","Date création"],["dateRevision","Date révision"]].map(([k,l]) => (
                   <div key={k}>{lbl(l)}<input value={(fiche as any)[k]} onChange={e=>upd(k as keyof FicheMission,e.target.value)} style={inp}/></div>
@@ -232,7 +232,7 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
 
             {/* Contexte */}
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-              <h3 style={{ fontSize:12, fontWeight:700, color:"var(--c-blue)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="🌍"/> Contexte</h3>
+              <h3 style={{ fontSize:13.5, fontWeight:700, color:"var(--c-blue)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="🌍"/> Contexte</h3>
               <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10, marginBottom:10 }}>
                 <div>{lbl("Client")}<input value={fiche.client} onChange={e=>upd("client",e.target.value)} style={inp}/></div>
                 <div>{lbl("Direction / BU")}<input value={fiche.direction} onChange={e=>upd("direction",e.target.value)} style={inp}/></div>
@@ -243,7 +243,7 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
 
             {/* Mission */}
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-              <h3 style={{ fontSize:12, fontWeight:700, color:"var(--primary)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="🎯"/> Mission</h3>
+              <h3 style={{ fontSize:13.5, fontWeight:700, color:"var(--primary)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="🎯"/> Mission</h3>
               <div style={{ display:"grid", gridTemplateColumns:"2fr 1fr", gap:10, marginBottom:10 }}>
                 <div>{lbl("Intitulé de la mission")}<input value={fiche.intitule} onChange={e=>upd("intitule",e.target.value)} placeholder="Ex: Refonte SI RH — Phase 1" style={inp}/></div>
                 <div>{lbl("Type")}<select value={fiche.type} onChange={e=>upd("type",e.target.value)} style={inp}>{["Projet","Programme","PMO","Conseil","Audit","Transformation"].map(t=><option key={t}>{t}</option>)}</select></div>
@@ -254,7 +254,7 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
 
             {/* Objectifs */}
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-              <h3 style={{ fontSize:12, fontWeight:700, color:"var(--c-green)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="✅"/> Objectifs</h3>
+              <h3 style={{ fontSize:13.5, fontWeight:700, color:"var(--c-green)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="✅"/> Objectifs</h3>
               <div style={{ marginBottom:10 }}>{lbl("Objectif principal")}<textarea value={fiche.objectifPrincipal} onChange={e=>upd("objectifPrincipal",e.target.value)} rows={2} style={textarea}/></div>
               <div>{lbl("Objectifs secondaires")}</div>
               {fiche.objectifsSecondaires.map((o,i) => (
@@ -264,7 +264,7 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
 
             {/* Livrables */}
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-              <h3 style={{ fontSize:12, fontWeight:700, color:"var(--c-amber)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="📦"/> Livrables</h3>
+              <h3 style={{ fontSize:13.5, fontWeight:700, color:"var(--c-amber)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="📦"/> Livrables</h3>
               {fiche.livrables.map((l,i) => (
                 <div key={i} style={{ display:"grid", gridTemplateColumns:"2fr 1fr 1fr auto", gap:8, marginBottom:8, alignItems:"flex-end" }}>
                   <div>{i===0&&lbl("Titre")}<input value={l.titre} onChange={e=>{ const arr=[...fiche.livrables]; arr[i]={...arr[i],titre:e.target.value}; upd("livrables",arr) }} placeholder="Nom du livrable" style={inp}/></div>
@@ -273,12 +273,12 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
                   <button onClick={()=>upd("livrables",fiche.livrables.filter((_,j)=>j!==i))} style={{ padding:"6px 8px", background:"transparent", border:"1px solid rgba(239,68,68,0.3)", borderRadius:6, cursor:"pointer", color:"var(--c-red)", marginTop:i===0?16:0 }}>✕</button>
                 </div>
               ))}
-              <button onClick={()=>upd("livrables",[...fiche.livrables,{titre:"",echeance:"",format:""}])} style={{ fontSize:11, color:"var(--primary-light)", background:"transparent", border:"1px dashed rgba(47,111,237,0.3)", borderRadius:6, padding:"4px 12px", cursor:"pointer" }}>+ Ajouter un livrable</button>
+              <button onClick={()=>upd("livrables",[...fiche.livrables,{titre:"",echeance:"",format:""}])} style={{ fontSize:13, color:"var(--primary-light)", background:"transparent", border:"1px dashed rgba(47,111,237,0.3)", borderRadius:6, padding:"4px 12px", cursor:"pointer" }}>+ Ajouter un livrable</button>
             </div>
 
             {/* Ressources */}
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-              <h3 style={{ fontSize:12, fontWeight:700, color:"var(--c-red)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="👥"/> Ressources & Budget</h3>
+              <h3 style={{ fontSize:13.5, fontWeight:700, color:"var(--c-red)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="👥"/> Ressources & Budget</h3>
               <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr 1fr", gap:10 }}>
                 {[["chefProjet","Chef de Projet"],["equipe","Équipe"],["budget","Budget"],["duree","Durée"]].map(([k,l]) => (
                   <div key={k}>{lbl(l)}<input value={(fiche as any)[k]} onChange={e=>upd(k as keyof FicheMission,e.target.value)} style={inp}/></div>
@@ -289,13 +289,13 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
             {/* Gouvernance + Contraintes */}
             <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:14 }}>
               <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-                <h3 style={{ fontSize:12, fontWeight:700, color:"#64748b", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="🏛️"/> Gouvernance</h3>
+                <h3 style={{ fontSize:13.5, fontWeight:700, color:"#64748b", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="🏛️"/> Gouvernance</h3>
                 {[["instances","Instances","CODIR, COPIL..."],["frequence","Fréquence","Hebdo, mensuel..."],["escalade","Escalade","Processus escalade"]].map(([k,l,ph]) => (
                   <div key={k} style={{ marginBottom:8 }}>{lbl(l)}<input value={(fiche as any)[k]} onChange={e=>upd(k as keyof FicheMission,e.target.value)} placeholder={ph} style={inp}/></div>
                 ))}
               </div>
               <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-                <h3 style={{ fontSize:12, fontWeight:700, color:"#f97316", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="⚠️"/> Contraintes & Risques</h3>
+                <h3 style={{ fontSize:13.5, fontWeight:700, color:"#f97316", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}><Emo e="⚠️"/> Contraintes & Risques</h3>
                 <div style={{ marginBottom:8 }}>{lbl("Contraintes")}<textarea value={fiche.contraintes} onChange={e=>upd("contraintes",e.target.value)} rows={2} style={textarea}/></div>
                 <div style={{ marginBottom:8 }}>{lbl("Risques principaux")}<textarea value={fiche.risquesPrincipaux} onChange={e=>upd("risquesPrincipaux",e.target.value)} rows={2} style={textarea}/></div>
                 <div>{lbl("Hypothèses")}<input value={fiche.hypotheses} onChange={e=>upd("hypotheses",e.target.value)} style={inp}/></div>
@@ -304,14 +304,14 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
 
             {/* Validation */}
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px" }}>
-              <h3 style={{ fontSize:12, fontWeight:700, color:"#1e3a5f", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}>✍️ Validation</h3>
+              <h3 style={{ fontSize:13.5, fontWeight:700, color:"#1e3a5f", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 12px" }}>✍️ Validation</h3>
               <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10 }}>
                 <div>{lbl("Commanditaire")}<input value={fiche.commanditaire} onChange={e=>upd("commanditaire",e.target.value)} style={inp}/></div>
                 <div>{lbl("Date de validation")}<input type="date" value={fiche.dateValidation} onChange={e=>upd("dateValidation",e.target.value)} style={inp}/></div>
               </div>
             </div>
 
-            <button onClick={() => saveFiche(fiche)} style={{ padding:"10px", background:"var(--primary)", color:"#fff", border:"none", borderRadius:9, fontSize:12, fontWeight:600, cursor:"pointer" }}>
+            <button onClick={() => saveFiche(fiche)} style={{ padding:"10px", background:"var(--primary)", color:"#fff", border:"none", borderRadius:9, fontSize:13.5, fontWeight:600, cursor:"pointer" }}>
               <Emo e="💾"/> Sauvegarder la fiche
             </button>
           </div>
