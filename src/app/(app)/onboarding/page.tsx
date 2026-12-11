@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation"
 import { createClient } from "@/lib/supabase/client"
 import { toast } from "sonner"
 import { Check, ChevronRight, Sparkles, FolderKanban, Zap, Target, ArrowRight } from "lucide-react"
+import { Emo, EText } from "@/components/ui/EmojiIcon"
 
 const STEPS = [
   { id:"welcome",  title:"Bienvenue dans PMO AI Studio 🎉", icon:"👋" },
@@ -121,7 +122,7 @@ export default function OnboardingPage() {
     else router.push("/dashboard")
   }
 
-  const inp = { width:"100%", fontSize:13, border:"1px solid #1e293b", borderRadius:8, padding:"10px 14px", background:"var(--bg-card)", color:"#f1f5f9", boxSizing:"border-box" as const, outline:"none" }
+  const inp = { width:"100%", fontSize:13, border:"1px solid var(--border)", borderRadius:8, padding:"10px 14px", background:"var(--bg-card)", color:"var(--text-1)", boxSizing:"border-box" as const, outline:"none" }
 
   return (
     <div style={{ minHeight:"100vh", background:"var(--bg-card2)", display:"flex", alignItems:"center", justifyContent:"center", padding:24, fontFamily:"Arial, sans-serif" }}>
@@ -143,16 +144,16 @@ export default function OnboardingPage() {
         </div>
 
         {/* Card */}
-        <div style={{ background:"var(--bg-card)", border:"1px solid #1e293b", borderRadius:16, padding:"32px", boxShadow:"0 0 60px rgba(47,111,237,0.1)" }}>
+        <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:16, padding:"32px", boxShadow:"0 0 60px rgba(47,111,237,0.1)" }}>
           <div style={{ textAlign:"center", marginBottom:24 }}>
-            <div style={{ fontSize:36, marginBottom:8 }}>{STEPS[step].icon}</div>
-            <h1 style={{ fontSize:20, fontWeight:800, color:"#f1f5f9", margin:0 }}>{STEPS[step].title}</h1>
+            <div style={{ fontSize:36, marginBottom:8 }}><Emo e={STEPS[step].icon} size={36}/></div>
+            <h1 style={{ fontSize:20, fontWeight:800, color:"var(--text-1)", margin:0 }}><EText>{STEPS[step].title}</EText></h1>
           </div>
 
           {/* ── Step 0 : Welcome ── */}
           {step === 0 && (
             <div style={{ display:"flex", flexDirection:"column", gap:14 }}>
-              <p style={{ fontSize:14, color:"#94a3b8", lineHeight:1.7, textAlign:"center" }}>
+              <p style={{ fontSize:14, color:"var(--text-2)", lineHeight:1.7, textAlign:"center" }}>
                 PMO AI Studio est le copilote IA des chefs de projet certifiés.<br/>
                 En 3 minutes, vous aurez un projet complet avec Gantt, RAID et Budget EVM générés par Claude AI.
               </p>
@@ -163,9 +164,9 @@ export default function OnboardingPage() {
                   { icon:"🎯", label:"PMP Ready", desc:"45 questions" },
                 ].map(f => (
                   <div key={f.icon} style={{ background:"var(--bg-card2)", borderRadius:10, padding:"12px 10px", textAlign:"center" }}>
-                    <div style={{ fontSize:20, marginBottom:4 }}>{f.icon}</div>
-                    <div style={{ fontSize:12.5, fontWeight:700, color:"#f1f5f9" }}>{f.label}</div>
-                    <div style={{ fontSize:11.5, color:"#64748b" }}>{f.desc}</div>
+                    <div style={{ fontSize:20, marginBottom:4 }}><Emo e={f.icon} size={20}/></div>
+                    <div style={{ fontSize:12.5, fontWeight:700, color:"var(--text-1)" }}>{f.label}</div>
+                    <div style={{ fontSize:11.5, color:"var(--text-3)" }}>{f.desc}</div>
                   </div>
                 ))}
               </div>
@@ -179,18 +180,18 @@ export default function OnboardingPage() {
                 { label:"Votre prénom", field:"name", placeholder:"Ex: Abdelhafid" },
               ].map(f => (
                 <div key={f.field}>
-                  <label style={{ fontSize:12.5, color:"#64748b", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>{f.label}</label>
+                  <label style={{ fontSize:12.5, color:"var(--text-3)", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>{f.label}</label>
                   <input value={(profile as any)[f.field]} onChange={e=>setProfile(p=>({...p,[f.field]:e.target.value}))} placeholder={f.placeholder} style={inp}/>
                 </div>
               ))}
               <div>
-                <label style={{ fontSize:12.5, color:"#64748b", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Rôle</label>
+                <label style={{ fontSize:12.5, color:"var(--text-3)", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Rôle</label>
                 <select value={profile.role} onChange={e=>setProfile(p=>({...p,role:e.target.value}))} style={inp}>
                   {["Chef de Projet","PMO","Scrum Master","Product Owner","Directeur de Projet","Consultant IT"].map(r=><option key={r}>{r}</option>)}
                 </select>
               </div>
               <div>
-                <label style={{ fontSize:12.5, color:"#64748b", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Expérience</label>
+                <label style={{ fontSize:12.5, color:"var(--text-3)", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Expérience</label>
                 <select value={profile.experience} onChange={e=>setProfile(p=>({...p,experience:e.target.value}))} style={inp}>
                   {["< 2 ans","2-5 ans","5-10 ans","10-15 ans","> 15 ans"].map(r=><option key={r}>{r}</option>)}
                 </select>
@@ -202,38 +203,38 @@ export default function OnboardingPage() {
           {step === 2 && (
             <div style={{ display:"flex", flexDirection:"column", gap:12 }}>
               <div>
-                <label style={{ fontSize:12.5, color:"#64748b", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Nom du projet *</label>
+                <label style={{ fontSize:12.5, color:"var(--text-3)", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Nom du projet *</label>
                 <input value={project.name} onChange={e=>setProject(p=>({...p,name:e.target.value}))} placeholder="Ex: Migration JBOSS EAP" style={inp}/>
               </div>
               <div>
-                <label style={{ fontSize:12.5, color:"#64748b", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Type de projet</label>
+                <label style={{ fontSize:12.5, color:"var(--text-3)", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Type de projet</label>
                 <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:8 }}>
                   {PROJECT_TYPES.map(t => (
                     <button key={t.id} onClick={()=>setProject(p=>({...p,type:t.id}))}
                       style={{ padding:"8px", borderRadius:8, border:"2px solid "+(project.type===t.id?t.color:"var(--text-1)"), background:project.type===t.id?t.color+"22":"transparent", cursor:"pointer", textAlign:"center" }}>
-                      <div style={{ fontSize:18 }}>{t.icon}</div>
-                      <div style={{ fontSize:11.5, color:project.type===t.id?t.color:"#64748b", fontWeight:600, marginTop:2 }}>{t.label}</div>
+                      <div style={{ fontSize:18 }}><Emo e={t.icon} size={18}/></div>
+                      <div style={{ fontSize:11.5, color:project.type===t.id?t.color:"var(--text-3)", fontWeight:600, marginTop:2 }}>{t.label}</div>
                     </button>
                   ))}
                 </div>
               </div>
               <div>
-                <label style={{ fontSize:12.5, color:"#64748b", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Description (optionnel)</label>
+                <label style={{ fontSize:12.5, color:"var(--text-3)", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Description (optionnel)</label>
                 <textarea value={project.description} onChange={e=>setProject(p=>({...p,description:e.target.value}))} rows={3}
                   placeholder="Contexte, objectifs, enjeux..."
                   style={{ ...inp, resize:"vertical" }}/>
               </div>
               <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:10 }}>
                 <div>
-                  <label style={{ fontSize:12.5, color:"#64748b", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Budget (€)</label>
+                  <label style={{ fontSize:12.5, color:"var(--text-3)", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Budget (€)</label>
                   <input type="number" value={project.budget||""} onChange={e=>setProject(p=>({...p,budget:+e.target.value}))} placeholder="200000" style={inp}/>
                 </div>
                 <div>
-                  <label style={{ fontSize:12.5, color:"#64748b", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Date début</label>
+                  <label style={{ fontSize:12.5, color:"var(--text-3)", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Date début</label>
                   <input type="date" value={project.start} onChange={e=>setProject(p=>({...p,start:e.target.value}))} style={inp}/>
                 </div>
                 <div>
-                  <label style={{ fontSize:12.5, color:"#64748b", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Date fin</label>
+                  <label style={{ fontSize:12.5, color:"var(--text-3)", display:"block", marginBottom:5, textTransform:"uppercase", letterSpacing:"0.5px" }}>Date fin</label>
                   <input type="date" value={project.end} onChange={e=>setProject(p=>({...p,end:e.target.value}))} style={inp}/>
                 </div>
               </div>
@@ -243,7 +244,7 @@ export default function OnboardingPage() {
           {/* ── Step 3 : Tools ── */}
           {step === 3 && (
             <div>
-              <p style={{ fontSize:12, color:"#64748b", margin:"0 0 14px", textAlign:"center" }}>Sélectionnez les outils à générer automatiquement (max 3)</p>
+              <p style={{ fontSize:12, color:"var(--text-3)", margin:"0 0 14px", textAlign:"center" }}>Sélectionnez les outils à générer automatiquement (max 3)</p>
               <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:8 }}>
                 {TOOL_OPTIONS.map(t => {
                   const sel = tools.includes(t.id)
@@ -251,8 +252,8 @@ export default function OnboardingPage() {
                     <button key={t.id} onClick={()=>toggleTool(t.id)}
                       style={{ padding:"12px 8px", borderRadius:10, border:"2px solid "+(sel?"var(--primary)":"var(--border)"), background:sel?"rgba(47,111,237,0.15)":"transparent", cursor:"pointer", textAlign:"center", position:"relative" }}>
                       {sel && <div style={{ position:"absolute", top:6, right:6, width:14, height:14, borderRadius:"50%", background:"var(--primary)", display:"flex", alignItems:"center", justifyContent:"center" }}><Check size={8} style={{ color:"#fff" }}/></div>}
-                      <div style={{ fontSize:22, marginBottom:4 }}>{t.icon}</div>
-                      <div style={{ fontSize:12.5, fontWeight:700, color:sel?"var(--primary-light)":"#94a3b8" }}>{t.label}</div>
+                      <div style={{ fontSize:22, marginBottom:4 }}><Emo e={t.icon} size={22}/></div>
+                      <div style={{ fontSize:12.5, fontWeight:700, color:sel?"var(--primary-light)":"var(--text-2)" }}>{t.label}</div>
                       <div style={{ fontSize:11, color:"#475569" }}>{t.desc}</div>
                     </button>
                   )
@@ -267,7 +268,7 @@ export default function OnboardingPage() {
           {/* ── Step 4 : Generate ── */}
           {step === 4 && !createdId && (
             <div style={{ textAlign:"center" }}>
-              <p style={{ fontSize:13, color:"#94a3b8", margin:"0 0 20px", lineHeight:1.7 }}>
+              <p style={{ fontSize:13, color:"var(--text-2)", margin:"0 0 20px", lineHeight:1.7 }}>
                 Tout est prêt ! Claude AI va générer<br/>
                 <strong style={{ color:"var(--primary-light)" }}>{project.name||"votre projet"}</strong> avec<br/>
                 {tools.length} outil{tools.length>1?"s":""} PMO en quelques secondes.
@@ -277,8 +278,8 @@ export default function OnboardingPage() {
                   const tool = TOOL_OPTIONS.find(o=>o.id===t)
                   return (
                     <div key={t} style={{ display:"flex", alignItems:"center", gap:8, padding:"6px 10px", background:"var(--bg-card2)", borderRadius:7 }}>
-                      <span style={{ fontSize:14 }}>{tool?.icon}</span>
-                      <span style={{ fontSize:12, color:"#94a3b8" }}>{tool?.label}</span>
+                      <span style={{ fontSize:14 }}><Emo e={tool?.icon ?? ""} size={14}/></span>
+                      <span style={{ fontSize:12, color:"var(--text-2)" }}>{tool?.label}</span>
                       <span style={{ marginLeft:"auto", fontSize:11.5, color:"var(--primary)" }}>→ Génération IA</span>
                     </div>
                   )
@@ -290,9 +291,9 @@ export default function OnboardingPage() {
           {/* ── Step 4 : Done ── */}
           {step === 4 && createdId && (
             <div style={{ textAlign:"center" }}>
-              <div style={{ fontSize:48, marginBottom:12 }}>🎉</div>
+              <div style={{ fontSize:48, marginBottom:12 }}><Emo e="🎉" size={48}/></div>
               <p style={{ fontSize:14, color:"var(--c-green)", fontWeight:700, marginBottom:8 }}>Projet créé avec succès !</p>
-              <p style={{ fontSize:12, color:"#64748b", marginBottom:20 }}>
+              <p style={{ fontSize:12, color:"var(--text-3)", marginBottom:20 }}>
                 {tools.length} outils générés et prêts à utiliser.
               </p>
             </div>
@@ -301,7 +302,7 @@ export default function OnboardingPage() {
           {/* Boutons navigation */}
           <div style={{ display:"flex", gap:10, marginTop:24 }}>
             {step > 0 && step < 4 && (
-              <button onClick={back} style={{ padding:"10px 18px", background:"transparent", border:"1px solid #1e293b", borderRadius:9, fontSize:13, color:"#64748b", cursor:"pointer" }}>
+              <button onClick={back} style={{ padding:"10px 18px", background:"transparent", border:"1px solid var(--border)", borderRadius:9, fontSize:13, color:"var(--text-3)", cursor:"pointer" }}>
                 ← Retour
               </button>
             )}
