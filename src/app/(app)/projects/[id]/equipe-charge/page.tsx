@@ -43,7 +43,7 @@ const iconBtn: React.CSSProperties = {
 
 type MemberForm = { id?: string; name: string; role: string; days_per_week: string; daily_rate: string; skills: string }
 type AbsenceForm = { member_id: string; kind: AbsenceKind; start_date: string; end_date: string; note: string }
-type AssignForm = { id?: string; member_id: string; start_date: string; end_date: string; days_per_week: string; note: string }
+type AssignForm = { id?: string; project_id: string; member_id: string; start_date: string; end_date: string; days_per_week: string; note: string }
 
 export default function EquipeChargePage() {
   const { id } = useParams<{ id: string }>()
@@ -64,6 +64,7 @@ export default function EquipeChargePage() {
   const [memberForm, setMemberForm] = useState<MemberForm | null>(null)
   const [absForm, setAbsForm] = useState<AbsenceForm | null>(null)
   const [asgForm, setAsgForm] = useState<AssignForm | null>(null)
+  const [asgScope, setAsgScope] = useState<"project" | "all">("project")
 
   const load = useCallback(async () => {
     const [m, a, s, p] = await Promise.all([
@@ -92,6 +93,11 @@ export default function EquipeChargePage() {
 
   const memberById = useMemo(() => Object.fromEntries(members.map(m => [m.id, m])), [members])
   const projectAssignments = useMemo(() => assignments.filter(a => a.project_id === id), [assignments, id])
+  const shownAssignments = useMemo(
+    () => (asgScope === "all" ? assignments : projectAssignments).slice().sort((x, y) => x.start_date.localeCompare(y.start_date)),
+    [asgScope, assignments, projectAssignments]
+  )
+  const projectOptions = useMemo(() => Object.entries(projects).sort((a, b) => a[1].localeCompare(b[1], "fr")), [projects])
 
   // ---------- Équipe ----------
   async function saveMember() {
@@ -161,7 +167,7 @@ export default function EquipeChargePage() {
       if (!window.confirm(`Surcharge pour ${asgCandidate.member?.name} :\n${lines}${more}\n\nEnregistrer quand même ?`)) return
     }
     const row = {
-      member_id: f.member_id, project_id: id, start_date: f.start_date, end_date: f.end_date,
+      member_id: f.member_id, project_id: f.project_id || id, start_date: f.start_date, end_date: f.end_date,
       days_per_week: asgCandidate.cand.days_per_week, note: f.note.trim() || null,
     }
     const { error } = f.id ? await supabase.from("team_assignments").update(row).eq("id", f.id)
@@ -333,13 +339,17 @@ export default function EquipeChargePage() {
         {tab === "affectations" && !empty && !loading && !missingTables && (
           <div>
             {!asgForm && (
-              <button style={{ ...btnPrimary, marginBottom: 14 }} onClick={() => setAsgForm({ member_id: "", start_date: project?.start_date?.slice(0, 10) ?? todayIso(), end_date: project?.end_date?.slice(0, 10) ?? addDays(todayIso(), 90), days_per_week: "2", note: "" })}>
+              <button style={{ ...btnPrimary, marginBottom: 14 }} onClick={() => setAsgForm({ project_id: id, member_id: "", start_date: project?.start_date?.slice(0, 10) ?? todayIso(), end_date: project?.end_date?.slice(0, 10) ?? addDays(todayIso(), 90), days_per_week: "2", note: "" })}>
                 <Plus size={16} /> Affecter une personne
               </button>
             )}
             {asgForm && (
               <div style={{ ...card, borderColor: "var(--primary)", marginBottom: 16 }}>
                 <b style={{ color: "var(--primary-light)", fontSize: 14 }}>{asgForm.id ? "Modifier l'affectation" : "Nouvelle affectation"}</b>
+                <div style={{ marginTop: 12 }}><span style={label}>Projet</span>
+                  <select style={input} value={asgForm.project_id} onChange={e => setAsgForm({ ...asgForm, project_id: e.target.value })}>
+                    {projectOptions.map(([pid, pname]) => <option key={pid} value={pid}>{pname}{pid === id ? " (ce projet)" : ""}</option>)}
+                  </select></div>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginTop: 12 }}>
                   <div><span style={label}>Personne</span>
                     <select style={input} value={asgForm.member_id} onChange={e => setAsgForm({ ...asgForm, member_id: e.target.value })}>
@@ -368,19 +378,33 @@ export default function EquipeChargePage() {
                 </div>
               </div>
             )}
-            {projectAssignments.length === 0 && !asgForm && <p style={{ color: "var(--text-3)", fontSize: 14 }}>Personne n&apos;est encore affecté à ce projet.</p>}
+            <div style={{ display: "flex", gap: 6, marginBottom: 12 }}>
+              {([["project", "Ce projet"], ["all", "Tous les projets"]] as const).map(([k, l]) => (
+                <button key={k} onClick={() => setAsgScope(k)} style={{
+                  padding: "6px 12px", borderRadius: 16, fontSize: 13, cursor: "pointer", fontFamily: "inherit",
+                  border: "1px solid " + (asgScope === k ? "var(--primary)" : "var(--border)"),
+                  background: asgScope === k ? "var(--primary-bg)" : "transparent", color: asgScope === k ? "var(--primary-light)" : "var(--text-2)",
+                }}>{l}</button>
+              ))}
+            </div>
+            {shownAssignments.length === 0 && !asgForm && (
+              <p style={{ color: "var(--text-3)", fontSize: 14 }}>{asgScope === "all" ? "Aucune affectation sur tes projets." : "Personne n'est encore affecté à ce projet."}</p>
+            )}
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              {projectAssignments.map(a => {
+              {shownAssignments.map(a => {
                 const m = memberById[a.member_id]
                 return (
                   <div key={a.id} style={{ ...card, display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
                     <div style={{ flex: "1 1 200px", minWidth: 0 }}>
                       <div style={{ fontWeight: 700, color: "var(--text-1)" }}>{m?.name ?? "Personne supprimée"}{m?.role && <span style={{ fontWeight: 400, color: "var(--text-3)" }}> · {m.role}</span>}</div>
+                      {(asgScope === "all" || a.project_id !== id) && (
+                        <div style={{ fontSize: 12.5, color: "var(--primary-light)", marginTop: 2 }}>Projet : {projects[a.project_id] ?? "—"}{a.project_id === id ? " (ce projet)" : ""}</div>
+                      )}
                       <div style={{ fontSize: 13.5, color: "var(--text-2)", marginTop: 2 }}>{longDate(a.start_date)} → {longDate(a.end_date)} · {fmtDays(a.days_per_week)} j/semaine</div>
                       {a.note && <div style={{ fontSize: 13, color: "var(--text-3)", marginTop: 2 }}>{a.note}</div>}
                     </div>
                     <div style={{ display: "flex", gap: 6 }}>
-                      <button style={iconBtn} aria-label="Modifier" onClick={() => setAsgForm({ id: a.id, member_id: a.member_id, start_date: a.start_date, end_date: a.end_date, days_per_week: String(a.days_per_week), note: a.note ?? "" })}><Pencil size={14} /></button>
+                      <button style={iconBtn} aria-label="Modifier" onClick={() => setAsgForm({ id: a.id, project_id: a.project_id, member_id: a.member_id, start_date: a.start_date, end_date: a.end_date, days_per_week: String(a.days_per_week), note: a.note ?? "" })}><Pencil size={14} /></button>
                       <button style={{ ...iconBtn, color: "#dc2626" }} aria-label="Supprimer" onClick={() => deleteAssignment(a)}><Trash2 size={14} /></button>
                     </div>
                   </div>
