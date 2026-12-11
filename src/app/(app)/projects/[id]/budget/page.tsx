@@ -1,6 +1,6 @@
 "use client"
 import { NavButtons } from "@/components/ui/BackButton"
-import { useState, useEffect, useCallback } from "react"
+import { useState, useEffect, useCallback, useSyncExternalStore } from "react"
 import { useParams } from "next/navigation"
 import AppLayout from "@/components/layout/AppLayout"
 import ToolLayout from "@/components/tools/ToolLayout"
@@ -46,7 +46,17 @@ function KPIBadge({ label, value, sub, color, good }: any) {
   )
 }
 
+// Vrai si l'écran est étroit (téléphone) : sert à agrandir la zone utile de la courbe S
+function useIsNarrow() {
+  return useSyncExternalStore(
+    cb => { const m = window.matchMedia("(max-width: 768px)"); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb) },
+    () => window.matchMedia("(max-width: 768px)").matches,
+    () => false
+  )
+}
+
 export default function BudgetEVMPage() {
+  const narrow = useIsNarrow()
   const { id } = useParams<{ id: string }>()
   const { project } = useProject(id)
   const { data, history, loading, setLoading, save, loadHistory, deleteHistory } = useToolData(id, "budget")
@@ -412,13 +422,13 @@ export default function BudgetEVMPage() {
 
         {/* COURBE S */}
         {tab === "courbe" && evm.tasks.length > 0 && (
-          <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:20 }}>
-            <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:16 }}>
+          <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:narrow?"14px 6px":20 }}>
+            <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:16, padding:narrow?"0 8px":0 }}>
               <p style={{ fontSize:14, fontWeight:700, color:"var(--text-1)" }}>Courbe S — EVM dynamique</p>
               <p style={{ fontSize:13.5, color:"var(--text-2)" }}>Mise à jour automatique à chaque saisie</p>
             </div>
-            <ResponsiveContainer width="100%" height={380}>
-              <AreaChart data={curveData} margin={{ top:10, right:30, left:20, bottom:10 }}>
+            <ResponsiveContainer width="100%" height={narrow?300:380}>
+              <AreaChart data={curveData} margin={narrow?{ top:16, right:44, left:0, bottom:0 }:{ top:10, right:30, left:20, bottom:10 }}>
                 <defs>
                   <linearGradient id="pvG" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.15}/>
@@ -434,14 +444,14 @@ export default function BudgetEVMPage() {
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border)"/>
-                <XAxis dataKey="name" tick={{ fill:"var(--text-3)", fontSize:13.5 }}/>
-                <YAxis tick={{ fill:"var(--text-3)", fontSize:13.5 }} tickFormatter={v => `${(v/1000).toFixed(0)}k`}/>
+                <XAxis dataKey="name" tick={{ fill:"var(--text-3)", fontSize:narrow?11:13.5 }} interval={narrow?1:0}/>
+                <YAxis width={narrow?38:60} tick={{ fill:"var(--text-3)", fontSize:narrow?11:13.5 }} tickFormatter={v => `${(v/1000).toFixed(0)}k`}/>
                 <Tooltip
                   contentStyle={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:8 }}
                   labelStyle={{ color:"var(--text-1)", fontWeight:600 }}
                   formatter={(v: any, name: any) => [v ? `${v.toLocaleString("fr-FR")} €` : "–", name]}
                 />
-                <Legend wrapperStyle={{ fontSize:13 }}/>
+                <Legend wrapperStyle={{ fontSize:narrow?11:13 }}/>
                 <ReferenceLine y={totalBAC} stroke="var(--text-3)" strokeDasharray="6 3" label={{ value:`BAC ${fmt(totalBAC)}`, position:"right", fill:"var(--text-3)", fontSize:13 }}/>
                 <ReferenceLine y={EAC} stroke="var(--primary-dark)" strokeDasharray="4 2" label={{ value:`EAC ${fmt(EAC)}`, position:"right", fill:"var(--primary-dark)", fontSize:13 }}/>
                 <ReferenceLine x={MONTHS[cp]} stroke="var(--primary)" strokeWidth={2} label={{ value:"Auj.", position:"top", fill:"#60a5fa", fontSize:13 }}/>
