@@ -23,6 +23,7 @@ const NAV_GROUPS: { label: string | null; items: any[] }[] = [
     label: "Pilotage multi-projets",
     items: [
       { href:"/portfolio",  icon:BarChart3,     label:"Portfolio RAG" },
+      { href:"/charge",     icon:Users,         label:"Charge portefeuille" },
       { href:"/timeline",   icon:CalendarRange, label:"Timeline" },
       { href:"/okr-global", icon:Target,        label:"OKR Global" },
       { href:"/roadmap",    icon:Map,           label:"Roadmap produit" },
