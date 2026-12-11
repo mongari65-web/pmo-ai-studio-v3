@@ -137,7 +137,7 @@ export default function ProjectPage() {
                 {project.icon ?? "📋"}
               </div>
               <div>
-                <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:4 }}>
+                <div style={{ display:"flex", alignItems:"center", flexWrap:"wrap", gap:8, marginBottom:4 }}>
                   <h1 style={{ fontSize:18, fontWeight:700, color:"var(--text-1)", margin:0 }}>{project.name}</h1>
                   <span style={{ fontSize:13, padding:"2px 8px", background:`${color}18`, color, border:`1px solid ${color}33`, borderRadius:20, fontWeight:600 }}>
                     {project.methodology ?? "PMI/PMBOK"}
