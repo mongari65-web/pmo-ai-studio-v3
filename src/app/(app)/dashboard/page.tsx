@@ -194,7 +194,7 @@ export default function DashboardPage() {
         <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:14, padding:"12px 16px" }}>
           <div style={{ display:"flex", alignItems:"center", gap:12, flexWrap:"wrap" }}>
             <span style={{ fontSize:13.5, fontWeight:600, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", flexShrink:0 }}><ChartBar size={22} weight="duotone" color="#5B9BFF" style={{verticalAlign:"middle",marginRight:6}}/>Projet analysé :</span>
-            <div style={{ display:"flex", gap:6, flexWrap:"wrap", flex:1 }}>
+            <div className="dash-chips" style={{ display:"flex", gap:6, flexWrap:"wrap", flex:1 }}>
               {projects.map(p => (
                 <button key={p.id} onClick={() => setSelectedId(p.id)}
                   style={{ display:"flex", alignItems:"center", gap:6, padding:"6px 14px", borderRadius:20, fontSize:13, fontWeight:500, cursor:"pointer", border:"1px solid "+(selectedId===p.id?"var(--primary)":"var(--border)"), background:selectedId===p.id?"var(--primary-bg)":"transparent", color:selectedId===p.id?"var(--primary-light)":"var(--text-2)", transition:"all 0.15s" }}>

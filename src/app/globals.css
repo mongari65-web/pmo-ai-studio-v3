@@ -206,7 +206,9 @@ input[type="password"] {
   main img, main video { max-width: 100%; height: auto; }
   main table { display: block; overflow-x: auto; }
   /* titres + boutons : retour à la ligne plutôt que débordement */
-  main [style*="justify-content: space-between"] { flex-wrap: wrap !important; row-gap: 10px; }
+  main [style*="justify-content: space-between"], main [style*="justify-content:space-between"] { flex-wrap: wrap !important; row-gap: 10px; }
   /* bandeaux de page : marges latérales réduites */
-  main [style*="padding: 20px 28px"], main [style*="padding: 24px 28px"] { padding-left: 14px !important; padding-right: 14px !important; }
+  main [style*="padding: 20px 28px"], main [style*="padding: 24px 28px"], main [style*="padding:20px 28px"], main [style*="padding:24px 28px"] { padding-left: 14px !important; padding-right: 14px !important; }
+  /* sélecteur de projet du Dashboard : pastilles sur toute la largeur, sous le libellé */
+  .dash-chips { flex: 1 1 100% !important; }
 }
