@@ -164,7 +164,7 @@ Commanditaire: ${fiche.commanditaire} | Validé le: ${fiche.dateValidation}`
 
         {/* MODE APERÇU */}
         {preview ? (
-          <div style={{ background:"#fff", color:"#111", borderRadius:12, border:"1px solid var(--border)", padding:"32px 40px", fontFamily:"Arial, sans-serif" }}>
+          <div style={{ background:"#fff", color:"#111", borderRadius:12, border:"1px solid #e2e8f0", padding:"32px 40px", fontFamily:"Arial, sans-serif" }}>
             {/* En-tête */}
             <div style={{ borderBottom:"3px solid #1e3a5f", paddingBottom:16, marginBottom:20 }}>
               <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-start" }}>
