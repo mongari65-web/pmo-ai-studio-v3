@@ -174,7 +174,7 @@ export default function RessourcesPage() {
         </div>
 
         {/* Cards ressources */}
-        <div style={{display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:14}}>
+        <div className="cards-1" style={{display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:14}}>
           {filtered.map(r=>{
             const s = STATUT_CFG[r.statut]
             return (

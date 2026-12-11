@@ -276,7 +276,7 @@ export default function GanttPage() {
 
         {/* GANTT VISUEL */}
         {viewMode === "visual" && tasks.length > 0 && (
-          <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, overflow:"hidden" }}>
+          <div className="gantt-scroll" style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, overflow:"hidden" }}>
             {/* Phase legend */}
             <div style={{ display:"flex", gap:12, padding:"10px 16px", borderBottom:"1px solid var(--border)", flexWrap:"wrap" }}>
               {phases.map((p,i) => (
@@ -291,11 +291,11 @@ export default function GanttPage() {
               </div>
             </div>
 
-            <div style={{ display:"grid", gridTemplateColumns:"420px 1fr" }}>
+            <div className="gantt-split" style={{ display:"grid", gridTemplateColumns:"420px 1fr" }}>
               {/* Left — task names */}
-              <div style={{ borderRight:"1px solid var(--border)" }}>
+              <div className="gantt-left" style={{ borderRight:"1px solid var(--border)" }}>
                 {/* Header */}
-                <div style={{ display:"grid", gridTemplateColumns:"1fr 150px", padding:"0 0 0 12px", height:32, boxSizing:"border-box", alignItems:"center", background:"linear-gradient(135deg,#1d4ed8,#2563eb)" }}>
+                <div className="gantt-row" style={{ display:"grid", gridTemplateColumns:"1fr 150px", padding:"0 0 0 12px", height:32, boxSizing:"border-box", alignItems:"center", background:"linear-gradient(135deg,#1d4ed8,#2563eb)" }}>
                   <span style={{ fontSize:13, color:"#fff", fontWeight:700 }}>TÂCHE</span>
                   <span style={{ fontSize:13, color:"#fff", fontWeight:700, borderLeft:"1px solid rgba(255,255,255,0.35)", paddingLeft:10, height:"100%", display:"flex", alignItems:"center" }}>AVANC.</span>
                 </div>
@@ -306,7 +306,7 @@ export default function GanttPage() {
                       ▸ {phase}
                     </div>
                     {tasks.filter(t=>t.phase===phase).map(task => (
-                      <div key={task.id} style={{ display:"grid", gridTemplateColumns:"1fr 150px", padding:"0 0 0 12px", gap:0, alignItems:"stretch", borderBottom:"1px solid var(--border)", height:48, boxSizing:"border-box",
+                      <div key={task.id} className="gantt-row" style={{ display:"grid", gridTemplateColumns:"1fr 150px", padding:"0 0 0 12px", gap:0, alignItems:"stretch", borderBottom:"1px solid var(--border)", height:48, boxSizing:"border-box",
                         background: selectedId===task.id ? "rgba(37,99,235,0.1)" : "transparent", cursor:"pointer" }}
                         onClick={() => setSelectedId(selectedId===task.id?null:task.id)}>
                         <div style={{ display:"flex", alignItems:"center", gap:4, overflow:"hidden", paddingRight:8 }}>
@@ -331,7 +331,7 @@ export default function GanttPage() {
               </div>
 
               {/* Right — bars */}
-              <div ref={barAreaRef} style={{ overflowX:"auto", position:"relative", userSelect:"none" }}>
+              <div ref={barAreaRef} className="gantt-bars" style={{ overflowX:"auto", position:"relative", userSelect:"none" }}>
                 {/* Month headers */}
                 <div style={{ position:"relative", height:32, background:"linear-gradient(135deg,#1d4ed8,#2563eb)", borderBottom:"1px solid var(--border)" }}>
                   {monthHeaders.map((mh,i) => (
