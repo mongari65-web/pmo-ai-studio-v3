@@ -153,7 +153,7 @@ export default function CODIRPage() {
         )}
 
         {/* ── RAPPORT IMPRIMABLE ── */}
-        <div id="codir-report" style={{ background:"#fff", color:"#111", fontFamily:"Arial, sans-serif", borderRadius:12, border:"1px solid var(--border)", overflow:"hidden" }}>
+        <div id="codir-report" style={{ background:"#fff", color:"#111", fontFamily:"Arial, sans-serif", borderRadius:12, border:"1px solid #e2e8f0", overflow:"hidden" }}>
 
           {/* PAGE 1 */}
           <div style={{ padding:"28px 32px", pageBreakAfter:"always" }}>
@@ -174,7 +174,7 @@ export default function CODIRPage() {
             {/* Bandeau KPIs */}
             <div style={{ display:"grid", gridTemplateColumns:"repeat(6,1fr)", gap:8, marginBottom:20 }}>
               {[
-                { label:"Avancement",  value:(project?.completion??0)+"%",     color:"var(--primary)" },
+                { label:"Avancement",  value:(project?.completion??0)+"%",     color:"#2563eb" },
                 { label:"Budget BAC",  value:bac>0?fmt(bac):"—",              color:"#f59e0b" },
                 { label:"CPI",         value:cpi?cpi.toFixed(2):"—",           color:cpi===null?"#64748b":cpi>=1?"#22c55e":"#ef4444" },
                 { label:"SPI",         value:spi?spi.toFixed(2):"—",           color:spi===null?"#64748b":spi>=1?"#22c55e":"#ef4444" },
@@ -198,7 +198,7 @@ export default function CODIRPage() {
                     <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:6 }}>
                       {[
                         { label:"PV — Valeur planifiée", value:fmt(pv),       color:"#3b82f6" },
-                        { label:"EV — Valeur acquise",   value:fmt(ev),       color:"var(--primary)" },
+                        { label:"EV — Valeur acquise",   value:fmt(ev),       color:"#2563eb" },
                         { label:"AC — Coût réel",        value:fmt(ac),       color:"#f59e0b" },
                         { label:"CV — Écart coût",       value:fmtSign(cv),   color:cv>=0?"#22c55e":"#ef4444" },
                         { label:"SV — Écart délai",      value:fmtSign(sv),   color:sv>=0?"#22c55e":"#ef4444" },
@@ -234,11 +234,11 @@ export default function CODIRPage() {
                   </div>
                   {raidCrit.slice(0,3).map((r:any,i:number) => (
                     <div key={i} style={{ padding:"4px 8px", background:"#fef2f2", borderRadius:5, borderLeft:"3px solid #ef4444", marginBottom:4, fontSize:10 }}>
-                      <span style={{ fontWeight:700, color:"var(--c-red)" }}>{r.title}</span>
+                      <span style={{ fontWeight:700, color:"#dc2626" }}>{r.title}</span>
                       {r.owner && <span style={{ color:"#64748b" }}> — {r.owner}</span>}
                     </div>
                   ))}
-                  {raidCrit.length===0 && <p style={{ fontSize:11, color:"var(--c-green)", textAlign:"center", margin:0 }}><Emo e="✅"/> Aucun risque critique</p>}
+                  {raidCrit.length===0 && <p style={{ fontSize:11, color:"#15803d", textAlign:"center", margin:0 }}><Emo e="✅"/> Aucun risque critique</p>}
                 </div>
               </div>
             </div>
@@ -248,7 +248,7 @@ export default function CODIRPage() {
               <div style={{ background:"#065f46", color:"#fff", padding:"7px 12px", fontSize:10, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}><Emo e="🏁"/> Jalons — Prochaines échéances</div>
               <div style={{ padding:"10px 12px" }}>
                 {jalonsRetard.length>0 && (
-                  <div style={{ padding:"5px 10px", background:"#fef2f2", borderRadius:5, borderLeft:"3px solid #ef4444", marginBottom:8, fontSize:10, color:"var(--c-red)", fontWeight:700 }}>
+                  <div style={{ padding:"5px 10px", background:"#fef2f2", borderRadius:5, borderLeft:"3px solid #ef4444", marginBottom:8, fontSize:10, color:"#dc2626", fontWeight:700 }}>
                     <Emo e="⚠️"/> {jalonsRetard.length} jalon(s) en retard
                   </div>
                 )}
@@ -259,7 +259,7 @@ export default function CODIRPage() {
                       return (
                         <div key={i} style={{ padding:"6px 10px", background:"#f0fdf4", borderRadius:5, border:"1px solid #bbf7d0" }}>
                           <div style={{ fontSize:10, fontWeight:700, color:"#065f46" }}>{j.name}</div>
-                          <div style={{ fontSize:9, color:"#64748b" }}>{j.date} · <span style={{ color:daysLeft<=7?"var(--c-red)":"#065f46", fontWeight:700 }}>{daysLeft}j</span></div>
+                          <div style={{ fontSize:9, color:"#64748b" }}>{j.date} · <span style={{ color:daysLeft<=7?"#dc2626":"#065f46", fontWeight:700 }}>{daysLeft}j</span></div>
                         </div>
                       )
                     })}
@@ -324,7 +324,7 @@ export default function CODIRPage() {
               <div style={{ background:"#374151", color:"#fff", padding:"7px 12px", fontSize:10, fontWeight:700, textTransform:"uppercase", letterSpacing:"1px" }}><Emo e="📈"/> Tableau de bord synthétique</div>
               <div style={{ padding:"12px", display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:10 }}>
                 {[
-                  { label:"Avancement projet",     value:(project?.completion??0)+"%",        bar:project?.completion??0,         color:"var(--primary)" },
+                  { label:"Avancement projet",     value:(project?.completion??0)+"%",        bar:project?.completion??0,         color:"#2563eb" },
                   { label:"Performance budget",     value:cpi?cpi.toFixed(2):"N/A",            bar:cpi?Math.min(100,cpi*100):50,  color:cpi===null?"#64748b":cpi>=1?"#22c55e":"#ef4444" },
                   { label:"Performance délais",     value:spi?spi.toFixed(2):"N/A",            bar:spi?Math.min(100,spi*100):50,  color:spi===null?"#64748b":spi>=1?"#22c55e":"#ef4444" },
                   { label:"Score santé global",     value:ragScore+"/100",                     bar:ragScore,                       color:RAGc },
