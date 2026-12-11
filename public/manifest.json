@@ -1,12 +1,24 @@
 {
+  "id": "/",
   "name": "PMO AI Studio",
   "short_name": "PMO AI",
   "description": "Le copilote IA des Chefs de Projet certifiés PMP®",
-  "start_url": "/",
+  "lang": "fr",
+  "start_url": "/dashboard",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#0F172A",
+  "orientation": "any",
+  "background_color": "#0B1220",
   "theme_color": "#7B5EFF",
+  "categories": ["business", "productivity"],
   "icons": [
-    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Dashboard", "url": "/dashboard", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Mes projets", "url": "/projects", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Guide CP", "url": "/guide", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }
