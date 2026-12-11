@@ -193,3 +193,20 @@ input[type="password"] {
     grid-template-columns: 1fr 1fr !important;
   }
 }
+
+
+/* ── Version mobile (téléphone) ─────────────────────────── */
+@media (max-width: 768px) {
+  main { overflow-x: auto !important; }
+  main > div { padding-left: 14px !important; padding-right: 14px !important; }
+  /* grilles : une colonne par défaut, deux pour les petites cartes (KPI) */
+  main [style*="grid-template-columns"] { grid-template-columns: minmax(0, 1fr) !important; }
+  main [style*="repeat(3"], main [style*="repeat(4"], main [style*="repeat(5"], main [style*="repeat(6"], main [style*="repeat(7"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  /* éviter les débordements d'images et de tableaux */
+  main img, main video { max-width: 100%; height: auto; }
+  main table { display: block; overflow-x: auto; }
+  /* titres + boutons : retour à la ligne plutôt que débordement */
+  main [style*="justify-content: space-between"] { flex-wrap: wrap !important; row-gap: 10px; }
+  /* bandeaux de page : marges latérales réduites */
+  main [style*="padding: 20px 28px"], main [style*="padding: 24px 28px"] { padding-left: 14px !important; padding-right: 14px !important; }
+}

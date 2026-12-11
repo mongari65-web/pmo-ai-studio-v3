@@ -7,7 +7,7 @@ import { useAccess } from "@/hooks/useAccess"
 import { BETA_MODE, BETA_AI_CALLS, closedFeatureForPath } from "@/lib/beta"
 import { useRouter } from "next/navigation"
 import { useState, useEffect } from "react"
-import { LayoutDashboard, FolderKanban, Wand2, BarChart3, Bell, Settings, LogOut, ChevronLeft, ChevronRight, GraduationCap, Package, Lock, Brain, Users, Briefcase, Building2, CalendarRange, Target, Map, Zap, BookOpen, Share2, Compass, Lightbulb, Megaphone, MessageSquare, LifeBuoy } from "lucide-react"
+import { LayoutDashboard, FolderKanban, Wand2, BarChart3, Bell, Settings, LogOut, ChevronLeft, ChevronRight, X, GraduationCap, Package, Lock, Brain, Users, Briefcase, Building2, CalendarRange, Target, Map, Zap, BookOpen, Share2, Compass, Lightbulb, Megaphone, MessageSquare, LifeBuoy } from "lucide-react"
 
 // Groupes sidebar (regroupement logique ; "match" = pages voisines rattachées à la même entrée)
 const NAV_GROUPS: { label: string | null; items: any[] }[] = [
@@ -67,8 +67,8 @@ const BOT = [
 // Limites IA par plan (miroir de src/lib/ia-quota.ts, côté client)
 const AI_LIMITS: Record<string, number> = { free: BETA_AI_CALLS, starter:20, pro:200, premium:300 }
 
-const LI = ({ href, icon:Icon, label, active, collapsed, extra, pro }: any) => (
-  <Link href={href} title={collapsed?label:""} style={{
+const LI = ({ href, icon:Icon, label, active, collapsed, extra, pro, onClick }: any) => (
+  <Link href={href} onClick={onClick} title={collapsed?label:""} style={{
     display:"flex", alignItems:"center", gap:10,
     padding: collapsed ? "9px 0" : "8px 10px",
     justifyContent: collapsed ? "center" : "flex-start",
@@ -87,10 +87,11 @@ const LI = ({ href, icon:Icon, label, active, collapsed, extra, pro }: any) => (
   </Link>
 )
 
-export default function Sidebar() {
+export default function Sidebar({ mobile = false, open = false, onClose }: { mobile?: boolean; open?: boolean; onClose?: () => void }) {
   const pathname = usePathname()
   const router = useRouter()
-  const [col, setCol] = useState(false)
+  const [colState, setCol] = useState(false)
+  const col = mobile ? false : colState
   const [unread, setUnread] = useState(0)
   const [quota, setQuota] = useState<{ n:number; max:number } | null>(null)
   const supabase = createClient()
@@ -114,12 +115,14 @@ export default function Sidebar() {
   const logout = async () => { await supabase.auth.signOut(); router.push("/auth/login") }
 
   return (
-    <aside style={{ width:col?60:220, flexShrink:0, background:"var(--sidebar)", borderRight:"1px solid rgba(255,255,255,0.06)", display:"flex", flexDirection:"column", height:"100vh", position:"sticky", top:0, transition:"width 0.2s ease" }}>
+    <aside style={mobile
+      ? { width:290, background:"var(--sidebar)", borderRight:"1px solid rgba(255,255,255,0.1)", display:"flex", flexDirection:"column", height:"100dvh", position:"fixed", left:0, top:0, bottom:0, zIndex:60, transform:open?"translateX(0)":"translateX(-105%)", transition:"transform 0.25s ease", boxShadow:open?"0 0 40px rgba(0,0,0,0.5)":"none" }
+      : { width:col?60:220, flexShrink:0, background:"var(--sidebar)", borderRight:"1px solid rgba(255,255,255,0.06)", display:"flex", flexDirection:"column", height:"100vh", position:"sticky", top:0, transition:"width 0.2s ease" }}>
       <div style={{ display:"flex", alignItems:"center", gap:10, padding:"14px 14px 12px", borderBottom:"1px solid rgba(255,255,255,0.08)" }}>
         <div style={{ width:36, height:36, flexShrink:0 }}><LogoIcon size={36}/></div>
         {!col && <div style={{ flex:1 }}><div style={{ fontFamily:"var(--font-display)", fontSize:16, fontWeight:700, color:"#fff", lineHeight:1.1 }}>PMO AI Studio{BETA_MODE && <span style={{ marginLeft:6, fontSize:9, fontWeight:700, padding:"1px 6px", borderRadius:8, background:"rgba(123,94,255,0.35)", border:"1px solid rgba(169,200,255,0.6)", color:"#D6E4FF", verticalAlign:"middle" }}>BÊTA</span>}</div><div style={{ fontSize:11, color:"var(--side-muted)" }}>Pilotez. Apprenez. Excellez.</div></div>}
-        <button onClick={()=>setCol(!col)} style={{ background:"none", border:"none", cursor:"pointer", color:"var(--side-muted)", padding:4, marginLeft:col?"auto":0, display:"flex", alignItems:"center" }}>
-          {col ? <ChevronRight size={13}/> : <ChevronLeft size={13}/>}
+        <button onClick={()=>{ if (mobile) onClose?.(); else setCol(!col) }} style={{ background:"none", border:"none", cursor:"pointer", color:"var(--side-muted)", padding:4, marginLeft:col?"auto":0, display:"flex", alignItems:"center" }}>
+          {mobile ? <X size={20}/> : col ? <ChevronRight size={13}/> : <ChevronLeft size={13}/>}
         </button>
       </div>
 
@@ -132,7 +135,7 @@ export default function Sidebar() {
               </div>
             )}
                         {group.items.map(({href,icon,label,hl,pro,match}:any)=>(
-              <LI key={href} href={href} icon={icon} label={label} active={(match||[href]).some((m:string)=>isActive(m))} collapsed={col}
+              <LI onClick={onClose} key={href} href={href} icon={icon} label={label} active={(match||[href]).some((m:string)=>isActive(m))} collapsed={col}
                 extra={!col ? (betaRestricted && closedFeatureForPath(href) ? <span style={{ marginLeft:"auto", fontSize:9, padding:"1px 6px", background:"var(--primary-bg)", color:"var(--primary-t)", borderRadius:10, fontWeight:700 }}>Bientôt</span> : hl ? <span style={{ marginLeft:"auto", fontSize:9, padding:"1px 6px", background:"var(--warning-bg)", color:"var(--warning)", borderRadius:10, fontWeight:700 }}>IA</span> : (pro && !BETA_MODE) ? <Lock size={11} style={{ marginLeft:"auto", color:"var(--text-3)", flexShrink:0 }}/> : null) : null}/>
             ))}
           </div>
@@ -142,8 +145,8 @@ export default function Sidebar() {
       <div style={{ height:1, background:"rgba(255,255,255,0.08)", margin:"0 8px" }}/>
 
       <div style={{ padding:"10px 8px", display:"flex", flexDirection:"column", gap:1 }}>
-        {BOT.map(({href,icon,label,badge})=>(
-          <LI key={href} href={href} icon={icon} label={label} active={isActive(href)} collapsed={col}
+        {(mobile ? [] : BOT).map(({href,icon,label,badge})=>(
+          <LI onClick={onClose} key={href} href={href} icon={icon} label={label} active={isActive(href)} collapsed={col}
             extra={badge && unread>0 && !col ? <span style={{ marginLeft:"auto", background:"var(--danger-b)", color:"#fff", borderRadius:10, fontSize:9, padding:"1px 5px", fontWeight:700 }}>{unread>9?"9+":unread}</span> : null}/>
         ))}
         {/* Bêta : quota IA, nouveautés, avis, aide */}
@@ -157,9 +160,9 @@ export default function Sidebar() {
             </div>
           </div>
         )}
-        <LI href="/changelog" icon={Megaphone} label="Nouveautés" active={isActive("/changelog")} collapsed={col}/>
-        <LI href="mailto:contact@pmoai.studio?subject=Avis%20sur%20PMO%20AI%20Studio" icon={MessageSquare} label={BETA_MODE?"Donner mon avis":"Nous écrire"} active={false} collapsed={col}/>
-        <LI href="/contact" icon={LifeBuoy} label="Centre d'aide" active={isActive("/contact")} collapsed={col}/>
+        <LI onClick={onClose} href="/changelog" icon={Megaphone} label="Nouveautés" active={isActive("/changelog")} collapsed={col}/>
+        <LI onClick={onClose} href="mailto:contact@pmoai.studio?subject=Avis%20sur%20PMO%20AI%20Studio" icon={MessageSquare} label={BETA_MODE?"Donner mon avis":"Nous écrire"} active={false} collapsed={col}/>
+        <LI onClick={onClose} href="/contact" icon={LifeBuoy} label="Centre d'aide" active={isActive("/contact")} collapsed={col}/>
         <button onClick={logout} style={{ display:"flex", alignItems:"center", gap:10, padding:col?"9px 0":"8px 10px", justifyContent:col?"center":"flex-start", borderRadius:"var(--r8)", border:"none", background:"transparent", cursor:"pointer", fontSize:13, color:"var(--danger)", width:"100%", marginTop:2, transition:"all 0.12s" }}
           title={col?"Déconnexion":""}
           onMouseEnter={e=>(e.currentTarget as any).style.background="var(--danger-bg)"}

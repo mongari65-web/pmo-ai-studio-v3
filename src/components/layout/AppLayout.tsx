@@ -1,6 +1,8 @@
 "use client"
 import React, { useState, useEffect, useSyncExternalStore } from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { Menu as MenuIcon, LayoutDashboard, FolderKanban, Wand2, Bell, Settings as SettingsIcon } from "lucide-react"
 import { LogoIcon } from "@/components/ui/LogoSVG"
 import Sidebar from "@/components/layout/Sidebar"
 import { useTheme } from "@/hooks/useTheme"
@@ -68,6 +70,21 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   )
   const toggleBanner = () => { try { localStorage.setItem("pmo-banner", collapsed ? "max" : "min") } catch {} window.dispatchEvent(new Event("pmo-banner")) }
   const dotColor = "#2F6FED"
+  // Version mobile (< 769 px) : menu en tiroir, bandeau fin, barre du bas
+  const isMobile = useSyncExternalStore(
+    cb => { const m = window.matchMedia("(max-width: 768px)"); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb) },
+    () => window.matchMedia("(max-width: 768px)").matches,
+    () => false
+  )
+  const [drawer, setDrawer] = useState(false)
+  const pathname = usePathname()
+  const MOBILE_TABS = [
+    { href:"/dashboard",     label:"Dashboard", Icon:LayoutDashboard },
+    { href:"/projects",      label:"Projets",   Icon:FolderKanban },
+    { href:"/guide",         label:"Guide CP",  Icon:Wand2 },
+    { href:"/notifications", label:"Alertes",   Icon:Bell },
+    { href:"/settings",      label:"Compte",    Icon:SettingsIcon },
+  ]
   const socials = (
               <div style={{ display:"flex", gap:6 }}>
               {SOCIALS.map(s => (
@@ -118,10 +135,34 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     </>
   )
   return (
-    <div style={{ display:"flex", height:"100vh", background:"var(--bg)", overflow:"hidden" }}>
-      <div className="no-print"><Sidebar/></div>
+    <div style={{ display:"flex", height:"100dvh", background:"var(--bg)", overflow:"hidden" }}>
+      <div className="no-print"><Sidebar mobile={isMobile} open={drawer} onClose={()=>setDrawer(false)}/></div>
+      {isMobile && drawer && <div className="no-print" onClick={()=>setDrawer(false)} style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.55)", zIndex:55 }}/>}
       <div style={{ flex:1, display:"flex", flexDirection:"column", overflow:"hidden" }}>
-        {collapsed ? (
+        {isMobile ? (
+        <>
+          <div className="no-print" style={{ display:"flex", alignItems:"center", gap:10, height:56, padding:"0 12px", background:"var(--sidebar)", borderBottom:"1px solid rgba(255,255,255,0.08)", flexShrink:0 }}>
+            <button onClick={()=>setDrawer(true)} aria-label="Ouvrir le menu" style={{ background:"none", border:"none", color:"#fff", padding:6, display:"flex", cursor:"pointer" }}><MenuIcon size={24}/></button>
+            <div style={{ width:32, height:32, flexShrink:0 }}><LogoIcon size={32}/></div>
+            <div style={{ flex:1, minWidth:0, fontFamily:"var(--font-display)", fontSize:16, fontWeight:700, color:"#fff", whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis" }}>PMO AI Studio</div>
+            <button onClick={toggleTheme} aria-label="Changer de thème" style={{ display:"flex", alignItems:"center", gap:6, height:36, padding:"0 12px", borderRadius:18, background:"rgba(232,194,106,0.2)", border:"1.5px solid #E8C26A", color:"#F3D58A", fontSize:12, fontWeight:600, cursor:"pointer", fontFamily:"inherit" }}>
+              {theme==="light" ? <Moon size={18} weight="duotone"/> : <Sun size={18} weight="duotone"/>}
+              <span>{theme==="light" ? "Sombre" : "Clair"}</span>
+            </button>
+          </div>
+          <div className="no-print" style={{ position:"relative", height:92, flexShrink:0, overflow:"hidden" }}>
+            <img src="/banner-header.jpg" alt="" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", objectPosition:"center 55%" }}/>
+            <div style={{ position:"absolute", inset:0, background:"linear-gradient(90deg,rgba(91,63,224,0.92) 0%,rgba(59,130,246,0.7) 100%)" }}/>
+            <div style={{ position:"absolute", left:16, right:16, top:0, bottom:4, display:"flex", flexDirection:"column", justifyContent:"center" }}>
+              <div style={{ fontFamily:"'Space Grotesk', Inter, sans-serif", fontSize:17, fontWeight:800, color:"#fff", lineHeight:1.15 }}>Prise en main de vos projets, étape par étape</div>
+              <div style={{ marginTop:4, fontSize:11.5, color:"rgba(255,255,255,0.88)" }}>Apprenez en pilotant</div>
+            </div>
+            <div style={{ position:"absolute", left:0, right:0, bottom:0, height:4, display:"flex" }}>
+              {["#ef4444","#f59e0b","#22c55e","#3b82f6","#ec4899"].map(c => <div key={c} style={{ flex:1, background:c }}/>)}
+            </div>
+          </div>
+        </>
+        ) : collapsed ? (
         <div className="no-print" style={{ position:"relative", width:"100%", height:130, flexShrink:0, overflow:"hidden" }}>
           <img src="/banner-header.jpg" alt="" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", objectPosition:"center 55%", filter:"brightness(0.7) saturate(1.1)" }}/>
           <div style={{ position:"absolute", inset:0, background:"linear-gradient(90deg,rgba(123,94,255,0.92) 0%,rgba(59,130,246,0.55) 50%,rgba(59,130,246,0.75) 100%)" }}/>
@@ -212,6 +253,18 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </div>
         )}
         <main style={{ flex:1, overflowY:"auto", background:"var(--bg)" }}>{children}</main>
+        {isMobile && (
+          <nav className="no-print" style={{ display:"flex", flexShrink:0, background:"var(--sidebar)", borderTop:"1px solid rgba(255,255,255,0.12)", paddingBottom:"env(safe-area-inset-bottom)" }}>
+            {MOBILE_TABS.map(({ href, label, Icon }) => {
+              const active = pathname === href || pathname.startsWith(href + "/")
+              return (
+                <Link key={href} href={href} style={{ flex:1, display:"flex", flexDirection:"column", alignItems:"center", gap:3, padding:"8px 0 7px", textDecoration:"none", fontSize:10.5, fontWeight:active?600:500, color:active?"#A78BFA":"var(--side-muted)" }}>
+                  <Icon size={22}/>{label}
+                </Link>
+              )
+            })}
+          </nav>
+        )}
       </div>
     </div>
   )

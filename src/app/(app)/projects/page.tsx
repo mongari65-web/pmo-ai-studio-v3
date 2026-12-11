@@ -188,8 +188,8 @@ export default function ProjectsPage() {
                 onClick={() => router.push(`/projects/${p.id}`)}>
 
                 {/* Top */}
-                <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 10 }}>
-                  <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>
+                  <div style={{ flex: "1 1 200px", minWidth: 0 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
                       <span style={{ fontSize: 18 }}>{p.icon ?? "🔧"}</span>
                       <h3 style={{ fontSize: 15, fontWeight: 700, color: "var(--text-1)", margin: 0,

@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.json",
 }
-export const viewport: Viewport = { themeColor: "#7B5EFF" }
+export const viewport: Viewport = { themeColor: "#7B5EFF", viewportFit: "cover" }
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" className="dark" suppressHydrationWarning>
