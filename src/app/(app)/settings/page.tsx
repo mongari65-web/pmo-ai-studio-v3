@@ -15,11 +15,13 @@ const PLAN_CFG: Record<string, { label:string; color:string; bg:string; border:s
 
 export default function SettingsPage() {
   const [user, setUser]         = useState<any>(null)
-  const [profile, setProfile]   = useState({ full_name:"", email:"" })
+  const [profile, setProfile]   = useState({ full_name:"", email:"", job_title:"", company:"", phone:"" })
   const [planId, setPlanId]     = useState("free")
   const [sub, setSub]           = useState<any>(null)
   const [notifs, setNotifs]     = useState({ raid:true, budget:true, jalons:true, email:false, weekly:true })
   const [saving, setSaving]     = useState(false)
+  const [avatarUrl, setAvatarUrl] = useState<string|null>(null)
+  const [uploadingPhoto, setUploadingPhoto] = useState(false)
   const [portalLoading, setPortalLoading] = useState(false)
   const [activeTab, setActiveTab] = useState<"profil"|"notifications"|"securite"|"abonnement">("profil")
   const supabase = createClient()
@@ -28,9 +30,13 @@ export default function SettingsPage() {
     supabase.auth.getUser().then(async ({ data }) => {
       if (!data.user) return
       setUser(data.user)
-      setProfile({ full_name:data.user.user_metadata?.full_name??"", email:data.user.email??"" })
+      setProfile(p => ({ ...p, full_name:data.user.user_metadata?.full_name??"", email:data.user.email??"" }))
       const { data: prof } = await supabase.from("profiles").select("plan_id").eq("id", data.user.id).single()
       if (prof?.plan_id) setPlanId(prof.plan_id)
+      const { data: av } = await supabase.from("profiles").select("avatar_url").eq("id", data.user.id).single()
+      if (av?.avatar_url) setAvatarUrl(av.avatar_url)
+      const { data: ext } = await supabase.from("profiles").select("job_title,company,phone").eq("id", data.user.id).single()
+      if (ext) setProfile(p => ({ ...p, job_title:ext.job_title??"", company:ext.company??"", phone:ext.phone??"" }))
       const { data: subData } = await supabase.from("subscriptions").select("*")
         .eq("user_id", data.user.id).in("status",["active","trialing","past_due"])
         .order("created_at",{ ascending:false }).limit(1).single()
@@ -41,8 +47,38 @@ export default function SettingsPage() {
   const saveProfile = async () => {
     setSaving(true)
     await supabase.auth.updateUser({ data:{ full_name:profile.full_name } })
+    if (user) {
+      const { error } = await supabase.from("profiles").update({
+        full_name:profile.full_name, job_title:profile.job_title, company:profile.company, phone:profile.phone,
+      }).eq("id", user.id)
+      if (error) { toast.error("Nom enregistré, mais pas les autres informations (base à mettre à jour)"); setSaving(false); return }
+    }
     toast.success("Profil sauvegardé")
     setSaving(false)
+  }
+
+  // Photo de profil : recadrage carré 256 px puis envoi dans le stockage Supabase
+  const uploadPhoto = async (file: File) => {
+    if (!user) return
+    if (!file.type.startsWith("image/")) { toast.error("Choisissez une image"); return }
+    setUploadingPhoto(true)
+    try {
+      const bmp = await createImageBitmap(file)
+      const side = Math.min(bmp.width, bmp.height)
+      const canvas = document.createElement("canvas")
+      canvas.width = 256; canvas.height = 256
+      canvas.getContext("2d")!.drawImage(bmp, (bmp.width-side)/2, (bmp.height-side)/2, side, side, 0, 0, 256, 256)
+      const blob: Blob = await new Promise((res, rej) => canvas.toBlob(b => b ? res(b) : rej(new Error("blob")), "image/jpeg", 0.85))
+      const path = user.id + "/avatar.jpg"
+      const { error } = await supabase.storage.from("avatars").upload(path, blob, { upsert:true, contentType:"image/jpeg" })
+      if (error) throw error
+      const url = supabase.storage.from("avatars").getPublicUrl(path).data.publicUrl + "?v=" + Date.now()
+      const { error: e2 } = await supabase.from("profiles").update({ avatar_url:url }).eq("id", user.id)
+      if (e2) throw e2
+      setAvatarUrl(url)
+      toast.success("Photo mise à jour")
+    } catch { toast.error("Échec de l'envoi de la photo") }
+    finally { setUploadingPhoto(false) }
   }
 
   const openPortal = async () => {
@@ -93,12 +129,18 @@ export default function SettingsPage() {
 
         {/* Avatar card */}
         <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:14, padding:"18px 20px", display:"flex", alignItems:"center", gap:16, flexWrap:"wrap" }}>
-          <div style={{ width:56, height:56, borderRadius:"50%", background:"var(--primary-bg)", border:"2px solid rgba(47,111,237,0.4)", display:"flex", alignItems:"center", justifyContent:"center", fontSize:22, fontWeight:800, color:"var(--primary-light)", flexShrink:0 }}>
-            {initials}
+          <div style={{ width:64, height:64, borderRadius:"50%", background:"var(--primary-bg)", border:"2px solid rgba(47,111,237,0.4)", display:"flex", alignItems:"center", justifyContent:"center", fontSize:24, fontWeight:800, color:"var(--primary-light)", flexShrink:0, overflow:"hidden" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {avatarUrl ? <img src={avatarUrl} alt="Ma photo" style={{ width:"100%", height:"100%", objectFit:"cover" }}/> : initials}
           </div>
           <div style={{ flex:"1 1 160px", minWidth:0 }}>
             <div style={{ fontSize:16, fontWeight:800, color:"var(--text-1)" }}>{profile.full_name||"Sans nom"}</div>
             <div style={{ fontSize:13, color:"var(--text-3)", marginTop:2 }}>{profile.email}</div>
+            <label style={{ display:"inline-block", marginTop:8, fontSize:12.5, fontWeight:600, color:"var(--primary-light)", cursor:"pointer" }}>
+              {uploadingPhoto ? "Envoi…" : (avatarUrl ? "Changer ma photo" : "Ajouter ma photo")}
+              <input type="file" accept="image/*" style={{ display:"none" }} disabled={uploadingPhoto}
+                onChange={e => { const f = e.target.files?.[0]; if (f) uploadPhoto(f); e.target.value = "" }}/>
+            </label>
           </div>
           <div style={{ textAlign:"right" }}>
             <span style={{ fontSize:13.5, padding:"4px 14px", borderRadius:20, whiteSpace:"nowrap", display:"inline-block", background:plan.bg, color:plan.color, fontWeight:700, border:"1px solid "+plan.border }}>
@@ -127,12 +169,19 @@ export default function SettingsPage() {
               <User size={14}/> Informations personnelles
             </h3>
             <div style={{ display:"flex", flexDirection:"column", gap:12 }}>
-              <div>
-                <label style={{ fontSize:13.5, fontWeight:600, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", display:"block", marginBottom:5 }}>Nom complet</label>
-                <input value={profile.full_name} onChange={e=>setProfile(p=>({...p,full_name:e.target.value}))}
-                  placeholder="Votre nom"
-                  style={{ width:"100%", fontSize:13, border:"1px solid var(--border)", borderRadius:8, padding:"9px 12px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box", outline:"none" }}/>
-              </div>
+              {([
+                { k:"full_name", label:"Nom complet",          ph:"Votre nom",                         type:"text" },
+                { k:"job_title", label:"Poste",                ph:"Ex. Chef de projet, Directeur de projet", type:"text" },
+                { k:"company",   label:"Entreprise",           ph:"Votre entreprise ou organisation",  type:"text" },
+                { k:"phone",     label:"Téléphone (facultatif)", ph:"06 12 34 56 78",                  type:"tel"  },
+              ] as const).map(f => (
+                <div key={f.k}>
+                  <label style={{ fontSize:13.5, fontWeight:600, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", display:"block", marginBottom:5 }}>{f.label}</label>
+                  <input type={f.type} value={profile[f.k]} onChange={e=>setProfile(p=>({...p,[f.k]:e.target.value}))}
+                    placeholder={f.ph}
+                    style={{ width:"100%", fontSize:16, border:"1px solid var(--border)", borderRadius:8, padding:"9px 12px", background:"var(--bg)", color:"var(--text-1)", boxSizing:"border-box", outline:"none" }}/>
+                </div>
+              ))}
               <div>
                 <label style={{ fontSize:13.5, fontWeight:600, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", display:"block", marginBottom:5 }}>Email</label>
                 <input value={profile.email} disabled
