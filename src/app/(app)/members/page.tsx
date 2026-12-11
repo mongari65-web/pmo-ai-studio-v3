@@ -47,7 +47,7 @@ export default function MembersPage() {
       <div style={{ padding:"20px 24px 32px", background:"var(--bg)", minHeight:"100%", display:"flex", flexDirection:"column", gap:20 }}>
         <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between" }}>
           <div>
-            <p style={{ fontSize:11.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// GESTION</p>
+            <p style={{ fontSize:13, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// GESTION</p>
             <h1 style={{ fontSize:22, fontWeight:800, color:"var(--text-1)", margin:0 }}>Mes collaborateurs</h1>
             <p style={{ fontSize:13, color:"var(--text-3)", margin:"4px 0 0" }}>Les personnes avec qui vous partagez vos projets</p>
           </div>
@@ -60,7 +60,7 @@ export default function MembersPage() {
           {[["Collaborateurs",members.length,"var(--primary)"]].map(([l,v,c]:any,i)=>(
             <div key={i} style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, padding:"14px 16px", textAlign:"center" }}>
               <div style={{ fontSize:28, fontWeight:900, color:c }}>{v}</div>
-              <div style={{ fontSize:12.5, color:"var(--text-3)", marginTop:2 }}>{l}</div>
+              <div style={{ fontSize:13.5, color:"var(--text-3)", marginTop:2 }}>{l}</div>
             </div>
           ))}
         </div>
@@ -77,7 +77,7 @@ export default function MembersPage() {
                 style={{ width:"100%", padding:"8px 10px 8px 30px", borderRadius:8, border:"1px solid var(--border)", background:"var(--bg)", color:"var(--text-1)", fontSize:13, outline:"none", boxSizing:"border-box" }}/>
             </div>
             <div style={{ display:"flex", flexDirection:"column", gap:6, maxHeight:400, overflowY:"auto" }}>
-              {loading && <p style={{ fontSize:12, color:"var(--text-3)", textAlign:"center", padding:"20px 0" }}>Chargement...</p>}
+              {loading && <p style={{ fontSize:13, color:"var(--text-3)", textAlign:"center", padding:"20px 0" }}>Chargement...</p>}
               {filtered.map(m=>(
                 <button key={m.id} onClick={()=>loadProjects(m)}
                   style={{ display:"flex", alignItems:"center", gap:10, padding:"10px 12px", borderRadius:10, border:`1px solid ${sel?.id===m.id?"var(--primary)":"var(--border)"}`, background:sel?.id===m.id?"var(--primary-bg)":"transparent", cursor:"pointer", textAlign:"left" }}>
@@ -86,7 +86,7 @@ export default function MembersPage() {
                   </div>
                   <div style={{ flex:1, minWidth:0 }}>
                     <div style={{ fontSize:13, fontWeight:600, color:"var(--text-1)", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{m.full_name??m.email}</div>
-                    <div style={{ fontSize:12.5, color:"var(--text-3)" }}>{m.email}</div>
+                    <div style={{ fontSize:13.5, color:"var(--text-3)" }}>{m.email}</div>
                   </div>
                 </button>
               ))}
@@ -101,11 +101,11 @@ export default function MembersPage() {
               </h3>
             </div>
             {!sel && <div style={{ textAlign:"center", padding:"40px 20px", color:"var(--text-3)" }}><Users size={40} style={{ marginBottom:12, opacity:0.3 }}/><p style={{ fontSize:13 }}>Cliquez sur un collaborateur</p></div>}
-            {sel && loadSps && <p style={{ fontSize:12, color:"var(--text-3)", textAlign:"center", padding:"20px 0" }}>Chargement...</p>}
+            {sel && loadSps && <p style={{ fontSize:13, color:"var(--text-3)", textAlign:"center", padding:"20px 0" }}>Chargement...</p>}
             {sel && !loadSps && sps.length===0 && (
               <div style={{ textAlign:"center", padding:"40px 20px", color:"var(--text-3)" }}>
                 <FolderOpen size={36} style={{ marginBottom:12, opacity:0.3 }}/><p style={{ fontSize:13 }}>Aucun projet partagé</p>
-                <Link href="/share" style={{ fontSize:12, color:"var(--primary-light)", textDecoration:"none" }}>+ Partager →</Link>
+                <Link href="/share" style={{ fontSize:13, color:"var(--primary-light)", textDecoration:"none" }}>+ Partager →</Link>
               </div>
             )}
             {sel && !loadSps && sps.length>0 && (
@@ -115,12 +115,12 @@ export default function MembersPage() {
                     <div style={{ width:32, height:32, borderRadius:8, background:sp.project?.color??"var(--primary)", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0, fontSize:16 }}>{sp.project?.icon??"📁"}</div>
                     <div style={{ flex:1, minWidth:0 }}>
                       <div style={{ fontSize:13, fontWeight:600, color:"var(--text-1)", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{sp.project?.name??sp.project_id}</div>
-                      <div style={{ fontSize:12.5, color:roleColor[sp.role]??"#64748b", fontWeight:600 }}>{sp.role} • {sp.status}</div>
+                      <div style={{ fontSize:13.5, color:roleColor[sp.role]??"#64748b", fontWeight:600 }}>{sp.role} • {sp.status}</div>
                     </div>
-                    <button onClick={()=>revoke(sp.project_id)} style={{ padding:"4px 10px", borderRadius:6, border:"1px solid #ef444444", background:"rgba(239,68,68,0.08)", color:"var(--c-red)", fontSize:12.5, cursor:"pointer" }}>Révoquer</button>
+                    <button onClick={()=>revoke(sp.project_id)} style={{ padding:"4px 10px", borderRadius:6, border:"1px solid #ef444444", background:"rgba(239,68,68,0.08)", color:"var(--c-red)", fontSize:13.5, cursor:"pointer" }}>Révoquer</button>
                   </div>
                 ))}
-                <Link href="/share" style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:6, padding:"8px", borderRadius:8, border:"1px dashed var(--border)", color:"var(--text-3)", textDecoration:"none", fontSize:12, marginTop:4 }}>
+                <Link href="/share" style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:6, padding:"8px", borderRadius:8, border:"1px dashed var(--border)", color:"var(--text-3)", textDecoration:"none", fontSize:13, marginTop:4 }}>
                   <Share2 size={12}/> Partager plus
                 </Link>
               </div>

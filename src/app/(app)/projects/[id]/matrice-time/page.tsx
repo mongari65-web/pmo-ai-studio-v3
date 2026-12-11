@@ -65,22 +65,22 @@ export default function MatriceTimePage() {
                   <span style={{ fontSize:20 }}>{quad.emoji}</span>
                   <div>
                     <h3 style={{ fontSize:13, fontWeight:800, color:quad.color, margin:0 }}>{quad.label}</h3>
-                    <p style={{ fontSize:11.5, color:"var(--text-3)", margin:0, lineHeight:1.4 }}>{quad.desc}</p>
+                    <p style={{ fontSize:13, color:"var(--text-3)", margin:0, lineHeight:1.4 }}>{quad.desc}</p>
                   </div>
-                  <span style={{ marginLeft:"auto", fontSize:12.5, fontWeight:700, color:quad.color, background:quad.color+"22", padding:"2px 8px", borderRadius:8 }}>{list.length}</span>
+                  <span style={{ marginLeft:"auto", fontSize:13.5, fontWeight:700, color:quad.color, background:quad.color+"22", padding:"2px 8px", borderRadius:8 }}>{list.length}</span>
                 </div>
                 <div style={{ display:"flex", flexDirection:"column", gap:6, minHeight:60 }}>
                   {list.map(a => (
                     <div key={a.id} style={{ padding:"8px 10px", background:"var(--bg-card)", borderRadius:7, border:"1px solid var(--border)" }}>
                       <div style={{ display:"flex", justifyContent:"space-between", marginBottom:2 }}>
-                        <span style={{ fontSize:12, fontWeight:600, color:"var(--text-1)" }}>{a.nom}</span>
-                        <span style={{ fontSize:11.5, color:"var(--text-3)" }}>Tech {a.fitTechnique}/5 · Fonc {a.fitFonctionnel}/5</span>
+                        <span style={{ fontSize:13, fontWeight:600, color:"var(--text-1)" }}>{a.nom}</span>
+                        <span style={{ fontSize:13, color:"var(--text-3)" }}>Tech {a.fitTechnique}/5 · Fonc {a.fitFonctionnel}/5</span>
                       </div>
-                      {a.recommandation && <p style={{ fontSize:12.5, color:"var(--text-2)", margin:0, lineHeight:1.4 }}>{a.recommandation}</p>}
-                      {a.echeance && <span style={{ fontSize:11.5, color:quad.color, fontWeight:600 }}>{a.echeance}</span>}
+                      {a.recommandation && <p style={{ fontSize:13.5, color:"var(--text-2)", margin:0, lineHeight:1.4 }}>{a.recommandation}</p>}
+                      {a.echeance && <span style={{ fontSize:13, color:quad.color, fontWeight:600 }}>{a.echeance}</span>}
                     </div>
                   ))}
-                  {list.length===0 && <p style={{ fontSize:12.5, color:"var(--text-3)", textAlign:"center", padding:"10px 0" }}>Aucune application</p>}
+                  {list.length===0 && <p style={{ fontSize:13.5, color:"var(--text-3)", textAlign:"center", padding:"10px 0" }}>Aucune application</p>}
                 </div>
               </div>
             )
@@ -91,7 +91,7 @@ export default function MatriceTimePage() {
           <div style={{ textAlign:"center", padding:"50px 20px" }}>
             <div style={{ fontSize:40, marginBottom:12 }}><EmojiIcon emoji="🎯" size={50}/></div>
             <p style={{ color:"var(--text-2)", fontSize:14 }}>Matrice TIME vide</p>
-            <p style={{ color:"var(--text-3)", fontSize:12 }}>Générez la classification à partir de votre cartographie</p>
+            <p style={{ color:"var(--text-3)", fontSize:13 }}>Générez la classification à partir de votre cartographie</p>
           </div>
         )}
       </ToolLayout>

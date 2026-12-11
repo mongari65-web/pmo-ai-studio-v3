@@ -89,7 +89,7 @@ export default function EmailCaptureButton({ captureId, title, projectName }: Pr
       <button
         onClick={() => setOpen(true)}
         className="no-print"
-        style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:8, fontSize:12, color:"var(--primary-light)", cursor:"pointer" }}>
+        style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:8, fontSize:13, color:"var(--primary-light)", cursor:"pointer" }}>
         <Mail size={13}/> Envoyer par email
       </button>
 
@@ -105,7 +105,7 @@ export default function EmailCaptureButton({ captureId, title, projectName }: Pr
                 </div>
                 <div>
                   <h3 style={{ fontSize:14, fontWeight:800, color:"var(--text-1)", margin:0 }}>Envoyer par email</h3>
-                  <p style={{ fontSize:12.5, color:"var(--text-3)", margin:0 }}>{title}{projectName ? ` — ${projectName}` : ""}</p>
+                  <p style={{ fontSize:13.5, color:"var(--text-3)", margin:0 }}>{title}{projectName ? ` — ${projectName}` : ""}</p>
                 </div>
               </div>
               <button onClick={reset} style={{ background:"none", border:"none", cursor:"pointer", color:"var(--text-3)", padding:4 }}>
@@ -129,7 +129,7 @@ export default function EmailCaptureButton({ captureId, title, projectName }: Pr
                   <p style={{ fontSize:14, fontWeight:600, color:"var(--text-1)", margin:"0 0 4px" }}>
                     {step === "capturing" ? "Capture en cours..." : "Envoi en cours..."}
                   </p>
-                  <p style={{ fontSize:12, color:"var(--text-3)", margin:0 }}>
+                  <p style={{ fontSize:13, color:"var(--text-3)", margin:0 }}>
                     {step === "capturing" ? "Génération de la capture WYSIWYG" : "Envoi par email"}
                   </p>
                   <style>{`@keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }`}</style>
@@ -139,7 +139,7 @@ export default function EmailCaptureButton({ captureId, title, projectName }: Pr
               {(step === "form" || step === "error") && (
                 <>
                   <div style={{ marginBottom:14 }}>
-                    <label style={{ fontSize:12, fontWeight:600, color:"var(--text-2)", display:"block", marginBottom:5 }}>
+                    <label style={{ fontSize:13, fontWeight:600, color:"var(--text-2)", display:"block", marginBottom:5 }}>
                       Destinataire <span style={{ color:"var(--c-red)" }}>*</span>
                     </label>
                     <input
@@ -152,12 +152,12 @@ export default function EmailCaptureButton({ captureId, title, projectName }: Pr
                     />
                   </div>
 
-                  <div style={{ background:"rgba(59,130,246,0.08)", border:"1px solid rgba(59,130,246,0.2)", borderRadius:8, padding:"10px 14px", marginBottom:14, fontSize:12, color:"var(--text-2)" }}>
+                  <div style={{ background:"rgba(59,130,246,0.08)", border:"1px solid rgba(59,130,246,0.2)", borderRadius:8, padding:"10px 14px", marginBottom:14, fontSize:13, color:"var(--text-2)" }}>
                     📸 Une capture WYSIWYG de la page sera envoyée en pièce jointe (PNG)
                   </div>
 
                   {step === "error" && error && (
-                    <div style={{ background:"rgba(220,38,38,0.08)", border:"1px solid rgba(220,38,38,0.25)", borderRadius:8, padding:"9px 12px", fontSize:12, color:"var(--c-red)", marginBottom:14 }}>
+                    <div style={{ background:"rgba(220,38,38,0.08)", border:"1px solid rgba(220,38,38,0.25)", borderRadius:8, padding:"9px 12px", fontSize:13, color:"var(--c-red)", marginBottom:14 }}>
                       ❌ {error}
                     </div>
                   )}

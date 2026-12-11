@@ -110,13 +110,13 @@ export default function ContactPage() {
               <div style={{ marginTop: 32, paddingTop: 24, borderTop: '1px solid #f1f5f9', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
                 <div style={{ textAlign: 'center' }}>
                   <div style={{ fontSize: 24, marginBottom: 6 }}>📧</div>
-                  <p style={{ fontSize: 12, fontWeight: 600, color: '#374151', margin: '0 0 2px' }}>Email</p>
-                  <p style={{ fontSize: 12, color: '#64748b', margin: 0 }}>contact@pmoai.studio</p>
+                  <p style={{ fontSize: 13, fontWeight: 600, color: '#374151', margin: '0 0 2px' }}>Email</p>
+                  <p style={{ fontSize: 13, color: '#64748b', margin: 0 }}>contact@pmoai.studio</p>
                 </div>
                 <div style={{ textAlign: 'center' }}>
                   <div style={{ fontSize: 24, marginBottom: 6 }}>⏱️</div>
-                  <p style={{ fontSize: 12, fontWeight: 600, color: '#374151', margin: '0 0 2px' }}>Délai de réponse</p>
-                  <p style={{ fontSize: 12, color: '#64748b', margin: 0 }}>Sous 24 heures</p>
+                  <p style={{ fontSize: 13, fontWeight: 600, color: '#374151', margin: '0 0 2px' }}>Délai de réponse</p>
+                  <p style={{ fontSize: 13, color: '#64748b', margin: 0 }}>Sous 24 heures</p>
                 </div>
               </div>
             </div>

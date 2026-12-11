@@ -40,7 +40,7 @@ export default function ConfigurationPage() {
         <BackButton href="/dashboard" label="Dashboard"/>
 
         <div style={{marginBottom:24}}>
-          <p style={{fontSize:11.5,color:"var(--text-3)",textTransform:"uppercase",letterSpacing:"1.5px",margin:"0 0 6px",display:"flex",alignItems:"center",gap:6}}>
+          <p style={{fontSize:13,color:"var(--text-3)",textTransform:"uppercase",letterSpacing:"1.5px",margin:"0 0 6px",display:"flex",alignItems:"center",gap:6}}>
             <span style={{width:16,height:1,background:"var(--primary)",display:"inline-block"}}/>// PARAMÈTRES
           </p>
           <h1 style={{fontSize:22,fontWeight:800,color:"var(--text-1)",margin:"0 0 4px",display:"flex",alignItems:"center",gap:10}}>
@@ -56,19 +56,19 @@ export default function ConfigurationPage() {
               🤖 Modèle IA
             </h3>
             <div style={{marginBottom:14}}>
-              <label style={{display:"block",fontSize:12.5,fontWeight:600,color:"var(--text-2)",marginBottom:6,textTransform:"uppercase",letterSpacing:"0.05em"}}>MODÈLE CLAUDE</label>
+              <label style={{display:"block",fontSize:13.5,fontWeight:600,color:"var(--text-2)",marginBottom:6,textTransform:"uppercase",letterSpacing:"0.05em"}}>MODÈLE CLAUDE</label>
               <select value={model} onChange={e=>setModel(e.target.value)} style={inp}>
                 {MODELS.map(m=><option key={m}>{m}</option>)}
               </select>
             </div>
             <div style={{marginBottom:16}}>
-              <label style={{display:"block",fontSize:12.5,fontWeight:600,color:"var(--text-2)",marginBottom:6,textTransform:"uppercase",letterSpacing:"0.05em"}}>LANGUE</label>
+              <label style={{display:"block",fontSize:13.5,fontWeight:600,color:"var(--text-2)",marginBottom:6,textTransform:"uppercase",letterSpacing:"0.05em"}}>LANGUE</label>
               <select value={lang} onChange={e=>setLang(e.target.value)} style={inp}>
                 {LANGS.map(l=><option key={l}>{l}</option>)}
               </select>
             </div>
             <div style={{padding:"10px 14px",background:"rgba(54,179,126,0.1)",border:"1px solid rgba(54,179,126,0.3)",borderRadius:"var(--r8)",marginBottom:16}}>
-              <p style={{fontSize:12,color:"#36B37E",margin:0,display:"flex",alignItems:"center",gap:6}}>
+              <p style={{fontSize:13,color:"#36B37E",margin:0,display:"flex",alignItems:"center",gap:6}}>
                 <CheckCircle size={13}/> API Claude connectée et opérationnelle
               </p>
             </div>
@@ -89,8 +89,8 @@ export default function ConfigurationPage() {
                   <span style={{fontSize:13,color:"var(--text-1)",fontWeight:500}}>{c.name}</span>
                   <div style={{display:"flex",alignItems:"center",gap:5}}>
                     {c.status==="connected"
-                      ?<><CheckCircle size={13} style={{color:"#36B37E"}}/><span style={{fontSize:12.5,color:"#36B37E",fontWeight:600}}>Connecté</span></>
-                      :<><XCircle size={13} style={{color:"var(--text-3)"}}/><span style={{fontSize:12.5,color:"var(--text-3)"}}>Non configuré</span></>
+                      ?<><CheckCircle size={13} style={{color:"#36B37E"}}/><span style={{fontSize:13.5,color:"#36B37E",fontWeight:600}}>Connecté</span></>
+                      :<><XCircle size={13} style={{color:"var(--text-3)"}}/><span style={{fontSize:13.5,color:"var(--text-3)"}}>Non configuré</span></>
                     }
                   </div>
                 </div>

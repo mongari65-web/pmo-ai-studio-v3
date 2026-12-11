@@ -238,7 +238,7 @@ function SendModal({ isOpen, onClose, config }: SendModalProps) {
             </div>
             <div>
               <h3 style={{ fontSize:15, fontWeight:800, color:"var(--text-1)", margin:0 }}>Envoyer par email</h3>
-              <p style={{ fontSize:12.5, color:"var(--text-3)", margin:0 }}>
+              <p style={{ fontSize:13.5, color:"var(--text-3)", margin:0 }}>
                 {config.title}{config.projectName ? ` — ${config.projectName}` : ""}
               </p>
             </div>
@@ -273,7 +273,7 @@ function SendModal({ isOpen, onClose, config }: SendModalProps) {
                 <Loader2 size={40} color="var(--primary-light)" style={{ animation:"spin 1s linear infinite" }}/>
               </div>
               <p style={{ fontSize:14, color:"var(--text-1)", fontWeight:600, margin:"0 0 4px" }}>Envoi en cours...</p>
-              <p style={{ fontSize:12, color:"var(--text-3)", margin:0 }}>Génération du fichier et envoi par email</p>
+              <p style={{ fontSize:13, color:"var(--text-3)", margin:0 }}>Génération du fichier et envoi par email</p>
               <style>{`@keyframes spin { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }`}</style>
             </div>
           )}
@@ -285,14 +285,14 @@ function SendModal({ isOpen, onClose, config }: SendModalProps) {
 
                 {/* Sélecteur de format */}
                 <div>
-                  <label style={{ fontSize:12, fontWeight:600, color:"var(--text-2)", display:"block", marginBottom:6 }}>Format du fichier joint</label>
+                  <label style={{ fontSize:13, fontWeight:600, color:"var(--text-2)", display:"block", marginBottom:6 }}>Format du fichier joint</label>
                   <div style={{ display:"flex", gap:8 }}>
                     {([
                       ["excel", "📊", "Excel (.xlsx)"],
                       ["csv",   "📋", "CSV (.csv)"],
                     ] as const).map(([val, icon, lbl]) => (
                       <button key={val} onClick={()=>setFormat(val)}
-                        style={{ flex:1, padding:"9px 8px", borderRadius:8, border:`1px solid ${format===val?"var(--primary)":"var(--border)"}`, background:format===val?"rgba(47,111,237,0.1)":"transparent", color:format===val?"var(--primary-light)":"var(--text-2)", fontSize:12, fontWeight:600, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", gap:6 }}>
+                        style={{ flex:1, padding:"9px 8px", borderRadius:8, border:`1px solid ${format===val?"var(--primary)":"var(--border)"}`, background:format===val?"rgba(47,111,237,0.1)":"transparent", color:format===val?"var(--primary-light)":"var(--text-2)", fontSize:13, fontWeight:600, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", gap:6 }}>
                         <span>{icon}</span>{lbl}
                       </button>
                     ))}
@@ -301,7 +301,7 @@ function SendModal({ isOpen, onClose, config }: SendModalProps) {
 
                 {/* Destinataire */}
                 <div>
-                  <label style={{ fontSize:12, fontWeight:600, color:"var(--text-2)", display:"block", marginBottom:5 }}>
+                  <label style={{ fontSize:13, fontWeight:600, color:"var(--text-2)", display:"block", marginBottom:5 }}>
                     Destinataire <span style={{ color:"var(--c-red)" }}>*</span>
                   </label>
                   <input
@@ -316,13 +316,13 @@ function SendModal({ isOpen, onClose, config }: SendModalProps) {
 
                 {/* Sujet */}
                 <div>
-                  <label style={{ fontSize:12, fontWeight:600, color:"var(--text-2)", display:"block", marginBottom:5 }}>Sujet</label>
+                  <label style={{ fontSize:13, fontWeight:600, color:"var(--text-2)", display:"block", marginBottom:5 }}>Sujet</label>
                   <input type="text" value={subject} onChange={e=>setSubject(e.target.value)} style={inputStyle}/>
                 </div>
 
                 {/* Message */}
                 <div>
-                  <label style={{ fontSize:12, fontWeight:600, color:"var(--text-2)", display:"block", marginBottom:5 }}>Message</label>
+                  <label style={{ fontSize:13, fontWeight:600, color:"var(--text-2)", display:"block", marginBottom:5 }}>Message</label>
                   <textarea
                     value={message}
                     onChange={e=>setMessage(e.target.value)}
@@ -333,7 +333,7 @@ function SendModal({ isOpen, onClose, config }: SendModalProps) {
 
                 {/* Erreur */}
                 {step === "error" && error && (
-                  <div style={{ background:"rgba(220,38,38,0.08)", border:"1px solid rgba(220,38,38,0.25)", borderRadius:8, padding:"10px 14px", fontSize:12, color:"var(--c-red)", display:"flex", alignItems:"flex-start", gap:8 }}>
+                  <div style={{ background:"rgba(220,38,38,0.08)", border:"1px solid rgba(220,38,38,0.25)", borderRadius:8, padding:"10px 14px", fontSize:13, color:"var(--c-red)", display:"flex", alignItems:"flex-start", gap:8 }}>
                     <span style={{ flexShrink:0 }}>❌</span>
                     <span>{error}</span>
                   </div>
@@ -495,7 +495,7 @@ export default function ExportMenu({ config }: ExportMenuProps) {
       <SendModal isOpen={sendModalOpen} onClose={()=>setSendModalOpen(false)} config={config}/>
       <div ref={ref} style={{ position:"relative" }}>
         <button onClick={()=>setOpen(o=>!o)}
-          style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 12px", background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:"var(--r8)", fontSize:12, fontWeight:500, color:"var(--primary-light)", cursor:"pointer" }}>
+          style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 12px", background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:"var(--r8)", fontSize:13, fontWeight:500, color:"var(--primary-light)", cursor:"pointer" }}>
           <Download size={13}/>
           Exporter
           <ChevronDown size={11} style={{ transform:open?"rotate(180deg)":"none", transition:"transform 0.2s" }}/>
@@ -504,12 +504,12 @@ export default function ExportMenu({ config }: ExportMenuProps) {
         {open && (
           <div style={{ position:"absolute", right:0, top:"calc(100% + 6px)", zIndex:1000, background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:"var(--r10)", minWidth:210, boxShadow:"0 8px 32px rgba(0,0,0,0.5)", overflow:"hidden" }}>
             <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"10px 14px", borderBottom:"1px solid var(--border)" }}>
-              <span style={{ fontSize:11.5, fontWeight:700, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:1 }}>Exporter</span>
+              <span style={{ fontSize:13, fontWeight:700, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:1 }}>Exporter</span>
               <button onClick={()=>setOpen(false)} style={{ background:"none", border:"none", cursor:"pointer", color:"var(--text-3)", padding:2 }}><X size={12}/></button>
             </div>
             {VISIBLE_ACTIONS.map(group => (
               <div key={group.group}>
-                <div style={{ padding:"6px 14px 4px", fontSize:11.5, fontWeight:700, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:1, background:"var(--bg)" }}>
+                <div style={{ padding:"6px 14px 4px", fontSize:13, fontWeight:700, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:1, background:"var(--bg)" }}>
                   {group.group}
                 </div>
                 {group.items.map(item => (
@@ -518,7 +518,7 @@ export default function ExportMenu({ config }: ExportMenuProps) {
                     onMouseEnter={e=>(e.currentTarget as any).style.background="var(--bg-glass)"}
                     onMouseLeave={e=>(e.currentTarget as any).style.background="transparent"}>
                     <item.icon size={14} style={{ color:item.color, flexShrink:0 }}/>
-                    <span style={{ fontSize:12, color:"var(--text-1)" }}>{item.label}</span>
+                    <span style={{ fontSize:13, color:"var(--text-1)" }}>{item.label}</span>
                     {loading===item.key && (
                       <span style={{ marginLeft:"auto" }}>
                         <Loader2 size={11} color="var(--text-3)" style={{ animation:"spin 1s linear infinite" }}/>

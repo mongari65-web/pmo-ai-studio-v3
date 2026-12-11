@@ -151,9 +151,9 @@ export default function DashboardPage() {
 
   const Metric = ({ label, value, color, sub }: any) => (
     <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderTop:"3px solid "+color, borderRadius:14, padding:"10px 14px", textAlign:"center" }}>
-      <div style={{ fontSize:11.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", marginBottom:6 }}>{label}</div>
+      <div style={{ fontSize:13, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", marginBottom:6 }}>{label}</div>
       <div style={{ fontSize:22, fontWeight:700, color, lineHeight:1, fontFamily:"var(--font-mono)" }}>{value}</div>
-      {sub && <div style={{ fontSize:11.5, color:"var(--text-3)", marginTop:5 }}><EText size={12}>{sub}</EText></div>}
+      {sub && <div style={{ fontSize:13, color:"var(--text-3)", marginTop:5 }}><EText size={12}>{sub}</EText></div>}
     </div>
   )
 
@@ -168,23 +168,23 @@ export default function DashboardPage() {
               <h1 style={{ fontSize:20, fontWeight:800, color:"var(--text-1)", margin:"0 0 3px" }}>
                 Bonjour{user?.user_metadata?.full_name ? ", "+user.user_metadata.full_name.split(" ")[0] : ""} 👋
               </h1>
-              <p style={{ fontSize:12.5, color:"var(--text-3)", margin:0 }}>
+              <p style={{ fontSize:13.5, color:"var(--text-3)", margin:0 }}>
                 {new Date().toLocaleDateString("fr-FR", { weekday:"long", day:"numeric", month:"long", year:"numeric" })}
               </p>
             </div>
             <EmailCaptureButton captureId="dashboard-content" title="Dashboard PMO" projectName={selectedProject?.name}/>
             {(!BETA_MODE || accessFull) && (
             <button onClick={()=>window.print()}
-              style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:8, fontSize:12, color:"var(--primary-light)", cursor:"pointer", whiteSpace:"nowrap" }}>
+              style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:8, fontSize:13, color:"var(--primary-light)", cursor:"pointer", whiteSpace:"nowrap" }}>
               <Download size={13}/> Exporter PDF
             </button>
             )}
           </div>
           <div style={{ display:"flex", gap:8 }}>
-            <Link href="/guide" style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 12px", background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:8, fontSize:12, fontWeight:500, color:"var(--text-2)", textDecoration:"none" }}>
+            <Link href="/guide" style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 12px", background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:8, fontSize:13, fontWeight:500, color:"var(--text-2)", textDecoration:"none" }}>
               <Wand2 size={13}/> Guide CP
             </Link>
-            <Link href="/guide" style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 12px", background:"var(--primary)", borderRadius:8, fontSize:12, fontWeight:600, color:"#fff", textDecoration:"none" }}>
+            <Link href="/guide" style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 12px", background:"var(--primary)", borderRadius:8, fontSize:13, fontWeight:600, color:"#fff", textDecoration:"none" }}>
               <Plus size={13}/> Nouveau projet
             </Link>
           </div>
@@ -193,11 +193,11 @@ export default function DashboardPage() {
         {/* Sélecteur projet */}
         <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:14, padding:"12px 16px" }}>
           <div style={{ display:"flex", alignItems:"center", gap:12, flexWrap:"wrap" }}>
-            <span style={{ fontSize:12.5, fontWeight:600, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", flexShrink:0 }}><ChartBar size={22} weight="duotone" color="#5B9BFF" style={{verticalAlign:"middle",marginRight:6}}/>Projet analysé :</span>
+            <span style={{ fontSize:13.5, fontWeight:600, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", flexShrink:0 }}><ChartBar size={22} weight="duotone" color="#5B9BFF" style={{verticalAlign:"middle",marginRight:6}}/>Projet analysé :</span>
             <div style={{ display:"flex", gap:6, flexWrap:"wrap", flex:1 }}>
               {projects.map(p => (
                 <button key={p.id} onClick={() => setSelectedId(p.id)}
-                  style={{ display:"flex", alignItems:"center", gap:6, padding:"6px 14px", borderRadius:20, fontSize:12, fontWeight:500, cursor:"pointer", border:"1px solid "+(selectedId===p.id?"var(--primary)":"var(--border)"), background:selectedId===p.id?"var(--primary-bg)":"transparent", color:selectedId===p.id?"var(--primary-light)":"var(--text-2)", transition:"all 0.15s" }}>
+                  style={{ display:"flex", alignItems:"center", gap:6, padding:"6px 14px", borderRadius:20, fontSize:13, fontWeight:500, cursor:"pointer", border:"1px solid "+(selectedId===p.id?"var(--primary)":"var(--border)"), background:selectedId===p.id?"var(--primary-bg)":"transparent", color:selectedId===p.id?"var(--primary-light)":"var(--text-2)", transition:"all 0.15s" }}>
                   <span style={{ fontSize:14 }}>{p.icon || "📁"}</span>
                   <span>{p.name.length > 20 ? p.name.slice(0,19)+"…" : p.name}</span>
                   {selectedId===p.id && <span style={{ width:6, height:6, borderRadius:"50%", background:"var(--primary)", flexShrink:0 }}/>}
@@ -205,7 +205,7 @@ export default function DashboardPage() {
               ))}
             </div>
             {selectedProject && (
-              <Link href={`/projects/${selectedProject.id}`} style={{ display:"flex", alignItems:"center", gap:5, padding:"6px 12px", border:"1px solid var(--border)", borderRadius:8, fontSize:12.5, color:"var(--text-2)", textDecoration:"none", flexShrink:0 }}>
+              <Link href={`/projects/${selectedProject.id}`} style={{ display:"flex", alignItems:"center", gap:5, padding:"6px 12px", border:"1px solid var(--border)", borderRadius:8, fontSize:13.5, color:"var(--text-2)", textDecoration:"none", flexShrink:0 }}>
                 Ouvrir <ArrowRight size={11}/>
               </Link>
             )}
@@ -231,7 +231,7 @@ export default function DashboardPage() {
               <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:14, padding:"14px 18px" }}>
                 <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:10 }}>
                   <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:0 }}><ChartLineUp size={26} weight="duotone" color="#5B9BFF" style={{verticalAlign:"middle",marginRight:8}}/>Courbe S EVM — {selectedProject.name}</h3>
-                  <div style={{ display:"flex", gap:10, fontSize:11.5 }}>
+                  <div style={{ display:"flex", gap:10, fontSize:13 }}>
                     {[{c:"#3b82f6",l:"PV"},{c:"var(--primary-light)",l:"EV"},{c:"#f59e0b",l:"AC"}].map(x=>(
                       <span key={x.l} style={{ display:"flex", alignItems:"center", gap:4, color:"var(--text-2)" }}>
                         <span style={{ width:16, height:2, background:x.c, display:"inline-block", borderRadius:1 }}/>{x.l}
@@ -243,9 +243,9 @@ export default function DashboardPage() {
                   <ResponsiveContainer width="100%" height={180}>
                     <LineChart data={evmCurve}>
                       <CartesianGrid strokeDasharray="3 3" stroke="var(--border)"/>
-                      <XAxis dataKey="month" tick={{ fontSize:11, fill:"var(--text-3)" }} axisLine={false} tickLine={false}/>
-                      <YAxis tick={{ fontSize:11, fill:"var(--text-3)" }} axisLine={false} tickLine={false} tickFormatter={v=>v>=1000?(v/1000).toFixed(0)+"k":v}/>
-                      <Tooltip contentStyle={{ background:"var(--bg-card2)", border:"1px solid var(--border)", borderRadius:8, fontSize:12.5 }} formatter={(v:any)=>fmt(v)}/>
+                      <XAxis dataKey="month" tick={{ fontSize:12, fill:"var(--text-3)" }} axisLine={false} tickLine={false}/>
+                      <YAxis tick={{ fontSize:12, fill:"var(--text-3)" }} axisLine={false} tickLine={false} tickFormatter={v=>v>=1000?(v/1000).toFixed(0)+"k":v}/>
+                      <Tooltip contentStyle={{ background:"var(--bg-card2)", border:"1px solid var(--border)", borderRadius:8, fontSize:13.5 }} formatter={(v:any)=>fmt(v)}/>
                       <ReferenceLine x={MONTHS[cp]} stroke="var(--primary)" strokeDasharray="4 2"/>
                       <Line type="monotone" dataKey="PV" stroke="#3b82f6" strokeWidth={2.5} dot={false}/>
                       <Line type="monotone" dataKey="EV" stroke="var(--primary-light)" strokeWidth={2.5} dot={false}/>
@@ -255,8 +255,8 @@ export default function DashboardPage() {
                 ) : (
                   <div style={{ height:180, display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", gap:8 }}>
                     <Coins size={44} weight="duotone" color="#F3C969"/>
-                    <p style={{ fontSize:12, color:"var(--text-3)", margin:0 }}>Aucune donnée EVM</p>
-                    <Link href={`/projects/${selectedProject.id}/budget`} style={{ fontSize:12.5, color:"var(--primary)", textDecoration:"none", padding:"4px 12px", border:"1px solid rgba(47,111,237,0.3)", borderRadius:6 }}>
+                    <p style={{ fontSize:13, color:"var(--text-3)", margin:0 }}>Aucune donnée EVM</p>
+                    <Link href={`/projects/${selectedProject.id}/budget`} style={{ fontSize:13.5, color:"var(--primary)", textDecoration:"none", padding:"4px 12px", border:"1px solid rgba(47,111,237,0.3)", borderRadius:6 }}>
                       Générer Budget EVM →
                     </Link>
                   </div>
@@ -280,15 +280,15 @@ export default function DashboardPage() {
                         { label:"TCPI",                   value:tcpi?tcpi.toFixed(2):"-", color:tcpi&&tcpi<=1?"#22c55e":"#f59e0b", desc:"Performance requise" },
                       ].map(m => (
                         <div key={m.label} style={{ background:"var(--bg)", borderRadius:7, padding:"7px 10px", border:"1px solid "+m.color+"22" }}>
-                          <div style={{ fontSize:11, color:"var(--text-3)", marginBottom:2, fontWeight:600 }}>{m.label}</div>
+                          <div style={{ fontSize:12, color:"var(--text-3)", marginBottom:2, fontWeight:600 }}>{m.label}</div>
                           <div style={{ fontSize:15, fontWeight:700, color:m.color, fontFamily:"var(--font-mono)" }}>{m.value}</div>
-                          <div style={{ fontSize:11, color:"var(--text-3)", marginTop:1 }}>{m.desc}</div>
+                          <div style={{ fontSize:12, color:"var(--text-3)", marginTop:1 }}>{m.desc}</div>
                         </div>
                       ))}
                     </div>
                   </>
                 ) : (
-                  <div style={{ textAlign:"center", padding:"30px 0", color:"var(--text-3)", fontSize:12 }}>
+                  <div style={{ textAlign:"center", padding:"30px 0", color:"var(--text-3)", fontSize:13 }}>
                     Générez un Budget EVM pour voir les indicateurs
                   </div>
                 )}
@@ -301,10 +301,10 @@ export default function DashboardPage() {
               <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:14, padding:"14px 16px" }}>
                 <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:12 }}>
                   <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:0 }}><Warning size={26} weight="duotone" color="#F3C969" style={{verticalAlign:"middle",marginRight:8}}/>RAID — Résumé</h3>
-                  <Link href={`/projects/${selectedProject.id}/raid`} style={{ fontSize:12.5, color:"var(--primary-light)", textDecoration:"none" }}>Voir tout →</Link>
+                  <Link href={`/projects/${selectedProject.id}/raid`} style={{ fontSize:13.5, color:"var(--primary-light)", textDecoration:"none" }}>Voir tout →</Link>
                 </div>
                 {raidItems.length === 0 ? (
-                  <div style={{ textAlign:"center", padding:"20px 0", color:"var(--text-3)", fontSize:12 }}>
+                  <div style={{ textAlign:"center", padding:"20px 0", color:"var(--text-3)", fontSize:13 }}>
                     Aucun élément RAID — <Link href={`/projects/${selectedProject.id}/raid`} style={{ color:"var(--primary-light)" }}>Générer →</Link>
                   </div>
                 ) : (
@@ -318,14 +318,14 @@ export default function DashboardPage() {
                       ].map(k => (
                         <div key={k.label} style={{ textAlign:"center", padding:"8px", background:k.color+"11", borderRadius:8, border:"1px solid "+k.color+"22" }}>
                           <div style={{ fontSize:18, fontWeight:700, color:k.color, fontFamily:"var(--font-mono)" }}>{k.value}</div>
-                          <div style={{ fontSize:11.5, color:"var(--text-3)" }}>{k.label}</div>
+                          <div style={{ fontSize:13, color:"var(--text-3)" }}>{k.label}</div>
                         </div>
                       ))}
                     </div>
                     {raidCrit.slice(0,3).map((r:any, i:number) => (
                       <div key={i} style={{ padding:"7px 10px", background:"rgba(239,68,68,0.06)", borderRadius:7, borderLeft:"3px solid #ef4444", marginBottom:6 }}>
-                        <div style={{ fontSize:12.5, fontWeight:600, color:"var(--c-red)" }}>{r.title}</div>
-                        <div style={{ fontSize:11.5, color:"var(--text-3)" }}><Emo e="👤" size={12}/> {r.owner} · <Emo e="📅" size={12}/> {r.due_date}</div>
+                        <div style={{ fontSize:13.5, fontWeight:600, color:"var(--c-red)" }}>{r.title}</div>
+                        <div style={{ fontSize:13, color:"var(--text-3)" }}><Emo e="👤" size={12}/> {r.owner} · <Emo e="📅" size={12}/> {r.due_date}</div>
                       </div>
                     ))}
                   </>
@@ -336,22 +336,22 @@ export default function DashboardPage() {
               <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:14, padding:"14px 16px" }}>
                 <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:12 }}>
                   <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:0 }}><PhTimer size={26} weight="duotone" color="#F3C969" style={{verticalAlign:"middle",marginRight:8}}/>Jalons à venir</h3>
-                  <Link href={`/projects/${selectedProject.id}/jalons`} style={{ fontSize:12.5, color:"var(--primary-light)", textDecoration:"none" }}>Voir tout →</Link>
+                  <Link href={`/projects/${selectedProject.id}/jalons`} style={{ fontSize:13.5, color:"var(--primary-light)", textDecoration:"none" }}>Voir tout →</Link>
                 </div>
                 {jalonsRetard.length > 0 && (
-                  <div style={{ padding:"6px 10px", background:"rgba(239,68,68,0.08)", borderRadius:7, borderLeft:"3px solid #ef4444", marginBottom:10, fontSize:12.5, color:"var(--c-red)", fontWeight:600 }}>
+                  <div style={{ padding:"6px 10px", background:"rgba(239,68,68,0.08)", borderRadius:7, borderLeft:"3px solid #ef4444", marginBottom:10, fontSize:13.5, color:"var(--c-red)", fontWeight:600 }}>
                     <Warning size={20} weight="duotone" color="#E5604F" style={{verticalAlign:"middle",marginRight:6}}/>{jalonsRetard.length} jalon(s) en retard
                   </div>
                 )}
                 {jalonsNext.length === 0 ? (
-                  <div style={{ textAlign:"center", padding:"20px 0", color:"var(--text-3)", fontSize:12 }}>
+                  <div style={{ textAlign:"center", padding:"20px 0", color:"var(--text-3)", fontSize:13 }}>
                     Aucun jalon dans les 30 prochains jours
                   </div>
                 ) : jalonsNext.map((j:any, i:number) => (
                   <div key={i} style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"8px 10px", background:"var(--bg)", borderRadius:8, border:"1px solid var(--border)", marginBottom:7 }}>
                     <div>
-                      <div style={{ fontSize:12.5, fontWeight:600, color:"var(--text-1)" }}>{j.name}</div>
-                      <div style={{ fontSize:11.5, color:"var(--text-3)" }}><Emo e="📅" size={12}/> {j.date} · {j.status}</div>
+                      <div style={{ fontSize:13.5, fontWeight:600, color:"var(--text-1)" }}>{j.name}</div>
+                      <div style={{ fontSize:13, color:"var(--text-3)" }}><Emo e="📅" size={12}/> {j.date} · {j.status}</div>
                     </div>
                     <div style={{ textAlign:"right", flexShrink:0 }}>
                       <div style={{ fontSize:14, fontWeight:700, fontFamily:"var(--font-mono)", color:j.daysLeft<=3?"var(--c-red)":j.daysLeft<=7?"var(--c-amber)":"var(--c-blue)" }}>{j.daysLeft}j</div>
@@ -369,17 +369,17 @@ export default function DashboardPage() {
           <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:14, padding:"14px 16px" }}>
             <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:12 }}>
               <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:0 }}><PhBell size={26} weight="duotone" color="#F3C969" style={{verticalAlign:"middle",marginRight:8}}/>Alertes globales</h3>
-              <span style={{ fontSize:12.5, padding:"1px 8px", borderRadius:8, background:alerts.length>0?"rgba(239,68,68,0.1)":"rgba(34,197,94,0.1)", color:alerts.length>0?"var(--c-red)":"var(--c-green)", fontWeight:600 }}>{alerts.length}</span>
+              <span style={{ fontSize:13.5, padding:"1px 8px", borderRadius:8, background:alerts.length>0?"rgba(239,68,68,0.1)":"rgba(34,197,94,0.1)", color:alerts.length>0?"var(--c-red)":"var(--c-green)", fontWeight:600 }}>{alerts.length}</span>
             </div>
             {alerts.length === 0 ? (
               <div style={{ textAlign:"center", padding:"16px 0" }}>
                 <CheckCircle2 size={24} style={{ color:"var(--c-green)", margin:"0 auto 6px", display:"block" }}/>
-                <p style={{ fontSize:12, color:"var(--text-2)", margin:0 }}>Tous les projets sont sains</p>
+                <p style={{ fontSize:13, color:"var(--text-2)", margin:0 }}>Tous les projets sont sains</p>
               </div>
             ) : alerts.map((a,i) => (
               <Link key={i} href={a.href} style={{ display:"block", textDecoration:"none", padding:"7px 10px", borderRadius:7, background:a.bg, borderLeft:"3px solid "+a.color, marginBottom:6 }}>
-                <div style={{ fontSize:12.5, fontWeight:600, color:statusText(a.color) }}>{a.project}</div>
-                <div style={{ fontSize:11.5, color:"var(--text-2)" }}>{a.message}</div>
+                <div style={{ fontSize:13.5, fontWeight:600, color:statusText(a.color) }}>{a.project}</div>
+                <div style={{ fontSize:13, color:"var(--text-2)" }}>{a.message}</div>
               </Link>
             ))}
           </div>
@@ -388,7 +388,7 @@ export default function DashboardPage() {
           <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:14, padding:"14px 16px" }}>
             <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:12 }}>
               <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:0 }}><PhFolderOpen size={26} weight="duotone" color="#5B9BFF" style={{verticalAlign:"middle",marginRight:8}}/>Tous les projets</h3>
-              <Link href="/projects" style={{ fontSize:12.5, color:"var(--primary-light)", textDecoration:"none" }}>Voir tous →</Link>
+              <Link href="/projects" style={{ fontSize:13.5, color:"var(--primary-light)", textDecoration:"none" }}>Voir tous →</Link>
             </div>
             <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:8 }}>
               {projects.map(p => (
@@ -396,18 +396,18 @@ export default function DashboardPage() {
                   style={{ display:"block", textAlign:"left", padding:"10px 12px", border:"1px solid "+(selectedId===p.id?"var(--primary)":"var(--border)"), borderRadius:9, background:selectedId===p.id?"var(--primary-bg)":"var(--bg)", cursor:"pointer", transition:"all 0.15s" }}>
                   <div style={{ display:"flex", alignItems:"center", gap:7, marginBottom:8 }}>
                     <span style={{ fontSize:16 }}>{p.icon || "📁"}</span>
-                    <span style={{ fontSize:12.5, fontWeight:600, color:"var(--text-1)", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap", flex:1 }}>{p.name}</span>
+                    <span style={{ fontSize:13.5, fontWeight:600, color:"var(--text-1)", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap", flex:1 }}>{p.name}</span>
                   </div>
                   <div style={{ height:4, background:"var(--border)", borderRadius:2, overflow:"hidden" }}>
                     <div style={{ width:(p.completion??0)+"%", height:"100%", background:projectColor(p), borderRadius:2 }}/>
                   </div>
-                  <div style={{ display:"flex", justifyContent:"space-between", fontSize:11, color:"var(--text-3)", marginTop:4 }}>
+                  <div style={{ display:"flex", justifyContent:"space-between", fontSize:12, color:"var(--text-3)", marginTop:4 }}>
                     <span>{p.completion??0}%</span>
                     {p.budget>0 && <span style={{display:"inline-flex",alignItems:"center",gap:5}}><Coins size={20} weight="duotone" color="#F3C969"/>{fmt(p.budget)}</span>}
                   </div>
                 </button>
               ))}
-              <Link href="/guide" style={{ display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", padding:"10px", border:"1px dashed var(--border)", borderRadius:9, textDecoration:"none", color:"var(--text-3)", fontSize:12 }}>
+              <Link href="/guide" style={{ display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", padding:"10px", border:"1px dashed var(--border)", borderRadius:9, textDecoration:"none", color:"var(--text-3)", fontSize:13 }}>
                 <Plus size={20} style={{ marginBottom:4 }}/> Nouveau
               </Link>
             </div>

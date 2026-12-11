@@ -65,20 +65,20 @@ export default function RoadmapNNLPage() {
               <div key={col.key} style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderTop:"3px solid "+col.color, borderRadius:10, padding:"14px" }}>
                 <div style={{ marginBottom:12 }}>
                   <h3 style={{ fontSize:14, fontWeight:800, color:col.color, margin:0 }}>{col.label}</h3>
-                  <p style={{ fontSize:11.5, color:"var(--text-3)", margin:0 }}>{col.sub}</p>
+                  <p style={{ fontSize:13, color:"var(--text-3)", margin:0 }}>{col.sub}</p>
                 </div>
                 <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
                   {roadmap[col.key].map(item => (
                     <div key={item.id} style={{ padding:"10px 12px", background:"var(--bg)", border:"1px solid var(--border)", borderRadius:8 }}>
                       <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-start", marginBottom:4 }}>
-                        <span style={{ fontSize:12, fontWeight:700, color:"var(--text-1)" }}>{item.titre}</span>
+                        <span style={{ fontSize:13, fontWeight:700, color:"var(--text-1)" }}>{item.titre}</span>
                         <button onClick={()=>deleteItem(col.key,item.id)} style={{ background:"transparent", border:"none", cursor:"pointer", color:"var(--text-3)" }}><Trash2 size={11}/></button>
                       </div>
-                      <p style={{ fontSize:12.5, color:"var(--text-2)", margin:"0 0 6px", lineHeight:1.4 }}>{item.description}</p>
-                      <span style={{ fontSize:11, padding:"2px 7px", borderRadius:20, fontWeight:600, color:TYPE_COLOR[item.type], background:TYPE_COLOR[item.type]+"18" }}>{item.type}</span>
+                      <p style={{ fontSize:13.5, color:"var(--text-2)", margin:"0 0 6px", lineHeight:1.4 }}>{item.description}</p>
+                      <span style={{ fontSize:12, padding:"2px 7px", borderRadius:20, fontWeight:600, color:TYPE_COLOR[item.type], background:TYPE_COLOR[item.type]+"18" }}>{item.type}</span>
                     </div>
                   ))}
-                  {roadmap[col.key].length===0 && <p style={{ fontSize:12.5, color:"var(--text-3)", textAlign:"center", padding:"10px 0" }}>Aucune initiative</p>}
+                  {roadmap[col.key].length===0 && <p style={{ fontSize:13.5, color:"var(--text-3)", textAlign:"center", padding:"10px 0" }}>Aucune initiative</p>}
                 </div>
               </div>
             ))}
@@ -87,7 +87,7 @@ export default function RoadmapNNLPage() {
           <div style={{ textAlign:"center", padding:"50px 20px" }}>
             <div style={{ fontSize:40, marginBottom:12 }}><EmojiIcon emoji="🗓️" size={50}/></div>
             <p style={{ color:"var(--text-2)", fontSize:14 }}>Roadmap vide</p>
-            <p style={{ color:"var(--text-3)", fontSize:12 }}>Générez la trajectoire à partir de la matrice TIME et du backlog</p>
+            <p style={{ color:"var(--text-3)", fontSize:13 }}>Générez la trajectoire à partir de la matrice TIME et du backlog</p>
           </div>
         )}
       </ToolLayout>

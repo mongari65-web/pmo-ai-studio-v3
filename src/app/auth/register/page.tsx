@@ -71,20 +71,20 @@ export default function RegisterPage() {
                   { label:"Mot de passe",type:"password", val:password, set:setPassword, ph:"8 caractères min." },
                 ].map(f => (
                   <div key={f.label} style={{ marginBottom:16 }}>
-                    <label style={{ display:"block", fontSize:12, fontWeight:500, color:"var(--text-2)", marginBottom:6 }}>{f.label}</label>
+                    <label style={{ display:"block", fontSize:13, fontWeight:500, color:"var(--text-2)", marginBottom:6 }}>{f.label}</label>
                     <input type={f.type} value={f.val} onChange={e=>f.set(e.target.value)} required placeholder={f.ph}
                       style={inputStyle}
                       onFocus={e=>(e.target as any).style.borderColor="var(--primary)"}
                       onBlur={e=>(e.target as any).style.borderColor="var(--border)"}/>
                   </div>
                 ))}
-                {error && <div style={{ background:"var(--danger-bg)", border:"1px solid #fca5a5", borderRadius:"var(--r8)", padding:"10px 12px", fontSize:12, color:"var(--danger)", marginBottom:16 }}>{error}</div>}
+                {error && <div style={{ background:"var(--danger-bg)", border:"1px solid #fca5a5", borderRadius:"var(--r8)", padding:"10px 12px", fontSize:13, color:"var(--danger)", marginBottom:16 }}>{error}</div>}
                 <button type="submit" disabled={loading}
                   style={{ width:"100%", padding:"10px", background:"var(--primary)", color:"#fff", border:"none", borderRadius:"var(--r8)", fontSize:14, fontWeight:600, cursor:"pointer", opacity:loading?0.7:1 }}>
                   {loading ? "Création..." : "Créer mon compte"}
                 </button>
               </form>
-              <p style={{ textAlign:"center", marginTop:20, fontSize:12, color:"var(--text-3)" }}>
+              <p style={{ textAlign:"center", marginTop:20, fontSize:13, color:"var(--text-3)" }}>
                 Déjà un compte ?{" "}
                 <Link href="/auth/login" style={{ color:"var(--primary)", fontWeight:500, textDecoration:"none" }}>Se connecter</Link>
               </p>

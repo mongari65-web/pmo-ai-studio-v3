@@ -93,7 +93,7 @@ export default function ForgotPasswordPage() {
               <div style={{ marginBottom: 20 }}>
                 <label style={{
                   display: "block",
-                  fontSize: 12,
+                  fontSize: 13,
                   fontWeight: 600,
                   color: "#9499C0",
                   marginBottom: 7,

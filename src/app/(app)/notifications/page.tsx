@@ -134,10 +134,10 @@ export default function NotificationsPage() {
         {/* Header */}
         <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between" }}>
           <div>
-            <p style={{ fontSize:11.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// NOTIFICATIONS</p>
+            <p style={{ fontSize:13, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// NOTIFICATIONS</p>
             <h1 style={{ fontSize:22, fontWeight:800, color:"var(--text-1)", margin:0 }}>Centre de notifications</h1>
           </div>
-          <button onClick={loadAll} style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 12px", border:"1px solid var(--border)", borderRadius:8, background:"transparent", color:"var(--text-2)", fontSize:12, cursor:"pointer" }}>
+          <button onClick={loadAll} style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 12px", border:"1px solid var(--border)", borderRadius:8, background:"transparent", color:"var(--text-2)", fontSize:13, cursor:"pointer" }}>
             <RefreshCw size={13}/> Actualiser
           </button>
         </div>
@@ -152,7 +152,7 @@ export default function NotificationsPage() {
           ].map(k => (
             <div key={k.label} style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:10, padding:"10px 14px", textAlign:"center" }}>
               <div style={{ fontSize:20, fontWeight:800, color:k.color }}>{k.value}</div>
-              <div style={{ fontSize:11.5, color:"var(--text-3)", marginTop:2 }}>{k.label}</div>
+              <div style={{ fontSize:13, color:"var(--text-3)", marginTop:2 }}>{k.label}</div>
             </div>
           ))}
         </div>
@@ -161,7 +161,7 @@ export default function NotificationsPage() {
         <div style={{ display:"flex", gap:4, background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:10, padding:4, width:"fit-content" }}>
           {([["inbox","🔔 Inbox"+(unread>0?" ("+unread+")":"")],["email","📧 Email hebdo"]] as const).map(([v,l]) => (
             <button key={v} onClick={() => setTab(v as any)}
-              style={{ padding:"6px 16px", borderRadius:7, fontSize:12, fontWeight:500, cursor:"pointer", border:"none", background:tab===v?"var(--primary-bg)":"transparent", color:tab===v?"var(--primary-light)":"var(--text-2)" }}>
+              style={{ padding:"6px 16px", borderRadius:7, fontSize:13, fontWeight:500, cursor:"pointer", border:"none", background:tab===v?"var(--primary-bg)":"transparent", color:tab===v?"var(--primary-light)":"var(--text-2)" }}>
               {l}
             </button>
           ))}
@@ -173,7 +173,7 @@ export default function NotificationsPage() {
             <div style={{ padding:"10px 16px", borderBottom:"1px solid var(--border)", display:"flex", alignItems:"center", justifyContent:"space-between" }}>
               <span style={{ fontSize:13, fontWeight:700, color:"var(--text-1)" }}>Notifications</span>
               {unread > 0 && (
-                <button onClick={markAllRead} style={{ fontSize:12.5, color:"var(--primary-light)", background:"transparent", border:"1px solid rgba(47,111,237,0.3)", borderRadius:6, padding:"3px 10px", cursor:"pointer" }}>
+                <button onClick={markAllRead} style={{ fontSize:13.5, color:"var(--primary-light)", background:"transparent", border:"1px solid rgba(47,111,237,0.3)", borderRadius:6, padding:"3px 10px", cursor:"pointer" }}>
                   Tout marquer lu
                 </button>
               )}
@@ -183,7 +183,7 @@ export default function NotificationsPage() {
             ) : notifs.length === 0 ? (
               <div style={{ padding:"40px", textAlign:"center" }}>
                 <Bell size={28} style={{ color:"var(--text-3)", margin:"0 auto 8px", display:"block", opacity:0.4 }}/>
-                <p style={{ fontSize:12, color:"var(--text-3)", margin:0 }}>Aucune notification</p>
+                <p style={{ fontSize:13, color:"var(--text-3)", margin:0 }}>Aucune notification</p>
               </div>
             ) : notifs.map((n, idx) => {
               const cfg = TYPE_CFG[n.type] ?? TYPE_CFG.info
@@ -195,11 +195,11 @@ export default function NotificationsPage() {
                   </div>
                   <div style={{ flex:1, minWidth:0 }}>
                     <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:2 }}>
-                      <span style={{ fontSize:12, fontWeight:n.read?500:700, color:"var(--text-1)" }}>{n.title}</span>
+                      <span style={{ fontSize:13, fontWeight:n.read?500:700, color:"var(--text-1)" }}>{n.title}</span>
                       {!n.read && <span style={{ width:6, height:6, borderRadius:"50%", background:"var(--primary)", flexShrink:0 }}/>}
                     </div>
-                    <p style={{ fontSize:12.5, color:"var(--text-2)", margin:0, lineHeight:1.4 }}>{n.message}</p>
-                    <p style={{ fontSize:11.5, color:"var(--text-3)", margin:"4px 0 0" }}>
+                    <p style={{ fontSize:13.5, color:"var(--text-2)", margin:0, lineHeight:1.4 }}>{n.message}</p>
+                    <p style={{ fontSize:13, color:"var(--text-3)", margin:"4px 0 0" }}>
                       {new Date(n.created_at).toLocaleDateString("fr-FR", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" })}
                     </p>
                   </div>
@@ -226,11 +226,11 @@ export default function NotificationsPage() {
                 ].map(p => (
                   <div key={p.key} style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"10px 14px", background:"var(--bg)", borderRadius:8, border:"1px solid var(--border)" }}>
                     <div>
-                      <div style={{ fontSize:12, fontWeight:600, color:"var(--text-1)" }}>{p.label}</div>
-                      <div style={{ fontSize:11.5, color:"var(--text-3)" }}>{p.desc}</div>
+                      <div style={{ fontSize:13, fontWeight:600, color:"var(--text-1)" }}>{p.label}</div>
+                      <div style={{ fontSize:13, color:"var(--text-3)" }}>{p.desc}</div>
                     </div>
                     <button onClick={() => p.set(!p.val)}
-                      style={{ display:"flex", alignItems:"center", gap:5, padding:"4px 12px", border:"1px solid "+(p.val?"#22c55e":"var(--border)"), borderRadius:20, background:p.val?"rgba(34,197,94,0.1)":"transparent", color:p.val?"var(--c-green)":"var(--text-3)", fontSize:12, fontWeight:600, cursor:"pointer" }}>
+                      style={{ display:"flex", alignItems:"center", gap:5, padding:"4px 12px", border:"1px solid "+(p.val?"#22c55e":"var(--border)"), borderRadius:20, background:p.val?"rgba(34,197,94,0.1)":"transparent", color:p.val?"var(--c-green)":"var(--text-3)", fontSize:13, fontWeight:600, cursor:"pointer" }}>
                       {p.val ? <><ToggleRight size={14}/> Activé</> : <><ToggleLeft size={14}/> Désactivé</>}
                     </button>
                   </div>
@@ -242,17 +242,17 @@ export default function NotificationsPage() {
             <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, overflow:"hidden" }}>
               <div style={{ padding:"12px 16px", borderBottom:"1px solid var(--border)" }}>
                 <h3 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:0 }}>📧 Envoyer un résumé maintenant</h3>
-                <p style={{ fontSize:12.5, color:"var(--text-3)", margin:"4px 0 0" }}>Envoie immédiatement un email de résumé pour le projet sélectionné</p>
+                <p style={{ fontSize:13.5, color:"var(--text-3)", margin:"4px 0 0" }}>Envoie immédiatement un email de résumé pour le projet sélectionné</p>
               </div>
               {projects.length === 0 ? (
-                <div style={{ padding:"30px", textAlign:"center", color:"var(--text-3)", fontSize:12 }}>Aucun projet trouvé</div>
+                <div style={{ padding:"30px", textAlign:"center", color:"var(--text-3)", fontSize:13 }}>Aucun projet trouvé</div>
               ) : projects.map((proj, idx) => (
                 <div key={proj.id} style={{ display:"flex", alignItems:"center", gap:12, padding:"12px 16px", borderBottom:idx<projects.length-1?"1px solid var(--border)":"none", background:idx%2===0?"var(--bg-card)":"var(--bg)" }}>
                   <span style={{ fontSize:20, flexShrink:0 }}>{proj.icon||"📁"}</span>
-                  <span style={{ flex:1, fontSize:12, fontWeight:600, color:"var(--text-1)" }}>{proj.name}</span>
+                  <span style={{ flex:1, fontSize:13, fontWeight:600, color:"var(--text-1)" }}>{proj.name}</span>
                   <button onClick={() => sendWeeklyEmail(proj.id, proj.name)}
                     disabled={sending===proj.id}
-                    style={{ display:"flex", alignItems:"center", gap:5, padding:"6px 14px", background:sending===proj.id?"#22c55e":"var(--primary)", color:"#fff", border:"none", borderRadius:7, fontSize:12.5, fontWeight:600, cursor:sending===proj.id?"not-allowed":"pointer", opacity:sending===proj.id?0.8:1, whiteSpace:"nowrap" }}>
+                    style={{ display:"flex", alignItems:"center", gap:5, padding:"6px 14px", background:sending===proj.id?"#22c55e":"var(--primary)", color:"#fff", border:"none", borderRadius:7, fontSize:13.5, fontWeight:600, cursor:sending===proj.id?"not-allowed":"pointer", opacity:sending===proj.id?0.8:1, whiteSpace:"nowrap" }}>
                     {sending===proj.id ? <><Check size={11}/> Envoyé !</> : <><Send size={11}/> Envoyer résumé</>}
                   </button>
                 </div>
@@ -261,12 +261,12 @@ export default function NotificationsPage() {
 
             {/* Info setup */}
             <div style={{ background:"rgba(59,130,246,0.06)", border:"1px solid rgba(59,130,246,0.2)", borderRadius:10, padding:"12px 16px" }}>
-              <p style={{ fontSize:12, fontWeight:600, color:"var(--c-blue)", margin:"0 0 6px" }}>📋 Configuration requise</p>
-              <p style={{ fontSize:12.5, color:"var(--text-2)", margin:"0 0 4px", lineHeight:1.5 }}>Pour activer l'envoi d'emails, ajoutez dans <code style={{ background:"var(--bg)", padding:"1px 5px", borderRadius:3, fontFamily:"monospace" }}>.env.local</code> :</p>
-              <code style={{ display:"block", background:"var(--bg)", padding:"8px 10px", borderRadius:6, fontSize:12.5, fontFamily:"monospace", color:"var(--text-1)" }}>
+              <p style={{ fontSize:13, fontWeight:600, color:"var(--c-blue)", margin:"0 0 6px" }}>📋 Configuration requise</p>
+              <p style={{ fontSize:13.5, color:"var(--text-2)", margin:"0 0 4px", lineHeight:1.5 }}>Pour activer l'envoi d'emails, ajoutez dans <code style={{ background:"var(--bg)", padding:"1px 5px", borderRadius:3, fontFamily:"monospace" }}>.env.local</code> :</p>
+              <code style={{ display:"block", background:"var(--bg)", padding:"8px 10px", borderRadius:6, fontSize:13.5, fontFamily:"monospace", color:"var(--text-1)" }}>
                 RESEND_API_KEY=re_votre_cle_api
               </code>
-              <p style={{ fontSize:11.5, color:"var(--text-3)", margin:"6px 0 0" }}>Obtenez une clé gratuite sur <a href="https://resend.com" target="_blank" rel="noopener noreferrer" style={{ color:"var(--c-blue)" }}>resend.com</a> (3 000 emails/mois gratuits)</p>
+              <p style={{ fontSize:13, color:"var(--text-3)", margin:"6px 0 0" }}>Obtenez une clé gratuite sur <a href="https://resend.com" target="_blank" rel="noopener noreferrer" style={{ color:"var(--c-blue)" }}>resend.com</a> (3 000 emails/mois gratuits)</p>
             </div>
           </div>
         )}

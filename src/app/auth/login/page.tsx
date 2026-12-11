@@ -60,7 +60,7 @@ export default function LoginPage() {
 
         <form onSubmit={handleLogin}>
           <div style={{ marginBottom:16 }}>
-            <label style={{ display:"block", fontSize:12, fontWeight:600, color:"#9499C0",
+            <label style={{ display:"block", fontSize:13, fontWeight:600, color:"#9499C0",
               marginBottom:7, textTransform:"uppercase", letterSpacing:"0.05em" }}>Email</label>
             <input type="email" value={email} onChange={e=>setEmail(e.target.value)}
               required placeholder="votre@email.com" style={fieldStyle}
@@ -70,9 +70,9 @@ export default function LoginPage() {
 
           <div style={{ marginBottom:20 }}>
             <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:7 }}>
-              <label style={{ display:"block", fontSize:12, fontWeight:600, color:"#9499C0",
+              <label style={{ display:"block", fontSize:13, fontWeight:600, color:"#9499C0",
                 textTransform:"uppercase", letterSpacing:"0.05em" }}>Mot de passe</label>
-              <Link href="/auth/forgot-password" style={{ fontSize:12, color:"var(--primary-light)", textDecoration:"none" }}>
+              <Link href="/auth/forgot-password" style={{ fontSize:13, color:"var(--primary-light)", textDecoration:"none" }}>
                 Mot de passe oublié ?
               </Link>
             </div>
@@ -108,7 +108,7 @@ export default function LoginPage() {
         </p>
       </div>
 
-      <p style={{ marginTop:24, fontSize:12, color:"#5A5F80" }}>
+      <p style={{ marginTop:24, fontSize:13, color:"#5A5F80" }}>
         PMO AI Studio · standards de gestion de projet · Propulsé par Claude AI
       </p>
     </div>

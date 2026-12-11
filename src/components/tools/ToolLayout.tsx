@@ -103,7 +103,7 @@ export default function ToolLayout({
 
         {/* Titre */}
         <div>
-          <p style={{ fontSize:11.5, fontWeight:600, color:"var(--text-3)",
+          <p style={{ fontSize:13, fontWeight:600, color:"var(--text-3)",
             textTransform:"uppercase", letterSpacing:"1.5px", margin:"0 0 6px",
             display:"flex", alignItems:"center", gap:6 }}>
             <span style={{ width:16, height:1, background:"var(--primary)", display:"inline-block" }}/>
@@ -115,7 +115,7 @@ export default function ToolLayout({
             {title}
           </h1>
           {projectName && (
-            <p style={{ fontSize:12, color:"var(--text-3)", margin:"4px 0 0" }}>
+            <p style={{ fontSize:13, color:"var(--text-3)", margin:"4px 0 0" }}>
               Projet : {projectName}
             </p>
           )}
@@ -132,7 +132,7 @@ export default function ToolLayout({
             <button onClick={() => setHistOpen(o => !o)}
               style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 12px",
                 background:"var(--bg-card)", border:"1px solid var(--border)",
-                borderRadius:"var(--r8)", fontSize:12, fontWeight:500,
+                borderRadius:"var(--r8)", fontSize:13, fontWeight:500,
                 color:"#FF991F", cursor:"pointer", transition:"all 0.15s" }}
               onMouseEnter={e => (e.currentTarget as any).style.borderColor = "var(--border-hover)"}
               onMouseLeave={e => (e.currentTarget as any).style.borderColor = "var(--border)"}>
@@ -148,7 +148,7 @@ export default function ToolLayout({
                 borderRadius:"var(--r10)", padding:6, minWidth:240,
                 boxShadow:"0 8px 32px rgba(0,0,0,0.5)" }}>
                 {history.length === 0 ? (
-                  <p style={{ padding:"12px 14px", fontSize:12, color:"var(--text-3)", margin:0 }}>
+                  <p style={{ padding:"12px 14px", fontSize:13, color:"var(--text-3)", margin:0 }}>
                     Aucune génération
                   </p>
                 ) : history.slice(0, 10).map((entry: any) => (
@@ -161,13 +161,13 @@ export default function ToolLayout({
                         transition:"background 0.1s" }}
                       onMouseEnter={e => (e.currentTarget as any).style.background = "var(--bg-glass)"}
                       onMouseLeave={e => (e.currentTarget as any).style.background = "transparent"}>
-                      <span style={{ fontSize:12, color:"var(--text-1)", fontWeight:500 }}>
+                      <span style={{ fontSize:13, color:"var(--text-1)", fontWeight:500 }}>
                         {new Date(entry.created_at).toLocaleDateString("fr-FR", {
                           day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit"
                         })}
                       </span>
                       {entry.label && (
-                        <span style={{ fontSize:12.5, color:"var(--text-3)" }}>{entry.label}</span>
+                        <span style={{ fontSize:13.5, color:"var(--text-3)" }}>{entry.label}</span>
                       )}
                     </button>
                     {onDeleteHistory && (
@@ -197,7 +197,7 @@ export default function ToolLayout({
             <button onClick={onAdd}
               style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px",
                 background:"var(--bg-card)", border:"1px solid var(--border)",
-                borderRadius:"var(--r8)", fontSize:12, fontWeight:500,
+                borderRadius:"var(--r8)", fontSize:13, fontWeight:500,
                 color:"var(--text-2)", cursor:"pointer", transition:"all 0.15s" }}
               onMouseEnter={e => (e.currentTarget as any).style.borderColor = "var(--border-hover)"}
               onMouseLeave={e => (e.currentTarget as any).style.borderColor = "var(--border)"}>

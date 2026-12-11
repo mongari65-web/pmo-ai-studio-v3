@@ -87,11 +87,11 @@ export default function AdminRevenuePage() {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div>
           <h1 style={{ fontSize: 22, fontWeight: 800, color: 'var(--text-1)', margin: 0 }}>💰 Revenue & MRR</h1>
-          <p style={{ fontSize: 12, color: 'var(--text-3)', margin: '4px 0 0' }}>
+          <p style={{ fontSize: 13, color: 'var(--text-3)', margin: '4px 0 0' }}>
             Source : {source === 'stripe' ? '✅ Stripe API (temps réel)' : '⚠️ Estimé depuis Supabase (configurer STRIPE_SECRET_KEY)'}
           </p>
         </div>
-        <button onClick={load} style={{ padding: '8px 14px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 8, fontSize: 12, color: 'var(--text-2)', cursor: 'pointer' }}>
+        <button onClick={load} style={{ padding: '8px 14px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 8, fontSize: 13, color: 'var(--text-2)', cursor: 'pointer' }}>
           🔄 Actualiser
         </button>
       </div>
@@ -102,9 +102,9 @@ export default function AdminRevenuePage() {
           <div key={k.label} style={{ ...card(), borderLeft: `3px solid ${k.bl}`, display: 'flex', alignItems: 'center', gap: 14 }}>
             <div style={{ width: 44, height: 44, borderRadius: 10, background: k.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, flexShrink: 0 }}>{k.icon}</div>
             <div>
-              <p style={{ fontSize: 11.5, color: 'var(--text-3)', margin: 0, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{k.label}</p>
+              <p style={{ fontSize: 13, color: 'var(--text-3)', margin: 0, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{k.label}</p>
               <p style={{ fontSize: 24, fontWeight: 800, color: k.color, margin: '2px 0 0', lineHeight: 1 }}>{loading ? '...' : k.value}</p>
-              <p style={{ fontSize: 11.5, color: 'var(--text-3)', margin: '2px 0 0' }}>{k.sub}</p>
+              <p style={{ fontSize: 13, color: 'var(--text-3)', margin: '2px 0 0' }}>{k.sub}</p>
             </div>
           </div>
         ))}
@@ -128,10 +128,10 @@ export default function AdminRevenuePage() {
               return (
                 <div key={plan}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                    <span style={{ fontSize: 12, fontWeight: 600, padding: '2px 10px', borderRadius: 20, background: cfg.bg, color: cfg.color, border: `1px solid ${cfg.border}` }}>
+                    <span style={{ fontSize: 13, fontWeight: 600, padding: '2px 10px', borderRadius: 20, background: cfg.bg, color: cfg.color, border: `1px solid ${cfg.border}` }}>
                       {plan.charAt(0).toUpperCase() + plan.slice(1)}
                     </span>
-                    <span style={{ fontSize: 12, color: 'var(--text-2)' }}>{count} · {count * amount}€/mois</span>
+                    <span style={{ fontSize: 13, color: 'var(--text-2)' }}>{count} · {count * amount}€/mois</span>
                   </div>
                   <div style={{ height: 6, background: 'var(--border)', borderRadius: 3 }}>
                     <div style={{ width: `${pct}%`, height: '100%', background: cfg.color, borderRadius: 3, transition: 'width 0.5s' }} />
@@ -141,7 +141,7 @@ export default function AdminRevenuePage() {
             })}
           </div>
           <div style={{ marginTop: 16, padding: '12px', background: 'var(--bg)', borderRadius: 8, border: '1px solid var(--border)', textAlign: 'center' }}>
-            <p style={{ fontSize: 12.5, color: 'var(--text-3)', margin: '0 0 2px' }}>Revenue mensuel total</p>
+            <p style={{ fontSize: 13.5, color: 'var(--text-3)', margin: '0 0 2px' }}>Revenue mensuel total</p>
             <p style={{ fontSize: 28, fontWeight: 800, color: '#22c55e', margin: 0 }}>{displayMrr}€</p>
           </div>
         </div>
@@ -150,18 +150,18 @@ export default function AdminRevenuePage() {
         <div style={card()}>
           <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-1)', margin: '0 0 16px' }}>💳 Derniers paiements</p>
           {loading ? (
-            <p style={{ fontSize: 12, color: 'var(--text-3)', textAlign: 'center', padding: '20px 0' }}>Chargement...</p>
+            <p style={{ fontSize: 13, color: 'var(--text-3)', textAlign: 'center', padding: '20px 0' }}>Chargement...</p>
           ) : source === 'stripe' && mrr?.recentPayments && mrr.recentPayments.length > 0 ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {mrr.recentPayments.slice(0, 6).map(p => (
                 <div key={p.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 12px', background: 'var(--bg)', borderRadius: 8, border: '1px solid var(--border)' }}>
                   <div>
-                    <p style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-1)', margin: 0 }}>{p.amount}€</p>
-                    <p style={{ fontSize: 11.5, color: 'var(--text-3)', margin: '2px 0 0' }}>
+                    <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-1)', margin: 0 }}>{p.amount}€</p>
+                    <p style={{ fontSize: 13, color: 'var(--text-3)', margin: '2px 0 0' }}>
                       {new Date(p.created * 1000).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}
                     </p>
                   </div>
-                  <span style={{ fontSize: 11.5, color: '#22c55e', fontWeight: 600 }}>✓ Payé</span>
+                  <span style={{ fontSize: 13, color: '#22c55e', fontWeight: 600 }}>✓ Payé</span>
                 </div>
               ))}
             </div>
@@ -170,16 +170,16 @@ export default function AdminRevenuePage() {
               {(sub?.subscriptions ?? []).slice(0, 6).map(s => (
                 <div key={s.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 12px', background: 'var(--bg)', borderRadius: 8, border: '1px solid var(--border)' }}>
                   <div>
-                    <p style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-1)', margin: 0 }}>{s.full_name || s.email}</p>
-                    <p style={{ fontSize: 11.5, color: 'var(--text-3)', margin: '2px 0 0' }}>{s.plan} · {s.amount}€/mois</p>
+                    <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-1)', margin: 0 }}>{s.full_name || s.email}</p>
+                    <p style={{ fontSize: 13, color: 'var(--text-3)', margin: '2px 0 0' }}>{s.plan} · {s.amount}€/mois</p>
                   </div>
-                  <span style={{ fontSize: 11.5, padding: '2px 8px', borderRadius: 20, background: 'rgba(34,197,94,0.1)', color: '#22c55e', fontWeight: 600 }}>
+                  <span style={{ fontSize: 13, padding: '2px 8px', borderRadius: 20, background: 'rgba(34,197,94,0.1)', color: '#22c55e', fontWeight: 600 }}>
                     {s.subscription_status}
                   </span>
                 </div>
               ))}
               {(sub?.subscriptions ?? []).length === 0 && (
-                <p style={{ fontSize: 12, color: 'var(--text-3)', textAlign: 'center', padding: '20px 0' }}>Aucun abonné payant</p>
+                <p style={{ fontSize: 13, color: 'var(--text-3)', textAlign: 'center', padding: '20px 0' }}>Aucun abonné payant</p>
               )}
             </div>
           )}
@@ -192,7 +192,7 @@ export default function AdminRevenuePage() {
           <span style={{ fontSize: 20 }}>⚠️</span>
           <div>
             <p style={{ margin: 0, fontWeight: 700, color: '#ef4444', fontSize: 13 }}>{mrr?.pastDue} paiement(s) en retard</p>
-            <p style={{ margin: '2px 0 0', fontSize: 12.5, color: 'var(--text-3)' }}>Vérifier dans le dashboard Stripe → Subscriptions → Past due</p>
+            <p style={{ margin: '2px 0 0', fontSize: 13.5, color: 'var(--text-3)' }}>Vérifier dans le dashboard Stripe → Subscriptions → Past due</p>
           </div>
         </div>
       )}

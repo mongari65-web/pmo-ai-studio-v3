@@ -248,13 +248,13 @@ export default function NouveauPMPage() {
       <div style={{ padding:"24px 28px", background:"var(--bg)", minHeight:"100%" }}>
 
         <div style={{ marginBottom:24 }}>
-          <p style={{ fontSize:12.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// GUIDE PRATIQUE</p>
+          <p style={{ fontSize:13.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// GUIDE PRATIQUE</p>
           <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between" }}>
             <div>
               <h1 style={{ fontSize:22, fontWeight:700, color:"var(--text-1)", margin:"0 0 4px" }}>🚀 Guide du Nouveau Chef de Projet IT</h1>
               <p style={{ fontSize:13, color:"var(--text-2)", margin:0 }}>Vous démarrez votre premier projet ? Voici votre guide pas à pas selon le type de projet.</p>
             </div>
-            <Link href="/pmp-simulator" style={{ padding:"7px 14px", background:"var(--primary-bg)", border:"1px solid #B5D4F4", borderRadius:"var(--r8)", fontSize:12, color:"var(--primary-t)", textDecoration:"none", fontWeight:500 }}>
+            <Link href="/pmp-simulator" style={{ padding:"7px 14px", background:"var(--primary-bg)", border:"1px solid #B5D4F4", borderRadius:"var(--r8)", fontSize:13, color:"var(--primary-t)", textDecoration:"none", fontWeight:500 }}>
               🎯 Simulateur Certifications
             </Link>
           </div>
@@ -269,8 +269,8 @@ export default function NouveauPMPage() {
           <div style={{ display:"grid", gridTemplateColumns:"repeat(2,1fr)", gap:8, marginBottom:16 }}>
             {UNIVERSAL.j1.map((item,i) => (
               <div key={i} style={{ display:"flex", alignItems:"flex-start", gap:10, padding:"10px 14px", background:"var(--bg)", borderRadius:"var(--r8)", border:"1px solid var(--border)" }}>
-                <div style={{ width:20, height:20, borderRadius:"50%", background:"var(--primary-bg)", border:"1px solid #B5D4F4", display:"flex", alignItems:"center", justifyContent:"center", fontSize:11.5, fontWeight:700, color:"var(--primary-t)", flexShrink:0 }}>{i+1}</div>
-                <p style={{ fontSize:12, color:"var(--text-1)", margin:0, lineHeight:1.5 }}>{item}</p>
+                <div style={{ width:20, height:20, borderRadius:"50%", background:"var(--primary-bg)", border:"1px solid #B5D4F4", display:"flex", alignItems:"center", justifyContent:"center", fontSize:13, fontWeight:700, color:"var(--primary-t)", flexShrink:0 }}>{i+1}</div>
+                <p style={{ fontSize:13, color:"var(--text-1)", margin:0, lineHeight:1.5 }}>{item}</p>
               </div>
             ))}
           </div>
@@ -279,11 +279,11 @@ export default function NouveauPMPage() {
           <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:10 }}>
             {Object.entries(UNIVERSAL.questions).map(([who, qs]) => (
               <div key={who} style={{ background:"var(--bg)", borderRadius:"var(--r8)", padding:"12px 14px", border:"1px solid var(--border)" }}>
-                <p style={{ fontSize:12.5, fontWeight:700, color:"var(--primary-t)", textTransform:"uppercase", letterSpacing:"0.5px", margin:"0 0 8px" }}>
+                <p style={{ fontSize:13.5, fontWeight:700, color:"var(--primary-t)", textTransform:"uppercase", letterSpacing:"0.5px", margin:"0 0 8px" }}>
                   {who === "sponsor" ? "🎯 Au sponsor" : who === "team" ? "👥 À l'équipe" : "💼 Au client"}
                 </p>
                 {qs.map((q,i) => (
-                  <div key={i} style={{ fontSize:12.5, color:"var(--text-2)", padding:"4px 0", borderBottom:i<qs.length-1?"1px solid var(--border)":"none" }}>
+                  <div key={i} style={{ fontSize:13.5, color:"var(--text-2)", padding:"4px 0", borderBottom:i<qs.length-1?"1px solid var(--border)":"none" }}>
                     → {q}
                   </div>
                 ))}
@@ -304,8 +304,8 @@ export default function NouveauPMPage() {
                 onMouseEnter={e=>{ if(selectedType!==pt.id)(e.currentTarget as any).style.borderColor=pt.color }}
                 onMouseLeave={e=>{ if(selectedType!==pt.id)(e.currentTarget as any).style.borderColor="var(--border)" }}>
                 <div style={{ fontSize:28, marginBottom:8 }}>{pt.icon}</div>
-                <div style={{ fontSize:12, fontWeight:700, color:selectedType===pt.id?pt.color:"var(--text-1)" }}>{pt.title}</div>
-                <div style={{ fontSize:11.5, color:"var(--text-3)", marginTop:4, lineHeight:1.4 }}>{pt.desc}</div>
+                <div style={{ fontSize:13, fontWeight:700, color:selectedType===pt.id?pt.color:"var(--text-1)" }}>{pt.title}</div>
+                <div style={{ fontSize:13, color:"var(--text-3)", marginTop:4, lineHeight:1.4 }}>{pt.desc}</div>
               </button>
             ))}
           </div>
@@ -319,9 +319,9 @@ export default function NouveauPMPage() {
               <span style={{ fontSize:32 }}>{proj.icon}</span>
               <div>
                 <h2 style={{ fontSize:17, fontWeight:700, color:proj.color, margin:"0 0 2px" }}>{proj.title}</h2>
-                <p style={{ fontSize:12, color:proj.color, opacity:0.7, margin:"0 0 6px" }}>Exemples : {proj.examples.join(" · ")}</p>
+                <p style={{ fontSize:13, color:proj.color, opacity:0.7, margin:"0 0 6px" }}>Exemples : {proj.examples.join(" · ")}</p>
                 <div style={{ display:"flex", gap:6 }}>
-                  <span style={{ fontSize:11.5, fontWeight:600, padding:"2px 8px", background:"rgba(255,255,255,0.5)", borderRadius:10, color:proj.color }}>
+                  <span style={{ fontSize:13, fontWeight:600, padding:"2px 8px", background:"rgba(255,255,255,0.5)", borderRadius:10, color:proj.color }}>
                     Outils prioritaires : {proj.tools_order.join(" → ")}
                   </span>
                 </div>
@@ -338,7 +338,7 @@ export default function NouveauPMPage() {
                 { key:"timeline",label:"🗓️ Timeline type" },
               ].map(tab => (
                 <button key={tab.key} onClick={() => setActiveTab(tab.key)}
-                  style={{ padding:"10px 16px", background:activeTab===tab.key?"var(--card)":"transparent", border:"none", borderBottom:activeTab===tab.key?`2px solid ${proj.color}`:"2px solid transparent", cursor:"pointer", fontSize:12, fontWeight:activeTab===tab.key?600:400, color:activeTab===tab.key?proj.color:"var(--text-2)", transition:"all 0.12s" }}>
+                  style={{ padding:"10px 16px", background:activeTab===tab.key?"var(--card)":"transparent", border:"none", borderBottom:activeTab===tab.key?`2px solid ${proj.color}`:"2px solid transparent", cursor:"pointer", fontSize:13, fontWeight:activeTab===tab.key?600:400, color:activeTab===tab.key?proj.color:"var(--text-2)", transition:"all 0.12s" }}>
                   {tab.label}
                 </button>
               ))}
@@ -352,7 +352,7 @@ export default function NouveauPMPage() {
                   <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
                     {proj.week1.map((item,i) => (
                       <div key={i} style={{ display:"flex", alignItems:"flex-start", gap:12, padding:"12px 14px", background:"var(--bg)", borderRadius:"var(--r8)", border:"1px solid var(--border)" }}>
-                        <div style={{ width:24, height:24, borderRadius:"50%", background:proj.bg, border:`1px solid ${proj.color}44`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:12.5, fontWeight:700, color:proj.color, flexShrink:0 }}>{i+1}</div>
+                        <div style={{ width:24, height:24, borderRadius:"50%", background:proj.bg, border:`1px solid ${proj.color}44`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:13.5, fontWeight:700, color:proj.color, flexShrink:0 }}>{i+1}</div>
                         <p style={{ fontSize:13, color:"var(--text-1)", margin:0, lineHeight:1.5 }}>{item}</p>
                       </div>
                     ))}
@@ -369,9 +369,9 @@ export default function NouveauPMPage() {
                       <div key={i} style={{ padding:"12px 14px", background:"var(--bg)", borderRadius:"var(--r8)", border:`1px solid ${s.priority==="Critique"?proj.color:"var(--border)"}`, borderLeft:`4px solid ${s.priority==="Critique"?proj.color:s.priority==="Élevé"?"#854F0B":"var(--border)"}` }}>
                         <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:4 }}>
                           <p style={{ fontSize:13, fontWeight:600, color:"var(--text-1)", margin:0 }}>{s.role}</p>
-                          <span style={{ fontSize:11, padding:"2px 7px", background:s.priority==="Critique"?proj.bg:s.priority==="Élevé"?"#FAEEDA":"var(--bg)", color:s.priority==="Critique"?proj.color:s.priority==="Élevé"?"#854F0B":"var(--text-3)", borderRadius:10, fontWeight:700 }}>{s.priority}</span>
+                          <span style={{ fontSize:12, padding:"2px 7px", background:s.priority==="Critique"?proj.bg:s.priority==="Élevé"?"#FAEEDA":"var(--bg)", color:s.priority==="Critique"?proj.color:s.priority==="Élevé"?"#854F0B":"var(--text-3)", borderRadius:10, fontWeight:700 }}>{s.priority}</span>
                         </div>
-                        <p style={{ fontSize:12.5, color:"var(--text-2)", margin:0 }}>💡 {s.tip}</p>
+                        <p style={{ fontSize:13.5, color:"var(--text-2)", margin:0 }}>💡 {s.tip}</p>
                       </div>
                     ))}
                   </div>
@@ -382,11 +382,11 @@ export default function NouveauPMPage() {
               {activeTab === "docs" && (
                 <div>
                   <h3 style={{ fontSize:13, fontWeight:600, color:"var(--text-1)", margin:"0 0 12px" }}>Documents essentiels à produire</h3>
-                  <table style={{ width:"100%", borderCollapse:"collapse", fontSize:12 }}>
+                  <table style={{ width:"100%", borderCollapse:"collapse", fontSize:13 }}>
                     <thead>
                       <tr style={{ background:"var(--bg)", borderBottom:"1px solid var(--border)" }}>
                         {["Document","À produire","Objectif"].map(h=>(
-                          <th key={h} style={{ padding:"8px 12px", textAlign:"left", fontSize:11.5, fontWeight:600, color:"var(--text-3)", textTransform:"uppercase" }}>{h}</th>
+                          <th key={h} style={{ padding:"8px 12px", textAlign:"left", fontSize:13, fontWeight:600, color:"var(--text-3)", textTransform:"uppercase" }}>{h}</th>
                         ))}
                       </tr>
                     </thead>
@@ -395,7 +395,7 @@ export default function NouveauPMPage() {
                         <tr key={i} style={{ borderBottom:"1px solid var(--border)", background:i%2===0?"#fff":"var(--bg)" }}>
                           <td style={{ padding:"10px 12px", fontWeight:600, color:"var(--text-1)" }}>{d.name}</td>
                           <td style={{ padding:"10px 12px" }}>
-                            <span style={{ padding:"2px 8px", background:proj.bg, color:proj.color, borderRadius:10, fontSize:12.5, fontWeight:600 }}>{d.priority}</span>
+                            <span style={{ padding:"2px 8px", background:proj.bg, color:proj.color, borderRadius:10, fontSize:13.5, fontWeight:600 }}>{d.priority}</span>
                           </td>
                           <td style={{ padding:"10px 12px", color:"var(--text-2)" }}>{d.desc}</td>
                         </tr>
@@ -429,17 +429,17 @@ export default function NouveauPMPage() {
                       <div key={i} style={{ display:"flex", gap:16, position:"relative" }}>
                         {/* Timeline bar */}
                         <div style={{ display:"flex", flexDirection:"column", alignItems:"center", width:60, flexShrink:0 }}>
-                          <div style={{ width:32, height:32, borderRadius:"50%", background:proj.bg, border:`2px solid ${proj.color}`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:12, fontWeight:700, color:proj.color, zIndex:1 }}>{i+1}</div>
+                          <div style={{ width:32, height:32, borderRadius:"50%", background:proj.bg, border:`2px solid ${proj.color}`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:13, fontWeight:700, color:proj.color, zIndex:1 }}>{i+1}</div>
                           {i < proj.timeline.length-1 && <div style={{ width:2, flex:1, background:`${proj.color}44`, minHeight:20, margin:"4px 0" }}/>}
                         </div>
                         <div style={{ flex:1, paddingBottom:20 }}>
                           <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:6 }}>
-                            <span style={{ fontSize:12.5, padding:"2px 8px", background:proj.bg, color:proj.color, borderRadius:10, fontWeight:700 }}>{phase.week}</span>
+                            <span style={{ fontSize:13.5, padding:"2px 8px", background:proj.bg, color:proj.color, borderRadius:10, fontWeight:700 }}>{phase.week}</span>
                             <span style={{ fontSize:14, fontWeight:600, color:"var(--text-1)" }}>{phase.label}</span>
                           </div>
                           <div style={{ display:"flex", flexDirection:"column", gap:4 }}>
                             {phase.tasks.map((t,j) => (
-                              <div key={j} style={{ fontSize:12, color:"var(--text-2)", display:"flex", alignItems:"center", gap:6 }}>
+                              <div key={j} style={{ fontSize:13, color:"var(--text-2)", display:"flex", alignItems:"center", gap:6 }}>
                                 <div style={{ width:4, height:4, borderRadius:"50%", background:proj.color, flexShrink:0 }}/>
                                 {t}
                               </div>
@@ -469,7 +469,7 @@ export default function NouveauPMPage() {
               <span style={{ fontSize:28 }}>{item.icon}</span>
               <div>
                 <p style={{ fontSize:13, fontWeight:700, color:item.color, margin:"0 0 2px" }}>{item.title}</p>
-                <p style={{ fontSize:12.5, color:"var(--text-2)", margin:0 }}>{item.desc}</p>
+                <p style={{ fontSize:13.5, color:"var(--text-2)", margin:0 }}>{item.desc}</p>
               </div>
             </Link>
           ))}

@@ -76,7 +76,7 @@ export default function ProjectsPage() {
       {/* Header */}
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 20 }}>
         <div>
-          <p style={{ fontSize: 11.5, color: "var(--text-3)", textTransform: "uppercase",
+          <p style={{ fontSize: 13, color: "var(--text-3)", textTransform: "uppercase",
             letterSpacing: "1.5px", margin: "0 0 6px", display: "flex", alignItems: "center", gap: 6 }}>
             <span style={{ width: 16, height: 1, background: "var(--primary)", display: "inline-block" }}/>
             // MES PROJETS
@@ -117,7 +117,7 @@ export default function ProjectsPage() {
               </div>
               <div>
                 <p style={{ fontSize: 24, fontWeight: 800, color: k.color, margin: 0, lineHeight: 1 }}>{k.value}</p>
-                <p style={{ fontSize: 12, color: "var(--text-3)", margin: "3px 0 0" }}>{k.label}</p>
+                <p style={{ fontSize: 13, color: "var(--text-3)", margin: "3px 0 0" }}>{k.label}</p>
               </div>
             </div>
           )
@@ -142,7 +142,7 @@ export default function ProjectsPage() {
           { v: "archived",  l: "Archivés" },
         ].map(({ v, l }) => (
           <button key={v} onClick={() => setFilter(v)}
-            style={{ padding: "0 14px", height: 36, borderRadius: "var(--r8)", fontSize: 12,
+            style={{ padding: "0 14px", height: 36, borderRadius: "var(--r8)", fontSize: 13,
               fontWeight: filter === v ? 600 : 400, cursor: "pointer",
               background: filter === v ? "var(--primary-bg)" : "var(--bg-card)",
               border: `1px solid ${filter === v ? "var(--primary)" : "var(--border)"}`,
@@ -198,9 +198,9 @@ export default function ProjectsPage() {
                       </h3>
                     </div>
                     {p.client && (
-                      <p style={{ fontSize: 12.5, color: "var(--text-3)", margin: "0 0 6px" }}>{p.client}</p>
+                      <p style={{ fontSize: 13.5, color: "var(--text-3)", margin: "0 0 6px" }}>{p.client}</p>
                     )}
-                    <span style={{ fontSize: 12.5, fontWeight: 600, padding: "2px 8px", borderRadius: 20,
+                    <span style={{ fontSize: 13.5, fontWeight: 600, padding: "2px 8px", borderRadius: 20,
                       background: s.bg, color: s.color }}>● {s.label}</span>
                   </div>
                   <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
@@ -213,26 +213,26 @@ export default function ProjectsPage() {
                       <button onClick={e => archiveProject(p.id, e)}
                         title="Archiver"
                         style={{ padding: "5px 7px", background: "var(--bg)", border: "1px solid var(--border)",
-                          borderRadius: 6, cursor: "pointer", color: "#f59e0b", fontSize: 12.5 }}>
+                          borderRadius: 6, cursor: "pointer", color: "#f59e0b", fontSize: 13.5 }}>
                         <PhArchive size={20} weight="duotone"/>
                       </button>
                     ) : (
                       <button onClick={e => unarchiveProject(p.id, e)}
                         title="Réactiver"
                         style={{ padding: "5px 7px", background: "var(--bg)", border: "1px solid var(--border)",
-                          borderRadius: 6, cursor: "pointer", color: "#22c55e", fontSize: 12.5 }}>
+                          borderRadius: 6, cursor: "pointer", color: "#22c55e", fontSize: 13.5 }}>
                         ♻️
                       </button>
                     )}
                     <button onClick={e => deleteProject(p.id, e)}
                       title="Supprimer"
                       style={{ padding: "5px 7px", background: "var(--bg)", border: "1px solid rgba(239,68,68,0.3)",
-                        borderRadius: 6, cursor: "pointer", color: "#ef4444", fontSize: 12.5 }}>
+                        borderRadius: 6, cursor: "pointer", color: "#ef4444", fontSize: 13.5 }}>
                       🗑
                     </button>
                     <button onClick={e => { e.stopPropagation(); router.push(`/projects/${p.id}`) }}
                       style={{ padding: "5px 10px", background: "var(--primary-bg)", border: "1px solid rgba(47,111,237,0.3)",
-                        borderRadius: 6, cursor: "pointer", color: "var(--primary-light)", fontSize: 12.5, fontWeight: 600 }}>
+                        borderRadius: 6, cursor: "pointer", color: "var(--primary-light)", fontSize: 13.5, fontWeight: 600 }}>
                       Ouvrir →
                     </button>
                   </div>
@@ -240,7 +240,7 @@ export default function ProjectsPage() {
 
                 {/* Description */}
                 {p.description && (
-                  <p style={{ fontSize: 12, color: "var(--text-2)", margin: "0 0 12px",
+                  <p style={{ fontSize: 13, color: "var(--text-2)", margin: "0 0 12px",
                     lineHeight: 1.5, display: "-webkit-box", WebkitLineClamp: 2,
                     WebkitBoxOrient: "vertical", overflow: "hidden" }}>
                     {p.description}
@@ -250,8 +250,8 @@ export default function ProjectsPage() {
                 {/* Barre progression */}
                 <div style={{ marginBottom: 10 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 5 }}>
-                    <span style={{ fontSize: 12.5, color: "var(--text-3)" }}>Avancement</span>
-                    <span style={{ fontSize: 12.5, fontWeight: 600, color: "var(--text-2)" }}>{progress}%</span>
+                    <span style={{ fontSize: 13.5, color: "var(--text-3)" }}>Avancement</span>
+                    <span style={{ fontSize: 13.5, fontWeight: 600, color: "var(--text-2)" }}>{progress}%</span>
                   </div>
                   <div style={{ height: 5, background: "var(--border)", borderRadius: 3, overflow: "hidden" }}>
                     <div style={{ height: "100%", borderRadius: 3,
@@ -261,10 +261,10 @@ export default function ProjectsPage() {
                 </div>
 
                 {/* Footer */}
-                <div style={{ display: "flex", gap: 18, fontSize: 12.5, color: "var(--text-2)", alignItems:"center" }}>
-                  {p.budget && <span style={{display:"inline-flex",alignItems:"center",gap:6,fontFamily:"var(--font-mono)",fontSize:12}}><Coins size={22} weight="duotone" color="#F3C969"/>{(p.budget/1000).toFixed(0)}k€</span>}
-                  {p.methodology && <span style={{display:"inline-flex",alignItems:"center",gap:6,fontSize:12}}><Path size={22} weight="duotone" color="#7EE0A8"/>{p.methodology}</span>}
-                  {p.team_size && <span style={{display:"inline-flex",alignItems:"center",gap:6,fontFamily:"var(--font-mono)",fontSize:12}}><UsersThree size={22} weight="duotone" color="#5B9BFF"/>{p.team_size}</span>}
+                <div style={{ display: "flex", gap: 18, fontSize: 13.5, color: "var(--text-2)", alignItems:"center" }}>
+                  {p.budget && <span style={{display:"inline-flex",alignItems:"center",gap:6,fontFamily:"var(--font-mono)",fontSize:13}}><Coins size={22} weight="duotone" color="#F3C969"/>{(p.budget/1000).toFixed(0)}k€</span>}
+                  {p.methodology && <span style={{display:"inline-flex",alignItems:"center",gap:6,fontSize:13}}><Path size={22} weight="duotone" color="#7EE0A8"/>{p.methodology}</span>}
+                  {p.team_size && <span style={{display:"inline-flex",alignItems:"center",gap:6,fontFamily:"var(--font-mono)",fontSize:13}}><UsersThree size={22} weight="duotone" color="#5B9BFF"/>{p.team_size}</span>}
                 </div>
               </div>
             )

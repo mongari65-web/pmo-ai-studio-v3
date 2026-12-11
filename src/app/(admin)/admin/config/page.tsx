@@ -60,7 +60,7 @@ export default function AdminConfigPage() {
     const val = config[field] as boolean
     return (
       <button onClick={() => setConfig(c => ({ ...c, [field]: !val }))}
-        style={{ display: "flex", alignItems: "center", gap: 5, padding: "4px 12px", border: "1px solid "+(val?"#22c55e":"var(--border)"), borderRadius: 20, background: val?"rgba(34,197,94,0.1)":"transparent", color: val?"#22c55e":"var(--text-3)", fontSize: 12, fontWeight: 600, cursor: "pointer" }}>
+        style={{ display: "flex", alignItems: "center", gap: 5, padding: "4px 12px", border: "1px solid "+(val?"#22c55e":"var(--border)"), borderRadius: 20, background: val?"rgba(34,197,94,0.1)":"transparent", color: val?"#22c55e":"var(--text-3)", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>
         {val ? <ToggleRight size={14}/> : <ToggleLeft size={14}/>} {val ? "Activé" : "Désactivé"}
       </button>
     )
@@ -68,7 +68,7 @@ export default function AdminConfigPage() {
 
   const NumInput = ({ field, min = 0, max = 9999, label }: { field: keyof Config; min?: number; max?: number; label?: string }) => (
     <div>
-      <div style={{ fontSize: 12.5, color: "var(--text-3)", marginBottom: 4 }}>{label}</div>
+      <div style={{ fontSize: 13.5, color: "var(--text-3)", marginBottom: 4 }}>{label}</div>
       <input type="number" value={config[field] as number} min={min} max={max}
         onChange={e => setConfig(c => ({ ...c, [field]: +e.target.value }))}
         style={{ width: "100%", padding: "7px 10px", border: "1px solid var(--border)", borderRadius: 7, background: "var(--bg)", color: "var(--text-1)", fontSize: 13, fontWeight: 600, textAlign: "center" }}/>
@@ -85,10 +85,10 @@ export default function AdminConfigPage() {
           <p style={{ fontSize: 13, color: "var(--text-3)", margin: "4px 0 0" }}>Quotas IA, plans, feature flags</p>
         </div>
         <div style={{ display: "flex", gap: 8 }}>
-          <button onClick={reset} style={{ display:"flex", alignItems:"center", gap:5, padding:"8px 16px", border:"1px solid var(--border)", borderRadius:8, background:"transparent", color:"var(--text-2)", fontSize:12, cursor:"pointer" }}>
+          <button onClick={reset} style={{ display:"flex", alignItems:"center", gap:5, padding:"8px 16px", border:"1px solid var(--border)", borderRadius:8, background:"transparent", color:"var(--text-2)", fontSize:13, cursor:"pointer" }}>
             <RotateCcw size={13}/> Réinitialiser
           </button>
-          <button onClick={save} disabled={saving} style={{ display:"flex", alignItems:"center", gap:5, padding:"8px 18px", border:"none", borderRadius:8, background:"var(--primary)", color:"#fff", fontSize:12, fontWeight:600, cursor:"pointer", opacity:saving?0.7:1 }}>
+          <button onClick={save} disabled={saving} style={{ display:"flex", alignItems:"center", gap:5, padding:"8px 18px", border:"none", borderRadius:8, background:"var(--primary)", color:"#fff", fontSize:13, fontWeight:600, cursor:"pointer", opacity:saving?0.7:1 }}>
             <Save size={13}/> {saving ? "Sauvegarde..." : "Sauvegarder"}
           </button>
         </div>
@@ -117,21 +117,21 @@ export default function AdminConfigPage() {
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-1)" }}>Mode maintenance</div>
-                <div style={{ fontSize: 12.5, color: "var(--text-3)" }}>Bloquer l'accès à l'app</div>
+                <div style={{ fontSize: 13.5, color: "var(--text-3)" }}>Bloquer l'accès à l'app</div>
               </div>
               <Toggle field="maintenance_mode"/>
             </div>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-1)" }}>Nouvelles inscriptions</div>
-                <div style={{ fontSize: 12.5, color: "var(--text-3)" }}>Autoriser les nouveaux comptes</div>
+                <div style={{ fontSize: 13.5, color: "var(--text-3)" }}>Autoriser les nouveaux comptes</div>
               </div>
               <Toggle field="new_signups_enabled"/>
             </div>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-1)" }}>Stripe test mode</div>
-                <div style={{ fontSize: 12.5, color: "var(--text-3)" }}>Utiliser les clés de test</div>
+                <div style={{ fontSize: 13.5, color: "var(--text-3)" }}>Utiliser les clés de test</div>
               </div>
               <Toggle field="stripe_test_mode"/>
             </div>
@@ -155,7 +155,7 @@ export default function AdminConfigPage() {
             <div key={field} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 14px", background: "var(--bg)", borderRadius: 8, border: "1px solid var(--border)" }}>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-1)" }}>{label}</div>
-                <div style={{ fontSize: 12.5, color: "var(--text-3)" }}>{desc}</div>
+                <div style={{ fontSize: 13.5, color: "var(--text-3)" }}>{desc}</div>
               </div>
               <Toggle field={field}/>
             </div>

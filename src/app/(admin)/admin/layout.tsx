@@ -43,7 +43,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </div>
           <div>
             <p style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:0 }}>Admin Panel</p>
-            <p style={{ fontSize:11.5, color:"var(--c-red)", margin:0 }}>Accès restreint</p>
+            <p style={{ fontSize:13, color:"var(--c-red)", margin:0 }}>Accès restreint</p>
           </div>
         </div>
 
@@ -52,13 +52,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             const items = NAV.filter(n => n.group === group.id)
             return (
               <div key={group.id} style={{ marginBottom:16 }}>
-                <p style={{ fontSize:11.5, fontWeight:600, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.05em", padding:"0 8px", marginBottom:4, margin:"0 0 4px" }}>{group.label}</p>
+                <p style={{ fontSize:13, fontWeight:600, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.05em", padding:"0 8px", marginBottom:4, margin:"0 0 4px" }}>{group.label}</p>
                 {items.map(({ href, icon: Icon, label }) => {
                   const active = pathname === href
                   return (
                     <Link key={href} href={href} style={{
                       display:"flex", alignItems:"center", gap:8, padding:"7px 10px",
-                      borderRadius:8, fontSize:12, marginBottom:2, textDecoration:"none",
+                      borderRadius:8, fontSize:13, marginBottom:2, textDecoration:"none",
                       background: active ? "var(--primary-bg)" : "transparent",
                       color: active ? "var(--primary-light)" : "var(--text-2)",
                       fontWeight: active ? 600 : 400,
@@ -74,11 +74,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </nav>
 
         <div style={{ padding:"8px", borderTop:"1px solid var(--border)" }}>
-          <Link href="/dashboard" style={{ display:"flex", alignItems:"center", gap:8, padding:"7px 10px", borderRadius:8, fontSize:12, color:"var(--text-2)", textDecoration:"none", marginBottom:2 }}>
+          <Link href="/dashboard" style={{ display:"flex", alignItems:"center", gap:8, padding:"7px 10px", borderRadius:8, fontSize:13, color:"var(--text-2)", textDecoration:"none", marginBottom:2 }}>
             <ChevronRight size={13} style={{ transform:"rotate(180deg)" }}/>
             Retour app
           </Link>
-          <button onClick={logout} style={{ width:"100%", display:"flex", alignItems:"center", gap:8, padding:"7px 10px", borderRadius:8, fontSize:12, color:"var(--text-2)", background:"transparent", border:"none", cursor:"pointer", textAlign:"left" }}>
+          <button onClick={logout} style={{ width:"100%", display:"flex", alignItems:"center", gap:8, padding:"7px 10px", borderRadius:8, fontSize:13, color:"var(--text-2)", background:"transparent", border:"none", cursor:"pointer", textAlign:"left" }}>
             <LogOut size={13}/>
             Déconnexion
           </button>

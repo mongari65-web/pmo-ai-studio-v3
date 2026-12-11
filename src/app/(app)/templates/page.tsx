@@ -219,7 +219,7 @@ export default function TemplatesPage() {
 
           {/* Header */}
           <div style={{ marginBottom:20 }}>
-            <p style={{ fontSize:11.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 6px" }}>// TEMPLATES PRO</p>
+            <p style={{ fontSize:13, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 6px" }}>// TEMPLATES PRO</p>
             <div style={{ display:"flex", alignItems:"flex-end", justifyContent:"space-between" }}>
               <div>
                 <h1 style={{ fontSize:22, fontWeight:800, color:"var(--text-1)", margin:"0 0 4px" }}>Pack Templates Excel & Word</h1>
@@ -228,11 +228,11 @@ export default function TemplatesPage() {
               <div style={{ display:"flex", gap:8, flexShrink:0 }}>
                 <div style={{ textAlign:"center", padding:"8px 16px", background:"rgba(34,197,94,0.1)", border:"1px solid rgba(34,197,94,0.2)", borderRadius:10 }}>
                   <div style={{ fontSize:20, fontWeight:800, color:"var(--c-green)" }}>{readyCount}</div>
-                  <div style={{ fontSize:11.5, color:"var(--text-3)" }}>Disponibles</div>
+                  <div style={{ fontSize:13, color:"var(--text-3)" }}>Disponibles</div>
                 </div>
                 <div style={{ textAlign:"center", padding:"8px 16px", background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:10 }}>
                   <div style={{ fontSize:20, fontWeight:800, color:"var(--text-2)" }}>{ALL_TEMPLATES.length}</div>
-                  <div style={{ fontSize:11.5, color:"var(--text-3)" }}>Total</div>
+                  <div style={{ fontSize:13, color:"var(--text-3)" }}>Total</div>
                 </div>
               </div>
             </div>
@@ -244,13 +244,13 @@ export default function TemplatesPage() {
               <Search size={13} style={{ position:"absolute", left:10, top:"50%", transform:"translateY(-50%)", color:"var(--text-3)" }}/>
               <input value={search} onChange={e => setSearch(e.target.value)}
                 placeholder="Rechercher un template..."
-                style={{ width:"100%", paddingLeft:32, paddingRight:12, paddingTop:7, paddingBottom:7, border:"1px solid var(--border)", borderRadius:8, background:"var(--bg)", color:"var(--text-1)", fontSize:12, boxSizing:"border-box", outline:"none" }}/>
+                style={{ width:"100%", paddingLeft:32, paddingRight:12, paddingTop:7, paddingBottom:7, border:"1px solid var(--border)", borderRadius:8, background:"var(--bg)", color:"var(--text-1)", fontSize:13, boxSizing:"border-box", outline:"none" }}/>
             </div>
 
             <div style={{ display:"flex", gap:4, flexWrap:"wrap" }}>
               {["Tous", ...PACKS].map(p => (
                 <button key={p} onClick={() => setFilterPack(p)}
-                  style={{ padding:"5px 12px", borderRadius:20, fontSize:12.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(filterPack===p?"var(--primary)":"var(--border)"), background:filterPack===p?"var(--primary-bg)":"transparent", color:filterPack===p?"var(--primary-light)":"var(--text-3)", whiteSpace:"nowrap" }}>
+                  style={{ padding:"5px 12px", borderRadius:20, fontSize:13.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(filterPack===p?"var(--primary)":"var(--border)"), background:filterPack===p?"var(--primary-bg)":"transparent", color:filterPack===p?"var(--primary-light)":"var(--text-3)", whiteSpace:"nowrap" }}>
                   {p === "Tous" ? "Tous les packs" : p}
                 </button>
               ))}
@@ -259,7 +259,7 @@ export default function TemplatesPage() {
             <div style={{ display:"flex", gap:4 }}>
               {[["Tous","Tous types"],["Excel","📊 Excel"],["Word","📝 Word"]].map(([v,l]) => (
                 <button key={v} onClick={() => setFilterType(v)}
-                  style={{ padding:"5px 12px", borderRadius:20, fontSize:12.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(filterType===v?"var(--primary)":"var(--border)"), background:filterType===v?"var(--primary-bg)":"transparent", color:filterType===v?"var(--primary-light)":"var(--text-3)" }}>
+                  style={{ padding:"5px 12px", borderRadius:20, fontSize:13.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(filterType===v?"var(--primary)":"var(--border)"), background:filterType===v?"var(--primary-bg)":"transparent", color:filterType===v?"var(--primary-light)":"var(--text-3)" }}>
                   {l}
                 </button>
               ))}
@@ -268,7 +268,7 @@ export default function TemplatesPage() {
             <div style={{ display:"flex", gap:4 }}>
               {[["Tous","Tous"],["Disponible","✅ Dispo"],["soon","🔜 Bientôt"]].map(([v,l]) => (
                 <button key={v} onClick={() => setFilterStatus(v)}
-                  style={{ padding:"5px 12px", borderRadius:20, fontSize:12.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(filterStatus===v?"var(--primary)":"var(--border)"), background:filterStatus===v?"var(--primary-bg)":"transparent", color:filterStatus===v?"var(--primary-light)":"var(--text-3)" }}>
+                  style={{ padding:"5px 12px", borderRadius:20, fontSize:13.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(filterStatus===v?"var(--primary)":"var(--border)"), background:filterStatus===v?"var(--primary-bg)":"transparent", color:filterStatus===v?"var(--primary-light)":"var(--text-3)" }}>
                   {l}
                 </button>
               ))}
@@ -276,7 +276,7 @@ export default function TemplatesPage() {
           </div>
 
           {/* Résultats */}
-          <div style={{ fontSize:12.5, color:"var(--text-3)", marginBottom:12 }}>
+          <div style={{ fontSize:13.5, color:"var(--text-3)", marginBottom:12 }}>
             {filtered.length} template{filtered.length > 1 ? "s" : ""} trouvé{filtered.length > 1 ? "s" : ""}
           </div>
 
@@ -300,10 +300,10 @@ export default function TemplatesPage() {
                   <div style={{ flex:1, minWidth:0 }}>
                     <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:3 }}>
                       <span style={{ fontSize:13, fontWeight:700, color:"var(--text-1)" }}>{t.title}</span>
-                      <span style={{ fontSize:11, padding:"1px 7px", borderRadius:4, background:t.packBg, color:t.packColor, fontWeight:600, flexShrink:0 }}>{t.pack}</span>
-                      <span style={{ fontSize:11, padding:"1px 7px", borderRadius:4, background:"var(--bg)", border:"1px solid var(--border)", color:"var(--text-3)", flexShrink:0 }}>{t.type}</span>
+                      <span style={{ fontSize:12, padding:"1px 7px", borderRadius:4, background:t.packBg, color:t.packColor, fontWeight:600, flexShrink:0 }}>{t.pack}</span>
+                      <span style={{ fontSize:12, padding:"1px 7px", borderRadius:4, background:"var(--bg)", border:"1px solid var(--border)", color:"var(--text-3)", flexShrink:0 }}>{t.type}</span>
                     </div>
-                    <p style={{ fontSize:12.5, color:"var(--text-2)", margin:"0 0 6px", lineHeight:1.4, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap", maxWidth:600 }}>{t.desc}</p>
+                    <p style={{ fontSize:13.5, color:"var(--text-2)", margin:"0 0 6px", lineHeight:1.4, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap", maxWidth:600 }}>{t.desc}</p>
                     <div style={{ display:"flex", alignItems:"center", gap:8, flexWrap:"wrap" }}>
                       {/* Rating */}
                       <div style={{ display:"flex", alignItems:"center", gap:3 }}>
@@ -311,15 +311,15 @@ export default function TemplatesPage() {
                       </div>
                       {/* Tags */}
                       {t.tags.slice(0,3).map(tag => (
-                        <span key={tag} style={{ fontSize:11, padding:"1px 6px", borderRadius:4, background:"var(--bg)", border:"1px solid var(--border)", color:"var(--text-3)" }}>{tag}</span>
+                        <span key={tag} style={{ fontSize:12, padding:"1px 6px", borderRadius:4, background:"var(--bg)", border:"1px solid var(--border)", color:"var(--text-3)" }}>{tag}</span>
                       ))}
                       {/* Onglets */}
                       {isReady && t.onglets.length > 0 && (
-                        <span style={{ fontSize:11, color:"var(--text-3)" }}>{t.onglets.length} onglets</span>
+                        <span style={{ fontSize:12, color:"var(--text-3)" }}>{t.onglets.length} onglets</span>
                       )}
                       {/* Highlight */}
                       {isReady && t.highlight && (
-                        <span style={{ fontSize:11, color:t.packColor, fontWeight:500 }}>✦ {t.highlight}</span>
+                        <span style={{ fontSize:12, color:t.packColor, fontWeight:500 }}>✦ {t.highlight}</span>
                       )}
                     </div>
                   </div>
@@ -328,7 +328,7 @@ export default function TemplatesPage() {
                   {false && isReady && t.downloads > 0 && (
                     <div style={{ textAlign:"center", flexShrink:0, minWidth:50 }}>
                       <div style={{ fontSize:14, fontWeight:700, color:"var(--text-1)" }}>{t.downloads}</div>
-                      <div style={{ fontSize:11, color:"var(--text-3)" }}>télécharg.</div>
+                      <div style={{ fontSize:12, color:"var(--text-3)" }}>télécharg.</div>
                     </div>
                   )}
 
@@ -337,16 +337,16 @@ export default function TemplatesPage() {
                     {isReady && t.file ? (
                       <>
                         <a href={t.file} target="_blank" rel="noreferrer"
-                          style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 12px", border:"1px solid var(--border)", borderRadius:8, fontSize:12.5, color:"var(--text-2)", cursor:"pointer", textDecoration:"none", fontWeight:500, background:"transparent" }}>
+                          style={{ display:"flex", alignItems:"center", gap:5, padding:"7px 12px", border:"1px solid var(--border)", borderRadius:8, fontSize:13.5, color:"var(--text-2)", cursor:"pointer", textDecoration:"none", fontWeight:500, background:"transparent" }}>
                           <Eye size={12}/> Aperçu
                         </a>
                         <button onClick={() => download(t.file!, t.filename!, t.id)}
-                          style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 16px", background:isDownloading?"#22c55e":"var(--primary)", border:"none", borderRadius:8, fontSize:12.5, color:"#fff", cursor:"pointer", fontWeight:600, transition:"all 0.2s", whiteSpace:"nowrap" }}>
+                          style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 16px", background:isDownloading?"#22c55e":"var(--primary)", border:"none", borderRadius:8, fontSize:13.5, color:"#fff", cursor:"pointer", fontWeight:600, transition:"all 0.2s", whiteSpace:"nowrap" }}>
                           {isDownloading ? <><CheckCircle2 size={12}/> Téléchargé !</> : <><Download size={12}/> Télécharger {t.type}</>}
                         </button>
                       </>
                     ) : (
-                      <div style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"var(--bg)", border:"1px solid var(--border)", borderRadius:8, fontSize:12.5, color:"var(--text-3)", whiteSpace:"nowrap" }}>
+                      <div style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"var(--bg)", border:"1px solid var(--border)", borderRadius:8, fontSize:13.5, color:"var(--text-3)", whiteSpace:"nowrap" }}>
                         <Clock size={11}/> Bientôt disponible
                       </div>
                     )}
@@ -360,13 +360,13 @@ export default function TemplatesPage() {
             <div style={{ textAlign:"center", padding:"60px 20px" }}>
               <div style={{ fontSize:36, marginBottom:12 }}>🔍</div>
               <p style={{ color:"var(--text-2)", fontSize:14 }}>Aucun template trouvé</p>
-              <p style={{ color:"var(--text-3)", fontSize:12 }}>Essayez d'autres mots-clés</p>
+              <p style={{ color:"var(--text-3)", fontSize:13 }}>Essayez d'autres mots-clés</p>
             </div>
           )}
 
           {/* Guide utilisation */}
           <div style={{ marginTop:20, background:"var(--primary-bg)", border:"1px solid rgba(47,111,237,0.2)", borderRadius:12, padding:"14px 18px" }}>
-            <p style={{ fontSize:12, fontWeight:700, color:"var(--primary-light)", margin:"0 0 10px" }}>📖 Comment utiliser les templates</p>
+            <p style={{ fontSize:13, fontWeight:700, color:"var(--primary-light)", margin:"0 0 10px" }}>📖 Comment utiliser les templates</p>
             <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:10 }}>
               {[
                 ["1️⃣ Télécharger","Cliquez sur 'Télécharger Excel' ou 'Télécharger Word'"],
@@ -375,8 +375,8 @@ export default function TemplatesPage() {
                 ["4️⃣ Exporter","Ctrl+P → PDF pour distribuer ou imprimer votre rapport"],
               ].map(([title, desc]) => (
                 <div key={title} style={{ background:"rgba(47,111,237,0.06)", borderRadius:8, padding:"10px 12px" }}>
-                  <p style={{ fontSize:12.5, fontWeight:600, color:"var(--primary-light)", margin:"0 0 3px" }}>{title}</p>
-                  <p style={{ fontSize:12.5, color:"var(--text-2)", margin:0, lineHeight:1.5 }}>{desc}</p>
+                  <p style={{ fontSize:13.5, fontWeight:600, color:"var(--primary-light)", margin:"0 0 3px" }}>{title}</p>
+                  <p style={{ fontSize:13.5, color:"var(--text-2)", margin:0, lineHeight:1.5 }}>{desc}</p>
                 </div>
               ))}
             </div>

@@ -173,7 +173,7 @@ function AppCarousel() {
             <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#ef4444' }} />
             <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#f59e0b' }} />
             <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#22c55e' }} />
-            <div style={{ flex: 1, background: '#334155', borderRadius: 6, padding: '4px 12px', fontSize: 12.5, color: '#94a3b8', marginLeft: 8 }}>
+            <div style={{ flex: 1, background: '#334155', borderRadius: 6, padding: '4px 12px', fontSize: 13.5, color: '#94a3b8', marginLeft: 8 }}>
               pmoai.studio/dashboard
             </div>
           </div>
@@ -189,7 +189,7 @@ function AppCarousel() {
           <div style={{
             display: 'inline-flex', alignItems: 'center', gap: 6,
             background: `${slide.color}18`, border: `1px solid ${slide.color}44`,
-            borderRadius: 20, padding: '5px 14px', fontSize: 12, color: slide.color,
+            borderRadius: 20, padding: '5px 14px', fontSize: 13, color: slide.color,
             fontWeight: 700, marginBottom: 16,
           }}>
             {slide.label}
@@ -203,7 +203,7 @@ function AppCarousel() {
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 24 }}>
             {slide.tags.map(t => (
               <span key={t} style={{
-                padding: '4px 12px', borderRadius: 8, fontSize: 12, fontWeight: 600,
+                padding: '4px 12px', borderRadius: 8, fontSize: 13, fontWeight: 600,
                 background: `${slide.color}12`, color: slide.color, border: `1px solid ${slide.color}30`,
               }}>{t}</span>
             ))}
@@ -295,7 +295,7 @@ export default function LandingPage() {
           {/* Badge standards */}
           <div style={{ display: 'flex', justifyContent: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 28 }}>
             {STANDARDS.map(s => (
-              <span key={s.name} style={{ padding: '4px 12px', borderRadius: 20, fontSize: 12.5, fontWeight: 700, background: s.bg, color: s.color, border: `1px solid ${s.color}33` }}>
+              <span key={s.name} style={{ padding: '4px 12px', borderRadius: 20, fontSize: 13.5, fontWeight: 700, background: s.bg, color: s.color, border: `1px solid ${s.color}33` }}>
                 {s.name}
               </span>
             ))}
@@ -331,18 +331,18 @@ export default function LandingPage() {
               👁️ Voir le projet démo
             </Link>
           </div>
-          <p style={{ fontSize: 12, color: '#94a3b8' }}>✓ Sans carte bancaire &nbsp;·&nbsp; ✓ 7 jours d'essai gratuit &nbsp;·&nbsp; ✓ Annulation à tout moment</p>
+          <p style={{ fontSize: 13, color: '#94a3b8' }}>✓ Sans carte bancaire &nbsp;·&nbsp; ✓ 7 jours d'essai gratuit &nbsp;·&nbsp; ✓ Annulation à tout moment</p>
 
           {/* Dashboard hero screenshot */}
           <div style={{ marginTop: 52, position: 'relative' }}>
             {/* Floating pills */}
-            <div style={{ position: 'absolute', top: -16, left: '5%', background: '#fff', border: '1px solid #bbf7d0', borderRadius: 12, padding: '8px 14px', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', fontSize: 12, fontWeight: 700, color: '#166534', zIndex: 2, animation: 'floatA 3s ease-in-out infinite' }}>
+            <div style={{ position: 'absolute', top: -16, left: '5%', background: '#fff', border: '1px solid #bbf7d0', borderRadius: 12, padding: '8px 14px', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', fontSize: 13, fontWeight: 700, color: '#166534', zIndex: 2, animation: 'floatA 3s ease-in-out infinite' }}>
               ✅ CPI 1.12 — Dans le vert
             </div>
-            <div style={{ position: 'absolute', top: 24, right: '3%', background: '#fff', border: '1px solid #ddd6fe', borderRadius: 12, padding: '8px 14px', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', fontSize: 12, fontWeight: 700, color: '#5b21b6', zIndex: 2, animation: 'floatB 3s 1s ease-in-out infinite' }}>
+            <div style={{ position: 'absolute', top: 24, right: '3%', background: '#fff', border: '1px solid #ddd6fe', borderRadius: 12, padding: '8px 14px', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', fontSize: 13, fontWeight: 700, color: '#5b21b6', zIndex: 2, animation: 'floatB 3s 1s ease-in-out infinite' }}>
               🤖 WBS généré par l'IA en 4s
             </div>
-            <div style={{ position: 'absolute', bottom: 32, left: '2%', background: '#fff', border: '1px solid #fed7aa', borderRadius: 12, padding: '8px 14px', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', fontSize: 12, fontWeight: 700, color: '#92400e', zIndex: 2, animation: 'floatC 3s 0.5s ease-in-out infinite' }}>
+            <div style={{ position: 'absolute', bottom: 32, left: '2%', background: '#fff', border: '1px solid #fed7aa', borderRadius: 12, padding: '8px 14px', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', fontSize: 13, fontWeight: 700, color: '#92400e', zIndex: 2, animation: 'floatC 3s 0.5s ease-in-out infinite' }}>
               ⚠️ 2 risques critiques mitigés
             </div>
 
@@ -351,7 +351,7 @@ export default function LandingPage() {
                 <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#ef4444' }} />
                 <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#f59e0b' }} />
                 <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#22c55e' }} />
-                <div style={{ flex: 1, background: '#334155', borderRadius: 6, padding: '4px 14px', fontSize: 12.5, color: '#94a3b8', marginLeft: 10 }}>
+                <div style={{ flex: 1, background: '#334155', borderRadius: 6, padding: '4px 14px', fontSize: 13.5, color: '#94a3b8', marginLeft: 10 }}>
                   pmoai.studio/dashboard — Migration Azure · 850k€ · 18 mois
                 </div>
               </div>
@@ -382,7 +382,7 @@ export default function LandingPage() {
             <div key={s.l}>
               <div style={{ fontSize: 22, marginBottom: 6 }}>{s.icon}</div>
               <div style={{ fontSize: 34, fontWeight: 900, color: '#fff', lineHeight: 1 }}>{s.v}</div>
-              <div style={{ fontSize: 12, color: '#64748b', marginTop: 4 }}>{s.l}</div>
+              <div style={{ fontSize: 13, color: '#64748b', marginTop: 4 }}>{s.l}</div>
             </div>
           ))}
         </div>
@@ -392,7 +392,7 @@ export default function LandingPage() {
       <section style={{ padding: '72px 5%', background: 'linear-gradient(160deg,#f0f4ff,#fdf4ff)' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 48 }}>
-            <div style={{ fontSize: 12.5, fontWeight: 700, color: '#7B5EFF', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: 10 }}>Tous secteurs</div>
+            <div style={{ fontSize: 13.5, fontWeight: 700, color: '#7B5EFF', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: 10 }}>Tous secteurs</div>
             <h2 style={{ fontSize: 'clamp(22px,4vw,36px)', fontWeight: 900, letterSpacing: '-0.5px', margin: '0 0 12px' }}>
               Conçu pour piloter n'importe quel type de projet
             </h2>
@@ -405,7 +405,7 @@ export default function LandingPage() {
                 onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = ''; (e.currentTarget as HTMLElement).style.boxShadow = '' }}>
                 <div style={{ fontSize: 32, marginBottom: 10 }}>{p.icon}</div>
                 <div style={{ fontSize: 13, fontWeight: 700, color: '#1e293b', marginBottom: 4 }}>{p.label}</div>
-                <div style={{ fontSize: 12.5, color: '#94a3b8' }}>{p.sub}</div>
+                <div style={{ fontSize: 13.5, color: '#94a3b8' }}>{p.sub}</div>
               </div>
             ))}
           </div>
@@ -415,7 +415,7 @@ export default function LandingPage() {
       {/* ── CARROUSEL SCREENSHOTS ── */}
       <section style={{ padding: '72px 5%', background: '#fff' }}>
         <div style={{ textAlign: 'center', marginBottom: 48 }}>
-          <div style={{ fontSize: 12.5, fontWeight: 700, color: '#3b82f6', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: 10 }}>Aperçu de l'application</div>
+          <div style={{ fontSize: 13.5, fontWeight: 700, color: '#3b82f6', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: 10 }}>Aperçu de l'application</div>
           <h2 style={{ fontSize: 'clamp(22px,4vw,36px)', fontWeight: 900, letterSpacing: '-0.5px', margin: '0 0 12px' }}>
             Tout ce qu'il faut pour piloter avec excellence
           </h2>
@@ -431,7 +431,7 @@ export default function LandingPage() {
         <div style={{ maxWidth: 1100, margin: '0 auto', borderRadius: 24, background: 'linear-gradient(135deg,#0f172a 0%,#1e1b4b 100%)', padding: '48px 48px', display: 'grid', gridTemplateColumns: '1fr 280px', gap: 48, alignItems: 'center', position: 'relative', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', top: '-30%', right: '-5%', width: 350, height: 350, borderRadius: '50%', background: 'radial-gradient(circle, rgba(123,94,255,0.2), transparent 70%)', pointerEvents: 'none' }} />
           <div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(123,94,255,0.2)', border: '1px solid rgba(123,94,255,0.4)', borderRadius: 20, padding: '4px 14px', fontSize: 12.5, color: '#a78bfa', fontWeight: 700, marginBottom: 16 }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(123,94,255,0.2)', border: '1px solid rgba(123,94,255,0.4)', borderRadius: 20, padding: '4px 14px', fontSize: 13.5, color: '#a78bfa', fontWeight: 700, marginBottom: 16 }}>
               🤖 Propulsé par Claude Sonnet (Anthropic)
             </div>
             <h2 style={{ fontSize: 'clamp(20px,3vw,30px)', fontWeight: 900, color: '#fff', margin: '0 0 14px', letterSpacing: '-0.5px', lineHeight: 1.3 }}>
@@ -442,7 +442,7 @@ export default function LandingPage() {
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
               {['Générer un WBS', 'Analyser les risques', 'Rédiger un RETEX', 'Préparer une revue projet', 'Calculer l\'EAC'].map(a => (
-                <span key={a} style={{ padding: '6px 14px', borderRadius: 8, fontSize: 12, fontWeight: 600, background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.1)', color: '#94a3b8' }}>
+                <span key={a} style={{ padding: '6px 14px', borderRadius: 8, fontSize: 13, fontWeight: 600, background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.1)', color: '#94a3b8' }}>
                   {a}
                 </span>
               ))}
@@ -455,12 +455,12 @@ export default function LandingPage() {
               <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#f59e0b' }} />
               <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#22c55e' }} />
             </div>
-            <div style={{ fontSize: 11.5, color: '#475569', marginBottom: 8 }}>{'>'} Vous :</div>
-            <div style={{ fontSize: 12.5, color: '#64748b', marginBottom: 12, fontStyle: 'italic' }}>
+            <div style={{ fontSize: 13, color: '#475569', marginBottom: 8 }}>{'>'} Vous :</div>
+            <div style={{ fontSize: 13.5, color: '#64748b', marginBottom: 12, fontStyle: 'italic' }}>
               "Génère un WBS & Dictionnaire WBS pour migration Azure, 3 phases, 12 livrables"
             </div>
-            <div style={{ fontSize: 11.5, color: '#7B5EFF', marginBottom: 6 }}>{'>'} Claude :</div>
-            <div style={{ fontSize: 11.5, color: '#c4b5fd', lineHeight: 1.7 }}>
+            <div style={{ fontSize: 13, color: '#7B5EFF', marginBottom: 6 }}>{'>'} Claude :</div>
+            <div style={{ fontSize: 13, color: '#c4b5fd', lineHeight: 1.7 }}>
               📦 WBS Migration Azure<br />
               ├── 1. Infrastructure Cloud<br />
               │ &nbsp; ├── 1.1 Audit environnement<br />
@@ -479,7 +479,7 @@ export default function LandingPage() {
       <section style={{ padding: '72px 5%', background: '#f8fafc' }}>
         <div style={{ maxWidth: 1000, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 48 }}>
-            <div style={{ fontSize: 12.5, fontWeight: 700, color: '#ef4444', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: 10 }}>PMO AI Studio — YouTube</div>
+            <div style={{ fontSize: 13.5, fontWeight: 700, color: '#ef4444', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: 10 }}>PMO AI Studio — YouTube</div>
             <h2 style={{ fontSize: 'clamp(22px,4vw,36px)', fontWeight: 900, letterSpacing: '-0.5px', margin: '0 0 12px' }}>
               Apprenez le management de projet en regardant
             </h2>
@@ -498,7 +498,7 @@ export default function LandingPage() {
                     { color: '#7B5EFF', label: 'WBS & Dictionnaire WBS' },
                     { color: '#059669', label: 'Gantt avancé' },
                   ].map(t => (
-                    <div key={t.label} style={{ aspectRatio: '16/9', background: t.color, borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12.5, color: 'rgba(255,255,255,0.7)', fontWeight: 600 }}>
+                    <div key={t.label} style={{ aspectRatio: '16/9', background: t.color, borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13.5, color: 'rgba(255,255,255,0.7)', fontWeight: 600 }}>
                       {t.label}
                     </div>
                   ))}
@@ -510,7 +510,7 @@ export default function LandingPage() {
                   style={{ padding: '12px 28px', background: '#ef4444', color: '#fff', borderRadius: 10, fontSize: 14, fontWeight: 800, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 8 }}>
                   🎬 S'abonner à la chaîne →
                 </a>
-                <p style={{ color: '#475569', fontSize: 12.5, marginTop: 12 }}>Prochaines vidéos : EVM · WBS & Dictionnaire WBS · Gantt avec chemin critique</p>
+                <p style={{ color: '#475569', fontSize: 13.5, marginTop: 12 }}>Prochaines vidéos : EVM · WBS & Dictionnaire WBS · Gantt avec chemin critique</p>
               </div>
             </div>
           </div>
@@ -525,7 +525,7 @@ export default function LandingPage() {
               <div key={v.title} style={{ background: v.bg, border: `1px solid ${v.color}33`, borderRadius: 12, padding: '14px 16px' }}>
                 <div style={{ fontSize: 22, marginBottom: 8 }}>{v.icon}</div>
                 <div style={{ fontSize: 13, fontWeight: 700, color: '#1e293b', marginBottom: 4 }}>{v.title}</div>
-                <div style={{ fontSize: 12.5, color: '#94a3b8' }}>{v.sub}</div>
+                <div style={{ fontSize: 13.5, color: '#94a3b8' }}>{v.sub}</div>
               </div>
             ))}
           </div>
@@ -537,7 +537,7 @@ export default function LandingPage() {
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 40, flexWrap: 'wrap', gap: 16 }}>
             <div>
-              <div style={{ fontSize: 12.5, fontWeight: 700, color: '#3b82f6', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: 10 }}>Blog & Ressources</div>
+              <div style={{ fontSize: 13.5, fontWeight: 700, color: '#3b82f6', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: 10 }}>Blog & Ressources</div>
               <h2 style={{ fontSize: 'clamp(22px,3.5vw,34px)', fontWeight: 900, letterSpacing: '-0.5px', margin: 0 }}>Conseils, méthodes & bonnes pratiques</h2>
             </div>
             <a href="/blog" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '10px 20px', borderRadius: 8, fontSize: 13, fontWeight: 600, background: '#f1f5f9', color: '#475569', textDecoration: 'none', border: '1px solid #e2e8f0' }}>
@@ -550,7 +550,7 @@ export default function LandingPage() {
               <div style={{ position: 'relative' }}>
                 <img src="/screenshots/export-evm.png" alt="EVM Article" style={{ width: '100%', display: 'block', height: 220, objectFit: 'cover', objectPosition: 'top' }} />
                 <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'linear-gradient(to top, rgba(15,23,42,0.95), transparent)', padding: '32px 20px 16px' }}>
-                  <span style={{ fontSize: 11.5, fontWeight: 700, padding: '3px 10px', borderRadius: 6, background: '#3b82f6', color: '#fff' }}>EVM & Budget</span>
+                  <span style={{ fontSize: 13, fontWeight: 700, padding: '3px 10px', borderRadius: 6, background: '#3b82f6', color: '#fff' }}>EVM & Budget</span>
                 </div>
               </div>
               <div style={{ padding: '18px 20px', background: '#f8fafc' }}>
@@ -571,7 +571,7 @@ export default function LandingPage() {
                   onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = '#f1f5f9' }}>
                   <div style={{ width: 42, height: 42, borderRadius: 10, background: post.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, flexShrink: 0 }}>{post.icon}</div>
                   <div>
-                    <span style={{ fontSize: 11.5, fontWeight: 700, padding: '2px 8px', borderRadius: 6, background: post.bg, color: post.color, display: 'inline-block', marginBottom: 4 }}>{post.tag} · {post.time}</span>
+                    <span style={{ fontSize: 13, fontWeight: 700, padding: '2px 8px', borderRadius: 6, background: post.bg, color: post.color, display: 'inline-block', marginBottom: 4 }}>{post.tag} · {post.time}</span>
                     <p style={{ fontSize: 13, fontWeight: 700, color: '#1e293b', margin: '0 0 3px', lineHeight: 1.4 }}>{post.title}</p>
                   </div>
                 </a>
@@ -585,7 +585,7 @@ export default function LandingPage() {
       <section id="pricing" style={{ padding: '72px 5%', background: '#f8fafc' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 48 }}>
-            <div style={{ fontSize: 12.5, fontWeight: 700, color: '#3b82f6', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: 10 }}>Tarifs</div>
+            <div style={{ fontSize: 13.5, fontWeight: 700, color: '#3b82f6', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: 10 }}>Tarifs</div>
             <h2 style={{ fontSize: 'clamp(22px,4vw,36px)', fontWeight: 900, letterSpacing: '-0.5px', margin: '0 0 12px' }}>Commencez gratuitement, évoluez à votre rythme</h2>
             <p style={{ fontSize: 15, color: '#64748b' }}>7 jours d'essai gratuit sur tous les plans payants. Annulation à tout moment.</p>
           </div>
@@ -595,7 +595,7 @@ export default function LandingPage() {
                 onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = 'translateY(-4px)' }}
                 onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = '' }}>
                 {plan.tag && (
-                  <div style={{ position: 'absolute', top: -12, left: '50%', transform: 'translateX(-50%)', background: plan.color, color: '#fff', fontSize: 11.5, fontWeight: 800, padding: '4px 14px', borderRadius: 20, whiteSpace: 'nowrap' }}>
+                  <div style={{ position: 'absolute', top: -12, left: '50%', transform: 'translateX(-50%)', background: plan.color, color: '#fff', fontSize: 13, fontWeight: 800, padding: '4px 14px', borderRadius: 20, whiteSpace: 'nowrap' }}>
                     {plan.tag}
                   </div>
                 )}
@@ -637,7 +637,7 @@ export default function LandingPage() {
               ].map(([q, a]) => (
                 <div key={q} style={{ padding: '12px 16px', background: '#f8fafc', borderRadius: 10, border: '1px solid #f1f5f9' }}>
                   <p style={{ fontSize: 13, fontWeight: 700, color: '#1e293b', margin: '0 0 4px' }}>{q}</p>
-                  <p style={{ fontSize: 12, color: '#64748b', margin: 0, lineHeight: 1.6 }}>{a}</p>
+                  <p style={{ fontSize: 13, color: '#64748b', margin: 0, lineHeight: 1.6 }}>{a}</p>
                 </div>
               ))}
             </div>
@@ -662,7 +662,7 @@ export default function LandingPage() {
                   <div style={{ width: 38, height: 38, borderRadius: '50%', background: `linear-gradient(135deg,${t.color},#7B5EFF)`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 700, color: '#fff', flexShrink: 0 }}>{t.avatar}</div>
                   <div>
                     <p style={{ fontSize: 13, fontWeight: 700, margin: 0, color: '#1e293b' }}>{t.name}</p>
-                    <p style={{ fontSize: 12.5, color: '#94a3b8', margin: '2px 0 0' }}>{t.role}</p>
+                    <p style={{ fontSize: 13.5, color: '#94a3b8', margin: '2px 0 0' }}>{t.role}</p>
                   </div>
                 </div>
               </div>
@@ -684,7 +684,7 @@ export default function LandingPage() {
           <Link href="/auth/register" style={{ display: 'inline-block', padding: '16px 40px', borderRadius: 12, fontSize: 16, fontWeight: 800, background: '#fff', color: '#1e40af', textDecoration: 'none', boxShadow: '0 8px 30px rgba(0,0,0,0.2)' }}>
             Commencer gratuitement →
           </Link>
-          <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)', marginTop: 16 }}>✓ Sans carte bancaire &nbsp;·&nbsp; ✓ Accès immédiat &nbsp;·&nbsp; ✓ Support inclus</p>
+          <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.6)', marginTop: 16 }}>✓ Sans carte bancaire &nbsp;·&nbsp; ✓ Accès immédiat &nbsp;·&nbsp; ✓ Support inclus</p>
         </div>
       </section>
 
@@ -702,11 +702,11 @@ export default function LandingPage() {
             <a href="https://www.youtube.com/@PMOAIStudio" target="_blank" rel="noopener noreferrer" style={{ color: '#64748b', textDecoration: 'none' }}>YouTube</a>
             <a href="/contact" style={{ color: '#64748b', textDecoration: 'none' }}>Contact</a>
           </div>
-          <p style={{ fontSize: 12, color: '#334155', margin: 0 }}>© {new Date().getFullYear()} PMO AI Studio · pmoai.studio</p>
+          <p style={{ fontSize: 13, color: '#334155', margin: 0 }}>© {new Date().getFullYear()} PMO AI Studio · pmoai.studio</p>
         </div>
         {/* Disclaimer marques déposées */}
         <div style={{ borderTop: '1px solid #1e293b', marginTop: 24, paddingTop: 20, textAlign: 'center' }}>
-          <p style={{ fontSize: 11.5, color: '#334155', lineHeight: 1.7, maxWidth: 900, margin: '0 auto' }}>
+          <p style={{ fontSize: 13, color: '#334155', lineHeight: 1.7, maxWidth: 900, margin: '0 auto' }}>
             PMI®, PMP®, PMBOK® sont des marques déposées du Project Management Institute, Inc. PRINCE2® et MSP® sont des marques déposées d&apos;Axelos Limited, gérées par PeopleCert Group. SAFe® est une marque déposée de Scaled Agile, Inc. PMO AI Studio n&apos;est pas affilié à ces organismes et ne propose pas de formations officiellement accréditées par ces entités.
           </p>
         </div>

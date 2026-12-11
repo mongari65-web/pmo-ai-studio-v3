@@ -130,7 +130,7 @@ export default function ResetPasswordPage() {
             <form onSubmit={handleSubmit}>
               <div style={{ marginBottom: 16 }}>
                 <label style={{
-                  display: "block", fontSize: 12, fontWeight: 600, color: "#9499C0",
+                  display: "block", fontSize: 13, fontWeight: 600, color: "#9499C0",
                   marginBottom: 7, textTransform: "uppercase", letterSpacing: "0.05em",
                 }}>
                   Nouveau mot de passe
@@ -157,7 +157,7 @@ export default function ResetPasswordPage() {
                         }} />
                       ))}
                     </div>
-                    <p style={{ fontSize: 12.5, color: s > 0 ? strengthColors[s - 1] : "#5A5F80", margin: 0 }}>
+                    <p style={{ fontSize: 13.5, color: s > 0 ? strengthColors[s - 1] : "#5A5F80", margin: 0 }}>
                       Force : {s > 0 ? strengthLabels[s - 1] : "—"}
                     </p>
                   </div>
@@ -166,7 +166,7 @@ export default function ResetPasswordPage() {
 
               <div style={{ marginBottom: 16 }}>
                 <label style={{
-                  display: "block", fontSize: 12, fontWeight: 600, color: "#9499C0",
+                  display: "block", fontSize: 13, fontWeight: 600, color: "#9499C0",
                   marginBottom: 7, textTransform: "uppercase", letterSpacing: "0.05em",
                 }}>
                   Confirmer le mot de passe
@@ -188,15 +188,15 @@ export default function ResetPasswordPage() {
 
               {/* Règles */}
               <div style={{ background: "rgba(47,111,237,0.08)", border: "1px solid rgba(47,111,237,0.2)", borderRadius: 8, padding: "10px 14px", marginBottom: 16 }}>
-                <p style={{ fontSize: 12.5, color: "#9499C0", margin: "0 0 6px", fontWeight: 600 }}>Règles du mot de passe :</p>
+                <p style={{ fontSize: 13.5, color: "#9499C0", margin: "0 0 6px", fontWeight: 600 }}>Règles du mot de passe :</p>
                 {[
                   { rule: password.length >= 8, label: "Au moins 8 caractères" },
                   { rule: /[A-Z]/.test(password), label: "Au moins une majuscule" },
                   { rule: /[0-9]/.test(password), label: "Au moins un chiffre" },
                 ].map(({ rule, label }) => (
                   <div key={label} style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 3 }}>
-                    <span style={{ fontSize: 12.5, color: rule ? "#22c55e" : "#5A5F80" }}>{rule ? "✓" : "○"}</span>
-                    <span style={{ fontSize: 12.5, color: rule ? "#22c55e" : "#5A5F80" }}>{label}</span>
+                    <span style={{ fontSize: 13.5, color: rule ? "#22c55e" : "#5A5F80" }}>{rule ? "✓" : "○"}</span>
+                    <span style={{ fontSize: 13.5, color: rule ? "#22c55e" : "#5A5F80" }}>{label}</span>
                   </div>
                 ))}
               </div>

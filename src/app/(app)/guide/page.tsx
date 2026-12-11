@@ -136,7 +136,7 @@ export default function GuidePage() {
 
       {step === 0 && (
         <div>
-          <p style={{ fontSize:12.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:1, margin:"0 0 6px" }}>// GUIDE CP</p>
+          <p style={{ fontSize:13.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:1, margin:"0 0 6px" }}>// GUIDE CP</p>
           <h1 style={{ fontSize:26, fontWeight:800, color:"var(--text-1)", margin:"0 0 8px" }}>Quelle est votre situation ?</h1>
           <p style={{ fontSize:14, color:"var(--text-2)", lineHeight:1.7, maxWidth:620, marginBottom:28 }}>
             Votre première action en tant que CP est de qualifier votre contexte.
@@ -150,8 +150,8 @@ export default function GuidePage() {
                 onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = "var(--border)"; (e.currentTarget as HTMLButtonElement).style.transform = "none" }}>
                 <div style={{ fontSize:32, marginBottom:10 }}>{s.icon}</div>
                 <div style={{ fontSize:16, fontWeight:700, color:"var(--text-1)", marginBottom:2 }}>{s.label}</div>
-                <div style={{ fontSize:12, color:s.color, fontWeight:600, marginBottom:8 }}>{s.subtitle}</div>
-                <p style={{ fontSize:12, color:"var(--text-2)", lineHeight:1.6, margin:"0 0 10px" }}>{s.principe}</p>
+                <div style={{ fontSize:13, color:s.color, fontWeight:600, marginBottom:8 }}>{s.subtitle}</div>
+                <p style={{ fontSize:13, color:"var(--text-2)", lineHeight:1.6, margin:"0 0 10px" }}>{s.principe}</p>
               </button>
             ))}
           </div>
@@ -162,13 +162,13 @@ export default function GuidePage() {
         <div>
           <NavButtons backHref="/guide" backLabel="Choisir un scénario"/>
           <div style={{ marginBottom:24 }}>
-            <p style={{ fontSize:12.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:1, margin:0 }}>{scenario.icon} {scenario.label}</p>
+            <p style={{ fontSize:13.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:1, margin:0 }}>{scenario.icon} {scenario.label}</p>
             <h1 style={{ fontSize:22, fontWeight:800, color:"var(--text-1)", margin:"2px 0 0" }}>Contexte du projet</h1>
           </div>
           <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:16 }}>
             {scenario.questions.map(q => (
               <div key={q.id} style={{ gridColumn: q.type === "textarea" ? "1 / -1" : "auto" }}>
-                <label style={{ display:"block", fontSize:12, fontWeight:600, color:"var(--text-2)", marginBottom:5 }}>
+                <label style={{ display:"block", fontSize:13, fontWeight:600, color:"var(--text-2)", marginBottom:5 }}>
                   {q.label} {q.required && <span style={{ color:"var(--c-red)" }}>*</span>}
                 </label>
                 {(q.type === "text" || q.type === "number") && (
@@ -186,15 +186,15 @@ export default function GuidePage() {
                     {q.options?.map(o => <option key={o} value={o}>{o}</option>)}
                   </select>
                 )}
-                {q.aide && <p style={{ fontSize:12.5, color:"var(--text-3)", margin:"4px 0 0", lineHeight:1.5 }}>💡 {q.aide}</p>}
+                {q.aide && <p style={{ fontSize:13.5, color:"var(--text-3)", margin:"4px 0 0", lineHeight:1.5 }}>💡 {q.aide}</p>}
               </div>
             ))}
           </div>
           <div style={{ marginTop:24, padding:14, background:"rgba(47,111,237,0.08)", border:"1px solid rgba(47,111,237,0.2)", borderRadius:10 }}>
-            <p style={{ fontSize:12, color:"var(--text-2)", margin:"0 0 6px", fontWeight:600 }}>Outils générés :</p>
+            <p style={{ fontSize:13, color:"var(--text-2)", margin:"0 0 6px", fontWeight:600 }}>Outils générés :</p>
             <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
               {scenario.outils.map(o => (
-                <span key={o} style={{ background:"rgba(47,111,237,0.15)", border:"1px solid rgba(47,111,237,0.3)", borderRadius:6, padding:"2px 10px", fontSize:12.5, color:"var(--primary-light)", textTransform:"uppercase", fontWeight:600 }}>{o}</span>
+                <span key={o} style={{ background:"rgba(47,111,237,0.15)", border:"1px solid rgba(47,111,237,0.3)", borderRadius:6, padding:"2px 10px", fontSize:13.5, color:"var(--primary-light)", textTransform:"uppercase", fontWeight:600 }}>{o}</span>
               ))}
             </div>
           </div>
@@ -216,21 +216,21 @@ export default function GuidePage() {
               <span style={{ fontSize:24 }}>{scenario.icon}</span>
               <div>
                 <div style={{ fontSize:14, fontWeight:700, color:"var(--text-1)" }}>{scenario.label}</div>
-                <div style={{ fontSize:12, color:scenario.color }}>{scenario.subtitle}</div>
+                <div style={{ fontSize:13, color:scenario.color }}>{scenario.subtitle}</div>
               </div>
             </div>
             <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8 }}>
               {scenario.questions.filter(q => form[q.id]).map(q => (
                 <div key={q.id} style={{ background:"rgba(255,255,255,0.03)", borderRadius:8, padding:"7px 10px" }}>
-                  <div style={{ fontSize:11.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:0.5, marginBottom:2 }}>{q.label}</div>
-                  <div style={{ fontSize:12, color:"var(--text-1)", fontWeight:500 }}>{form[q.id]}</div>
+                  <div style={{ fontSize:13, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:0.5, marginBottom:2 }}>{q.label}</div>
+                  <div style={{ fontSize:13, color:"var(--text-1)", fontWeight:500 }}>{form[q.id]}</div>
                 </div>
               ))}
             </div>
           </div>
           <div style={{ background:"rgba(34,197,94,0.08)", border:"1px solid rgba(34,197,94,0.2)", borderRadius:10, padding:14, marginBottom:20 }}>
-            <p style={{ fontSize:12, color:"var(--c-green)", fontWeight:600, margin:"0 0 3px" }}>Ce qui va se passer :</p>
-            <p style={{ fontSize:12, color:"var(--text-2)", margin:0, lineHeight:1.6 }}>{scenario.message}</p>
+            <p style={{ fontSize:13, color:"var(--c-green)", fontWeight:600, margin:"0 0 3px" }}>Ce qui va se passer :</p>
+            <p style={{ fontSize:13, color:"var(--text-2)", margin:0, lineHeight:1.6 }}>{scenario.message}</p>
           </div>
           <div style={{ display:"flex", justifyContent:"flex-end" }}>
             <button onClick={create} disabled={loading}

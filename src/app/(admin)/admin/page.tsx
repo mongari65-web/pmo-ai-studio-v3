@@ -62,7 +62,7 @@ export default function AdminDashboard() {
               <TrendingUp size={18} style={{ color:k.color }}/>
             </div>
             <div>
-              <p style={{ fontSize:12.5, color:"var(--text-3)", margin:0 }}>{k.label}</p>
+              <p style={{ fontSize:13.5, color:"var(--text-3)", margin:0 }}>{k.label}</p>
               <p style={{ fontSize:26, fontWeight:800, color:k.color, margin:0, lineHeight:1.2 }}>{k.value}</p>
             </div>
           </div>
@@ -77,7 +77,7 @@ export default function AdminDashboard() {
           {KPIS.map(k => (
             <div key={k.label} style={{ background:k.bg, border:"1px solid "+k.border, borderRadius:10, padding:"14px 16px" }}>
               <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:8 }}>
-                <p style={{ fontSize:11.5, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", margin:0 }}>{k.label}</p>
+                <p style={{ fontSize:13, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"0.5px", margin:0 }}>{k.label}</p>
                 <k.Icon size={14} style={{ color:k.color }}/>
               </div>
               <p style={{ fontSize:24, fontWeight:800, color:k.color, margin:0 }}>{k.value}</p>
@@ -97,7 +97,7 @@ export default function AdminDashboard() {
             { label:"Premium",  value:stats.premiumUsers, color:"#FF8C00" },
           ].map(p => (
             <div key={p.label}>
-              <div style={{ display:"flex", justifyContent:"space-between", marginBottom:4, fontSize:12 }}>
+              <div style={{ display:"flex", justifyContent:"space-between", marginBottom:4, fontSize:13 }}>
                 <span style={{ color:"var(--text-2)" }}>{p.label}</span>
                 <span style={{ color:"var(--text-1)", fontWeight:600 }}>
                   {p.value} ({stats.totalUsers>0?Math.round(p.value/stats.totalUsers*100):0}%)
@@ -116,7 +116,7 @@ export default function AdminDashboard() {
         <div style={{ background:"rgba(239,68,68,0.08)", border:"1px solid rgba(239,68,68,0.3)", borderRadius:10, padding:"12px 16px", display:"flex", alignItems:"center", gap:10 }}>
           <Users size={16} style={{ color:"var(--c-red)" }}/>
           <span style={{ fontSize:13, color:"var(--c-red)", fontWeight:600 }}>{stats.bannedUsers} compte(s) banni(s)</span>
-          <a href="/admin/security" style={{ marginLeft:"auto", fontSize:12, color:"var(--c-red)", textDecoration:"underline" }}>Voir →</a>
+          <a href="/admin/security" style={{ marginLeft:"auto", fontSize:13, color:"var(--c-red)", textDecoration:"underline" }}>Voir →</a>
         </div>
       )}
     </div>

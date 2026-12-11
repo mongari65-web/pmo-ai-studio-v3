@@ -96,7 +96,7 @@ export default function AppSlider() {
                 key={i}
                 onClick={() => setCurrent(i)}
                 style={{
-                  padding: '5px 14px', borderRadius: 20, fontSize: 12, fontWeight: 600,
+                  padding: '5px 14px', borderRadius: 20, fontSize: 13, fontWeight: 600,
                   border: `1px solid ${i === current ? s.color : '#e2e8f0'}`,
                   background: i === current ? slide.bg : 'transparent',
                   color: i === current ? slide.color : '#94a3b8',
@@ -136,7 +136,7 @@ export default function AppSlider() {
               ))}
             </div>
             <button onClick={next} style={{ width: 40, height: 40, borderRadius: '50%', border: '1px solid #e2e8f0', background: '#fff', cursor: 'pointer', fontSize: 16, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>→</button>
-            <span style={{ fontSize: 12, color: '#94a3b8', marginLeft: 4 }}>{current + 1} / {SLIDES.length}</span>
+            <span style={{ fontSize: 13, color: '#94a3b8', marginLeft: 4 }}>{current + 1} / {SLIDES.length}</span>
           </div>
         </div>
 
