@@ -1,4 +1,5 @@
 "use client"
+import { useState } from "react"
 import { useParams } from "next/navigation"
 import { useProject } from "@/hooks/useProject"
 import AppLayout from "@/components/layout/AppLayout"
@@ -6,7 +7,7 @@ import Link from "next/link"
 import { ArrowLeft, Users, Calendar, DollarSign, Tag, UserPlus, FileText } from "lucide-react"
 
 import { projectColor } from "@/lib/projectColor"
-import { ArrowCounterClockwise, ArrowsClockwise, BookOpenText, Brain, CalendarBlank, CalendarCheck, ChartBar, ClipboardText, Coins, Database, FileText as PhFileText, Flag, Flask, FrameCorners, GearSix, GitBranch, GridFour, Kanban, LinkSimple, ListChecks, MagnifyingGlass, MapTrifold, Megaphone, Notepad, Package, PresentationChart, PushPin, Rainbow, Robot, ShareNetwork, Target, TreeStructure, TrendUp, Users as PhUsers, UsersThree, Warning, WarningOctagon } from "@phosphor-icons/react"
+import { CaretDown, ArrowCounterClockwise, ArrowsClockwise, BookOpenText, Brain, CalendarBlank, CalendarCheck, ChartBar, ClipboardText, Coins, Database, FileText as PhFileText, Flag, Flask, FrameCorners, GearSix, GitBranch, GridFour, Kanban, LinkSimple, ListChecks, MagnifyingGlass, MapTrifold, Megaphone, Notepad, Package, PresentationChart, PushPin, Rainbow, Robot, ShareNetwork, Target, TreeStructure, TrendUp, Users as PhUsers, UsersThree, Warning, WarningOctagon } from "@phosphor-icons/react"
 
 const TOOL_ICONS: Record<string,[any,string]> = {
   "wbs": [TreeStructure, "#5B9BFF"],
@@ -62,9 +63,9 @@ const TOOLS = [
   { key:"communication",label:"Communication",  icon:"📣",  desc:"Plan parties prenantes",color:"#0EA5E9" },
   { key:"swot",         label:"SWOT",           icon:"🔍",  desc:"Analyse stratégique",   color:"var(--primary-dark)" },
   { key:"okr",          label:"OKR Tracker",    icon:"🎯",  desc:"Objectifs & KRs",      color:"#f59e0b" },
-  { key:"sprint",       label:"Sprint Review",  icon:"🔄",  desc:"Agile / SAFe",          color:"#22c55e" },
+  { key:"sprint",       label:"Sprint Review",  icon:"🔄",  desc:"Revue de sprint",          color:"#22c55e" },
   { key:"members",      label:"Inviter Membre", icon:"👥",  desc:"Collaborateurs",        color:"var(--primary)" },
-  { key:"scrum-guide",  label:"Guide Scrum",    icon:"🔄",  desc:"Agile / SAFe interactif",color:"#22c55e" },
+  { key:"scrum-guide",  label:"Guide Scrum",    icon:"🔄",  desc:"Guide interactif",color:"#22c55e" },
   { key:"fiche-mission",label:"Fiche Mission",  icon:"📋",  desc:"Cadrage 1 page",        color:"#1e3a5f" },
   { key:"rainbow",      label:"Page RAINBOW",   icon:"🌈",  desc:"Rapport gouvernance",   color:"var(--primary-dark)" },
   { key:"codir",        label:"Rapport CODIR",  icon:"📊",  desc:"Comité de pilotage",    color:"#312e81" },
@@ -96,8 +97,19 @@ const TOOLS = [
   { key:"roadmap-nnl",     label:"Roadmap N/N/L",   icon:"🗓️", desc:"Now / Next / Later",              color:"#312e81" },
 ]
 
+const TOOL_GROUPS: { key:string; label:string; color:string; open:boolean; tools:string[] }[] = [
+  { key:"cadrage",  label:"Cadrage",                   color:"#5B9BFF", open:true,  tools:["fiche-mission","wbs","workpackages","communication","raci","swot"] },
+  { key:"planif",   label:"Planification",             color:"#5EEAD4", open:true,  tools:["gantt","jalons","pert","mindmap"] },
+  { key:"pilotage", label:"Pilotage et risques",       color:"#FF8A80", open:false, tools:["raid","budget","decisions","okr","codir","rainbow"] },
+  { key:"agile",    label:"Agile",                     color:"#7EE0A8", open:false, tools:["backlog","user-stories","kanban","velocity","sprint","retrospective","scrum-guide"] },
+  { key:"tech",     label:"Tech et IA",                color:"#B9A8FF", open:false, tools:["cicd","test-plan","cpmai","dataset"] },
+  { key:"si",       label:"Cartographie SI",           color:"#5EEAD4", open:false, tools:["cartographie-si","matrice-time","dependances-si","impact-retrait","backlog-wsjf","roadmap-nnl"] },
+  { key:"docs",     label:"Documents et intégrations", color:"#F3C969", open:false, tools:["documents","integrations","widget"] },
+]
+
 export default function ProjectPage() {
   const { id } = useParams<{ id: string }>()
+  const [openGroups, setOpenGroups] = useState<Record<string,boolean>>(() => Object.fromEntries(TOOL_GROUPS.map(g => [g.key, g.open])))
   const { project, loading } = useProject(id)
 
   if (loading) return <AppLayout><div style={{ padding:40, color:"var(--text-3)", textAlign:"center" }}>Chargement...</div></AppLayout>
@@ -175,23 +187,39 @@ export default function ProjectPage() {
             </Link>
           </div>
 
-          {/* Tools grid */}
-          <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:"var(--r12)", padding:20, marginBottom:16 }}>
-            <p style={{ fontSize:12.5, fontWeight:600, color:"var(--text-2)", textTransform:"uppercase", letterSpacing:"0.8px", margin:"0 0 14px" }}>Outils PMO</p>
-            <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:10 }}>
-              {TOOLS.map(tool => (
-                <Link key={tool.key} href={`/projects/${id}/${tool.key}`} style={{ display:"block", textDecoration:"none", padding:"14px", background:"var(--bg)", border:"1px solid var(--border)", borderRadius:"var(--r8)", transition:"all 0.12s" }}
-                  onMouseEnter={e=>{const el=e.currentTarget as any;el.style.borderColor=(TOOL_ICONS[tool.key]?.[1]??"var(--primary)");el.style.background="var(--bg-card2)";el.style.transform="translateY(-2px)"}}
-                  onMouseLeave={e=>{const el=e.currentTarget as any;el.style.borderColor="var(--border)";el.style.background="var(--bg)";el.style.transform="none"}}>
-                  {(() => { const ic = TOOL_ICONS[tool.key]; const Ic = ic?.[0]; return Ic ? (
-                    <div style={{ width:52, height:52, borderRadius:14, background:"var(--bg-card2)", border:"1px solid var(--border)", display:"flex", alignItems:"center", justifyContent:"center", marginBottom:10 }}>
-                      <Ic size={34} weight="duotone" color={ic[1]}/>
-                    </div>) : <div style={{ fontSize:22, marginBottom:8 }}>{tool.icon}</div> })()}
-                  <p style={{ fontSize:12, fontWeight:600, color:"var(--text-1)", margin:"0 0 2px" }}>{tool.label}</p>
-                  <p style={{ fontSize:12.5, color:"var(--text-3)", margin:0 }}>{tool.desc}</p>
-                </Link>
-              ))}
-            </div>
+          {/* Outils par thème */}
+          <div style={{ display:"flex", flexDirection:"column", gap:12, marginBottom:16 }}>
+            {TOOL_GROUPS.map(g => {
+              const list = g.tools.map(k => TOOLS.find(t => t.key === k)).filter(Boolean) as typeof TOOLS
+              const isOpen = openGroups[g.key]
+              return (
+                <div key={g.key} style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:"var(--r12)", overflow:"hidden" }}>
+                  <button onClick={() => setOpenGroups(o => ({ ...o, [g.key]: !o[g.key] }))} aria-expanded={isOpen}
+                    style={{ width:"100%", display:"flex", alignItems:"center", gap:12, padding:"16px 20px", background:"transparent", border:"none", cursor:"pointer", fontFamily:"inherit", textAlign:"left" }}>
+                    <span style={{ width:6, height:24, borderRadius:3, background:g.color }}/>
+                    <span style={{ fontSize:17, fontWeight:700, color:"var(--text-1)" }}>{g.label}</span>
+                    <span style={{ fontSize:13, color:"var(--text-3)" }}>{list.length} outils</span>
+                    <CaretDown size={18} color="var(--text-2)" style={{ marginLeft:"auto", transform:isOpen?"rotate(180deg)":"none", transition:"transform 0.15s" }}/>
+                  </button>
+                  {isOpen && (
+                    <div style={{ display:"grid", gridTemplateColumns:"repeat(3, minmax(0, 1fr))", gap:12, padding:"0 20px 20px" }}>
+                      {list.map(tool => (
+                        <Link key={tool.key} href={`/projects/${id}/${tool.key}`} style={{ display:"block", textDecoration:"none", padding:"18px", background:"var(--bg)", border:"1px solid var(--border)", borderRadius:"var(--r8)", transition:"all 0.12s" }}
+                          onMouseEnter={e=>{const el=e.currentTarget as any;el.style.borderColor=(TOOL_ICONS[tool.key]?.[1]??"var(--primary)");el.style.background="var(--bg-card2)";el.style.transform="translateY(-2px)"}}
+                          onMouseLeave={e=>{const el=e.currentTarget as any;el.style.borderColor="var(--border)";el.style.background="var(--bg)";el.style.transform="none"}}>
+                          {(() => { const ic = TOOL_ICONS[tool.key]; const Ic = ic?.[0]; return Ic ? (
+                            <div style={{ width:72, height:72, borderRadius:18, background:"var(--bg-card2)", border:"1px solid var(--border)", display:"flex", alignItems:"center", justifyContent:"center", marginBottom:12 }}>
+                              <Ic size={48} weight="duotone" color={ic[1]}/>
+                            </div>) : <div style={{ fontSize:32, marginBottom:12 }}>{tool.icon}</div> })()}
+                          <p style={{ fontSize:15, fontWeight:600, color:"var(--text-1)", margin:"0 0 3px" }}>{tool.label}</p>
+                          <p style={{ fontSize:13, color:"var(--text-3)", margin:0 }}>{tool.desc}</p>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )
+            })}
           </div>
 
           {/* Équipe */}
