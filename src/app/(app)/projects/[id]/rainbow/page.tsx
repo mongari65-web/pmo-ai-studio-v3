@@ -3,11 +3,31 @@ import { useState, useEffect } from "react"
 import { useParams } from "next/navigation"
 import { createClient } from "@/lib/supabase/client"
 import AppLayout from "@/components/layout/AppLayout"
+import { projectColor } from "@/lib/projectColor"
 import { exportPDF } from "@/lib/exportAll"
 import EmailCaptureButton from "@/components/ui/EmailCaptureButton"
-import { Download, RefreshCw, AlertTriangle, Clock, Target, Users, TrendingUp, TrendingDown, CheckCircle, Zap, MessageSquare } from "lucide-react"
+import { CloudRain, CloudSun, Sun, TrendDown, TrendUp, ArrowRight } from "@phosphor-icons/react"
+import { MonitorPlay, Download, RefreshCw, AlertTriangle, Clock, Target, Users, TrendingUp, TrendingDown, CheckCircle, Zap, MessageSquare } from "lucide-react"
 
 const MONTHS = ["Jan","Fév","Mar","Avr","Mai","Jun","Jul","Aoû","Sep","Oct","Nov","Déc"]
+
+// Score santé (même calcul pour l'affichage et pour l'historique des tendances)
+function computeScore(tools:any, today:string): number {
+  const evmTasks = tools.budget?.tasks ?? []
+  const cp = tools.budget?.currentPeriod ?? new Date().getMonth()
+  const pv = evmTasks.reduce((s:number,t:any)=>s+(t.pv?.[cp]??0),0)
+  const ev = evmTasks.reduce((s:number,t:any)=>s+(t.ev?.[cp]??0),0)
+  const ac = evmTasks.reduce((s:number,t:any)=>s+(t.ac?.[cp]??0),0)
+  const cpi = ac>0?Math.round(ev/ac*100)/100:null
+  const spi = pv>0?Math.round(ev/pv*100)/100:null
+  const raidCrit = (tools.raid?.items ?? []).filter((i:any)=>i.priority==="Critique"&&i.status==="Ouvert").length
+  const late = (tools.jalons?.jalons ?? []).filter((j:any)=>j.date<today&&j.status!=="Atteint").length
+  let score = 100
+  if (cpi!==null&&cpi<0.9) score-=30; else if (cpi!==null&&cpi<1) score-=15
+  if (spi!==null&&spi<0.9) score-=25; else if (spi!==null&&spi<1) score-=10
+  score -= raidCrit*10; score -= late*8
+  return Math.max(0,Math.min(100,score))
+}
 
 export default function RainbowPage() {
   const { id } = useParams<{ id:string }>()
@@ -27,6 +47,17 @@ export default function RainbowPage() {
     const { data: mb }   = await supabase.from("project_members").select("*").eq("project_id", id)
     const map: any = {}
     ts?.forEach((t:any) => { map[t.tool_type] = t.data })
+    // Historique du score (1 mesure par jour) pour calculer la tendance
+    if (proj) {
+      try {
+        const day = new Date().toISOString().slice(0,10)
+        const hist = (map.rainbow?.history ?? []).filter((h:any)=>h.date!==day)
+        const history = [...hist, { date:day, score:computeScore(map, day) }].slice(-30)
+        const data = { ...(map.rainbow ?? {}), history }
+        await supabase.from("project_tools").upsert({ project_id:id, tool_type:"rainbow", data }, { onConflict:"project_id,tool_type" })
+        map.rainbow = data
+      } catch {}
+    }
     setProject(proj)
     setTools(map)
     setMembers(mb ?? [])
@@ -80,14 +111,54 @@ export default function RainbowPage() {
   const wbsDone  = wbsTasks.filter((t:any)=>t.status==="Terminé"||t.progress===100).length
 
   // Score santé
-  let score = 100
-  if (cpi!==null&&cpi<0.9) score-=30; else if (cpi!==null&&cpi<1) score-=15
-  if (spi!==null&&spi<0.9) score-=25; else if (spi!==null&&spi<1) score-=10
-  score -= raidCrit.length*10; score -= jalonsLate.length*8
-  score = Math.max(0,Math.min(100,score))
+  const score = computeScore(tools, today)
   const rag = score>=75?"Vert":score>=50?"Ambre":"Rouge"
   const ragColor = score>=75?"#22c55e":score>=50?"#f59e0b":"#ef4444"
-  const meteo = score>=75?"☀️ Favorable":score>=50?"⛅ Mitigé":"🌧️ Critique"
+  const meteoKey = score>=75?"sun":score>=50?"cloud":"rain"
+  const meteoLabel = score>=75?"Favorable":score>=50?"Mitigé":"Critique"
+  const alertCount = raidCrit.length + jalonsLate.length
+  const history:any[] = tools.rainbow?.history ?? []
+  const prev = [...history].reverse().find((h:any)=>h.date<today)
+  const diff = prev ? score-prev.score : 0
+  const trendKey = !prev ? "flat" : diff>=3 ? "up" : diff<=-3 ? "down" : "flat"
+  const trendLabel = !prev ? "Stable (1re mesure)" : trendKey==="up" ? "En amélioration" : trendKey==="down" ? "En dégradation" : "Stable"
+  const todayLong = new Date().toLocaleDateString("fr-FR",{ weekday:"long", day:"numeric", month:"long", year:"numeric" })
+  const GREY = "rgba(255,255,255,0.35)"
+  const pcol = projectColor(project)
+
+  const exportRainbowPPTX = async () => {
+    try {
+      const res = await fetch("/api/export/pptx-rainbow", {
+        method:"POST", headers:{ "Content-Type":"application/json" },
+        body: JSON.stringify({
+          projectName: project.name, dateLong: todayLong, score, rag, meteo: meteoLabel, meteoKey, trend: trendLabel, trendKey, alerts: alertCount,
+          raidCrit: raidCrit.length, jalonsLate: jalonsLate.length, completion: project.completion ?? 0,
+          color: pcol, ragColor,
+          meta: [project.chef_de_projet ?? "Chef de Projet non défini", project.client ?? "Client non défini", `${project.start_date ?? "—"} → ${project.end_date ?? "—"}`, fmt(project.budget ?? bac), project.status ?? "Actif"],
+          progress: { wbs: wbsTasks.length, done: wbsDone, jalonsDone: jalonsDone.length, jalonsNext: jalonsNext.length },
+          evmMonth: MONTHS[cp],
+          evm: { bac:fmt(bac), ev:fmt(ev), ac:fmt(ac), eac:fmt(eac), cpi: cpi?.toFixed(2) ?? "-", spi: spi?.toFixed(2) ?? "-", cv: ev-ac>=0 ? "+"+fmt(ev-ac) : "-"+fmt(Math.abs(ev-ac)), pctBudget,
+            cpiColor: cpi!==null?(cpi>=1?"22c55e":cpi>=0.9?"f59e0b":"ef4444"):"64748b", spiColor: spi!==null?(spi>=1?"22c55e":spi>=0.9?"f59e0b":"ef4444"):"64748b",
+            eacColor: eac>bac?"ef4444":"22c55e", cvColor: ev-ac>=0?"22c55e":"ef4444", hasData: bac>0 },
+          curves: { pv: pvC, ev: evC, ac: acC },
+          raid: { total: raidItems.length, crit: raidCrit.length, open: raidOpen.length, resolved: raidResolu.length, top: raidCrit.slice(0,4).map((r:any)=>r.title ?? r.description ?? "Risque") },
+          jalons: { done: jalonsDone.length, next: jalonsNext.length, late: jalonsLate.length,
+            late_list: jalonsLate.slice(0,2).map((j:any)=>j.name ?? "Jalon"),
+            next_list: jalonsNext.slice(0,4).map((j:any)=>({ name: j.name ?? "Jalon", days: Math.round((new Date(j.date).getTime()-new Date().getTime())/86400000) })) },
+          okr: { avg: avgOKR, items: objectives.slice(0,4).map((o:any)=>({ title: o.title ?? o.name ?? "Objectif", prog: objProg(o) })) },
+          decisions: decisions.map((d:any)=>({ title: d.title ?? d.decision ?? d.description ?? "Décision", info: [d.date, d.owner, d.status].filter(Boolean).join(" · ") })),
+          team: [project.chef_de_projet ? `${project.chef_de_projet} (Chef de projet)` : null, ...members.slice(0,5).map((m:any)=>m.email ?? "Membre")].filter(Boolean),
+        })
+      })
+      if (!res.ok) throw new Error("export impossible")
+      const blob = await res.blob()
+      const a = document.createElement("a")
+      a.href = URL.createObjectURL(blob)
+      a.download = `RAINBOW - ${project.name}.pptx`
+      a.click()
+      URL.revokeObjectURL(a.href)
+    } catch (e:any) { alert("Export PPTX : " + e.message) }
+  }
 
   // Courbe S SVG
   const pvC:number[]=[],evC:number[]=[],acC:number[]=[]
@@ -121,12 +192,15 @@ export default function RainbowPage() {
         <div className="no-print" style={{ display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:16 }}>
           <div>
             <p style={{ fontSize:13,color:"var(--text-3)",textTransform:"uppercase",letterSpacing:"1px",margin:"0 0 2px" }}>// RAPPORT GOUVERNANCE</p>
-            <h2 style={{ fontSize:16,fontWeight:800,color:"var(--text-1)",margin:0 }}>🌈 Page RAINBOW — {project.name}</h2>
+            <h2 style={{ fontSize:16,fontWeight:800,color:"var(--text-1)",margin:0 }}>🌈 Page RAINBOW — {project.name} · {todayLong}</h2>
           </div>
           <div style={{ display:"flex",gap:8 }}>
             <EmailCaptureButton captureId="rainbow-content" title="RAINBOW" projectName={project.name}/>
             <button onClick={()=>exportPDF("rainbow-content",`RAINBOW — ${project.name}`)} style={{ display:"flex",alignItems:"center",gap:6,padding:"7px 14px",background:"var(--bg-card)",border:"1px solid var(--border)",borderRadius:8,fontSize:13.5,color:"var(--primary-light)",cursor:"pointer" }}>
               <Download size={13}/> PDF
+            </button>
+            <button onClick={exportRainbowPPTX} style={{ display:"flex",alignItems:"center",gap:6,padding:"7px 14px",background:"var(--bg-card)",border:"1px solid var(--border)",borderRadius:8,fontSize:13.5,color:"var(--primary-light)",cursor:"pointer" }}>
+              <MonitorPlay size={13}/> PPTX
             </button>
             <button onClick={load} style={{ display:"flex",alignItems:"center",gap:6,padding:"7px 10px",background:"transparent",border:"1px solid var(--border)",borderRadius:8,fontSize:13.5,color:"var(--text-2)",cursor:"pointer" }}>
               <RefreshCw size={13}/>
@@ -138,10 +212,13 @@ export default function RainbowPage() {
         <div id="rainbow-content" style={{ background:"#f8fafc",borderRadius:16,overflow:"hidden",boxShadow:"0 8px 40px rgba(0,0,0,0.12)",border:"1px solid #e2e8f0" }}>
 
           {/* ── HEADER ── */}
-          <div style={{ background:"linear-gradient(90deg,rgba(30,64,175,0.95) 0%,rgba(109,40,217,0.85) 50%,rgba(220,38,38,0.7) 100%)",padding:"28px 32px",display:"flex",alignItems:"center",justifyContent:"space-between",gap:20 }}>
+          <div style={{ background:"linear-gradient(90deg,rgba(0,0,0,0.6) 0%,rgba(0,0,0,0.35) 55%,rgba(0,0,0,0.1) 100%), url(/rainbow-banner.jpg) center/cover no-repeat, url(/banner.jpg) center/cover no-repeat",padding:"28px 32px",display:"flex",alignItems:"center",justifyContent:"space-between",gap:20 }}>
             <div style={{ flex:1 }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo-pmo.svg" alt="PMO AI Studio" width={72} height={72} style={{ borderRadius:16, marginBottom:14, display:"block", boxShadow:"0 4px 16px rgba(0,0,0,0.35)" }}/>
               <div style={{ fontSize:13,color:"rgba(255,255,255,0.8)",textTransform:"uppercase",letterSpacing:"2px",marginBottom:8 }}>Rapport de Gouvernance — PMO AI Studio</div>
               <h1 style={{ fontSize:30,fontWeight:900,color:"#fff",margin:"0 0 8px",lineHeight:1.1 }}>{project.icon??""} {project.name}</h1>
+              <div style={{ fontSize:15,fontWeight:600,color:"#fff",marginBottom:10 }}>Rapport du {todayLong}</div>
               <div style={{ display:"flex",gap:16,flexWrap:"wrap" }}>
                 {[
                   ["👤",project.chef_de_projet??"Chef de Projet non défini"],
@@ -156,15 +233,34 @@ export default function RainbowPage() {
                 ))}
               </div>
             </div>
-            {/* Score + Météo */}
-            <div style={{ display:"flex",flexDirection:"column",gap:10,alignItems:"center" }}>
-              <div style={{ textAlign:"center",background:"#ffffff",borderRadius:16,padding:"16px 24px",boxShadow:"0 4px 20px rgba(0,0,0,0.1)",border:`2px solid ${ragColor}` }}>
-                <div style={{ fontSize:52,fontWeight:900,color:ragColor,lineHeight:1 }}>{score}</div>
-                <div style={{ fontSize:13.5,color:"rgba(255,255,255,0.8)",marginTop:4 }}>Score Santé</div>
-                <div style={{ fontSize:18,fontWeight:800,color:ragColor,marginTop:6 }}>{rag==="Vert"?"🟢":rag==="Ambre"?"🟡":"🔴"} {rag}</div>
+            {/* Score + Alertes + Météo + Tendance */}
+            <div style={{ display:"flex",flexDirection:"column",gap:10,alignItems:"stretch",width:300 }}>
+              <div style={{ textAlign:"center",background:"#ffffff",borderRadius:16,padding:"14px 24px",boxShadow:"0 4px 20px rgba(0,0,0,0.1)",border:`2px solid ${ragColor}` }}>
+                <div style={{ fontSize:52,fontWeight:900,color:ragColor,lineHeight:1 }}>{score}<span style={{ fontSize:18,color:"#64748b",fontWeight:600 }}> / 100</span></div>
+                <div style={{ fontSize:14,color:"#475569",marginTop:4,fontWeight:600 }}>Score santé</div>
+                <div style={{ fontSize:18,fontWeight:800,color:ragColor,marginTop:4 }}>{rag==="Vert"?"🟢":rag==="Ambre"?"🟡":"🔴"} {rag}</div>
               </div>
-              <div style={{ textAlign:"center",background:"rgba(0,0,0,0.2)",borderRadius:10,padding:"8px 16px",fontSize:14,color:"#fff",fontWeight:600 }}>
-                {meteo}
+              <div style={{ textAlign:"center",background:alertCount>0?"#fee2e2":"#dcfce7",borderRadius:10,padding:"8px 14px",border:`1px solid ${alertCount>0?"#fca5a5":"#86efac"}` }}>
+                <div style={{ fontSize:15,fontWeight:800,color:alertCount>0?"#b91c1c":"#15803d" }}>{alertCount>0?`${alertCount} alerte${alertCount>1?"s":""}`:"Aucune alerte"}</div>
+                {alertCount>0 && <div style={{ fontSize:12.5,color:"#7f1d1d" }}>{raidCrit.length} risque{raidCrit.length>1?"s":""} critique{raidCrit.length>1?"s":""} · {jalonsLate.length} jalon{jalonsLate.length>1?"s":""} en retard</div>}
+              </div>
+              <div style={{ background:pcol,border:"1px solid rgba(255,255,255,0.35)",borderRadius:12,padding:"10px 14px" }}>
+                <div style={{ fontSize:12.5,color:"rgba(255,255,255,0.75)",textTransform:"uppercase",letterSpacing:"1px",marginBottom:6 }}>Météo du projet</div>
+                <div style={{ display:"flex",justifyContent:"space-around",alignItems:"center" }}>
+                  <span style={{ background:meteoKey==="sun"?"#fff":"transparent",borderRadius:14,padding:4,display:"flex" }}><Sun size={56} weight="duotone" color={meteoKey==="sun"?"#F59E0B":GREY}/></span>
+                  <span style={{ background:meteoKey==="cloud"?"#fff":"transparent",borderRadius:14,padding:4,display:"flex" }}><CloudSun size={56} weight="duotone" color={meteoKey==="cloud"?"#EA580C":GREY}/></span>
+                  <span style={{ background:meteoKey==="rain"?"#fff":"transparent",borderRadius:14,padding:4,display:"flex" }}><CloudRain size={56} weight="duotone" color={meteoKey==="rain"?"#2563EB":GREY}/></span>
+                </div>
+                <div style={{ textAlign:"center",fontSize:14,fontWeight:700,color:"#fff",marginTop:4 }}>{meteoLabel}</div>
+              </div>
+              <div style={{ background:pcol,border:"1px solid rgba(255,255,255,0.35)",borderRadius:12,padding:"10px 14px" }}>
+                <div style={{ fontSize:12.5,color:"rgba(255,255,255,0.75)",textTransform:"uppercase",letterSpacing:"1px",marginBottom:6 }}>Tendance{prev?` (vs ${prev.date})`:""}</div>
+                <div style={{ display:"flex",justifyContent:"space-around",alignItems:"center" }}>
+                  <span style={{ background:trendKey==="up"?"#fff":"transparent",borderRadius:14,padding:6,display:"flex" }}><TrendUp size={48} weight="bold" color={trendKey==="up"?"#16A34A":GREY}/></span>
+                  <span style={{ background:trendKey==="flat"?"#fff":"transparent",borderRadius:14,padding:6,display:"flex" }}><ArrowRight size={48} weight="bold" color={trendKey==="flat"?"#CA8A04":GREY}/></span>
+                  <span style={{ background:trendKey==="down"?"#fff":"transparent",borderRadius:14,padding:6,display:"flex" }}><TrendDown size={48} weight="bold" color={trendKey==="down"?"#DC2626":GREY}/></span>
+                </div>
+                <div style={{ textAlign:"center",fontSize:14,fontWeight:700,color:"#fff",marginTop:4 }}>{trendLabel}</div>
               </div>
             </div>
           </div>
@@ -217,7 +313,7 @@ export default function RainbowPage() {
                           strokeWidth="12" strokeLinecap="round"
                           strokeDasharray={`${pctBudget*3.14} 314`}
                           transform="rotate(-90 60 60)"/>
-                        <text x="60" y="56" fill="#fff" fontSize="18" fontWeight="900" textAnchor="middle">{pctBudget}%</text>
+                        <text x="60" y="56" fill="#1e293b" fontSize="18" fontWeight="900" textAnchor="middle">{pctBudget}%</text>
                         <text x="60" y="72" fill="#64748b" fontSize="10" textAnchor="middle">consommé</text>
                       </svg>
                     </div>
