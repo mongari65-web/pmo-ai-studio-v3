@@ -123,3 +123,12 @@ export function overloadIfAssigned(
   }
   return result
 }
+
+/** Palette des courbes (une couleur par personne ou par projet). */
+export const LINE_COLORS = ["#5B9BFF", "#1f9d6b", "#d97706", "#a855f7", "#14b8a6", "#ec4899", "#eab308", "#64748b"]
+
+/** Taux d'occupation en % (plafonné à 200 pour le graphique). */
+export function occupancyPct(assigned: number, capacity: number): number {
+  if (capacity > 0.001) return Math.round(Math.min((assigned / capacity) * 100, 200))
+  return assigned > 0.001 ? 200 : 0
+}
