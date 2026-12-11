@@ -295,7 +295,7 @@ export default function GanttPage() {
               {/* Left — task names */}
               <div className="gantt-left" style={{ borderRight:"1px solid var(--border)" }}>
                 {/* Header */}
-                <div className="gantt-row" style={{ display:"grid", gridTemplateColumns:"1fr 150px", padding:"0 0 0 12px", height:32, boxSizing:"border-box", alignItems:"center", background:"linear-gradient(135deg,#1d4ed8,#2563eb)" }}>
+                <div className="gantt-head" style={{ display:"grid", gridTemplateColumns:"1fr 150px", padding:"0 0 0 12px", height:32, boxSizing:"border-box", alignItems:"center", background:"linear-gradient(135deg,#1d4ed8,#2563eb)" }}>
                   <span style={{ fontSize:13, color:"#fff", fontWeight:700 }}>TÂCHE</span>
                   <span style={{ fontSize:13, color:"#fff", fontWeight:700, borderLeft:"1px solid rgba(255,255,255,0.35)", paddingLeft:10, height:"100%", display:"flex", alignItems:"center" }}>AVANC.</span>
                 </div>
@@ -364,7 +364,7 @@ export default function GanttPage() {
                       const depTasks = deps.map(d => tasks.find(t=>t.id===d||t.wbs===d)).filter(Boolean) as GanttTask[]
 
                       return (
-                        <div key={task.id} style={{ position:"relative", height:48, boxSizing:"border-box", borderBottom:"1px solid var(--border)",
+                        <div key={task.id} className="gantt-brow" style={{ position:"relative", height:48, boxSizing:"border-box", borderBottom:"1px solid var(--border)",
                           background: isSelected ? "rgba(37,99,235,0.05)" : "transparent" }}>
 
                           {/* Dependency arrows */}

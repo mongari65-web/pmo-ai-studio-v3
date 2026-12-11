@@ -130,8 +130,8 @@ export default function ProjectPage() {
             <ArrowLeft size={12}/> Tableau de bord
           </Link>
 
-          <div style={{ display:"flex", alignItems:"flex-start", justifyContent:"space-between" }}>
-            <div style={{ display:"flex", alignItems:"center", gap:14 }}>
+          <div className="proj-hero-row" style={{ display:"flex", alignItems:"flex-start", justifyContent:"space-between" }}>
+            <div className="proj-hero-id" style={{ display:"flex", alignItems:"center", gap:14 }}>
               {/* Icône projet */}
               <div style={{ width:52, height:52, borderRadius:12, background:`${color}33`, border:`1.5px solid ${color}88`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:26, flexShrink:0 }}>
                 {project.icon ?? "📋"}
@@ -159,7 +159,7 @@ export default function ProjectPage() {
             </div>
 
             {/* Progress */}
-            <div style={{ flexShrink:0, textAlign:"center" }}>
+            <div className="proj-hero-ring" style={{ flexShrink:0, textAlign:"center" }}>
               <div style={{ position:"relative", width:64, height:64 }}>
                 <svg viewBox="0 0 64 64" style={{ width:"100%", height:"100%", transform:"rotate(-90deg)" }}>
                   <circle cx="32" cy="32" r="26" fill="none" stroke="var(--border)" strokeWidth="5"/>
@@ -175,9 +175,9 @@ export default function ProjectPage() {
           </div>
         </div>
 
-        <div style={{ padding:"20px 28px" }}>
+        <div className="proj-body" style={{ padding:"20px 28px" }}>
           {/* Actions */}
-          <div style={{ display:"flex", justifyContent:"flex-end", gap:8, marginBottom:16 }}>
+          <div className="proj-actions" style={{ display:"flex", justifyContent:"flex-end", gap:8, marginBottom:16 }}>
             <Link href={`/projects/${id}/rainbow`} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"rgba(124,58,237,0.15)", border:"1px solid rgba(124,58,237,0.3)", borderRadius:"var(--r8)", fontSize:13, color:"var(--primary-light)", textDecoration:"none", fontWeight:600 }}>🌈 RAINBOW</Link>
             <Link href={`/projects/${id}/report`} style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"var(--primary-bg)", border:"1px solid #B5D4F4", borderRadius:"var(--r8)", fontSize:13, color:"var(--primary-t)", textDecoration:"none", fontWeight:500 }}>
               <FileText size={13}/> Rapport PDF
@@ -202,13 +202,13 @@ export default function ProjectPage() {
                     <CaretDown size={18} color="var(--text-2)" style={{ marginLeft:"auto", transform:isOpen?"rotate(180deg)":"none", transition:"transform 0.15s" }}/>
                   </button>
                   {isOpen && (
-                    <div style={{ display:"grid", gridTemplateColumns:"repeat(3, minmax(0, 1fr))", gap:12, padding:"0 20px 20px" }}>
+                    <div className="tool-grid" style={{ display:"grid", gridTemplateColumns:"repeat(3, minmax(0, 1fr))", gap:12, padding:"0 20px 20px" }}>
                       {list.map(tool => (
-                        <Link key={tool.key} href={`/projects/${id}/${tool.key}`} style={{ display:"block", textDecoration:"none", padding:"18px", background:"var(--bg)", border:"1px solid var(--border)", borderRadius:"var(--r8)", transition:"all 0.12s" }}
+                        <Link key={tool.key} href={`/projects/${id}/${tool.key}`} className="tool-card" style={{ display:"block", textDecoration:"none", padding:"18px", background:"var(--bg)", border:"1px solid var(--border)", borderRadius:"var(--r8)", transition:"all 0.12s" }}
                           onMouseEnter={e=>{const el=e.currentTarget as any;el.style.borderColor=(TOOL_ICONS[tool.key]?.[1]??"var(--primary)");el.style.background="var(--bg-card2)";el.style.transform="translateY(-2px)"}}
                           onMouseLeave={e=>{const el=e.currentTarget as any;el.style.borderColor="var(--border)";el.style.background="var(--bg)";el.style.transform="none"}}>
                           {(() => { const ic = TOOL_ICONS[tool.key]; const Ic = ic?.[0]; return Ic ? (
-                            <div style={{ width:72, height:72, borderRadius:18, background:"var(--bg-card2)", border:"1px solid var(--border)", display:"flex", alignItems:"center", justifyContent:"center", marginBottom:12 }}>
+                            <div className="tool-ic" style={{ width:72, height:72, borderRadius:18, background:"var(--bg-card2)", border:"1px solid var(--border)", display:"flex", alignItems:"center", justifyContent:"center", marginBottom:12 }}>
                               <Ic size={48} weight="duotone" color={ic[1]}/>
                             </div>) : <div style={{ fontSize:32, marginBottom:12 }}>{tool.icon}</div> })()}
                           <p style={{ fontSize:15, fontWeight:600, color:"var(--text-1)", margin:"0 0 3px" }}>{tool.label}</p>

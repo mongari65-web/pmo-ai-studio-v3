@@ -219,8 +219,25 @@ input[type="password"] {
   main thead tr[style*="gradient"] th:not([style*="background"]) { background: #1d4ed8; }
   /* Gantt : colonnes alignées, défilement horizontal, colonne des tâches figée à gauche */
   main .gantt-scroll[style] { overflow-x: auto !important; }
-  main .gantt-split[style] { grid-template-columns: 300px 760px !important; width: max-content; }
-  main .gantt-row[style] { grid-template-columns: minmax(0, 1fr) 92px !important; }
+  main .gantt-split[style] { grid-template-columns: 150px 760px !important; width: max-content; }
+  main .gantt-head[style] { grid-template-columns: minmax(0, 1fr) !important; }
+  main .gantt-head > span:last-child { display: none !important; }
+  /* ligne de tâche : nom en haut, curseur d'avancement dessous (colonne étroite, dates visibles) */
+  main .gantt-row[style] { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: 36px 22px; height: 64px !important; padding-left: 8px !important; align-items: center !important; }
+  main .gantt-row > div:last-child { border-left: 0 !important; padding-left: 0 !important; padding-right: 8px !important; }
+  main .gantt-row span { font-size: 12px !important; }
+  main .gantt-brow[style] { height: 64px !important; }
   main .gantt-left { position: sticky; left: 0; z-index: 6; background: var(--bg-card); }
   main .gantt-bars[style] { overflow-x: visible !important; }
+  /* page d'accueil d'un projet */
+  main .proj-hero-row[style] { flex-direction: column; align-items: flex-start !important; }
+  main .proj-hero-id[style] { flex-direction: column; align-items: flex-start !important; gap: 10px !important; }
+  main .proj-hero-ring { display: flex; flex-direction: row; align-items: center; gap: 10px; margin-top: 14px; }
+  main .proj-body[style] { padding-left: 14px !important; padding-right: 14px !important; }
+  main .proj-actions[style] { justify-content: flex-start !important; flex-wrap: wrap; }
+  main .proj-actions a { white-space: nowrap; }
+  main .tool-grid[style] { padding: 0 12px 14px !important; gap: 10px !important; }
+  main .tool-card[style] { padding: 12px !important; }
+  main .tool-ic[style] { width: 56px !important; height: 56px !important; margin-bottom: 8px !important; }
+  main .tool-ic svg { width: 36px; height: 36px; }
 }
