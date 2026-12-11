@@ -151,7 +151,7 @@ export default function PortfolioPage() {
             <h1 style={{ fontSize:22, fontWeight:800, color:"var(--text-1)", margin:0 }}>Vue Portfolio RAG</h1>
             <p style={{ fontSize:13, color:"var(--text-3)", margin:"4px 0 0" }}>Rouge · Ambre · Vert — Santé globale de tous vos projets</p>
           </div>
-          <div style={{ display:"flex", gap:8 }}>
+          <div style={{ display:"flex", gap:8, flexWrap:"wrap" }}>
             <EmailCaptureButton captureId="portfolio-content" title="Portfolio RAG"/>
             <button onClick={()=>window.print()}
               style={{ display:"flex", alignItems:"center", gap:6, padding:"7px 14px", background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:8, fontSize:13, color:"var(--primary-light)", cursor:"pointer" }}>
