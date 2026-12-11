@@ -6,6 +6,9 @@ import { NavButtons } from "@/components/ui/BackButton"
 import { createClient } from "@/lib/supabase/client"
 import { useProject } from "@/hooks/useProject"
 import { toast } from "sonner"
+import {
+  ResponsiveContainer, ComposedChart, BarChart, Bar, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Cell, ReferenceLine,
+} from "recharts"
 import { Plus, Trash2, Pencil, X, Check, ChevronLeft, ChevronRight, AlertTriangle } from "lucide-react"
 import {
   Member, Absence, Assignment, AbsenceKind, ABSENCE_KINDS, LEVEL_STYLE,
@@ -13,9 +16,10 @@ import {
   weekCapacity, weekAssigned, loadLevel, fmtDays, overloadIfAssigned,
 } from "@/lib/equipe"
 
-type Tab = "plan" | "affectations" | "absences" | "equipe"
+type Tab = "plan" | "stats" | "affectations" | "absences" | "equipe"
 const TABS: { key: Tab; label: string }[] = [
   { key: "plan", label: "Plan de charge" },
+  { key: "stats", label: "Synthèse" },
   { key: "affectations", label: "Affectations" },
   { key: "absences", label: "Absences" },
   { key: "equipe", label: "Équipe" },
@@ -201,6 +205,32 @@ export default function EquipeChargePage() {
     return { rows, over }
   }, [members, assignments, absences, weeks, id])
 
+  // ---------- Synthèse (statistiques et graphiques) ----------
+  const stats = useMemo(() => {
+    let totalAssigned = 0, totalCap = 0, free = 0, cost = 0, absDays = 0
+    const byWeek = weeks.map((w, i) => {
+      let total = 0, proj = 0, cap = 0
+      plan.rows.forEach(r => { const c = r.cells[i]; total += c.total; proj += c.proj; cap += c.cap; free += Math.max(0, c.cap - c.total); cost += c.total * (r.m.daily_rate ?? 0) })
+      totalAssigned += total; totalCap += cap
+      return { name: shortDate(w), "Ce projet": Number(proj.toFixed(2)), "Autres projets": Number((total - proj).toFixed(2)), "Capacité": Number(cap.toFixed(2)) }
+    })
+    members.forEach(m => weeks.forEach(w => {
+      absDays += weekDays(w).filter(d => !isHoliday(d) && absences.some(a => a.member_id === m.id && a.start_date <= d && d <= a.end_date)).length
+    }))
+    const byMember = plan.rows.map(r => {
+      const a = r.cells.reduce((x, c) => x + c.total, 0), c = r.cells.reduce((x, k) => x + k.cap, 0)
+      const taux = c > 0.001 ? (a / c) * 100 : (a > 0.001 ? 200 : 0)
+      return { name: r.m.name, taux: Math.round(Math.min(taux, 200)), level: loadLevel(a, c) }
+    }).sort((x, y) => y.taux - x.taux)
+    const byProject = Object.keys(projects).map(pid => {
+      const list = assignments.filter(a => a.project_id === pid)
+      const jours = weeks.reduce((x, w) => x + weekAssigned(list, w), 0)
+      return { pid, name: projects[pid], jours: Number(jours.toFixed(1)) }
+    }).filter(x => x.jours > 0.05).sort((x, y) => y.jours - x.jours).slice(0, 8)
+    return { byWeek, byMember, byProject, totalAssigned, totalCap, free, cost, absDays,
+             taux: totalCap > 0.001 ? Math.round((totalAssigned / totalCap) * 100) : 0 }
+  }, [weeks, plan, members, absences, assignments, projects])
+
   const empty = !loading && !missingTables && members.length === 0
 
   return (
@@ -331,6 +361,86 @@ export default function EquipeChargePage() {
                 </span>
               ))}
               <span>Chiffre : jours affectés · sous le chiffre : jours disponibles (après absences et jours fériés)</span>
+            </div>
+          </div>
+        )}
+
+        {/* ---------------- SYNTHÈSE ---------------- */}
+        {tab === "stats" && !empty && !loading && !missingTables && (
+          <div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", marginBottom: 14 }}>
+              <button style={iconBtn} onClick={() => setFrom(addDays(from, -28))} aria-label="Semaines précédentes"><ChevronLeft size={16} /></button>
+              <button style={btnGhost} onClick={() => setFrom(mondayOf(todayIso()))}>Aujourd&apos;hui</button>
+              <button style={iconBtn} onClick={() => setFrom(addDays(from, 28))} aria-label="Semaines suivantes"><ChevronRight size={16} /></button>
+              <span style={{ fontSize: 13, color: "var(--text-3)" }}>{shortDate(weeks[0])} au {shortDate(addDays(weeks[WEEKS - 1], 4))} · tous projets</span>
+            </div>
+
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 12, marginBottom: 16 }}>
+              {[
+                { l: "Taux d'occupation", v: `${stats.taux} %`, c: stats.taux > 100 ? "#dc2626" : stats.taux >= 90 ? "#d97706" : "#1f9d6b" },
+                { l: "Semaines en surcharge", v: String(plan.over.length), c: plan.over.length ? "#dc2626" : "#1f9d6b" },
+                { l: "Jours libres à affecter", v: fmtDays(stats.free), c: "var(--primary-light)" },
+                { l: "Jours affectés", v: `${fmtDays(stats.totalAssigned)} / ${fmtDays(stats.totalCap)}`, c: "var(--text-1)" },
+                { l: "Jours d'absence", v: fmtDays(stats.absDays), c: "#d97706" },
+                { l: "Coût prévisionnel", v: stats.cost > 0 ? `${Math.round(stats.cost).toLocaleString("fr-FR")} €` : "—", c: "var(--text-1)" },
+              ].map(k => (
+                <div key={k.l} style={{ ...card, padding: 14, textAlign: "center" }}>
+                  <div style={{ fontSize: 22, fontWeight: 700, color: k.c }}>{k.v}</div>
+                  <div style={{ fontSize: 12.5, color: "var(--text-3)", marginTop: 4 }}>{k.l}</div>
+                </div>
+              ))}
+            </div>
+
+            <div style={{ ...card, padding: "14px 6px 8px", marginBottom: 16 }}>
+              <div style={{ fontWeight: 700, color: "var(--text-1)", fontSize: 14, margin: "0 10px 2px" }}>Charge et capacité par semaine</div>
+              <div style={{ fontSize: 12.5, color: "var(--text-3)", margin: "0 10px 8px" }}>Les barres dépassant la ligne de capacité sont en surcharge.</div>
+              <ResponsiveContainer width="100%" height={280}>
+                <ComposedChart data={stats.byWeek} margin={{ top: 8, right: 16, left: 0, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+                  <XAxis dataKey="name" tick={{ fill: "var(--text-3)", fontSize: 11 }} />
+                  <YAxis width={34} tick={{ fill: "var(--text-3)", fontSize: 11 }} />
+                  <Tooltip contentStyle={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 8 }} formatter={(v) => `${fmtDays(Number(v))} j`} />
+                  <Legend wrapperStyle={{ fontSize: 12 }} />
+                  <Bar dataKey="Ce projet" stackId="c" fill="#5B9BFF" />
+                  <Bar dataKey="Autres projets" stackId="c" fill="#94a3b8" />
+                  <Line type="monotone" dataKey="Capacité" stroke="#dc2626" strokeWidth={2.5} dot={false} />
+                </ComposedChart>
+              </ResponsiveContainer>
+            </div>
+
+            <div style={{ ...card, padding: "14px 6px 8px", marginBottom: 16 }}>
+              <div style={{ fontWeight: 700, color: "var(--text-1)", fontSize: 14, margin: "0 10px 8px" }}>Taux d&apos;occupation par personne</div>
+              <ResponsiveContainer width="100%" height={Math.max(160, stats.byMember.length * 44 + 30)}>
+                <BarChart data={stats.byMember} layout="vertical" margin={{ top: 4, right: 24, left: 0, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+                  <XAxis type="number" domain={[0, 200]} tickFormatter={v => `${v}%`} tick={{ fill: "var(--text-3)", fontSize: 11 }} />
+                  <YAxis type="category" dataKey="name" width={72} tick={{ fill: "var(--text-2)", fontSize: 12 }} />
+                  <Tooltip contentStyle={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 8 }} formatter={(v) => `${v} %`} />
+                  <ReferenceLine x={100} stroke="#dc2626" strokeDasharray="4 3" />
+                  <Bar dataKey="taux" name="Occupation" radius={[0, 4, 4, 0]}>
+                    {stats.byMember.map(m => <Cell key={m.name} fill={m.level === "over" ? "#dc2626" : m.level === "warn" ? "#d97706" : m.level === "ok" ? "#1f9d6b" : "#94a3b8"} />)}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+
+            <div style={{ ...card, padding: "14px 6px 8px" }}>
+              <div style={{ fontWeight: 700, color: "var(--text-1)", fontSize: 14, margin: "0 10px 8px" }}>Jours affectés par projet (période affichée)</div>
+              {stats.byProject.length === 0 ? (
+                <p style={{ margin: "0 10px 10px", color: "var(--text-3)", fontSize: 14 }}>Aucune affectation sur la période.</p>
+              ) : (
+                <ResponsiveContainer width="100%" height={Math.max(160, stats.byProject.length * 44 + 30)}>
+                  <BarChart data={stats.byProject} layout="vertical" margin={{ top: 4, right: 24, left: 0, bottom: 0 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+                    <XAxis type="number" tick={{ fill: "var(--text-3)", fontSize: 11 }} />
+                    <YAxis type="category" dataKey="name" width={96} tick={{ fill: "var(--text-2)", fontSize: 12 }} />
+                    <Tooltip contentStyle={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 8 }} formatter={(v) => `${fmtDays(Number(v))} j`} />
+                    <Bar dataKey="jours" name="Jours" radius={[0, 4, 4, 0]}>
+                      {stats.byProject.map(x => <Cell key={x.pid} fill={x.pid === id ? "#5B9BFF" : "#94a3b8"} />)}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              )}
             </div>
           </div>
         )}
