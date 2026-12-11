@@ -257,3 +257,6 @@ input[type="password"] {
   /* RACI : la colonne Activité reste visible pendant le défilement */
   main table.raci-table th:nth-child(2), main table.raci-table td:nth-child(2) { position: sticky; left: 0; z-index: 2; background: var(--bg-card); min-width: 130px !important; max-width: 150px; }
 }
+
+/* Équipe et charge : la colonne des noms reste visible quand le plan défile */
+table.plan-table th:first-child, table.plan-table td:first-child { position: sticky; left: 0; z-index: 2; background: var(--bg-card); }

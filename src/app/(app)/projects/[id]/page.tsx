@@ -7,7 +7,7 @@ import Link from "next/link"
 import { ArrowLeft, Users, Calendar, DollarSign, Tag, UserPlus, FileText } from "lucide-react"
 
 import { projectColor } from "@/lib/projectColor"
-import { CaretDown, ArrowCounterClockwise, ArrowsClockwise, BookOpenText, Brain, CalendarBlank, CalendarCheck, ChartBar, ClipboardText, Coins, Database, FileText as PhFileText, Flag, Flask, FrameCorners, GearSix, GitBranch, GridFour, Kanban, LinkSimple, ListChecks, MagnifyingGlass, MapTrifold, Megaphone, Notepad, Package, PresentationChart, PushPin, Rainbow, Robot, ShareNetwork, Target, TreeStructure, TrendUp, Users as PhUsers, UsersThree, Warning, WarningOctagon } from "@phosphor-icons/react"
+import { CaretDown, ArrowCounterClockwise, ArrowsClockwise, BookOpenText, Brain, CalendarBlank, CalendarCheck, ChartBar, ClipboardText, Coins, Database, FileText as PhFileText, Flag, Flask, FrameCorners, GearSix, GitBranch, GridFour, Kanban, LinkSimple, ListChecks, MagnifyingGlass, MapTrifold, Megaphone, Notepad, Package, PresentationChart, PushPin, Rainbow, Robot, ShareNetwork, Target, TreeStructure, TrendUp, Users as PhUsers, UsersThree, Warning, WarningOctagon, UsersFour } from "@phosphor-icons/react"
 
 const TOOL_ICONS: Record<string,[any,string]> = {
   "wbs": [TreeStructure, "#5B9BFF"],
@@ -25,6 +25,7 @@ const TOOL_ICONS: Record<string,[any,string]> = {
   "okr": [Target, "#F3C969"],
   "sprint": [ArrowsClockwise, "#7EE0A8"],
   "members": [UsersThree, "#5EEAD4"],
+  "equipe-charge": [UsersFour, "#5EEAD4"],
   "scrum-guide": [BookOpenText, "#7EE0A8"],
   "fiche-mission": [ClipboardText, "#5B9BFF"],
   "rainbow": [Rainbow, "#B9A8FF"],
@@ -64,6 +65,7 @@ const TOOLS = [
   { key:"swot",         label:"SWOT",           icon:"🔍",  desc:"Analyse stratégique",   color:"var(--primary-dark)" },
   { key:"okr",          label:"OKR Tracker",    icon:"🎯",  desc:"Objectifs & KRs",      color:"#f59e0b" },
   { key:"sprint",       label:"Sprint Review",  icon:"🔄",  desc:"Revue de sprint",          color:"#22c55e" },
+  { key:"equipe-charge", label:"Équipe et charge", icon:"👥", desc:"Plan de charge, absences", color:"#5EEAD4" },
   { key:"members",      label:"Inviter Membre", icon:"👥",  desc:"Collaborateurs",        color:"var(--primary)" },
   { key:"scrum-guide",  label:"Guide Scrum",    icon:"🔄",  desc:"Guide interactif",color:"#22c55e" },
   { key:"fiche-mission",label:"Fiche Mission",  icon:"📋",  desc:"Cadrage 1 page",        color:"#1e3a5f" },
@@ -99,7 +101,7 @@ const TOOLS = [
 
 const TOOL_GROUPS: { key:string; label:string; color:string; open:boolean; tools:string[] }[] = [
   { key:"cadrage",  label:"Cadrage",                   color:"#5B9BFF", open:true,  tools:["fiche-mission","wbs","workpackages","communication","raci","swot"] },
-  { key:"planif",   label:"Planification",             color:"#5EEAD4", open:true,  tools:["gantt","jalons","pert","mindmap"] },
+  { key:"planif",   label:"Planification",             color:"#5EEAD4", open:true,  tools:["gantt","jalons","pert","mindmap","equipe-charge"] },
   { key:"pilotage", label:"Pilotage et risques",       color:"#FF8A80", open:false, tools:["raid","budget","decisions","okr","codir","rainbow"] },
   { key:"agile",    label:"Agile",                     color:"#7EE0A8", open:false, tools:["backlog","user-stories","kanban","velocity","sprint","retrospective","scrum-guide"] },
   { key:"tech",     label:"Tech et IA",                color:"#B9A8FF", open:false, tools:["cicd","test-plan","cpmai","dataset"] },
