@@ -120,15 +120,15 @@ export default function RainbowPage() {
         {/* Toolbar */}
         <div className="no-print" style={{ display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:16 }}>
           <div>
-            <p style={{ fontSize:11.5,color:"var(--text-3)",textTransform:"uppercase",letterSpacing:"1px",margin:"0 0 2px" }}>// RAPPORT GOUVERNANCE</p>
+            <p style={{ fontSize:13,color:"var(--text-3)",textTransform:"uppercase",letterSpacing:"1px",margin:"0 0 2px" }}>// RAPPORT GOUVERNANCE</p>
             <h2 style={{ fontSize:16,fontWeight:800,color:"var(--text-1)",margin:0 }}>🌈 Page RAINBOW — {project.name}</h2>
           </div>
           <div style={{ display:"flex",gap:8 }}>
             <EmailCaptureButton captureId="rainbow-content" title="RAINBOW" projectName={project.name}/>
-            <button onClick={()=>exportPDF("rainbow-content",`RAINBOW — ${project.name}`)} style={{ display:"flex",alignItems:"center",gap:6,padding:"7px 14px",background:"var(--bg-card)",border:"1px solid var(--border)",borderRadius:8,fontSize:12,color:"var(--primary-light)",cursor:"pointer" }}>
+            <button onClick={()=>exportPDF("rainbow-content",`RAINBOW — ${project.name}`)} style={{ display:"flex",alignItems:"center",gap:6,padding:"7px 14px",background:"var(--bg-card)",border:"1px solid var(--border)",borderRadius:8,fontSize:13.5,color:"var(--primary-light)",cursor:"pointer" }}>
               <Download size={13}/> PDF
             </button>
-            <button onClick={load} style={{ display:"flex",alignItems:"center",gap:6,padding:"7px 10px",background:"transparent",border:"1px solid var(--border)",borderRadius:8,fontSize:12,color:"var(--text-2)",cursor:"pointer" }}>
+            <button onClick={load} style={{ display:"flex",alignItems:"center",gap:6,padding:"7px 10px",background:"transparent",border:"1px solid var(--border)",borderRadius:8,fontSize:13.5,color:"var(--text-2)",cursor:"pointer" }}>
               <RefreshCw size={13}/>
             </button>
           </div>
@@ -140,7 +140,7 @@ export default function RainbowPage() {
           {/* ── HEADER ── */}
           <div style={{ background:"linear-gradient(90deg,rgba(30,64,175,0.95) 0%,rgba(109,40,217,0.85) 50%,rgba(220,38,38,0.7) 100%)",padding:"28px 32px",display:"flex",alignItems:"center",justifyContent:"space-between",gap:20 }}>
             <div style={{ flex:1 }}>
-              <div style={{ fontSize:11.5,color:"rgba(255,255,255,0.8)",textTransform:"uppercase",letterSpacing:"2px",marginBottom:8 }}>Rapport de Gouvernance — PMO AI Studio</div>
+              <div style={{ fontSize:13,color:"rgba(255,255,255,0.8)",textTransform:"uppercase",letterSpacing:"2px",marginBottom:8 }}>Rapport de Gouvernance — PMO AI Studio</div>
               <h1 style={{ fontSize:30,fontWeight:900,color:"#fff",margin:"0 0 8px",lineHeight:1.1 }}>{project.icon??""} {project.name}</h1>
               <div style={{ display:"flex",gap:16,flexWrap:"wrap" }}>
                 {[
@@ -150,7 +150,7 @@ export default function RainbowPage() {
                   ["💰",fmt(project.budget??bac)],
                   ["🔖",project.status??"Actif"],
                 ].map(([icon,val],i)=>(
-                  <span key={i} style={{ fontSize:12,color:"#e2e8f0",display:"flex",alignItems:"center",gap:4 }}>
+                  <span key={i} style={{ fontSize:13.5,color:"#e2e8f0",display:"flex",alignItems:"center",gap:4 }}>
                     <span>{icon}</span><span>{val}</span>
                   </span>
                 ))}
@@ -160,7 +160,7 @@ export default function RainbowPage() {
             <div style={{ display:"flex",flexDirection:"column",gap:10,alignItems:"center" }}>
               <div style={{ textAlign:"center",background:"#ffffff",borderRadius:16,padding:"16px 24px",boxShadow:"0 4px 20px rgba(0,0,0,0.1)",border:`2px solid ${ragColor}` }}>
                 <div style={{ fontSize:52,fontWeight:900,color:ragColor,lineHeight:1 }}>{score}</div>
-                <div style={{ fontSize:12.5,color:"rgba(255,255,255,0.8)",marginTop:4 }}>Score Santé</div>
+                <div style={{ fontSize:13.5,color:"rgba(255,255,255,0.8)",marginTop:4 }}>Score Santé</div>
                 <div style={{ fontSize:18,fontWeight:800,color:ragColor,marginTop:6 }}>{rag==="Vert"?"🟢":rag==="Ambre"?"🟡":"🔴"} {rag}</div>
               </div>
               <div style={{ textAlign:"center",background:"rgba(0,0,0,0.2)",borderRadius:10,padding:"8px 16px",fontSize:14,color:"#fff",fontWeight:600 }}>
@@ -176,11 +176,11 @@ export default function RainbowPage() {
 
               {/* Avancement */}
               <div style={{ background:"#ffffff",border:"1px solid #e2e8f0",borderRadius:12,padding:"18px 20px" }}>
-                <div style={{ fontSize:12.5,color:"#64748b",textTransform:"uppercase",letterSpacing:"1px",marginBottom:12 }}>📋 Avancement du projet</div>
+                <div style={{ fontSize:13.5,color:"#64748b",textTransform:"uppercase",letterSpacing:"1px",marginBottom:12 }}>📋 Avancement du projet</div>
                 <div style={{ display:"flex",alignItems:"center",gap:16,marginBottom:16 }}>
                   <div style={{ flex:1 }}>
                     <div style={{ display:"flex",justifyContent:"space-between",marginBottom:6 }}>
-                      <span style={{ fontSize:13,color:"#1e293b" }}>Progression globale</span>
+                      <span style={{ fontSize:14,color:"#1e293b" }}>Progression globale</span>
                       <span style={{ fontSize:16,fontWeight:900,color:pc(project.completion??0) }}>{project.completion??0}%</span>
                     </div>
                     <div style={{ height:14,background:"#e2e8f0",borderRadius:7,overflow:"hidden" }}>
@@ -198,7 +198,7 @@ export default function RainbowPage() {
                     <div key={i} style={{ textAlign:"center",background:"#f1f5f9",borderRadius:8,padding:"10px 8px" }}>
                       <div style={{ fontSize:18 }}>{icon}</div>
                       <div style={{ fontSize:20,fontWeight:900,color,marginTop:2 }}>{val}</div>
-                      <div style={{ fontSize:11.5,color:"#64748b" }}>{lbl}</div>
+                      <div style={{ fontSize:13,color:"#64748b" }}>{lbl}</div>
                     </div>
                   ))}
                 </div>
@@ -206,7 +206,7 @@ export default function RainbowPage() {
 
               {/* Budget jauge */}
               <div style={{ background:"#ffffff",border:"1px solid #e2e8f0",borderRadius:12,padding:"18px 20px" }}>
-                <div style={{ fontSize:12.5,color:"#64748b",textTransform:"uppercase",letterSpacing:"1px",marginBottom:12 }}>💰 Budget</div>
+                <div style={{ fontSize:13.5,color:"#64748b",textTransform:"uppercase",letterSpacing:"1px",marginBottom:12 }}>💰 Budget</div>
                 {bac>0 ? (
                   <>
                     <div style={{ display:"flex",justifyContent:"center",marginBottom:12 }}>
@@ -223,21 +223,21 @@ export default function RainbowPage() {
                     </div>
                     <div style={{ display:"flex",flexDirection:"column",gap:6 }}>
                       {[["BAC",fmt(bac),"#64748b"],["AC",fmt(ac),"#f59e0b"],["EAC",fmt(eac),pctBudget>100?"#ef4444":"#22c55e"]].map(([l,v,c]:any,i)=>(
-                        <div key={i} style={{ display:"flex",justifyContent:"space-between",fontSize:12 }}>
+                        <div key={i} style={{ display:"flex",justifyContent:"space-between",fontSize:13.5 }}>
                           <span style={{ color:"#64748b" }}>{l}</span>
                           <span style={{ fontWeight:700,color:c }}>{v}</span>
                         </div>
                       ))}
                     </div>
                   </>
-                ) : <p style={{ fontSize:12,color:"#94a3b8",textAlign:"center",padding:"20px 0" }}>Budget non défini</p>}
+                ) : <p style={{ fontSize:13.5,color:"#94a3b8",textAlign:"center",padding:"20px 0" }}>Budget non défini</p>}
               </div>
             </div>
 
             {/* ── EVM KPIs ── */}
             {bac>0 && (
               <div style={{ background:"#ffffff",border:"1px solid #e2e8f0",borderRadius:12,padding:"16px 20px" }}>
-                <div style={{ fontSize:12.5,color:"#64748b",textTransform:"uppercase",letterSpacing:"1px",marginBottom:12 }}>📊 Indicateurs EVM — {MONTHS[cp]}</div>
+                <div style={{ fontSize:13.5,color:"#64748b",textTransform:"uppercase",letterSpacing:"1px",marginBottom:12 }}>📊 Indicateurs EVM — {MONTHS[cp]}</div>
                 <div style={{ display:"grid",gridTemplateColumns:"repeat(7,1fr)",gap:10 }}>
                   {[
                     ["BAC",fmt(bac),"Budget total","#475569"],
@@ -249,9 +249,9 @@ export default function RainbowPage() {
                     ["CV",ev-ac>=0?"+"+fmt(ev-ac):"-"+fmt(Math.abs(ev-ac)),"Écart coût",ev-ac>=0?"#22c55e":"#ef4444"],
                   ].map(([l,v,s,c]:any,i)=>(
                     <div key={i} style={{ textAlign:"center",background:"#f1f5f9",borderRadius:10,padding:"12px 8px",border:`1px solid ${c}22` }}>
-                      <div style={{ fontSize:11,color:"#94a3b8",textTransform:"uppercase",letterSpacing:"0.5px",marginBottom:4 }}>{l}</div>
+                      <div style={{ fontSize:13,color:"#94a3b8",textTransform:"uppercase",letterSpacing:"0.5px",marginBottom:4 }}>{l}</div>
                       <div style={{ fontSize:16,fontWeight:900,color:c,lineHeight:1 }}>{v}</div>
-                      <div style={{ fontSize:11,color:"#94a3b8",marginTop:3 }}>{s}</div>
+                      <div style={{ fontSize:13,color:"#94a3b8",marginTop:3 }}>{s}</div>
                     </div>
                   ))}
                 </div>
@@ -263,7 +263,7 @@ export default function RainbowPage() {
               {/* Courbe S */}
               {bac>0 && (
                 <div style={{ background:"#ffffff",border:"1px solid #e2e8f0",borderRadius:12,padding:"16px 20px" }}>
-                  <div style={{ fontSize:12.5,color:"#64748b",textTransform:"uppercase",letterSpacing:"1px",marginBottom:10 }}>📈 Courbe S EVM</div>
+                  <div style={{ fontSize:13.5,color:"#64748b",textTransform:"uppercase",letterSpacing:"1px",marginBottom:10 }}>📈 Courbe S EVM</div>
                   <svg width="100%" viewBox={`0 0 ${W} ${H}`}>
                     {[0,0.25,0.5,0.75,1].map(r=>(
                       <line key={r} x1={pL} y1={pT+cH*(1-r)} x2={W-pR} y2={pT+cH*(1-r)} stroke="#f1f5f9" strokeWidth="1"/>
@@ -283,7 +283,7 @@ export default function RainbowPage() {
                     {[["#3b82f6","PV Planifié"],["#22c55e","EV Acquis"],["#f59e0b","AC Réel"]].map(([c,l])=>(
                       <div key={l} style={{ display:"flex",alignItems:"center",gap:4 }}>
                         <div style={{ width:20,height:3,background:c,borderRadius:2 }}/>
-                        <span style={{ fontSize:11.5,color:"#64748b" }}>{l}</span>
+                        <span style={{ fontSize:13,color:"#64748b" }}>{l}</span>
                       </div>
                     ))}
                   </div>
@@ -292,12 +292,12 @@ export default function RainbowPage() {
 
               {/* RAID */}
               <div style={{ background:"#ffffff",border:"1px solid #e2e8f0",borderRadius:12,padding:"16px 20px" }}>
-                <div style={{ fontSize:12.5,color:"#64748b",textTransform:"uppercase",letterSpacing:"1px",marginBottom:12 }}>⚠️ RAID — Résumé</div>
+                <div style={{ fontSize:13.5,color:"#64748b",textTransform:"uppercase",letterSpacing:"1px",marginBottom:12 }}>⚠️ RAID — Résumé</div>
                 <div style={{ display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:8,marginBottom:12 }}>
                   {[[raidItems.length,"Total","#475569"],[raidCrit.length,"Critiques","#ef4444"],[raidOpen.length,"Ouverts","#f59e0b"],[raidResolu.length,"Résolus","#22c55e"]].map(([v,l,c]:any,i)=>(
                     <div key={i} style={{ textAlign:"center",background:"#f1f5f9",borderRadius:8,padding:"10px 6px" }}>
                       <div style={{ fontSize:22,fontWeight:900,color:c }}>{v}</div>
-                      <div style={{ fontSize:11.5,color:"#94a3b8" }}>{l}</div>
+                      <div style={{ fontSize:13,color:"#94a3b8" }}>{l}</div>
                     </div>
                   ))}
                 </div>
@@ -305,18 +305,18 @@ export default function RainbowPage() {
                   <div key={i} style={{ display:"flex",alignItems:"center",gap:8,padding:"7px 10px",borderRadius:8,background:"#fef2f2",border:"1px solid rgba(239,68,68,0.15)",marginBottom:6 }}>
                     <AlertTriangle size={12} color="#ef4444" style={{ flexShrink:0 }}/>
                     <div style={{ flex:1,minWidth:0 }}>
-                      <div style={{ fontSize:12,color:"#1e293b",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap" }}>{r.title}</div>
-                      <div style={{ fontSize:11.5,color:"#94a3b8" }}>{r.category} · {r.owner??"-"}</div>
+                      <div style={{ fontSize:13.5,color:"#1e293b",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap" }}>{r.title}</div>
+                      <div style={{ fontSize:13,color:"#94a3b8" }}>{r.category} · {r.owner??"-"}</div>
                     </div>
                   </div>
                 ))}
                 {raidCrit.length===0 && raidOpen.length>0 && raidOpen.slice(0,3).map((r:any,i:number)=>(
                   <div key={i} style={{ display:"flex",alignItems:"center",gap:8,padding:"7px 10px",borderRadius:8,background:"#fffbeb",marginBottom:6 }}>
                     <AlertTriangle size={12} color="#f59e0b" style={{ flexShrink:0 }}/>
-                    <span style={{ fontSize:12,color:"#1e293b",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap" }}>{r.title}</span>
+                    <span style={{ fontSize:13.5,color:"#1e293b",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap" }}>{r.title}</span>
                   </div>
                 ))}
-                {raidItems.length===0 && <p style={{ fontSize:12,color:"#94a3b8",textAlign:"center",padding:"16px 0" }}>Aucun élément RAID</p>}
+                {raidItems.length===0 && <p style={{ fontSize:13.5,color:"#94a3b8",textAlign:"center",padding:"16px 0" }}>Aucun élément RAID</p>}
               </div>
             </div>
 
@@ -324,20 +324,20 @@ export default function RainbowPage() {
             <div style={{ display:"grid",gridTemplateColumns:"1fr 1fr",gap:16 }}>
               {/* Jalons */}
               <div style={{ background:"#ffffff",border:"1px solid #e2e8f0",borderRadius:12,padding:"16px 20px" }}>
-                <div style={{ fontSize:12.5,color:"#64748b",textTransform:"uppercase",letterSpacing:"1px",marginBottom:12 }}>🏁 Jalons clés</div>
+                <div style={{ fontSize:13.5,color:"#64748b",textTransform:"uppercase",letterSpacing:"1px",marginBottom:12 }}>🏁 Jalons clés</div>
                 <div style={{ display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:8,marginBottom:12 }}>
                   {[[jalonsDone.length,"Atteints","#22c55e"],[jalonsNext.length,"À venir","#3b82f6"],[jalonsLate.length,"En retard","#ef4444"]].map(([v,l,c]:any,i)=>(
                     <div key={i} style={{ textAlign:"center",background:"#f1f5f9",borderRadius:8,padding:"10px" }}>
                       <div style={{ fontSize:22,fontWeight:900,color:c }}>{v}</div>
-                      <div style={{ fontSize:11.5,color:"#94a3b8" }}>{l}</div>
+                      <div style={{ fontSize:13,color:"#94a3b8" }}>{l}</div>
                     </div>
                   ))}
                 </div>
                 {jalonsLate.slice(0,2).map((j:any,i:number)=>(
                   <div key={i} style={{ display:"flex",alignItems:"center",gap:8,padding:"7px 10px",borderRadius:8,background:"#fef2f2",marginBottom:5 }}>
                     <AlertTriangle size={11} color="#ef4444" style={{ flexShrink:0 }}/>
-                    <span style={{ fontSize:12,color:"#1e293b",flex:1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap" }}>{j.name}</span>
-                    <span style={{ fontSize:11.5,color:"#dc2626",fontWeight:700,flexShrink:0 }}>Retard</span>
+                    <span style={{ fontSize:13.5,color:"#1e293b",flex:1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap" }}>{j.name}</span>
+                    <span style={{ fontSize:13,color:"#dc2626",fontWeight:700,flexShrink:0 }}>Retard</span>
                   </div>
                 ))}
                 {jalonsNext.slice(0,4).map((j:any,i:number)=>{
@@ -345,33 +345,33 @@ export default function RainbowPage() {
                   return (
                     <div key={i} style={{ display:"flex",alignItems:"center",gap:8,padding:"7px 10px",borderRadius:8,background:"#eff6ff",marginBottom:5 }}>
                       <Clock size={11} color="#3b82f6" style={{ flexShrink:0 }}/>
-                      <span style={{ fontSize:12,color:"#1e293b",flex:1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap" }}>{j.name}</span>
-                      <span style={{ fontSize:11.5,color:"#2563eb",fontWeight:700,flexShrink:0 }}>{days}j</span>
+                      <span style={{ fontSize:13.5,color:"#1e293b",flex:1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap" }}>{j.name}</span>
+                      <span style={{ fontSize:13,color:"#2563eb",fontWeight:700,flexShrink:0 }}>{days}j</span>
                     </div>
                   )
                 })}
-                {jalons.length===0 && <p style={{ fontSize:12,color:"#94a3b8",textAlign:"center",padding:"16px 0" }}>Aucun jalon défini</p>}
+                {jalons.length===0 && <p style={{ fontSize:13.5,color:"#94a3b8",textAlign:"center",padding:"16px 0" }}>Aucun jalon défini</p>}
               </div>
 
               {/* OKR */}
               <div style={{ background:"#ffffff",border:"1px solid #e2e8f0",borderRadius:12,padding:"16px 20px" }}>
                 <div style={{ display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:12 }}>
-                  <div style={{ fontSize:12.5,color:"#64748b",textTransform:"uppercase",letterSpacing:"1px" }}>🎯 OKR — Progression</div>
+                  <div style={{ fontSize:13.5,color:"#64748b",textTransform:"uppercase",letterSpacing:"1px" }}>🎯 OKR — Progression</div>
                   {objectives.length>0 && <span style={{ fontSize:14,fontWeight:900,color:pc(avgOKR) }}>{avgOKR}% moy.</span>}
                 </div>
-                {objectives.length===0 && <p style={{ fontSize:12,color:"#94a3b8",textAlign:"center",padding:"16px 0" }}>Aucun OKR défini</p>}
+                {objectives.length===0 && <p style={{ fontSize:13.5,color:"#94a3b8",textAlign:"center",padding:"16px 0" }}>Aucun OKR défini</p>}
                 {objectives.slice(0,5).map((obj:any,i:number)=>{
                   const prog=objProg(obj); const pColor=pc(prog)
                   return (
                     <div key={i} style={{ marginBottom:12 }}>
                       <div style={{ display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:5 }}>
-                        <span style={{ fontSize:12.5,color:"#1e293b",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",maxWidth:"80%",fontWeight:500 }}>{obj.title}</span>
-                        <span style={{ fontSize:12,fontWeight:900,color:pColor,flexShrink:0 }}>{prog}%</span>
+                        <span style={{ fontSize:13.5,color:"#1e293b",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",maxWidth:"80%",fontWeight:500 }}>{obj.title}</span>
+                        <span style={{ fontSize:13.5,fontWeight:900,color:pColor,flexShrink:0 }}>{prog}%</span>
                       </div>
                       <div style={{ height:8,background:"#e2e8f0",borderRadius:4,overflow:"hidden" }}>
                         <div style={{ width:prog+"%",height:"100%",background:`linear-gradient(90deg,${pColor}88,${pColor})`,borderRadius:4,transition:"width 0.8s" }}/>
                       </div>
-                      <div style={{ fontSize:11.5,color:"#94a3b8",marginTop:2 }}>{obj.category} · {obj.quarter}</div>
+                      <div style={{ fontSize:13,color:"#94a3b8",marginTop:2 }}>{obj.category} · {obj.quarter}</div>
                     </div>
                   )
                 })}
@@ -383,16 +383,16 @@ export default function RainbowPage() {
 
               {/* Décisions récentes */}
               <div style={{ background:"#ffffff",border:"1px solid #e2e8f0",borderRadius:12,padding:"16px 20px" }}>
-                <div style={{ fontSize:12.5,color:"#64748b",textTransform:"uppercase",letterSpacing:"1px",marginBottom:12 }}>📌 Décisions récentes</div>
-                {decisions.length===0 && <p style={{ fontSize:12,color:"#94a3b8",textAlign:"center",padding:"16px 0" }}>Aucune décision enregistrée</p>}
+                <div style={{ fontSize:13.5,color:"#64748b",textTransform:"uppercase",letterSpacing:"1px",marginBottom:12 }}>📌 Décisions récentes</div>
+                {decisions.length===0 && <p style={{ fontSize:13.5,color:"#94a3b8",textAlign:"center",padding:"16px 0" }}>Aucune décision enregistrée</p>}
                 {decisions.map((d:any,i:number)=>(
                   <div key={i} style={{ display:"flex",gap:10,padding:"8px 10px",borderRadius:8,background:"#f8fafc",marginBottom:6,border:"1px solid rgba(255,255,255,0.06)" }}>
                     <div style={{ width:28,height:28,borderRadius:6,background:"#f3e8ff",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0 }}>
                       <MessageSquare size={12} color="#2563eb"/>
                     </div>
                     <div style={{ flex:1,minWidth:0 }}>
-                      <div style={{ fontSize:12,color:"#1e293b",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",fontWeight:500 }}>{d.title??d.decision??d.description??"Décision"}</div>
-                      <div style={{ fontSize:11.5,color:"#94a3b8",marginTop:2 }}>
+                      <div style={{ fontSize:13.5,color:"#1e293b",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",fontWeight:500 }}>{d.title??d.decision??d.description??"Décision"}</div>
+                      <div style={{ fontSize:13,color:"#94a3b8",marginTop:2 }}>
                         {d.date??""} {d.owner??"·"} {d.status??""}
                       </div>
                     </div>
@@ -402,22 +402,22 @@ export default function RainbowPage() {
 
               {/* Équipe projet */}
               <div style={{ background:"#ffffff",border:"1px solid #e2e8f0",borderRadius:12,padding:"16px 20px" }}>
-                <div style={{ fontSize:12.5,color:"#64748b",textTransform:"uppercase",letterSpacing:"1px",marginBottom:12 }}>👥 Équipe projet</div>
+                <div style={{ fontSize:13.5,color:"#64748b",textTransform:"uppercase",letterSpacing:"1px",marginBottom:12 }}>👥 Équipe projet</div>
                 {members.length===0 && (
                   <div style={{ textAlign:"center",padding:"16px 0" }}>
                     <Users size={28} color="#cbd5e1" style={{ marginBottom:8 }}/>
-                    <p style={{ fontSize:12,color:"#94a3b8" }}>Aucun membre ajouté</p>
+                    <p style={{ fontSize:13.5,color:"#94a3b8" }}>Aucun membre ajouté</p>
                   </div>
                 )}
                 {/* Chef de projet */}
                 {project.chef_de_projet && (
                   <div style={{ display:"flex",alignItems:"center",gap:10,padding:"8px 10px",borderRadius:8,background:"#fffbeb",border:"1px solid rgba(245,158,11,0.15)",marginBottom:8 }}>
                     <div style={{ width:32,height:32,borderRadius:"50%",background:"linear-gradient(135deg,#f59e0b,#d97706)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0 }}>
-                      <span style={{ fontSize:13,fontWeight:900,color:"#fff" }}>{project.chef_de_projet[0].toUpperCase()}</span>
+                      <span style={{ fontSize:14,fontWeight:900,color:"#fff" }}>{project.chef_de_projet[0].toUpperCase()}</span>
                     </div>
                     <div>
-                      <div style={{ fontSize:12,fontWeight:700,color:"#1e293b" }}>{project.chef_de_projet}</div>
-                      <div style={{ fontSize:11.5,color:"#b45309" }}>👑 Chef de Projet</div>
+                      <div style={{ fontSize:13.5,fontWeight:700,color:"#1e293b" }}>{project.chef_de_projet}</div>
+                      <div style={{ fontSize:13,color:"#b45309" }}>👑 Chef de Projet</div>
                     </div>
                   </div>
                 )}
@@ -427,13 +427,13 @@ export default function RainbowPage() {
                   return (
                     <div key={i} style={{ display:"flex",alignItems:"center",gap:10,padding:"7px 10px",borderRadius:8,background:"#f8fafc",marginBottom:5 }}>
                       <div style={{ width:28,height:28,borderRadius:"50%",background:`linear-gradient(135deg,${c}88,${c})`,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0 }}>
-                        <span style={{ fontSize:12.5,fontWeight:700,color:"#fff" }}>{(m.email?.[0]??"?").toUpperCase()}</span>
+                        <span style={{ fontSize:13.5,fontWeight:700,color:"#fff" }}>{(m.email?.[0]??"?").toUpperCase()}</span>
                       </div>
                       <div style={{ flex:1,minWidth:0 }}>
-                        <div style={{ fontSize:12,color:"#1e293b",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap" }}>{m.email}</div>
-                        <div style={{ fontSize:11.5,color:c,fontWeight:600 }}>{m.role}</div>
+                        <div style={{ fontSize:13.5,color:"#1e293b",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap" }}>{m.email}</div>
+                        <div style={{ fontSize:13,color:c,fontWeight:600 }}>{m.role}</div>
                       </div>
-                      <span style={{ fontSize:11.5,padding:"2px 6px",borderRadius:4,background:c+"22",color:c,fontWeight:600,flexShrink:0 }}>{m.status}</span>
+                      <span style={{ fontSize:13,padding:"2px 6px",borderRadius:4,background:c+"22",color:c,fontWeight:600,flexShrink:0 }}>{m.status}</span>
                     </div>
                   )
                 })}
@@ -443,18 +443,18 @@ export default function RainbowPage() {
             {/* ── COMMENTAIRE GOUVERNANCE ── */}
             <div style={{ background:"#ffffff",border:"1px solid #e2e8f0",borderRadius:12,padding:"16px 20px" }}>
               <div style={{ display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:10 }}>
-                <div style={{ fontSize:12.5,color:"#64748b",textTransform:"uppercase",letterSpacing:"1px" }}>💬 Commentaire de gouvernance</div>
+                <div style={{ fontSize:13.5,color:"#64748b",textTransform:"uppercase",letterSpacing:"1px" }}>💬 Commentaire de gouvernance</div>
                 <button className="no-print" onClick={()=>editComment?saveComment():setEditComment(true)}
-                  style={{ fontSize:12.5,padding:"4px 12px",borderRadius:6,border:"1px solid rgba(255,255,255,0.15)",background:"#e2e8f0",color:"#1e293b",cursor:"pointer" }}>
+                  style={{ fontSize:13.5,padding:"4px 12px",borderRadius:6,border:"1px solid rgba(255,255,255,0.15)",background:"#e2e8f0",color:"#1e293b",cursor:"pointer" }}>
                   {editComment?"💾 Sauvegarder":"✏️ Modifier"}
                 </button>
               </div>
               {editComment ? (
                 <textarea value={comment} onChange={e=>setComment(e.target.value)}
-                  style={{ width:"100%",background:"#f1f5f9",border:"1px solid rgba(255,255,255,0.15)",borderRadius:8,padding:"12px",color:"#1e293b",fontSize:13,lineHeight:1.6,resize:"vertical",minHeight:80,outline:"none",fontFamily:"inherit",boxSizing:"border-box" }}
+                  style={{ width:"100%",background:"#f1f5f9",border:"1px solid rgba(255,255,255,0.15)",borderRadius:8,padding:"12px",color:"#1e293b",fontSize:14,lineHeight:1.6,resize:"vertical",minHeight:80,outline:"none",fontFamily:"inherit",boxSizing:"border-box" }}
                   placeholder="Saisissez un commentaire pour la gouvernance (points d'attention, décisions, orientations)..."/>
               ) : (
-                <p style={{ fontSize:13,color:comment?"#1e293b":"#cbd5e1",lineHeight:1.6,margin:0,fontStyle:comment?"normal":"italic" }}>
+                <p style={{ fontSize:14,color:comment?"#1e293b":"#cbd5e1",lineHeight:1.6,margin:0,fontStyle:comment?"normal":"italic" }}>
                   {comment || "Aucun commentaire — cliquez sur Modifier pour ajouter un commentaire de gouvernance"}
                 </p>
               )}
@@ -462,7 +462,7 @@ export default function RainbowPage() {
 
             {/* Footer */}
             <div style={{ textAlign:"center",paddingTop:8,borderTop:"1px solid #e2e8f0" }}>
-              <span style={{ fontSize:12.5,color:"#cbd5e1" }}>
+              <span style={{ fontSize:13.5,color:"#cbd5e1" }}>
                 PMO AI Studio · Rapport RAINBOW · {project.name} · {new Date().toLocaleDateString("fr-FR")} {new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}
               </span>
             </div>
