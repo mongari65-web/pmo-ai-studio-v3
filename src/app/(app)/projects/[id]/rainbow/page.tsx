@@ -234,7 +234,7 @@ export default function RainbowPage() {
               </div>
             </div>
             {/* Score + Alertes + Météo + Tendance */}
-            <div style={{ display:"flex",flexDirection:"column",gap:10,alignItems:"stretch",width:300 }}>
+            <div style={{ display:"flex",flexDirection:"column",gap:10,alignItems:"stretch",width:"100%",maxWidth:300 }}>
               <div style={{ textAlign:"center",background:"#ffffff",borderRadius:16,padding:"14px 24px",boxShadow:"0 4px 20px rgba(0,0,0,0.1)",border:`2px solid ${ragColor}` }}>
                 <div style={{ fontSize:52,fontWeight:900,color:ragColor,lineHeight:1 }}>{score}<span style={{ fontSize:18,color:"#64748b",fontWeight:600 }}> / 100</span></div>
                 <div style={{ fontSize:14,color:"#475569",marginTop:4,fontWeight:600 }}>Score santé</div>

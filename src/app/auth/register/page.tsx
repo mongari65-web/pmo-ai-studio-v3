@@ -47,7 +47,7 @@ export default function RegisterPage() {
 
   return (
     <div style={{ minHeight:"100vh", background:"var(--bg)", display:"flex", alignItems:"center", justifyContent:"center", fontFamily:"'Inter',-apple-system,sans-serif" }}>
-      <div style={{ width:420 }}>
+      <div style={{ width:"100%", maxWidth:420, padding:"0 16px", boxSizing:"border-box" }}>
         <div style={{ textAlign:"center", marginBottom:32 }}>
           <div style={{ width:56, height:56, borderRadius:14, background:"linear-gradient(135deg,#185FA5,#3C3489)", display:"flex", alignItems:"center", justifyContent:"center", fontSize:28, fontWeight:800, color:"#fff", margin:"0 auto 14px" }}>P</div>
           <h1 style={{ fontSize:22, fontWeight:700, color:"var(--text-1)", margin:"0 0 6px" }}>PMO AI Studio</h1>

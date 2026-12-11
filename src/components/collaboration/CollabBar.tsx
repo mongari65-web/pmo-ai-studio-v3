@@ -91,7 +91,7 @@ export default function CollabBar({ projectId, toolType, projectName }: CollabBa
       {panel && (
         <div style={{
           position: "absolute", top: "110%", right: 0, zIndex: 200,
-          width: 340, background: "#0f172a", border: "1px solid #1e293b",
+          width: "min(340px, calc(100vw - 24px))", background: "#0f172a", border: "1px solid #1e293b",
           borderRadius: 14, boxShadow: "0 20px 60px rgba(0,0,0,0.5)", overflow: "hidden"
         }}>
           {/* Header */}
