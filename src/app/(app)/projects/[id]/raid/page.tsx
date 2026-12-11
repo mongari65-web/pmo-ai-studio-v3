@@ -198,7 +198,7 @@ export default function RAIDPage() {
         {/* Tableau */}
         {filtered.length > 0 && (
           <div style={{ overflowX: "auto", borderRadius: 12, border: "1px solid var(--border)" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
+            <table className="raid-table" style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
               <thead>
                 <tr style={{ background: "var(--bg)" }}>
                   {["Catégorie", "Priorité", "Titre & Description", "Responsable", "Échéance", "Statut", "Mitigation", ""].map(h => (

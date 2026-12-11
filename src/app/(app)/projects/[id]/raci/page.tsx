@@ -275,7 +275,7 @@ export default function RACIPage() {
         {/* Matrice */}
         {rows.length > 0 && (
           <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, overflow:"auto", marginBottom:14 }}>
-            <table style={{ width:"100%", borderCollapse:"collapse", fontSize:13.5 }}>
+            <table className="raci-table" style={{ width:"100%", borderCollapse:"collapse", fontSize:13.5 }}>
               <thead>
                 <tr style={{ background:"var(--bg)" }}>
                   <th style={{ padding:"10px 12px", textAlign:"left", fontSize:13, fontWeight:700, color:"var(--text-3)", borderBottom:"2px solid var(--border)", whiteSpace:"nowrap", minWidth:80 }}>PHASE</th>

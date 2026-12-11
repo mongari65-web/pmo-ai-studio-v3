@@ -240,4 +240,20 @@ input[type="password"] {
   main .tool-card[style] { padding: 12px !important; }
   main .tool-ic[style] { width: 56px !important; height: 56px !important; margin-bottom: 8px !important; }
   main .tool-ic svg { width: 36px; height: 36px; }
+  /* RAID : chaque ligne du tableau devient une carte */
+  main table.raid-table, main table.raid-table tbody { display: block; width: 100%; overflow: visible; }
+  main table.raid-table thead { display: none; }
+  main table.raid-table tr { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 12px 12px 10px; }
+  main table.raid-table td { display: block; padding: 0 !important; min-width: 0 !important; max-width: none !important; border: 0; }
+  main table.raid-table td:nth-child(1) { order: 1; }
+  main table.raid-table td:nth-child(2) { order: 2; }
+  main table.raid-table td:nth-child(6) { order: 3; }
+  main table.raid-table td:nth-child(8) { order: 4; margin-left: auto; }
+  main table.raid-table td:nth-child(3) { order: 5; flex: 0 0 100%; }
+  main table.raid-table td:nth-child(4) { order: 6; }
+  main table.raid-table td:nth-child(5) { order: 7; }
+  main table.raid-table td:nth-child(7) { order: 8; flex: 0 0 100%; }
+  main table.raid-table td input, main table.raid-table td select, main table.raid-table td textarea { font-size: 16px !important; }
+  /* RACI : la colonne Activité reste visible pendant le défilement */
+  main table.raci-table th:nth-child(2), main table.raci-table td:nth-child(2) { position: sticky; left: 0; z-index: 2; background: var(--bg-card); min-width: 130px !important; max-width: 150px; }
 }
