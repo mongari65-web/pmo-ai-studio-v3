@@ -1,9 +1,10 @@
 "use client"
-import React, { useState, useEffect } from "react"
+import React, { useState, useEffect, useSyncExternalStore } from "react"
+import Link from "next/link"
 import { LogoIcon } from "@/components/ui/LogoSVG"
 import Sidebar from "@/components/layout/Sidebar"
 import { useTheme } from "@/hooks/useTheme"
-import { Sun, Moon, CaretUp, CaretDown } from "@phosphor-icons/react"
+import { Sun, Moon, CaretUp, CaretDown, SealCheck } from "@phosphor-icons/react"
 
 const INSPIRE = [
   "Un bon CP anticipe, il ne subit pas.",
@@ -60,109 +61,156 @@ const S: Record<string,string> = {
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const { theme, toggle: toggleTheme } = useTheme()
   // En-tête : grand (photo entière) ou réduit (bande fine) — choix mémorisé
-  const [collapsed, setCollapsed] = useState(false)
-  useEffect(() => { try { setCollapsed(localStorage.getItem("pmo-banner") === "min") } catch {} }, [])
-  const toggleBanner = () => setCollapsed(c => { const n = !c; try { localStorage.setItem("pmo-banner", n ? "min" : "max") } catch {} return n })
-  const dotColor = collapsed ? "#2F6FED" : "#F59E0B"
+  const collapsed = useSyncExternalStore(
+    cb => { window.addEventListener("pmo-banner", cb); window.addEventListener("storage", cb); return () => { window.removeEventListener("pmo-banner", cb); window.removeEventListener("storage", cb) } },
+    () => { try { return localStorage.getItem("pmo-banner") === "min" } catch { return false } },
+    () => false
+  )
+  const toggleBanner = () => { try { localStorage.setItem("pmo-banner", collapsed ? "max" : "min") } catch {} window.dispatchEvent(new Event("pmo-banner")) }
+  const dotColor = "#2F6FED"
   const socials = (
               <div style={{ display:"flex", gap:6 }}>
               {SOCIALS.map(s => (
                 <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" title={s.label}
-                  style={{ width:34, height:34, borderRadius:8, background:collapsed?"rgba(255,255,255,0.12)":"rgba(123,94,255,0.1)", border:collapsed?"1px solid rgba(255,255,255,0.25)":"1px solid rgba(123,94,255,0.3)", display:"flex", alignItems:"center", justifyContent:"center", color:collapsed?"rgba(255,255,255,0.85)":"#3B3A6B", textDecoration:"none", transition:"all 0.15s" }}
-                  onMouseEnter={e=>{const el=e.currentTarget as HTMLAnchorElement;el.style.background=collapsed?"rgba(255,255,255,0.25)":"rgba(123,94,255,0.22)";el.style.transform="translateY(-2px)"}}
-                  onMouseLeave={e=>{const el=e.currentTarget as HTMLAnchorElement;el.style.background=collapsed?"rgba(255,255,255,0.12)":"rgba(123,94,255,0.1)";el.style.transform="translateY(0)"}}>
+                  style={{ width:34, height:34, borderRadius:8, background:"rgba(255,255,255,0.12)", border:"1px solid rgba(255,255,255,0.25)", display:"flex", alignItems:"center", justifyContent:"center", color:"rgba(255,255,255,0.85)", textDecoration:"none", transition:"all 0.15s" }}
+                  onMouseEnter={e=>{const el=e.currentTarget as HTMLAnchorElement;el.style.background="rgba(255,255,255,0.25)";el.style.transform="translateY(-2px)"}}
+                  onMouseLeave={e=>{const el=e.currentTarget as HTMLAnchorElement;el.style.background="rgba(255,255,255,0.12)";el.style.transform="translateY(0)"}}>
                   <span dangerouslySetInnerHTML={{ __html: s.svg }}/>
                 </a>
               ))}
               </div>
   )
+  const themeBtn = (
+                <button onClick={toggleTheme} title={theme==="light"?"Passer en thème sombre":"Passer en thème clair"} aria-label="Changer de thème"
+                  style={{ display:"flex", alignItems:"center", gap:8, height:40, padding:"0 14px", borderRadius:10, background:"rgba(232,194,106,0.2)", border:"1.5px solid #E8C26A", color:"#F3D58A", fontSize:13, fontWeight:600, cursor:"pointer", fontFamily:"inherit", transition:"all 0.2s" }}
+                  onMouseEnter={e=>{e.currentTarget.style.background="rgba(232,194,106,0.36)"}}
+                  onMouseLeave={e=>{e.currentTarget.style.background="rgba(232,194,106,0.2)"}}>
+                  {theme==="light" ? <Moon size={24} weight="duotone"/> : <Sun size={24} weight="duotone"/>}
+                  <span>{theme==="light" ? "Thème sombre" : "Thème clair"}</span>
+                </button>
+  )
+  const methods = (
+    <>
+                <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:2 }}>
+                  <svg width="28" height="20" viewBox="0 0 28 20" fill="none"><path d="M2 3 L8 13 L14 17 L20 13 L26 3" stroke="#A9C8FF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><circle cx="14" cy="17" r="2" fill="#A9C8FF"/><circle cx="2" cy="3" r="1.5" fill="#2F6FED"/><circle cx="26" cy="3" r="1.5" fill="#2F6FED"/></svg>
+                  <span style={{ fontSize:collapsed?8:10, color:"rgba(255,255,255,0.45)" }}>Cycle V</span>
+                </div>
+                <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:2 }}>
+                  <svg width="28" height="20" viewBox="0 0 28 20" fill="none"><rect x="1" y="1" width="10" height="4" rx="1" fill="#5B8DD9" opacity="0.85"/><rect x="5" y="7" width="10" height="4" rx="1" fill="#5B8DD9" opacity="0.7"/><rect x="9" y="13" width="10" height="4" rx="1" fill="#5B8DD9" opacity="0.55"/></svg>
+                  <span style={{ fontSize:collapsed?8:10, color:"rgba(255,255,255,0.45)" }}>Waterfall</span>
+                </div>
+                <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:2 }}>
+                  <svg width="28" height="20" viewBox="0 0 28 20" fill="none"><path d="M3 10 C3 5 9 1 14 1 C19 1 25 5 25 10 C25 15 19 19 14 19 C9 19 3 15 3 10" stroke="#22c55e" strokeWidth="1.5" fill="none"/><path d="M10 1.5 C7 5 7 15 10 18.5" stroke="#22c55e" strokeWidth="1" fill="none" opacity="0.5"/><path d="M3 10 L25 10" stroke="#22c55e" strokeWidth="1" opacity="0.4"/></svg>
+                  <span style={{ fontSize:collapsed?8:10, color:"rgba(255,255,255,0.45)" }}>Agile</span>
+                </div>
+                <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:2 }}>
+                  <svg width="28" height="20" viewBox="0 0 28 20" fill="none"><path d="M3 18 C3 10 8 2 14 2 C20 2 25 10 25 18" stroke="#f59e0b" strokeWidth="1.5" fill="none" strokeLinecap="round"/><rect x="10" y="13" width="8" height="5" rx="1" fill="rgba(245,158,11,0.2)" stroke="#f59e0b" strokeWidth="1"/><circle cx="14" cy="2" r="1.5" fill="#f59e0b"/></svg>
+                  <span style={{ fontSize:collapsed?8:10, color:"rgba(255,255,255,0.45)" }}>Scrum</span>
+                </div>
+                <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:2 }}>
+                  <svg width="28" height="20" viewBox="0 0 28 20" fill="none"><rect x="1" y="1" width="7" height="18" rx="1.5" fill="rgba(239,68,68,0.15)" stroke="#ef4444" strokeWidth="1"/><rect x="10" y="1" width="7" height="13" rx="1.5" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" strokeWidth="1"/><rect x="19" y="1" width="7" height="9" rx="1.5" fill="rgba(34,197,94,0.15)" stroke="#22c55e" strokeWidth="1"/></svg>
+                  <span style={{ fontSize:collapsed?8:10, color:"rgba(255,255,255,0.45)" }}>Kanban</span>
+                </div>
+                <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:2 }}>
+                  <svg width="28" height="20" viewBox="0 0 28 20" fill="none"><polygon points="14,1 27,7 27,15 14,19 1,15 1,7" fill="rgba(47,111,237,0.15)" stroke="#2F6FED" strokeWidth="1.5"/><circle cx="14" cy="10" r="2.5" fill="#2F6FED"/></svg>
+                  <span style={{ fontSize:collapsed?8:10, color:"rgba(255,255,255,0.45)" }}>PRINCE2</span>
+                </div>
+    </>
+  )
   return (
     <div style={{ display:"flex", height:"100vh", background:"var(--bg)", overflow:"hidden" }}>
       <div className="no-print"><Sidebar/></div>
       <div style={{ flex:1, display:"flex", flexDirection:"column", overflow:"hidden" }}>
-        <div className="no-print" style={collapsed
-          ? { position:"relative", width:"100%", height:130, flexShrink:0, overflow:"hidden" }
-          : { position:"relative", width:"100%", aspectRatio:"3.232 / 1", minHeight:340, maxHeight:440, flexShrink:0, overflow:"hidden", background:"linear-gradient(135deg,#F3EFFF 0%,#E4EEFF 100%)" }}>
-          {collapsed ? (
-            <>
-              <img src="/banner-header.jpg" alt="" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", objectPosition:"center 55%", filter:"brightness(0.7) saturate(1.1)" }}/>
-              <div style={{ position:"absolute", inset:0, background:"linear-gradient(90deg,rgba(123,94,255,0.92) 0%,rgba(59,130,246,0.55) 50%,rgba(59,130,246,0.75) 100%)" }}/>
-            </>
-          ) : (
-            <img src="/banner-header.jpg" alt="Pilotage de projet : ville, transports, industrie et salle de pilotage" style={{ position:"absolute", top:0, right:0, width:"55%", height:"100%", objectFit:"cover", borderLeft:"4px solid #fff" }}/>
-          )}
-          <div style={collapsed
-            ? { position:"absolute", inset:0, display:"flex", alignItems:"center", justifyContent:"space-between", padding:"0 28px" }
-            : { position:"absolute", top:0, left:0, bottom:0, width:"45%", display:"flex", flexDirection:"column", alignItems:"flex-start", justifyContent:"flex-start", gap:16, padding:"22px 28px 0" }}>
-            {!collapsed && socials}
+        {collapsed ? (
+        <div className="no-print" style={{ position:"relative", width:"100%", height:130, flexShrink:0, overflow:"hidden" }}>
+          <img src="/banner-header.jpg" alt="" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", objectPosition:"center 55%", filter:"brightness(0.7) saturate(1.1)" }}/>
+          <div style={{ position:"absolute", inset:0, background:"linear-gradient(90deg,rgba(123,94,255,0.92) 0%,rgba(59,130,246,0.55) 50%,rgba(59,130,246,0.75) 100%)" }}/>
+          <div style={{ position:"absolute", inset:0, display:"flex", alignItems:"center", justifyContent:"space-between", padding:"0 28px" }}>
             <div style={{ display:"flex", alignItems:"center", gap:14 }}>
-              <div style={{ width:collapsed?46:84, height:collapsed?46:84, flexShrink:0 }}><LogoIcon size={collapsed?46:84}/></div>
+              <div style={{ width:46, height:46, flexShrink:0 }}><LogoIcon size={46}/></div>
               <div>
                 <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:4 }}>
-                  <div style={{ fontSize:20, fontWeight:700, color:collapsed?"#fff":"#1a1a2e" }}>PMO AI Studio</div>
-                  <div style={{ background:collapsed?"rgba(47,111,237,0.25)":"rgba(123,94,255,0.12)", border:collapsed?"1px solid rgba(47,111,237,0.5)":"1px solid rgba(123,94,255,0.35)", borderRadius:4, padding:"1px 7px", fontSize:10, color:collapsed?"#A9C8FF":"#5B3FE0" }}>standards de gestion de projet</div>
+                  <div style={{ fontSize:20, fontWeight:700, color:"#fff" }}>PMO AI Studio</div>
+                  <div style={{ background:"rgba(47,111,237,0.25)", border:"1px solid rgba(47,111,237,0.5)", borderRadius:4, padding:"1px 7px", fontSize:10, color:"#A9C8FF" }}>standards de gestion de projet</div>
                 </div>
-                <div style={{ fontSize:15, fontWeight:500, color:collapsed?"#E0DEFF":"#4B4A7A", letterSpacing:"0.3px", marginBottom:6 }}>
+                <div style={{ fontSize:15, fontWeight:500, color:"#E0DEFF", letterSpacing:"0.3px", marginBottom:6 }}>
                   {"Pilotez"}<span style={{ color:dotColor }}>.</span>{" Apprenez"}<span style={{ color:dotColor }}>.</span>{" Excellez"}<span style={{ color:dotColor }}>.</span>
                 </div>
-                <InspirePhrase light={!collapsed}/>
+                <InspirePhrase/>
               </div>
             </div>
-            <div style={{ display:"flex", flexDirection:"column", alignItems:collapsed?"flex-end":"flex-start", gap:8 }}>
-              <div style={{ display:"flex", alignItems:"center", gap:10, flexWrap:"wrap" }}>
-                <button onClick={toggleTheme} title={theme==="light"?"Passer en thème sombre":"Passer en thème clair"} aria-label="Changer de thème"
-                  style={{ display:"flex", alignItems:"center", gap:8, height:40, padding:"0 14px", marginRight:10, borderRadius:10, background:collapsed?"rgba(232,194,106,0.2)":"rgba(232,194,106,0.35)", border:collapsed?"1.5px solid #E8C26A":"1.5px solid #C9A24A", color:collapsed?"#F3D58A":"#7A5A0A", fontSize:13, fontWeight:600, cursor:"pointer", fontFamily:"inherit", transition:"all 0.2s" }}
-                  onMouseEnter={e=>{e.currentTarget.style.background="rgba(232,194,106,0.36)"}}
-                  onMouseLeave={e=>{e.currentTarget.style.background=collapsed?"rgba(232,194,106,0.2)":"rgba(232,194,106,0.35)"}}>
-                  {theme==="light" ? <Moon size={24} weight="duotone"/> : <Sun size={24} weight="duotone"/>}
-                  <span>{theme==="light" ? "Thème sombre" : "Thème clair"}</span>
-                </button>
-                <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:2 }}>
-                  <svg width="28" height="20" viewBox="0 0 28 20" fill="none"><path d="M2 3 L8 13 L14 17 L20 13 L26 3" stroke="#A9C8FF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/><circle cx="14" cy="17" r="2" fill="#A9C8FF"/><circle cx="2" cy="3" r="1.5" fill="#2F6FED"/><circle cx="26" cy="3" r="1.5" fill="#2F6FED"/></svg>
-                  <span style={{ fontSize:collapsed?8:10, color:collapsed?"rgba(255,255,255,0.45)":"#4B4A7A" }}>Cycle V</span>
-                </div>
-                <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:2 }}>
-                  <svg width="28" height="20" viewBox="0 0 28 20" fill="none"><rect x="1" y="1" width="10" height="4" rx="1" fill="#5B8DD9" opacity="0.85"/><rect x="5" y="7" width="10" height="4" rx="1" fill="#5B8DD9" opacity="0.7"/><rect x="9" y="13" width="10" height="4" rx="1" fill="#5B8DD9" opacity="0.55"/></svg>
-                  <span style={{ fontSize:collapsed?8:10, color:collapsed?"rgba(255,255,255,0.45)":"#4B4A7A" }}>Waterfall</span>
-                </div>
-                <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:2 }}>
-                  <svg width="28" height="20" viewBox="0 0 28 20" fill="none"><path d="M3 10 C3 5 9 1 14 1 C19 1 25 5 25 10 C25 15 19 19 14 19 C9 19 3 15 3 10" stroke="#22c55e" strokeWidth="1.5" fill="none"/><path d="M10 1.5 C7 5 7 15 10 18.5" stroke="#22c55e" strokeWidth="1" fill="none" opacity="0.5"/><path d="M3 10 L25 10" stroke="#22c55e" strokeWidth="1" opacity="0.4"/></svg>
-                  <span style={{ fontSize:collapsed?8:10, color:collapsed?"rgba(255,255,255,0.45)":"#4B4A7A" }}>Agile</span>
-                </div>
-                <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:2 }}>
-                  <svg width="28" height="20" viewBox="0 0 28 20" fill="none"><path d="M3 18 C3 10 8 2 14 2 C20 2 25 10 25 18" stroke="#f59e0b" strokeWidth="1.5" fill="none" strokeLinecap="round"/><rect x="10" y="13" width="8" height="5" rx="1" fill="rgba(245,158,11,0.2)" stroke="#f59e0b" strokeWidth="1"/><circle cx="14" cy="2" r="1.5" fill="#f59e0b"/></svg>
-                  <span style={{ fontSize:collapsed?8:10, color:collapsed?"rgba(255,255,255,0.45)":"#4B4A7A" }}>Scrum</span>
-                </div>
-                <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:2 }}>
-                  <svg width="28" height="20" viewBox="0 0 28 20" fill="none"><rect x="1" y="1" width="7" height="18" rx="1.5" fill="rgba(239,68,68,0.15)" stroke="#ef4444" strokeWidth="1"/><rect x="10" y="1" width="7" height="13" rx="1.5" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" strokeWidth="1"/><rect x="19" y="1" width="7" height="9" rx="1.5" fill="rgba(34,197,94,0.15)" stroke="#22c55e" strokeWidth="1"/></svg>
-                  <span style={{ fontSize:collapsed?8:10, color:collapsed?"rgba(255,255,255,0.45)":"#4B4A7A" }}>Kanban</span>
-                </div>
-                <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:2 }}>
-                  <svg width="28" height="20" viewBox="0 0 28 20" fill="none"><polygon points="14,1 27,7 27,15 14,19 1,15 1,7" fill="rgba(47,111,237,0.15)" stroke="#2F6FED" strokeWidth="1.5"/><circle cx="14" cy="10" r="2.5" fill="#2F6FED"/></svg>
-                  <span style={{ fontSize:collapsed?8:10, color:collapsed?"rgba(255,255,255,0.45)":"#4B4A7A" }}>PRINCE2</span>
-                </div>
+            <div style={{ display:"flex", flexDirection:"column", alignItems:"flex-end", gap:8 }}>
+              <div style={{ display:"flex", alignItems:"center", gap:10 }}>
+                {themeBtn}
+                {methods}
               </div>
-              {collapsed && socials}
+              {socials}
             </div>
           </div>
-          {!collapsed && (
-            <div style={{ position:"absolute", left:28, bottom:26, width:"calc(45% - 48px)" }}>
-              <div style={{ fontFamily:"'Space Grotesk', Inter, sans-serif", fontSize:26, fontWeight:800, lineHeight:1.12, letterSpacing:"-0.5px", background:"linear-gradient(90deg,#7B5EFF 0%,#3B82F6 55%,#EC4899 100%)", WebkitBackgroundClip:"text", backgroundClip:"text", color:"transparent", WebkitTextFillColor:"transparent" }}>
-                Prise en main de vos projets, étape par étape
-              </div>
-              <div style={{ marginTop:8, fontSize:13.5, fontWeight:500, lineHeight:1.4, color:"#3B3A6B" }}>
-                <b style={{ color:"#5B3FE0" }}>Apprenez en pilotant</b> : guide de pilotage de projet pour <b style={{ color:"#5B3FE0" }}>chefs de projet</b> et <b style={{ color:"#5B3FE0" }}>directeurs de projet</b>, juniors et seniors.
+          <button onClick={toggleBanner} title="Agrandir l'en-tête" aria-label="Agrandir l'en-tête"
+            style={{ position:"absolute", bottom:14, right:14, width:34, height:34, borderRadius:"50%", background:"rgba(11,18,32,0.7)", border:"1px solid rgba(255,255,255,0.5)", color:"#fff", display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer" }}>
+            <CaretDown size={18} weight="bold"/>
+          </button>
+        </div>
+        ) : (
+        <div className="no-print" style={{ position:"relative", width:"100%", height:"clamp(400px, 35vw, 480px)", flexShrink:0, overflow:"hidden", background:"#0B1220" }}>
+          <img src="/banner-header.jpg" alt="Pilotage de projet : ville, transports, industrie et salle de pilotage" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", objectPosition:"center 55%" }}/>
+          <div style={{ position:"absolute", left:28, top:24, bottom:30, width:"clamp(340px, 31%, 440px)", display:"flex", flexDirection:"column", justifyContent:"space-between", padding:"22px 26px", borderRadius:22, background:"rgba(14,24,48,0.58)", border:"1px solid rgba(255,255,255,0.28)", backdropFilter:"blur(14px)", WebkitBackdropFilter:"blur(14px)", boxShadow:"0 10px 40px rgba(0,0,0,0.35)" }}>
+            <div style={{ display:"flex", alignItems:"center", gap:12 }}>
+              <div style={{ width:46, height:46, flexShrink:0 }}><LogoIcon size={46}/></div>
+              <div>
+                <div style={{ fontSize:18, fontWeight:700, color:"#fff", lineHeight:1.1 }}>PMO AI Studio</div>
+                <div style={{ marginTop:5, display:"inline-block", background:"rgba(123,94,255,0.35)", border:"1px solid rgba(169,200,255,0.6)", borderRadius:12, padding:"1px 9px", fontSize:10, letterSpacing:"0.6px", color:"#D6E4FF" }}>PILOTAGE AUGMENTÉ</div>
               </div>
             </div>
-          )}
-          <button onClick={toggleBanner} title={collapsed?"Agrandir l'en-tête":"Réduire l'en-tête"} aria-label={collapsed?"Agrandir l'en-tête":"Réduire l'en-tête"}
-            style={{ position:"absolute", bottom:14, right:14, width:34, height:34, borderRadius:"50%", background:"rgba(11,18,32,0.7)", border:"1px solid rgba(255,255,255,0.5)", color:"#fff", display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer" }}>
-            {collapsed ? <CaretDown size={18} weight="bold"/> : <CaretUp size={18} weight="bold"/>}
+            <div>
+              <div style={{ fontFamily:"'Space Grotesk', Inter, sans-serif", fontSize:"clamp(26px, 2.5vw, 34px)", fontWeight:800, lineHeight:1.1, letterSpacing:"-0.5px", color:"#fff" }}>
+                Ne subissez plus la trajectoire.
+                <span style={{ display:"block", background:"linear-gradient(90deg,#A78BFA 0%,#60A5FA 55%,#F472B6 100%)", WebkitBackgroundClip:"text", backgroundClip:"text", color:"transparent", WebkitTextFillColor:"transparent" }}>Prenez les commandes.</span>
+              </div>
+              <div style={{ marginTop:12, fontSize:13, lineHeight:1.5, color:"rgba(235,240,255,0.92)" }}>
+                <b style={{ color:"#fff" }}>Prise en main de vos projets, étape par étape.</b> Apprenez en pilotant : le guide des chefs de projet et directeurs de projet, juniors et seniors.
+              </div>
+            </div>
+            <div style={{ display:"flex", gap:10, flexWrap:"wrap" }}>
+              <Link href="/dashboard" style={{ display:"inline-flex", alignItems:"center", gap:6, height:38, padding:"0 18px", borderRadius:19, background:"linear-gradient(90deg,#7B5EFF,#3B82F6)", color:"#fff", fontSize:12.5, fontWeight:600, textDecoration:"none" }}>Démarrer le pilotage <span aria-hidden>→</span></Link>
+              <Link href="/guide" style={{ display:"inline-flex", alignItems:"center", gap:6, height:38, padding:"0 18px", borderRadius:19, background:"rgba(255,255,255,0.12)", border:"1px solid rgba(255,255,255,0.55)", color:"#fff", fontSize:12.5, fontWeight:600, textDecoration:"none" }}>Explorer le guide <span aria-hidden>›</span></Link>
+            </div>
+          </div>
+          <div style={{ position:"absolute", top:16, right:16, display:"flex", flexDirection:"column", alignItems:"flex-end", gap:8 }}>
+            <div style={{ display:"flex", alignItems:"center", gap:12, flexWrap:"wrap", justifyContent:"flex-end", padding:"8px 14px", borderRadius:26, background:"rgba(14,24,48,0.6)", border:"1px solid rgba(255,255,255,0.28)", backdropFilter:"blur(10px)", WebkitBackdropFilter:"blur(10px)" }}>
+              {themeBtn}
+              {methods}
+            </div>
+            <div style={{ padding:"6px 8px", borderRadius:12, background:"rgba(14,24,48,0.6)", border:"1px solid rgba(255,255,255,0.28)", backdropFilter:"blur(10px)", WebkitBackdropFilter:"blur(10px)" }}>{socials}</div>
+            <div style={{ width:390, maxWidth:"100%", padding:"14px 16px", borderRadius:18, background:"rgba(14,24,48,0.62)", border:"1px solid rgba(255,255,255,0.28)", backdropFilter:"blur(12px)", WebkitBackdropFilter:"blur(12px)" }}>
+              <div style={{ display:"flex", alignItems:"center", gap:14 }}>
+                <img src="/fondateur.jpg" alt="Abdelhafid TOUIL" style={{ width:84, height:84, borderRadius:"50%", objectFit:"cover", border:"3px solid #E8C26A", flexShrink:0 }}/>
+                <div style={{ minWidth:0 }}>
+                  <div style={{ fontSize:16, fontWeight:700, color:"#fff", lineHeight:1.15 }}>Abdelhafid TOUIL</div>
+                  <div style={{ marginTop:3, fontSize:11.5, lineHeight:1.35, color:"rgba(225,232,248,0.95)" }}>Chef de projet transverse MOA et technique</div>
+                  <div style={{ marginTop:5, fontSize:12.5, fontWeight:600, color:"#F3D58A" }}>22 ans d'expérience</div>
+                </div>
+              </div>
+              <div style={{ display:"flex", flexWrap:"wrap", gap:6, marginTop:12 }}>
+                {[["PMP","#F97316"],["PRINCE2","#A855F7"],["SAFe 6","#22C55E"],["DASM","#3B82F6"],["AgilePM","#14B8A6"],["DevOps","#EC4899"]].map(([n,c]) => (
+                  <span key={n} style={{ display:"inline-flex", alignItems:"center", gap:4, height:24, padding:"0 9px 0 6px", borderRadius:12, background:c+"33", border:"1px solid "+c, color:"#fff", fontSize:11, fontWeight:600 }}>
+                    <SealCheck size={14} weight="fill" color={c}/>{n}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <InspirePhrase/>
+          </div>
+          <button onClick={toggleBanner} title="Réduire l'en-tête" aria-label="Réduire l'en-tête"
+            style={{ position:"absolute", bottom:16, right:14, width:34, height:34, borderRadius:"50%", background:"rgba(11,18,32,0.7)", border:"1px solid rgba(255,255,255,0.5)", color:"#fff", display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer" }}>
+            <CaretUp size={18} weight="bold"/>
           </button>
           <div style={{ position:"absolute", left:0, right:0, bottom:0, height:6, display:"flex" }}>
             {["#ef4444","#f59e0b","#22c55e","#3b82f6","#ec4899"].map(c => <div key={c} style={{ flex:1, background:c }}/>)}
           </div>
         </div>
+        )}
         <main style={{ flex:1, overflowY:"auto", background:"var(--bg)" }}>{children}</main>
       </div>
     </div>
