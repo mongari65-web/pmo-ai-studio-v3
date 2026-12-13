@@ -448,8 +448,8 @@ export default function PERTPage() {
               <div style={{ display:"flex", gap:6, flexWrap:"wrap", alignItems:"center" }}>
                 {criticalPath.map((t, i) => (
                   <div key={t.id} style={{ display:"flex", alignItems:"center", gap:4 }}>
-                    <div style={{ background:"#ef4444", borderRadius:8, padding:"4px 12px", fontSize:13, fontWeight:700, color:"#fff" }}>
-                      {t.id}<br/><span style={{ fontSize:13, fontWeight:400 }}>{t.name.slice(0,12)}</span>
+                    <div style={{ background:"#ef4444", borderRadius:8, padding:"4px 12px", fontSize:13, fontWeight:700, color:"#fff", maxWidth:240 }}>
+                      {t.id}<br/><span style={{ fontSize:13, fontWeight:400 }}>{t.name}</span>
                     </div>
                     {i < criticalPath.length-1 && <span style={{ color:"var(--c-red)", fontSize:16, fontWeight:700 }}>→</span>}
                   </div>

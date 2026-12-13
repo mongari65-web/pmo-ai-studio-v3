@@ -281,3 +281,24 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
 @media (max-width: 768px) {
   input, select, textarea { font-size: 16px !important; }
 }
+
+/* Mobile : OKR, Sprint, Décisions, rangées de boutons des outils, dates */
+@media (max-width: 768px) {
+  /* rangée de boutons en tête des outils (Export, Gamma AI, Historique...) : alignée à gauche, sur toute la largeur */
+  main .tool-actions[style] { justify-content: flex-start !important; width: 100%; }
+  /* OKR : l'objectif passe sur deux lignes (titre puis progression et boutons), le KR aussi (texte puis valeurs) */
+  main .okr-head[style] { flex-wrap: wrap; row-gap: 8px; }
+  main .okr-head > div:nth-child(2) { flex: 1 1 calc(100% - 60px) !important; }
+  main .okr-head > div:nth-child(3) { text-align: left !important; }
+  main .okr-head > div:nth-child(4) { margin-left: auto; }
+  main .okr-kr[style] { flex-wrap: wrap; row-gap: 6px; }
+  main .okr-kr > span:nth-child(2), main .okr-kr > input:nth-child(2) { flex: 1 1 calc(100% - 44px) !important; min-width: 0; }
+  main .okr-kr > div { margin-left: 38px; flex-wrap: wrap; }
+  /* Sprint : titre de sprint puis chiffres dessous ; story = titre pleine largeur puis badges */
+  main .sp-head[style] { flex-wrap: wrap; row-gap: 10px; }
+  main .sp-head > div:first-child { flex: 1 1 100% !important; }
+  main .sp-story[style] { flex-wrap: wrap; row-gap: 6px; }
+  main .sp-story > span:nth-child(2) { flex: 1 1 100% !important; order: -1; }
+  /* champs date : ne dépassent plus de leur carte sur iPhone */
+  main input[type="date"], main input[type="time"] { min-width: 0; max-width: 100%; width: 100%; }
+}

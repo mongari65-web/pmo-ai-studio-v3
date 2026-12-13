@@ -120,7 +120,7 @@ export default function DecisionsPage() {
 
         {/* Filtres */}
         <div style={{ display:"flex", gap:8, marginBottom:14, flexWrap:"wrap" }}>
-          <div style={{ display:"flex", gap:4 }}>
+          <div style={{ display:"flex", flexWrap:"wrap", gap:4 }}>
             {["all","Ouverte","En cours","Appliquée","Annulée"].map(s => (
               <button key={s} onClick={() => setFilterStatus(s)}
                 style={{ padding:"5px 12px", borderRadius:20, fontSize:13.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(filterStatus===s?"var(--primary)":"var(--border)"), background:filterStatus===s?"var(--primary-bg)":"transparent", color:filterStatus===s?"var(--primary-light)":"var(--text-3)" }}>
@@ -128,7 +128,7 @@ export default function DecisionsPage() {
               </button>
             ))}
           </div>
-          <div style={{ display:"flex", gap:4 }}>
+          <div style={{ display:"flex", flexWrap:"wrap", gap:4 }}>
             {["all","Critique","Élevé","Moyen","Faible"].map(i => (
               <button key={i} onClick={() => setFilterImpact(i)}
                 style={{ padding:"5px 12px", borderRadius:20, fontSize:13.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(filterImpact===i?"var(--primary)":"var(--border)"), background:filterImpact===i?"var(--primary-bg)":"transparent", color:filterImpact===i?"var(--primary-light)":"var(--text-3)" }}>
