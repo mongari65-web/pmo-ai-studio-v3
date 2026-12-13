@@ -132,3 +132,32 @@ export function occupancyPct(assigned: number, capacity: number): number {
   if (capacity > 0.001) return Math.round(Math.min((assigned / capacity) * 100, 200))
   return assigned > 0.001 ? 200 : 0
 }
+
+/** Disponibilité d'une personne sur une période : jours libres par semaine (capacité moins charge affectée). */
+export function availability(member: Member, absences: Absence[], assignments: Assignment[], start: string, end: string) {
+  const mine = assignments.filter(a => a.member_id === member.id)
+  const weeks = mondaysBetween(start, end).map(monday => {
+    const cap = weekCapacity(member, absences, monday)
+    const used = weekAssigned(mine, monday)
+    return { monday, cap, used, free: Math.max(0, cap - used) }
+  })
+  const minFree = weeks.length ? Math.min(...weeks.map(w => w.free)) : 0
+  const avgFree = weeks.length ? weeks.reduce((x, w) => x + w.free, 0) / weeks.length : 0
+  return { weeks, minFree, avgFree }
+}
+
+/** Semaines en surcharge pour toute l'équipe sur les N prochaines semaines. */
+export function upcomingOverloads(members: Member[], absences: Absence[], assignments: Assignment[], weeksAhead = 4) {
+  const start = mondayOf(todayIso())
+  const out: { name: string; monday: string; assigned: number; capacity: number }[] = []
+  for (const m of members) {
+    const mine = assignments.filter(a => a.member_id === m.id)
+    for (let i = 0; i < weeksAhead; i++) {
+      const monday = addDays(start, i * 7)
+      const assigned = weekAssigned(mine, monday)
+      const capacity = weekCapacity(m, absences, monday)
+      if (loadLevel(assigned, capacity) === "over") out.push({ name: m.name, monday, assigned, capacity })
+    }
+  }
+  return out
+}

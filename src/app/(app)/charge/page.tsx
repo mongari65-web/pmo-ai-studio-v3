@@ -11,14 +11,15 @@ import { ChevronLeft, ChevronRight, ChevronDown, ChevronUp, AlertTriangle, Arrow
 import {
   Member, Absence, Assignment, LEVEL_STYLE, LINE_COLORS,
   addDays, mondayOf, todayIso, shortDate, isHoliday, weekDays,
-  weekCapacity, weekAssigned, loadLevel, fmtDays, occupancyPct,
+  weekCapacity, weekAssigned, loadLevel, fmtDays, occupancyPct, availability,
 } from "@/lib/equipe"
 
-type Tab = "synthese" | "personnes" | "projets"
+type Tab = "synthese" | "personnes" | "projets" | "libres"
 const TABS: { key: Tab; label: string }[] = [
   { key: "synthese", label: "Synthèse" },
   { key: "personnes", label: "Par personne" },
   { key: "projets", label: "Par projet" },
+  { key: "libres", label: "Qui est libre ?" },
 ]
 const WEEKS = 12
 type Proj = { id: string; name: string; status: string }
@@ -48,6 +49,10 @@ export default function ChargePortefeuillePage() {
   const [from, setFrom] = useState(() => mondayOf(todayIso()))
   const [hidden, setHidden] = useState<string[]>([])
   const [open, setOpen] = useState<string[]>([])
+  const [qStart, setQStart] = useState(() => addDays(mondayOf(todayIso()), 7))
+  const [qEnd, setQEnd] = useState(() => addDays(mondayOf(todayIso()), 7 + 27))
+  const [qDays, setQDays] = useState(3)
+  const [qSkill, setQSkill] = useState("")
 
   const load = useCallback(async () => {
     const [m, a, s, p] = await Promise.all([
@@ -131,6 +136,16 @@ export default function ChargePortefeuillePage() {
     const people = new Set(list.map(a => a.member_id)).size
     return { p, cells, people, total: cells.reduce((x, y) => x + y, 0) }
   }), [activeProjects, shownIds, assignments, weeks])
+
+  const libres = useMemo(() => {
+    if (!qStart || !qEnd || qEnd < qStart) return []
+    const needle = qSkill.trim().toLowerCase()
+    return members
+      .filter(m => !needle || (m.role ?? "").toLowerCase().includes(needle) || m.skills.some(k => k.toLowerCase().includes(needle)))
+      .map(m => ({ m, ...availability(m, absences, assignments, qStart, qEnd) }))
+      .map(x => ({ ...x, fits: x.minFree + 0.001 >= qDays }))
+      .sort((a, b) => Number(b.fits) - Number(a.fits) || b.minFree - a.minFree || b.avgFree - a.avgFree)
+  }, [members, absences, assignments, qStart, qEnd, qDays, qSkill])
 
   const empty = !loading && !missingTables && members.length === 0
   const ready = !loading && !missingTables && !empty
@@ -359,6 +374,46 @@ export default function ChargePortefeuillePage() {
                   ))}
                   <span>Touche une personne pour voir sa charge projet par projet.</span>
                 </div>
+              </div>
+            )}
+
+            {/* ---------- QUI EST LIBRE ---------- */}
+            {tab === "libres" && (
+              <div>
+                <div style={{ ...card, display: "flex", flexWrap: "wrap", gap: 12, alignItems: "flex-end", marginBottom: 14 }}>
+                  <label style={{ fontSize: 13, color: "var(--text-3)", display: "grid", gap: 4 }}>Du
+                    <input type="date" value={qStart} onChange={e => setQStart(e.target.value)} style={{ padding: "7px 9px", border: "1px solid var(--border)", borderRadius: 7, background: "var(--bg)", color: "var(--text-1)", fontFamily: "inherit" }} />
+                  </label>
+                  <label style={{ fontSize: 13, color: "var(--text-3)", display: "grid", gap: 4 }}>Au
+                    <input type="date" value={qEnd} onChange={e => setQEnd(e.target.value)} style={{ padding: "7px 9px", border: "1px solid var(--border)", borderRadius: 7, background: "var(--bg)", color: "var(--text-1)", fontFamily: "inherit" }} />
+                  </label>
+                  <label style={{ fontSize: 13, color: "var(--text-3)", display: "grid", gap: 4 }}>Jours par semaine nécessaires
+                    <input type="number" min={0.5} max={5} step={0.5} value={qDays} onChange={e => setQDays(Number(e.target.value) || 0)} style={{ width: 90, padding: "7px 9px", border: "1px solid var(--border)", borderRadius: 7, background: "var(--bg)", color: "var(--text-1)", fontFamily: "inherit" }} />
+                  </label>
+                  <label style={{ fontSize: 13, color: "var(--text-3)", display: "grid", gap: 4, flex: "1 1 160px" }}>Compétence ou rôle (facultatif)
+                    <input value={qSkill} onChange={e => setQSkill(e.target.value)} placeholder="ex. testeur, Java" style={{ padding: "7px 9px", border: "1px solid var(--border)", borderRadius: 7, background: "var(--bg)", color: "var(--text-1)", fontFamily: "inherit" }} />
+                  </label>
+                </div>
+                {qEnd < qStart && <div style={{ color: "#dc2626", fontSize: 13.5, marginBottom: 10 }}>La date de fin doit être après la date de début.</div>}
+                <div style={{ display: "grid", gap: 8 }}>
+                  {libres.map(x => (
+                    <div key={x.m.id} style={{ ...card, padding: 12, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10, borderColor: x.fits ? "rgba(54,179,126,0.5)" : "var(--border)" }}>
+                      <div style={{ flex: "1 1 180px", minWidth: 0 }}>
+                        <div style={{ fontWeight: 700, color: "var(--text-1)" }}>{x.m.name}</div>
+                        <div style={{ fontSize: 12.5, color: "var(--text-3)" }}>{x.m.role || "Rôle non renseigné"}{x.m.skills.length ? " · " + x.m.skills.join(", ") : ""}</div>
+                      </div>
+                      <div style={{ fontSize: 13, color: "var(--text-2)" }}>
+                        Libre en moyenne <b>{fmtDays(x.avgFree)} j</b> / semaine<br />
+                        Au plus juste <b>{fmtDays(x.minFree)} j</b> / semaine
+                      </div>
+                      <span style={{ padding: "4px 10px", borderRadius: 20, fontSize: 12.5, fontWeight: 700, background: x.fits ? "rgba(54,179,126,0.16)" : "rgba(226,75,74,0.14)", color: x.fits ? "#1f9d6b" : "#dc2626" }}>
+                        {x.fits ? "Disponible" : "Pas assez de jours"}
+                      </span>
+                    </div>
+                  ))}
+                  {libres.length === 0 && <div style={{ ...card, color: "var(--text-3)", fontSize: 13.5 }}>Aucune personne ne correspond.</div>}
+                </div>
+                <div style={{ marginTop: 10, fontSize: 12.5, color: "var(--text-3)" }}>La disponibilité tient compte des congés, jours fériés et affectations sur tous les projets actifs.</div>
               </div>
             )}
 

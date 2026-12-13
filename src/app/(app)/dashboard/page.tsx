@@ -10,6 +10,7 @@ import { BETA_MODE } from "@/lib/beta"
 import { createClient } from "@/lib/supabase/client"
 import AppLayout from "@/components/layout/AppLayout"
 import Link from "next/link"
+import TeamOverloadAlert from "@/components/dashboard/TeamOverloadAlert"
 import { Plus, FolderKanban, Target, DollarSign, Bell, AlertTriangle, Clock, CheckCircle2, Wand2, ArrowRight, TrendingUp, Activity, Calendar, ChevronDown } from "lucide-react"
 import { projectColor } from "@/lib/projectColor"
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, ReferenceLine } from "recharts"
@@ -189,6 +190,8 @@ export default function DashboardPage() {
             </Link>
           </div>
         </div>
+
+        <TeamOverloadAlert />
 
         {/* Sélecteur projet */}
         <div style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:14, padding:"12px 16px" }}>
