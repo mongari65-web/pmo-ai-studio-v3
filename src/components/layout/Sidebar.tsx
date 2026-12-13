@@ -7,7 +7,7 @@ import { useAccess } from "@/hooks/useAccess"
 import { BETA_MODE, BETA_AI_CALLS, closedFeatureForPath } from "@/lib/beta"
 import { useRouter } from "next/navigation"
 import { useState, useEffect } from "react"
-import { LayoutDashboard, FolderKanban, Wand2, BarChart3, Bell, Settings, LogOut, ChevronLeft, ChevronRight, X, GraduationCap, Package, Lock, Brain, Users, Briefcase, Building2, CalendarRange, Target, Map, Zap, BookOpen, Share2, Compass, Lightbulb, Megaphone, MessageSquare, LifeBuoy, ShieldCheck } from "lucide-react"
+import { LayoutDashboard, FolderKanban, Wand2, BarChart3, Bell, Settings, LogOut, ChevronLeft, ChevronRight, X, GraduationCap, Package, Lock, Brain, Users, Briefcase, Building2, CalendarRange, Target, Map, Zap, BookOpen, Share2, Compass, Lightbulb, Megaphone, MessageSquare, LifeBuoy, ShieldCheck, Download } from "lucide-react"
 
 // Groupes sidebar (regroupement logique ; "match" = pages voisines rattachées à la même entrée)
 const NAV_GROUPS: { label: string | null; items: any[] }[] = [
@@ -63,6 +63,7 @@ const NAV_GROUPS: { label: string | null; items: any[] }[] = [
 ]
 const BOT = [
   { href:"/notifications", icon:Bell,     label:"Notifications", badge:true },
+  { href:"/exports",       icon:Download, label:"Mes exports" },
   { href:"/settings",      icon:Settings, label:"Mon compte" },
 ]
 // Limites IA par plan (miroir de src/lib/ia-quota.ts, côté client)

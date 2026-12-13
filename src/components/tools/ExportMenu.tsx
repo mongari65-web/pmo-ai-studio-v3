@@ -2,6 +2,7 @@
 import { useState, useRef, useEffect } from "react"
 import { useAccess } from "@/hooks/useAccess"
 import { BETA_MODE } from "@/lib/beta"
+import { logExport } from "@/lib/exportLog"
 import {
   Download, FileSpreadsheet, FileText, MonitorPlay,
   Mail, HardDrive, Bookmark, Image, FileJson,
@@ -211,6 +212,7 @@ function SendModal({ isOpen, onClose, config }: SendModalProps) {
 
       setSentTo(email)
       setStep("success")
+      logExport({ format: "Email (" + (format === "excel" ? "Excel" : "CSV") + ")", title: config.title, projectId: config.projectId, projectName: config.projectName, toolType: config.toolType })
     } catch (e: any) {
       setError(e.message)
       setStep("error")
@@ -379,7 +381,11 @@ export default function ExportMenu({ config }: ExportMenuProps) {
 
   const run = async (key: string, fn: () => Promise<void>|void) => {
     setLoading(key)
-    try { await fn() } finally { setLoading(null); setOpen(false) }
+    try {
+      await fn()
+      const item = ACTIONS.flatMap(g => g.items).find(i => i.key === key)
+      if (key !== "gmail") logExport({ format: item?.label ?? key, title: config.title, projectId: config.projectId, projectName: config.projectName, toolType: config.toolType })
+    } finally { setLoading(null); setOpen(false) }
   }
 
   const ACTIONS = [
