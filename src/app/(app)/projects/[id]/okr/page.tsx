@@ -127,7 +127,7 @@ export default function OKRPage() {
 
         {/* Filtres + bouton */}
         <div style={{ display:"flex", gap:8, marginBottom:16, alignItems:"center", flexWrap:"wrap" }}>
-          <div style={{ display:"flex", gap:4 }}>
+          <div style={{ display:"flex", gap:4, flexWrap:"wrap" }}>
             {["all",...QUARTERS].map(q => (
               <button key={q} onClick={() => setFilterQ(q)}
                 style={{ padding:"5px 12px", borderRadius:20, fontSize:13.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(filterQ===q?"var(--primary)":"var(--border)"), background:filterQ===q?"var(--primary-bg)":"transparent", color:filterQ===q?"var(--primary-light)":"var(--text-3)" }}>
@@ -205,7 +205,7 @@ export default function OKRPage() {
             return (
               <div key={obj.id} style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:12, overflow:"hidden" }}>
                 {/* Obj header */}
-                <div style={{ padding:"12px 16px", borderBottom:"1px solid var(--border)", display:"flex", alignItems:"center", gap:12 }}>
+                <div className="okr-head" style={{ padding:"12px 16px", borderBottom:"1px solid var(--border)", display:"flex", alignItems:"center", gap:12 }}>
                   <div style={{ width:44, height:44, borderRadius:10, background:pColor+"22", border:"2px solid "+pColor, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
                     <Target size={18} style={{ color:pColor }}/>
                   </div>
@@ -230,7 +230,7 @@ export default function OKRPage() {
                     ) : (
                       <>
                         <div style={{ fontSize:13, fontWeight:800, color:"var(--text-1)", marginBottom:2 }}>{obj.title}</div>
-                        <div style={{ display:"flex", gap:8, fontSize:13, color:"var(--text-3)" }}>
+                        <div style={{ display:"flex", flexWrap:"wrap", gap:"2px 10px", fontSize:13, color:"var(--text-3)" }}>
                           <span><Emo e="📅"/> {obj.quarter}</span>
                           <span><Emo e="🏷️"/> {obj.category}</span>
                           {obj.owner && <span><Emo e="👤"/> {obj.owner}</span>}
@@ -261,7 +261,7 @@ export default function OKRPage() {
                     const kPct = progress(kr)
                     const kColor = progressColor(kPct)
                     return (
-                      <div key={kr.id} style={{ display:"flex", alignItems:"center", gap:10, padding:"6px 0", borderBottom:ki<obj.keyResults.length-1?"1px solid var(--border)":"none" }}>
+                      <div key={kr.id} className="okr-kr" style={{ display:"flex", alignItems:"center", gap:10, padding:"6px 0", borderBottom:ki<obj.keyResults.length-1?"1px solid var(--border)":"none" }}>
                         <span style={{ fontSize:13, fontWeight:700, color:"var(--text-3)", flexShrink:0, minWidth:28 }}>KR{ki+1}</span>
                         {editingObj===obj.id ? (
                           <input value={kr.text} onChange={e=>saveObjs(objectives.map(o=>o.id!==obj.id?o:{...o,keyResults:o.keyResults.map(k=>k.id===kr.id?{...k,text:e.target.value}:k)}))}

@@ -148,7 +148,7 @@ export default function OKRGlobalPage() {
 
         {/* Filtres + vue */}
         <div style={{ display:"flex", gap:8, alignItems:"center", flexWrap:"wrap" }}>
-          <div style={{ display:"flex", gap:4 }}>
+          <div style={{ display:"flex", gap:4, flexWrap:"wrap" }}>
             {["all",...quarters].map(q => (
               <button key={q} onClick={()=>setFilterQ(q)}
                 style={{ padding:"5px 12px", borderRadius:20, fontSize:13.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(filterQ===q?"var(--primary)":"var(--border)"), background:filterQ===q?"var(--primary-bg)":"transparent", color:filterQ===q?"var(--primary-light)":"var(--text-3)" }}>
@@ -156,7 +156,7 @@ export default function OKRGlobalPage() {
               </button>
             ))}
           </div>
-          <div style={{ display:"flex", gap:4 }}>
+          <div style={{ display:"flex", gap:4, flexWrap:"wrap" }}>
             {["all",...CATEGORIES].map(c => (
               <button key={c} onClick={()=>setFilterCat(c)}
                 style={{ padding:"5px 10px", borderRadius:20, fontSize:13, fontWeight:500, cursor:"pointer", border:"1px solid "+(filterCat===c?(CAT_COLORS[c]||"var(--primary)"):"var(--border)"), background:filterCat===c?(CAT_COLORS[c]||"var(--primary)")+"22":"transparent", color:filterCat===c?(CAT_COLORS[c]||"var(--primary-light)"):"var(--text-3)" }}>

@@ -418,7 +418,7 @@ export default function SprintPage() {
               )}
               {current && (
                 <div style={{background:"var(--bg-card)",border:"1px solid var(--border)",borderRadius:12,padding:"14px 16px"}}>
-                  <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:12,paddingBottom:10,borderBottom:"1px solid var(--border)"}}>
+                  <div className="sp-head" style={{display:"flex",alignItems:"center",gap:10,marginBottom:12,paddingBottom:10,borderBottom:"1px solid var(--border)"}}>
                     <div style={{flex:1}}>
                       <div style={{fontSize:15,fontWeight:800,color:"var(--primary-light)"}}>Sprint {current.num} — {current.goal}</div>
                       <div style={{fontSize:13.5,color:"var(--text-3)",marginTop:2}}>{current.startDate} → {current.endDate}</div>
@@ -435,7 +435,7 @@ export default function SprintPage() {
                   {/* Stories du sprint */}
                   <div style={{display:"flex",flexDirection:"column",gap:5}}>
                     {current.stories.map((s,i) => (
-                      <div key={s.id} style={{display:"flex",alignItems:"center",gap:8,padding:"8px 10px",background:"var(--bg)",borderRadius:7,border:"1px solid var(--border)"}}>
+                      <div key={s.id} className="sp-story" style={{display:"flex",alignItems:"center",gap:8,padding:"8px 10px",background:"var(--bg)",borderRadius:7,border:"1px solid var(--border)"}}>
                         <span style={{fontSize:12,padding:"1px 6px",borderRadius:4,background:PRI_CFG[s.priority]?.color+"22",color:PRI_CFG[s.priority]?.color,fontWeight:700,flexShrink:0}}>{s.priority}</span>
                         <span style={{fontSize:13,color:"var(--text-1)",flex:1}}>{s.title}</span>
                         {s.testType && <span style={{fontSize:12,padding:"1px 6px",borderRadius:4,background:TEST_CFG[s.testType]?.bg,color:TEST_CFG[s.testType]?.color,fontWeight:700}}>{s.testType}</span>}

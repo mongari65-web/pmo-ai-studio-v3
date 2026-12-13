@@ -122,7 +122,7 @@ export default function ToolLayout({
         </div>
 
         {/* Actions */}
-        <div style={{ display:"flex", alignItems:"center", gap:8, flexWrap:"wrap", justifyContent:"flex-end" }}>
+        <div className="tool-actions" style={{ display:"flex", alignItems:"center", gap:8, flexWrap:"wrap", justifyContent:"flex-end" }}>
 
           {/* QuotaBadge */}
           {onGenerate && <QuotaBadge/>}
