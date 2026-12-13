@@ -18,13 +18,17 @@ export default function GettingStartedChecklist() {
   const supabase = useMemo(() => createClient(), [])
   const [ready, setReady] = useState(false)
   const [hidden, setHidden] = useState(true)
+  const [forced, setForced] = useState(false)
   const [min, setMin] = useState(false)
   const [firstProject, setFirstProject] = useState<string | null>(null)
   const [done, setDone] = useState({ project: false, tool: false, team: false, assign: false, profile: false })
 
   useEffect(() => {
     const t = setTimeout(async () => {
-      setHidden(read(KEY_HIDDEN) === "1")
+      // ?checklist=1 dans l'adresse : force l'affichage (test, ou pour la revoir)
+      const force = new URLSearchParams(window.location.search).get("checklist") === "1"
+      setForced(force)
+      setHidden(force ? false : read(KEY_HIDDEN) === "1")
       setMin(read(KEY_MIN) === "1")
       const { data: auth } = await supabase.auth.getUser()
       const uid = auth.user?.id
@@ -66,7 +70,7 @@ export default function GettingStartedChecklist() {
   const total = steps.length
   const next = steps.find(s => !s.done)
 
-  if (!ready || hidden || nb === total) return null
+  if (!ready || hidden || (nb === total && !forced)) return null
   const close = () => { write(KEY_HIDDEN, "1"); setHidden(true) }
   const toggle = () => { write(KEY_MIN, min ? "0" : "1"); setMin(!min) }
 

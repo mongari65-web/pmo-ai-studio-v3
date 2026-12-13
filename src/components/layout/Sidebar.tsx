@@ -162,7 +162,7 @@ export default function Sidebar({ mobile = false, open = false, onClose }: { mob
           </div>
         )}
         <LI onClick={onClose} href="/changelog" icon={Megaphone} label="Nouveautés" active={isActive("/changelog")} collapsed={col}/>
-        <LI onClick={onClose} href="mailto:contact@pmoai.studio?subject=Avis%20sur%20PMO%20AI%20Studio" icon={MessageSquare} label={BETA_MODE?"Donner mon avis":"Nous écrire"} active={false} collapsed={col}/>
+        <LI onClick={onClose} href="/feedback" icon={MessageSquare} label={BETA_MODE?"Donner mon avis":"Nous écrire"} active={isActive("/feedback")} collapsed={col}/>
         <LI onClick={onClose} href="/contact" icon={LifeBuoy} label="Centre d'aide" active={isActive("/contact")} collapsed={col}/>
         <button onClick={logout} style={{ display:"flex", alignItems:"center", gap:10, padding:col?"9px 0":"8px 10px", justifyContent:col?"center":"flex-start", borderRadius:"var(--r8)", border:"none", background:"transparent", cursor:"pointer", fontSize:13, color:"var(--danger)", width:"100%", marginTop:2, transition:"all 0.12s" }}
           title={col?"Déconnexion":""}
