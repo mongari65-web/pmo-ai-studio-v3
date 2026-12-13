@@ -11,6 +11,7 @@ import { createClient } from "@/lib/supabase/client"
 import AppLayout from "@/components/layout/AppLayout"
 import Link from "next/link"
 import TeamOverloadAlert from "@/components/dashboard/TeamOverloadAlert"
+import GettingStartedChecklist from "@/components/dashboard/GettingStartedChecklist"
 import { Plus, FolderKanban, Target, DollarSign, Bell, AlertTriangle, Clock, CheckCircle2, Wand2, ArrowRight, TrendingUp, Activity, Calendar, ChevronDown } from "lucide-react"
 import { projectColor } from "@/lib/projectColor"
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, ReferenceLine } from "recharts"
@@ -191,6 +192,7 @@ export default function DashboardPage() {
           </div>
         </div>
 
+        <GettingStartedChecklist />
         <TeamOverloadAlert />
 
         {/* Sélecteur projet */}
