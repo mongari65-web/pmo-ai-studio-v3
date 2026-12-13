@@ -1,7 +1,7 @@
 "use client"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { LayoutDashboard, Users, BarChart3, Shield, LogOut, ChevronRight, CreditCard, Bell, Settings, TrendingUp, Lock } from "lucide-react"
+import { LayoutDashboard, Users, BarChart3, Shield, LogOut, ChevronRight, CreditCard, Bell, Settings, TrendingUp, Lock, MessageSquare } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 import { useRouter } from "next/navigation"
 
@@ -11,6 +11,7 @@ const NAV = [
   { href: "/admin/subscriptions", icon: CreditCard,      label: "Abonnements",      group: "revenue" },
   { href: "/admin/revenue",       icon: TrendingUp,      label: "Revenue",          group: "revenue" },
   { href: "/admin/notifications", icon: Bell,            label: "Notifications",    group: "outils" },
+  { href: "/admin/feedback",      icon: MessageSquare,   label: "Avis",             group: "outils" },
   { href: "/admin/emails",        icon: Bell,            label: "Emails",           group: "outils" },
   { href: "/admin/config",        icon: Settings,        label: "Configuration",    group: "outils" },
   { href: "/admin/stats",         icon: BarChart3,       label: "Statistiques",     group: "outils" },
