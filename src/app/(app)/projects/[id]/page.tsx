@@ -67,7 +67,7 @@ const TOOLS = [
   { key:"sprint",       label:"Sprint Review",  icon:"🔄",  desc:"Revue de sprint",          color:"#22c55e" },
   { key:"equipe-charge", label:"Équipe et charge", icon:"👥", desc:"Plan de charge, absences", color:"#5EEAD4" },
   { key:"members",      label:"Inviter Membre", icon:"👥",  desc:"Collaborateurs",        color:"var(--primary)" },
-  { key:"scrum-guide",  label:"Guide Scrum",    icon:"🔄",  desc:"Guide interactif",color:"#22c55e" },
+  { key:"scrum-guide",  label:"Guide Agile",     icon:"🔄",  desc:"Guide interactif",color:"#22c55e" },
   { key:"fiche-mission",label:"Fiche Mission",  icon:"📋",  desc:"Cadrage 1 page",        color:"#1e3a5f" },
   { key:"rainbow",      label:"Page RAINBOW",   icon:"🌈",  desc:"Rapport gouvernance",   color:"var(--primary-dark)" },
   { key:"codir",        label:"Rapport CODIR",  icon:"📊",  desc:"Comité de pilotage",    color:"#312e81" },

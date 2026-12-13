@@ -16,8 +16,9 @@ export interface Article {
 export const CATEGORIES = [
   { id:"all",          label:"Tous",           emoji:"📚", color:"#7B5EFF" },
   { id:"pmo",          label:"PMO & PMBOK",    emoji:"📊", color:"#7B5EFF" },
-  { id:"agile",        label:"Agile & Scrum",  emoji:"🔄", color:"#22c55e" },
+  { id:"agile",        label:"Agile",          emoji:"🔄", color:"#22c55e" },
   { id:"devops",       label:"DevOps",         emoji:"⚙️", color:"#3b82f6" },
+  { id:"toc",          label:"TOC et chaîne critique", emoji:"⛓️", color:"#14b8a6" },
   { id:"ia",           label:"IA & Outils",    emoji:"🤖", color:"#f97316" },
   { id:"leadership",   label:"Leadership",     emoji:"🎯", color:"#ef4444" },
   { id:"certification",label:"Certification",  emoji:"🎓", color:"#f59e0b" },

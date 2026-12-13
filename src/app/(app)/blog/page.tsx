@@ -1,5 +1,5 @@
 "use client"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import PublicBlogLayout from "@/components/layout/PublicBlogLayout"
 import Link from "next/link"
 import { Search, Clock, ArrowRight, Star, Zap } from "lucide-react"
@@ -8,6 +8,15 @@ import { ARTICLES, CATEGORIES } from "@/lib/blog-data"
 export default function BlogPage() {
   const [search, setSearch]   = useState("")
   const [cat, setCat]         = useState("all")
+
+  // Permet d'ouvrir le blog directement sur un thème : /blog?cat=devops
+  useEffect(() => {
+    const t = setTimeout(() => {
+      const c = new URLSearchParams(window.location.search).get("cat")
+      if (c && CATEGORIES.some(x => x.id === c)) setCat(c)
+    }, 0)
+    return () => clearTimeout(t)
+  }, [])
 
   const filtered = ARTICLES.filter(a =>
     (cat === "all" || a.category === cat) &&
@@ -154,7 +163,7 @@ export default function BlogPage() {
           {filtered.length === 0 && (
             <div style={{ textAlign:"center", padding:"60px 20px" }}>
               <div style={{ fontSize:40, marginBottom:12 }}>🔍</div>
-              <p style={{ color:"var(--text-2)", fontSize:14 }}>Aucun article trouvé pour "{search}"</p>
+              <p style={{ color:"var(--text-2)", fontSize:14 }}>{search ? <>Aucun article trouvé pour &quot;{search}&quot;</> : "Les articles de ce thème arrivent bientôt."}</p>
             </div>
           )}
 

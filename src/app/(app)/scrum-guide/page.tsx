@@ -203,7 +203,7 @@ function ScrumGuideContent() {
         {/* Header */}
         <div>
           <p style={{ fontSize:13, color:"var(--text-3)", textTransform:"uppercase", letterSpacing:"1px", margin:"0 0 4px" }}>// GUIDE INTERACTIF</p>
-          <h1 style={{ fontSize:22, fontWeight:800, color:"var(--text-1)", margin:0 }}>Guide Scrum — Agile / SAFe</h1>
+          <h1 style={{ fontSize:22, fontWeight:800, color:"var(--text-1)", margin:0 }}>Guide Agile — Scrum / SAFe</h1>
           <p style={{ fontSize:13, color:"var(--text-3)", margin:"4px 0 0" }}>Cliquez sur les zones de l'image ou sur les onglets pour explorer chaque cérémonie</p>
         </div>
 

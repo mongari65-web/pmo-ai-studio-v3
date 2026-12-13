@@ -7,7 +7,7 @@ import { useAccess } from "@/hooks/useAccess"
 import { BETA_MODE, BETA_AI_CALLS, closedFeatureForPath } from "@/lib/beta"
 import { useRouter } from "next/navigation"
 import { useState, useEffect } from "react"
-import { LayoutDashboard, FolderKanban, Wand2, BarChart3, Bell, Settings, LogOut, ChevronLeft, ChevronRight, X, GraduationCap, Package, Lock, Brain, Users, Briefcase, Building2, CalendarRange, Target, Map, Zap, BookOpen, Share2, Compass, Lightbulb, Megaphone, MessageSquare, LifeBuoy, ShieldCheck, Download } from "lucide-react"
+import { LayoutDashboard, FolderKanban, Wand2, BarChart3, Bell, Settings, LogOut, ChevronLeft, ChevronRight, X, GraduationCap, Package, Lock, Brain, Users, Briefcase, Building2, CalendarRange, Target, Map, Zap, BookOpen, Share2, Compass, Lightbulb, Megaphone, MessageSquare, LifeBuoy, ShieldCheck, Download, Workflow, Route } from "lucide-react"
 
 // Groupes sidebar (regroupement logique ; "match" = pages voisines rattachées à la même entrée)
 const NAV_GROUPS: { label: string | null; items: any[] }[] = [
@@ -20,7 +20,17 @@ const NAV_GROUPS: { label: string | null; items: any[] }[] = [
     ]
   },
   {
-    label: "Pilotage multi-projets",
+    label: "Pilotage de projet",
+    items: [
+      { href:"/templates",  icon:Package,   label:"Templates Pro", pro:true },
+      { href:"/propale",    icon:Briefcase, label:"Propale / Contrat", hl:true },
+      { href:"/ressources", icon:Users,     label:"Ressources et charge" },
+      { href:"/members",    icon:Share2,    label:"Équipe et partage", match:["/members","/share"] },
+      { href:"/clients",    icon:Building2, label:"Clients" },
+    ]
+  },
+  {
+    label: "Programmes et portefeuille",
     items: [
       { href:"/portfolio",  icon:BarChart3,     label:"Portfolio RAG" },
       { href:"/charge",     icon:Users,         label:"Charge portefeuille" },
@@ -30,34 +40,16 @@ const NAV_GROUPS: { label: string | null; items: any[] }[] = [
     ]
   },
   {
-    label: "Outils",
+    label: "Se former",
     items: [
-      { href:"/templates",  icon:Package,   label:"Templates Pro", pro:true },
-      { href:"/propale",    icon:Briefcase, label:"Propale / Contrat", hl:true },
-      { href:"/ressources", icon:Users,     label:"Ressources et charge" },
-      { href:"/clients",    icon:Building2, label:"Clients" },
-    ]
-  },
-  {
-    label: "Collaboration",
-    items: [
-      { href:"/members", icon:Share2, label:"Équipe et partage", match:["/members","/share"] },
-    ]
-  },
-  {
-    label: "Apprendre",
-    items: [
-      { href:"/nouveau-pm",          icon:Compass,   label:"Guide Nouveau PM" },
-      { href:"/scrum-guide",         icon:Zap,       label:"Guide Scrum" },
-      { href:"/conseils-management", icon:Lightbulb, label:"Conseils Management" },
-      { href:"/blog",                icon:BookOpen,  label:"Blog PMO" },
-    ]
-  },
-  {
-    label: "Certifications",
-    items: [
-      { href:"/simulateur-certif", icon:GraduationCap, label:"Certification PMP", hl:true, pro:true, match:["/simulateur-certif","/quiz-certif"] },
-      { href:"/disc",              icon:Brain,         label:"Analyse DISC", hl:true },
+      { href:"/scrum-guide",         icon:Zap,           label:"Guide Agile" },
+      { href:"/blog?cat=devops",     icon:Workflow,      label:"Guide DevOps", match:["/blog?cat=devops"] },
+      { href:"/blog?cat=toc",        icon:Route,         label:"TOC et chaîne critique", match:["/blog?cat=toc"] },
+      { href:"/nouveau-pm",          icon:Compass,       label:"Guide Nouveau PM" },
+      { href:"/conseils-management", icon:Lightbulb,     label:"Conseils Management" },
+      { href:"/simulateur-certif",   icon:GraduationCap, label:"Certification PMP", hl:true, pro:true, match:["/simulateur-certif","/quiz-certif"] },
+      { href:"/disc",                icon:Brain,         label:"Analyse DISC", hl:true },
+      { href:"/blog",                icon:BookOpen,      label:"Blog PMO" },
     ]
   },
 ]
