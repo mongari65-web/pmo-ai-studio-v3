@@ -30,13 +30,15 @@ export default function FeedbackPage() {
       const ref = document.referrer
       if (ref && new URL(ref).origin === window.location.origin) page = new URL(ref).pathname
     } catch { /* pas de page d'origine */ }
-    const { error } = await supabase.from("feedback").insert({ kind, rating: rating || null, message: text, page })
+    const { data: row, error } = await supabase.from("feedback").insert({ kind, rating: rating || null, message: text, page }).select("id").single()
     setSending(false)
     if (error) {
       if (error.code === "42P01" || /does not exist|schema cache/i.test(error.message)) toast.error("Le formulaire n'est pas encore activé. Écris-nous à contact@pmoai.studio.")
       else toast.error("Envoi impossible : " + error.message)
       return
     }
+    // Prévient l'équipe par e-mail ; un échec ici ne doit pas gêner l'utilisateur.
+    if (row?.id) fetch("/api/feedback/notify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: row.id }) }).catch(() => {})
     setSent(true)
     setMessage(""); setRating(0)
   }

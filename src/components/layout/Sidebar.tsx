@@ -7,7 +7,7 @@ import { useAccess } from "@/hooks/useAccess"
 import { BETA_MODE, BETA_AI_CALLS, closedFeatureForPath } from "@/lib/beta"
 import { useRouter } from "next/navigation"
 import { useState, useEffect } from "react"
-import { LayoutDashboard, FolderKanban, Wand2, BarChart3, Bell, Settings, LogOut, ChevronLeft, ChevronRight, X, GraduationCap, Package, Lock, Brain, Users, Briefcase, Building2, CalendarRange, Target, Map, Zap, BookOpen, Share2, Compass, Lightbulb, Megaphone, MessageSquare, LifeBuoy } from "lucide-react"
+import { LayoutDashboard, FolderKanban, Wand2, BarChart3, Bell, Settings, LogOut, ChevronLeft, ChevronRight, X, GraduationCap, Package, Lock, Brain, Users, Briefcase, Building2, CalendarRange, Target, Map, Zap, BookOpen, Share2, Compass, Lightbulb, Megaphone, MessageSquare, LifeBuoy, ShieldCheck } from "lucide-react"
 
 // Groupes sidebar (regroupement logique ; "match" = pages voisines rattachées à la même entrée)
 const NAV_GROUPS: { label: string | null; items: any[] }[] = [
@@ -95,6 +95,7 @@ export default function Sidebar({ mobile = false, open = false, onClose }: { mob
   const col = mobile ? false : colState
   const [unread, setUnread] = useState(0)
   const [quota, setQuota] = useState<{ n:number; max:number } | null>(null)
+  const [isAdmin, setIsAdmin] = useState(false)
   const supabase = createClient()
 
   useEffect(() => {
@@ -105,8 +106,12 @@ export default function Sidebar({ mobile = false, open = false, onClose }: { mob
   useEffect(() => {
     supabase.auth.getUser().then(({ data:{ user } }) => {
       if (!user) return
-      supabase.from("profiles").select("plan_id, ai_calls_count").eq("id", user.id).single()
-        .then(({ data }) => { if (data) setQuota({ n: data.ai_calls_count ?? 0, max: AI_LIMITS[data.plan_id ?? "free"] ?? BETA_AI_CALLS }) })
+      supabase.from("profiles").select("plan_id, ai_calls_count, is_admin").eq("id", user.id).single()
+        .then(({ data }) => {
+          if (data) setQuota({ n: data.ai_calls_count ?? 0, max: AI_LIMITS[data.plan_id ?? "free"] ?? BETA_AI_CALLS })
+          if (data?.is_admin) setIsAdmin(true)
+          else supabase.from("admin_users").select("user_id").eq("user_id", user.id).maybeSingle().then(({ data: a }) => { if (a) setIsAdmin(true) })
+        })
     })
   }, [pathname])
 
@@ -164,6 +169,7 @@ export default function Sidebar({ mobile = false, open = false, onClose }: { mob
         <LI onClick={onClose} href="/changelog" icon={Megaphone} label="Nouveautés" active={isActive("/changelog")} collapsed={col}/>
         <LI onClick={onClose} href="/feedback" icon={MessageSquare} label={BETA_MODE?"Donner mon avis":"Nous écrire"} active={isActive("/feedback")} collapsed={col}/>
         <LI onClick={onClose} href="/contact" icon={LifeBuoy} label="Centre d'aide" active={isActive("/contact")} collapsed={col}/>
+        {isAdmin && <LI onClick={onClose} href="/admin" icon={ShieldCheck} label="Administration" active={isActive("/admin")} collapsed={col}/>}
         <button onClick={logout} style={{ display:"flex", alignItems:"center", gap:10, padding:col?"9px 0":"8px 10px", justifyContent:col?"center":"flex-start", borderRadius:"var(--r8)", border:"none", background:"transparent", cursor:"pointer", fontSize:13, color:"var(--danger)", width:"100%", marginTop:2, transition:"all 0.12s" }}
           title={col?"Déconnexion":""}
           onMouseEnter={e=>(e.currentTarget as any).style.background="var(--danger-bg)"}
