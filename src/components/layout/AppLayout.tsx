@@ -71,9 +71,16 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const toggleBanner = () => { try { localStorage.setItem("pmo-banner", collapsed ? "max" : "min") } catch {} window.dispatchEvent(new Event("pmo-banner")) }
   const dotColor = "#2F6FED"
   // Version mobile (< 769 px) : menu en tiroir, bandeau fin, barre du bas
+  // Téléphone en mode paysage : l'écran est large (850 px) mais très bas (390 px), on garde la version mobile
+  const MOBILE_Q = "(max-width: 768px), (max-height: 500px)"
   const isMobile = useSyncExternalStore(
-    cb => { const m = window.matchMedia("(max-width: 768px)"); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb) },
-    () => window.matchMedia("(max-width: 768px)").matches,
+    cb => { const m = window.matchMedia(MOBILE_Q); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb) },
+    () => window.matchMedia(MOBILE_Q).matches,
+    () => false
+  )
+  const isShort = useSyncExternalStore(
+    cb => { const m = window.matchMedia("(max-height: 500px)"); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb) },
+    () => window.matchMedia("(max-height: 500px)").matches,
     () => false
   )
   const [drawer, setDrawer] = useState(false)
@@ -135,7 +142,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     </>
   )
   return (
-    <div style={{ display:"flex", height:"100dvh", background:"var(--bg)", overflow:"hidden" }}>
+    <div style={{ display:"flex", height:"100dvh", background:"var(--bg)", overflow:"hidden", paddingLeft:"env(safe-area-inset-left)", paddingRight:"env(safe-area-inset-right)" }}>
       <div className="no-print"><Sidebar mobile={isMobile} open={drawer} onClose={()=>setDrawer(false)}/></div>
       {isMobile && drawer && <div className="no-print" onClick={()=>setDrawer(false)} style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.55)", zIndex:55 }}/>}
       <div style={{ flex:1, display:"flex", flexDirection:"column", overflow:"hidden" }}>
@@ -150,6 +157,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               <span>{theme==="light" ? "Sombre" : "Clair"}</span>
             </button>
           </div>
+          {isShort ? null : collapsed ? (
+          <button className="no-print" onClick={toggleBanner} aria-label="Afficher le bandeau" style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:6, height:28, flexShrink:0, border:"none", borderBottom:"3px solid #7B5EFF", background:"var(--sidebar)", color:"rgba(255,255,255,0.8)", fontSize:12, fontFamily:"inherit", cursor:"pointer" }}>
+            <CaretDown size={14} weight="bold"/> Afficher le bandeau
+          </button>
+          ) : (
           <div className="no-print" style={{ position:"relative", height:92, flexShrink:0, overflow:"hidden" }}>
             <img src="/banner-header.jpg" alt="" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", objectPosition:"center 55%" }}/>
             <div style={{ position:"absolute", inset:0, background:"linear-gradient(90deg,rgba(91,63,224,0.92) 0%,rgba(59,130,246,0.7) 100%)" }}/>
@@ -157,10 +169,15 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               <div style={{ fontFamily:"'Space Grotesk', Inter, sans-serif", fontSize:17, fontWeight:800, color:"#fff", lineHeight:1.15 }}>Prise en main de vos projets, étape par étape</div>
               <div style={{ marginTop:4, fontSize:11.5, color:"rgba(255,255,255,0.88)" }}>Apprenez en pilotant</div>
             </div>
+            <button onClick={toggleBanner} title="Réduire le bandeau" aria-label="Réduire le bandeau"
+              style={{ position:"absolute", top:6, right:8, width:30, height:30, borderRadius:"50%", background:"rgba(11,18,32,0.7)", border:"1px solid rgba(255,255,255,0.5)", color:"#fff", display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer", padding:0 }}>
+              <CaretUp size={16} weight="bold"/>
+            </button>
             <div style={{ position:"absolute", left:0, right:0, bottom:0, height:4, display:"flex" }}>
               {["#ef4444","#f59e0b","#22c55e","#3b82f6","#ec4899"].map(c => <div key={c} style={{ flex:1, background:c }}/>)}
             </div>
           </div>
+          )}
         </>
         ) : collapsed ? (
         <div className="no-print" style={{ position:"relative", width:"100%", height:130, flexShrink:0, overflow:"hidden" }}>
