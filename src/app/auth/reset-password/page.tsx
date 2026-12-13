@@ -135,7 +135,7 @@ export default function ResetPasswordPage() {
                 }}>
                   Nouveau mot de passe
                 </label>
-                <input
+                <input className="auth-input"
                   type="password"
                   value={password}
                   onChange={e => setPassword(e.target.value)}
@@ -171,7 +171,7 @@ export default function ResetPasswordPage() {
                 }}>
                   Confirmer le mot de passe
                 </label>
-                <input
+                <input className="auth-input"
                   type="password"
                   value={confirm}
                   onChange={e => setConfirm(e.target.value)}
