@@ -62,7 +62,7 @@ export default function LoginPage() {
           <div style={{ marginBottom:16 }}>
             <label style={{ display:"block", fontSize:13, fontWeight:600, color:"#9499C0",
               marginBottom:7, textTransform:"uppercase", letterSpacing:"0.05em" }}>Email</label>
-            <input type="email" value={email} onChange={e=>setEmail(e.target.value)}
+            <input className="auth-input" type="email" value={email} onChange={e=>setEmail(e.target.value)}
               required placeholder="votre@email.com" style={fieldStyle}
               onFocus={e=>e.target.style.borderColor="var(--primary)"}
               onBlur={e=>e.target.style.borderColor="rgba(255,255,255,0.12)"}/>
@@ -76,7 +76,7 @@ export default function LoginPage() {
                 Mot de passe oublié ?
               </Link>
             </div>
-            <input type="password" value={password} onChange={e=>setPassword(e.target.value)}
+            <input className="auth-input" type="password" value={password} onChange={e=>setPassword(e.target.value)}
               required placeholder="••••••••" style={fieldStyle}
               onFocus={e=>e.target.style.borderColor="var(--primary)"}
               onBlur={e=>e.target.style.borderColor="rgba(255,255,255,0.12)"}/>

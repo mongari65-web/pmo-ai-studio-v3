@@ -102,7 +102,7 @@ export default function ForgotPasswordPage() {
                 }}>
                   Email
                 </label>
-                <input
+                <input className="auth-input"
                   type="email"
                   value={email}
                   onChange={e => setEmail(e.target.value)}

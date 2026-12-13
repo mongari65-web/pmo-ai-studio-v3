@@ -72,7 +72,7 @@ export default function RegisterPage() {
                 ].map(f => (
                   <div key={f.label} style={{ marginBottom:16 }}>
                     <label style={{ display:"block", fontSize:13, fontWeight:500, color:"var(--text-2)", marginBottom:6 }}>{f.label}</label>
-                    <input type={f.type} value={f.val} onChange={e=>f.set(e.target.value)} required placeholder={f.ph}
+                    <input className="auth-input" type={f.type} value={f.val} onChange={e=>f.set(e.target.value)} required placeholder={f.ph}
                       style={inputStyle}
                       onFocus={e=>(e.target as any).style.borderColor="var(--primary)"}
                       onBlur={e=>(e.target as any).style.borderColor="var(--border)"}/>

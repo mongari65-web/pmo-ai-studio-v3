@@ -260,3 +260,24 @@ input[type="password"] {
 
 /* Équipe et charge : la colonne des noms reste visible quand le plan défile */
 table.plan-table th:first-child, table.plan-table td:first-child { position: sticky; left: 0; z-index: 2; background: var(--bg-card); }
+
+/* Remplissage automatique (iPhone, Chrome) : le texte doit rester lisible sur le fond jaune du navigateur */
+input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus, textarea:-webkit-autofill, select:-webkit-autofill {
+  -webkit-text-fill-color: var(--text-1) !important;
+  caret-color: var(--text-1);
+  -webkit-box-shadow: 0 0 0 1000px var(--bg-card2) inset !important;
+  box-shadow: 0 0 0 1000px var(--bg-card2) inset !important;
+  transition: background-color 99999s ease-in-out 0s;
+}
+/* pages de connexion : fond sombre fixe, donc couleurs fixes */
+.auth-input:-webkit-autofill, .auth-input:-webkit-autofill:hover, .auth-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #F0F2FF !important;
+  caret-color: #F0F2FF;
+  -webkit-box-shadow: 0 0 0 1000px #0F1022 inset !important;
+  box-shadow: 0 0 0 1000px #0F1022 inset !important;
+}
+
+/* iPhone : un champ en dessous de 16 px fait zoomer la page à la saisie, et le zoom reste après (page trop grande, texte tronqué) */
+@media (max-width: 768px) {
+  input, select, textarea { font-size: 16px !important; }
+}
