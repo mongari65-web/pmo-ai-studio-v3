@@ -127,7 +127,7 @@ export default function OKRPage() {
 
         {/* Filtres + bouton */}
         <div style={{ display:"flex", gap:8, marginBottom:16, alignItems:"center", flexWrap:"wrap" }}>
-          <div style={{ display:"flex", gap:4 }}>
+          <div style={{ display:"flex", gap:4, flexWrap:"wrap" }}>
             {["all",...QUARTERS].map(q => (
               <button key={q} onClick={() => setFilterQ(q)}
                 style={{ padding:"5px 12px", borderRadius:20, fontSize:13.5, fontWeight:500, cursor:"pointer", border:"1px solid "+(filterQ===q?"var(--primary)":"var(--border)"), background:filterQ===q?"var(--primary-bg)":"transparent", color:filterQ===q?"var(--primary-light)":"var(--text-3)" }}>

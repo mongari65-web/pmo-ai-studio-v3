@@ -197,7 +197,11 @@ input[type="password"] {
 
 /* ── Version mobile (téléphone) ─────────────────────────── */
 @media (max-width: 768px) {
-  main { overflow-x: auto !important; }
+  /* la page ne glisse plus de gauche à droite : seuls les tableaux, kanban et schémas défilent dans leur cadre */
+  main { overflow-x: hidden !important; max-width: 100%; overflow-wrap: break-word; }
+  main > div { min-width: 0; max-width: 100%; }
+  main [style*="grid-template-columns"] > * { min-width: 0; }
+  main input:not([type="checkbox"]):not([type="radio"]), main select, main textarea { min-width: 0; max-width: 100%; }
   main > div { padding-left: 14px !important; padding-right: 14px !important; }
   /* grilles : une colonne par défaut, deux pour les petites cartes (KPI) */
   main [style*="grid-template-columns"] { grid-template-columns: minmax(0, 1fr) !important; }
