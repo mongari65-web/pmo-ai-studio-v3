@@ -1,324 +1,141 @@
 "use client"
+import { useState } from "react"
+import Link from "next/link"
 import PublicLayout from "@/components/public/PublicLayout"
-import { useState, useEffect } from "react"
-import { useRouter } from "next/navigation"
+import { BETA_FEATURES } from "@/lib/beta"
+import { Check, Lock, Sparkles } from "lucide-react"
 
-import { Check, X, Shield } from "lucide-react"
+const FREE_FEATURES = Object.values(BETA_FEATURES).filter(f => f.status !== "closed")
+const PRO_FEATURES = Object.values(BETA_FEATURES).filter(f => f.status === "closed")
 
-// ── Types ────────────────────────────────────────────────────
-interface PlanRow {
-  id: string
-  name: string
-  price_monthly: number  // en centimes
-  price_yearly: number   // en centimes
-  max_projects: number
-  features: string[]
-  stripe_price_monthly: string | null
-  stripe_price_yearly: string | null
-}
-
-// ── Config UI statique par plan ──────────────────────────────
-const PLAN_UI: Record<string, {
-  icon: string
-  color: string
-  bg: string
-  border: string
-  desc: string
-  badge?: string
-  popular?: boolean
-  cta: string
-  cta_style: "filled" | "border"
-  features_ui: { t: string; ok: boolean; note?: string }[]
-}> = {
-  free: {
-    icon: "🌱", color: "var(--text-2)", bg: "rgba(94,108,132,0.1)", border: "rgba(94,108,132,0.2)",
-    desc: "Découvrez l'IA PMO sur un projet réel, sans engagement.",
-    badge: "14 jours gratuits",
-    cta: "Essai gratuit 14 jours →", cta_style: "border",
-    features_ui: [
-      { t: "1 projet actif", ok: true },
-      { t: "WBS simplifié", ok: true },
-      { t: "RACI basique", ok: true },
-      { t: "Export PDF", ok: true, note: "1 seul" },
-      { t: "IA Claude Haiku", ok: true, note: "10 générations" },
-      { t: "Gantt / EVM / PERT", ok: false },
-      { t: "Templates sectoriels", ok: false },
-      { t: "Simulateur Certifications", ok: false },
-      { t: "Archive projets", ok: false },
-    ],
-  },
-  starter: {
-    icon: "🚀", color: "#36B37E", bg: "rgba(54,179,126,0.1)", border: "rgba(54,179,126,0.3)",
-    desc: "Pour démarrer vos premiers mandats avec l'assistance IA.",
-    cta: "Choisir Starter →", cta_style: "border",
-    features_ui: [
-      { t: "3 projets en parallèle", ok: true },
-      { t: "WBS + RACI + Gantt", ok: true },
-      { t: "Export PDF", ok: true },
-      { t: "IA Claude Haiku", ok: true, note: "50 générations/mois" },
-      { t: "Templates sectoriels", ok: false },
-      { t: "EVM / Courbes S / PERT", ok: false },
-      { t: "Simulateur Certifications", ok: false },
-      { t: "Archive projets", ok: false },
-    ],
-  },
-  pro: {
-    icon: "⚡", color: "var(--primary)", bg: "rgba(47,111,237,0.12)", border: "var(--primary)",
-    desc: "Pour les chefs de projet actifs sur plusieurs projets simultanément.",
-    badge: "⭐ Le plus populaire", popular: true,
-    cta: "Choisir Pro →", cta_style: "filled",
-    features_ui: [
-      { t: "10 projets en parallèle", ok: true },
-      { t: "Tous les outils PMO", ok: true, note: "10+" },
-      { t: "Export Excel · PDF · Word", ok: true },
-      { t: "IA Claude Sonnet", ok: true, note: "150 générations/mois" },
-      { t: "Pack templates sectoriels", ok: true },
-      { t: "EVM, PERT & Courbes S", ok: true },
-      { t: "Simulateur Certifications", ok: false },
-      { t: "Archive projets", ok: false },
-    ],
-  },
-  premium: {
-    icon: "👑", color: "#FF8C00", bg: "rgba(255,140,0,0.1)", border: "rgba(255,140,0,0.3)",
-    desc: "Pour les PMO et freelances avec un portefeuille complet à piloter.",
-    badge: "👑 Pour les PMO",
-    cta: "Choisir Premium →", cta_style: "border",
-    features_ui: [
-      { t: "25 projets + historique", ok: true },
-      { t: "Tout ce qui est dans Pro", ok: true },
-      { t: "Export PowerPoint inclus", ok: true },
-      { t: "IA Claude Sonnet", ok: true, note: "300 générations/mois" },
-      { t: "Templates sectoriels complets", ok: true },
-      { t: "Simulateur PMP (45 questions)", ok: true },
-      { t: "Historique & archive projets", ok: true },
-      { t: "Support prioritaire", ok: true },
-    ],
-  },
-}
-
-const PLAN_ORDER = ["free", "starter", "pro", "premium"]
-
-const METHODS = [
-  { icon: "💳", label: "Carte bancaire" },
-  { icon: "🏦", label: "SEPA" },
-  { icon: "🍎", label: "Apple Pay" },
-  { icon: "🤖", label: "Google Pay" },
-  { icon: "🔗", label: "Klarna 3x" },
+const OPTIONS = [
+  { t: "Kits et fiches", d: "Modèles prêts à l'emploi pour piloter un projet." },
+  { t: "Formations", d: "Parcours pour progresser en gestion de projet et de programme." },
+  { t: "Assistance", d: "Un coup de main pour démarrer ou débloquer un projet." },
 ]
 
-// ── Page ─────────────────────────────────────────────────────
+const FAQ = [
+  ["Est-ce vraiment gratuit ?", "Oui. Pendant la bêta, tu utilises PMO AI Studio sans rien payer et sans carte bancaire."],
+  ["Quand les offres ouvrent-elles ?", "Pas de date fixée. Laisse ton e-mail : tu seras prévenu avant l'ouverture, sans engagement."],
+  ["Que deviennent mes projets ?", "Ils restent à toi. Ce que tu crées pendant la bêta sera toujours là à l'ouverture des offres."],
+]
+
 export default function PricingPage() {
-  const [billing, setBilling] = useState<"monthly" | "yearly">("monthly")
-  const [loading, setLoading] = useState<string | null>(null)
-  const [plans, setPlans] = useState<PlanRow[]>([])
-  const [fetching, setFetching] = useState(true)
-  const router = useRouter()
+  const [email, setEmail] = useState("")
+  const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle")
+  const [msg, setMsg] = useState("")
 
-  // Charger les plans depuis Supabase via API route
-  useEffect(() => {
-    fetch("/api/plans")
-      .then(r => r.json())
-      .then(data => {
-        if (Array.isArray(data)) setPlans(data)
-      })
-      .catch(() => {})
-      .finally(() => setFetching(false))
-  }, [])
-
-  const handleCheckout = async (planId: string) => {
-    if (planId === "free") { router.push("/dashboard"); return }
-    setLoading(planId)
+  async function submit(e: React.FormEvent) {
+    e.preventDefault()
+    if (state === "sending") return
+    setState("sending"); setMsg("")
     try {
-      const res = await fetch("/api/stripe/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ planKey: planId, billingInterval: billing }),
-      })
-      const data = await res.json()
-      if (data.url) {
-        window.location.href = data.url
-      } else {
-        alert("Erreur : " + (data.error ?? "Impossible de créer la session"))
-      }
+      const r = await fetch("/api/waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email }) })
+      const j = await r.json().catch(() => ({}))
+      if (r.ok) { setState("done") } else { setState("error"); setMsg(j.error || "Une erreur est survenue. Réessaie.") }
     } catch {
-      alert("Erreur réseau. Vérifiez votre connexion.")
-    } finally {
-      setLoading(null)
+      setState("error"); setMsg("Connexion impossible. Réessaie.")
     }
   }
 
-  // Fusionner données Supabase + UI statique
-  const mergedPlans = PLAN_ORDER.map(id => {
-    const row = plans.find(p => p.id === id)
-    const ui = PLAN_UI[id]
-    if (!ui) return null
-    const price_m = row ? Math.round(row.price_monthly / 100) : 0
-    const price_y = row ? Math.round(row.price_yearly / 100) : 0
-    return { id, price_m, price_y, ...ui }
-  }).filter(Boolean) as any[]
+  const card: React.CSSProperties = { background: "#fff", border: "1px solid #e2e8f0", borderRadius: 18, padding: "28px 26px" }
 
   return (
     <PublicLayout>
-      <div style={{ padding: "28px", background: "var(--bg)", minHeight: "100%" }}>
+      <div style={{ maxWidth: 1000, margin: "0 auto", padding: "56px 5% 72px" }}>
+        <div style={{ textAlign: "center", marginBottom: 40 }}>
+          <div style={{ display: "inline-block", padding: "6px 16px", borderRadius: 20, background: "#f0fdf4", border: "1px solid #bbf7d0", color: "#166534", fontSize: 13.5, fontWeight: 700, marginBottom: 16 }}>
+            🌱 Bêta ouverte · gratuite
+          </div>
+          <h1 style={{ fontSize: "clamp(28px,4.5vw,42px)", fontWeight: 900, letterSpacing: "-1px", margin: "0 0 14px", color: "#0f172a" }}>Tarifs</h1>
+          <p style={{ fontSize: 16.5, color: "#64748b", lineHeight: 1.75, maxWidth: 620, margin: "0 auto" }}>
+            Aujourd&apos;hui, tout ce qui est ouvert est gratuit. Les offres payantes ne sont pas encore ouvertes : voici ce qui existe, et ce qui arrivera.
+          </p>
+        </div>
 
-        {/* Header */}
-        <div style={{ textAlign: "center", marginBottom: 32 }}>
-          <p style={{ fontSize: 13.5, color: "var(--text-3)", textTransform: "uppercase", letterSpacing: "1px", margin: "0 0 8px" }}>// ABONNEMENTS</p>
-          <h1 style={{ fontSize: 28, fontWeight: 800, color: "var(--text-1)", margin: "0 0 8px" }}>Choisissez votre plan</h1>
-          <p style={{ fontSize: 14, color: "var(--text-2)", margin: "0 0 20px" }}>Commencez gratuitement · 7 jours d'essai sans engagement · Annulation à tout moment</p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: 20, marginBottom: 20 }}>
+          <div style={{ ...card, borderColor: "#bbf7d0" }}>
+            <div style={{ fontSize: 13, fontWeight: 700, color: "#166534", textTransform: "uppercase", letterSpacing: "0.1em" }}>Disponible maintenant</div>
+            <h2 style={{ fontSize: 26, fontWeight: 900, margin: "6px 0 4px", color: "#0f172a" }}>Gratuit</h2>
+            <p style={{ fontSize: 14, color: "#64748b", margin: "0 0 18px" }}>Pendant la bêta, sans paiement.</p>
+            <ul style={{ listStyle: "none", padding: 0, margin: "0 0 22px", display: "grid", gap: 10 }}>
+              {FREE_FEATURES.map(f => (
+                <li key={f.label} style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: 14.5, color: "#334155" }}>
+                  <Check size={17} style={{ color: "#16a34a", flexShrink: 0, marginTop: 2 }} />
+                  <span>{f.label}{f.status === "limited" ? <span style={{ color: "#94a3b8" }}> (limité en bêta)</span> : null}</span>
+                </li>
+              ))}
+              <li style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: 14.5, color: "#334155" }}>
+                <Check size={17} style={{ color: "#16a34a", flexShrink: 0, marginTop: 2 }} />
+                <span>Blog, guides et vidéos pour se former</span>
+              </li>
+            </ul>
+            <Link href="/auth/register" style={{ display: "block", textAlign: "center", padding: "12px 0", borderRadius: 10, fontSize: 14.5, fontWeight: 700, background: "linear-gradient(135deg,#1e40af,#3b82f6)", color: "#fff", textDecoration: "none" }}>
+              Créer mon compte gratuit (bêta)
+            </Link>
+          </div>
 
-          {/* Toggle mensuel/annuel */}
-          <div style={{ display: "inline-flex", background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 40, padding: 4 }}>
-            {([["monthly", "Mensuel"], ["yearly", "Annuel"]] as const).map(([v, l]) => (
-              <button key={v} onClick={() => setBilling(v)}
-                style={{
-                  padding: "8px 20px", borderRadius: 36, border: "none", fontSize: 13, fontWeight: 600, cursor: "pointer",
-                  background: billing === v ? "var(--primary)" : "transparent",
-                  color: billing === v ? "#fff" : "var(--text-2)",
-                }}>
-                {l}
-                {v === "yearly" && (
-                  <span style={{ marginLeft: 6, fontSize: 13, background: "#E3FCEF", color: "#006644", padding: "1px 6px", borderRadius: 10 }}>-20%</span>
-                )}
-              </button>
-            ))}
+          <div style={{ ...card, borderColor: "#ddd6fe", background: "#faf5ff" }}>
+            <div style={{ fontSize: 13, fontWeight: 700, color: "#6d28d9", textTransform: "uppercase", letterSpacing: "0.1em" }}>Bientôt</div>
+            <h2 style={{ fontSize: 26, fontWeight: 900, margin: "6px 0 4px", color: "#0f172a" }}>Pro</h2>
+            <p style={{ fontSize: 14, color: "#64748b", margin: "0 0 18px" }}>Tarif annoncé à l&apos;ouverture. Disponible avec Pro :</p>
+            <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 10 }}>
+              {PRO_FEATURES.map(f => (
+                <li key={f.label} style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: 14.5, color: "#334155" }}>
+                  <Lock size={16} style={{ color: "#7c3aed", flexShrink: 0, marginTop: 3 }} />
+                  <span>{f.label}</span>
+                </li>
+              ))}
+              <li style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: 14.5, color: "#334155" }}>
+                <Sparkles size={16} style={{ color: "#7c3aed", flexShrink: 0, marginTop: 3 }} />
+                <span>Plus d&apos;usage de l&apos;IA</span>
+              </li>
+            </ul>
           </div>
         </div>
 
-        {/* Plans */}
-        {fetching ? (
-          <div style={{ textAlign: "center", padding: "60px 0", color: "var(--text-2)", fontSize: 14 }}>
-            Chargement des plans...
-          </div>
-        ) : (
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 14, marginBottom: 24 }}>
-            {mergedPlans.map(plan => {
-              const price = billing === "yearly" ? plan.price_y : plan.price_m
-              const isLoading = loading === plan.id
-              return (
-                <div key={plan.id} style={{
-                  background: "var(--bg-card)", border: "2px solid " + plan.border,
-                  borderRadius: 16, overflow: "hidden", position: "relative",
-                  boxShadow: plan.popular ? "0 0 32px " + plan.bg : "none",
-                }}>
-                  {plan.badge && (
-                    <div style={{
-                      position: "absolute", top: -1, left: "50%", transform: "translateX(-50%)",
-                      background: plan.popular ? "var(--primary)" : plan.color,
-                      color: "#fff", fontSize: 13, fontWeight: 700, padding: "3px 12px",
-                      borderRadius: "0 0 10px 10px", whiteSpace: "nowrap",
-                    }}>
-                      {plan.badge}
-                    </div>
-                  )}
-
-                  {/* Header plan */}
-                  <div style={{ padding: "20px 18px 14px", background: plan.bg, marginTop: plan.badge ? 14 : 0 }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-                      <span style={{ fontSize: 22 }}>{plan.icon}</span>
-                      <span style={{ fontSize: 15, fontWeight: 800, color: plan.color, textTransform: "uppercase", letterSpacing: "1px" }}>{plan.id === "free" ? "Gratuit" : plan.id.charAt(0).toUpperCase() + plan.id.slice(1)}</span>
-                    </div>
-                    <div style={{ display: "flex", alignItems: "baseline", gap: 4, marginBottom: 4 }}>
-                      {price > 0 && <span style={{ fontSize: 13.5, color: plan.color }}>€</span>}
-                      <span style={{ fontSize: 36, fontWeight: 900, color: plan.color, lineHeight: 1 }}>{price === 0 ? "0" : price}</span>
-                      {price > 0 && <span style={{ fontSize: 13, color: plan.color, opacity: 0.7 }}>/mois</span>}
-                      {price === 0 && <span style={{ fontSize: 13, color: plan.color, opacity: 0.7, marginLeft: 4 }}>pour toujours</span>}
-                    </div>
-                    {billing === "yearly" && price > 0 && (
-                      <p style={{ fontSize: 13.5, color: plan.color, opacity: 0.7, margin: 0 }}>
-                        {price * 12}€/an — économisez {(plan.price_m - price) * 12}€
-                      </p>
-                    )}
-                    <p style={{ fontSize: 13, color: "var(--text-2)", margin: "8px 0 0", lineHeight: 1.5 }}>{plan.desc}</p>
-                  </div>
-
-                  {/* Features */}
-                  <div style={{ padding: "14px 18px" }}>
-                    {plan.features_ui.map((f: any) => (
-                      <div key={f.t} style={{ display: "flex", alignItems: "flex-start", gap: 8, marginBottom: 8, opacity: f.ok ? 1 : 0.4 }}>
-                        {f.ok
-                          ? <Check size={13} style={{ color: "#36B37E", flexShrink: 0, marginTop: 2 }} />
-                          : <X size={13} style={{ color: "var(--text-3)", flexShrink: 0, marginTop: 2 }} />
-                        }
-                        <span style={{ fontSize: 13, color: f.ok ? "var(--text-1)" : "var(--text-3)", lineHeight: 1.4, textDecoration: f.ok ? "none" : "line-through" }}>
-                          {f.t}
-                          {f.note && (
-                            <span style={{ marginLeft: 6, fontSize: 13, padding: "1px 6px", background: plan.bg, color: plan.color, borderRadius: 10, fontWeight: 600 }}>
-                              {f.note}
-                            </span>
-                          )}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* CTA */}
-                  <div style={{ padding: "0 18px 18px" }}>
-                    <button
-                      onClick={() => handleCheckout(plan.id)}
-                      disabled={isLoading}
-                      style={{
-                        width: "100%", padding: "10px",
-                        background: plan.cta_style === "filled" ? "var(--primary)" : "transparent",
-                        border: plan.cta_style === "filled" ? "none" : "1px solid " + plan.border,
-                        borderRadius: 10, fontSize: 13, fontWeight: 600,
-                        cursor: isLoading ? "not-allowed" : "pointer",
-                        color: plan.cta_style === "filled" ? "#fff" : plan.color,
-                        boxShadow: plan.cta_style === "filled" ? "0 0 20px var(--primary-glow)" : "none",
-                        opacity: isLoading ? 0.7 : 1,
-                      }}>
-                      {isLoading ? "Redirection..." : plan.cta}
-                    </button>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        )}
-
-        {/* Note génération IA */}
-        <div style={{ background: "rgba(59,130,246,0.06)", border: "1px solid rgba(59,130,246,0.2)", borderRadius: 10, padding: "12px 16px", marginBottom: 20, fontSize: 13, color: "var(--text-2)", lineHeight: 1.6 }}>
-          💡 <strong>Comment fonctionne le quota IA ?</strong> Une génération = créer un WBS, un Gantt, un RAID ou tout autre outil PMO depuis zéro avec l'IA. Une fois créé, votre outil est sauvegardé et modifiable à tout moment sans consommer de quota.
-        </div>
-
-        {/* Paiement sécurisé */}
-        <div style={{
-          background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 12, padding: "14px 20px",
-          display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap", marginBottom: 20,
-        }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-            <Shield size={14} style={{ color: "var(--text-3)" }} />
-            <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text-2)" }}>Paiement sécurisé Stripe</span>
-          </div>
-          <div style={{ width: 1, height: 20, background: "var(--border)" }} />
-          {METHODS.map(m => (
-            <div key={m.label} style={{ display: "flex", alignItems: "center", gap: 5 }}>
-              <span style={{ fontSize: 16 }}>{m.icon}</span>
-              <span style={{ fontSize: 13.5, color: "var(--text-2)" }}>{m.label}</span>
-            </div>
-          ))}
-        </div>
-
-        {/* FAQ */}
-        <div style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderRadius: 12, padding: "18px 20px" }}>
-          <h3 style={{ fontSize: 13, fontWeight: 700, color: "var(--text-1)", margin: "0 0 12px" }}>❓ Questions fréquentes</h3>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-            {[
-              ["L'essai est-il gratuit ?", "Oui, 7 jours sans CB. Annulation libre avant la fin."],
-              ["Puis-je annuler à tout moment ?", "Oui, sans pénalités. Accès actif jusqu'à fin de période."],
-              ["La TVA est-elle incluse ?", "Prix HT. TVA appliquée selon votre pays au paiement."],
-              ["Puis-je changer de plan ?", "Oui, upgrade/downgrade à tout moment au prorata."],
-              ["Qu'est-ce qu'une génération IA ?", "Créer un outil PMO (WBS, Gantt, RAID...) depuis zéro avec l'IA. La modification ne consomme pas de quota."],
-              ["Mes données sont-elles sécurisées ?", "Oui, hébergées sur Supabase (EU) avec chiffrement complet."],
-            ].map(([q, a]) => (
-              <div key={q} style={{ padding: "10px 14px", background: "var(--bg)", borderRadius: 8 }}>
-                <p style={{ fontSize: 13, fontWeight: 600, color: "var(--text-1)", margin: "0 0 3px" }}>{q}</p>
-                <p style={{ fontSize: 13.5, color: "var(--text-2)", margin: 0, lineHeight: 1.5 }}>{a}</p>
+        <div style={{ ...card, marginBottom: 20 }}>
+          <h2 style={{ fontSize: 20, fontWeight: 800, margin: "0 0 4px", color: "#0f172a" }}>Options à venir</h2>
+          <p style={{ fontSize: 14, color: "#64748b", margin: "0 0 16px" }}>En plus de l&apos;abonnement, des options à la carte.</p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 12 }}>
+            {OPTIONS.map(o => (
+              <div key={o.t} style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 12, padding: "14px 16px" }}>
+                <div style={{ fontSize: 15, fontWeight: 700, color: "#0f172a", marginBottom: 4 }}>{o.t}</div>
+                <div style={{ fontSize: 13.5, color: "#64748b", lineHeight: 1.6 }}>{o.d}</div>
               </div>
             ))}
           </div>
         </div>
 
+        <div style={{ ...card, textAlign: "center", marginBottom: 20, borderColor: "#bfdbfe" }}>
+          <h2 style={{ fontSize: 22, fontWeight: 800, margin: "0 0 8px", color: "#0f172a" }}>Prévenez-moi à l&apos;ouverture</h2>
+          <p style={{ fontSize: 14.5, color: "#64748b", margin: "0 0 18px" }}>Une seule adresse e-mail, un seul message le jour de l&apos;ouverture. Aucun engagement.</p>
+          {state === "done" ? (
+            <p style={{ fontSize: 15, fontWeight: 700, color: "#166534", margin: 0 }}>Merci, c&apos;est noté. Tu seras prévenu à l&apos;ouverture.</p>
+          ) : (
+            <form onSubmit={submit} style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
+              <input type="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="nom@entreprise.com" aria-label="Adresse e-mail"
+                style={{ flex: "1 1 260px", maxWidth: 340, padding: "12px 14px", borderRadius: 10, border: "1.5px solid #cbd5e1", fontSize: 15 }} />
+              <button type="submit" disabled={state === "sending"}
+                style={{ padding: "12px 22px", borderRadius: 10, border: "none", background: "#1e40af", color: "#fff", fontSize: 14.5, fontWeight: 700, cursor: "pointer" }}>
+                {state === "sending" ? "Envoi…" : "Prévenez-moi"}
+              </button>
+            </form>
+          )}
+          {state === "error" && <p style={{ fontSize: 13.5, color: "#dc2626", margin: "12px 0 0" }}>{msg}</p>}
+        </div>
+
+        <div style={{ ...card }}>
+          <h2 style={{ fontSize: 18, fontWeight: 800, margin: "0 0 14px", color: "#0f172a" }}>Questions fréquentes</h2>
+          <div style={{ display: "grid", gap: 12 }}>
+            {FAQ.map(([q, a]) => (
+              <div key={q} style={{ background: "#f8fafc", borderRadius: 10, padding: "12px 16px" }}>
+                <p style={{ fontSize: 14.5, fontWeight: 700, color: "#0f172a", margin: "0 0 4px" }}>{q}</p>
+                <p style={{ fontSize: 14, color: "#64748b", margin: 0, lineHeight: 1.6 }}>{a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </PublicLayout>
   )
