@@ -82,39 +82,6 @@ const STANDARDS = [
   { name: 'MSP®', color: '#dc2626', bg: '#fef2f2' },
 ]
 
-const PLANS = [
-  {
-    name: 'Gratuit', price: 0, period: 'pour toujours', color: '#64748b', border: '#e2e8f0', bg: '#f8fafc',
-    cta: 'Commencer gratuitement', ctaBg: '#f1f5f9', ctaColor: '#475569',
-    features: ['1 projet actif', 'WBS simplifié', 'RACI basique', 'Export PDF (1)', 'IA Haiku (10 générations)'],
-    tag: null,
-  },
-  {
-    name: 'Starter', price: 19, period: '/mois', color: '#36B37E', border: '#bbf7d0', bg: '#f0fdf4',
-    cta: 'Essai 7j gratuit →', ctaBg: '#36B37E', ctaColor: '#fff',
-    features: ['3 projets en parallèle', 'WBS + RACI + Gantt', 'Export PDF', 'IA Haiku (50 générations/mois)', 'Support email'],
-    tag: null,
-  },
-  {
-    name: 'Pro', price: 39, period: '/mois', color: '#7B5EFF', border: '#7B5EFF', bg: '#faf5ff',
-    cta: 'Essai 7j gratuit →', ctaBg: 'linear-gradient(135deg,#7B5EFF,#3b82f6)', ctaColor: '#fff',
-    features: ['10 projets en parallèle', 'Tous les outils PMO', 'Export Excel + PDF + Word', 'IA Sonnet (150 générations/mois)', 'EVM, PERT, Courbes S', 'Templates sectoriels'],
-    tag: '⭐ Le plus populaire',
-  },
-  {
-    name: 'Premium', price: 69, period: '/mois', color: '#FF8C00', border: '#fed7aa', bg: '#fff7ed',
-    cta: 'Essai 7j gratuit →', ctaBg: 'linear-gradient(135deg,#FF8C00,#f59e0b)', ctaColor: '#fff',
-    features: ['25 projets + historique', 'Tout ce qui est en Pro', 'IA Sonnet (300 générations/mois)', 'Simulateur PMP® (45 questions)', 'Export PowerPoint', 'Archive projets'],
-    tag: '👑 Pour les PMO',
-  },
-]
-
-const TESTIMONIALS = [
-  { name: 'Sarah M.', role: 'Chef de projet IT, BNP Paribas', text: 'PMO AI Studio m\'a permis de réduire mon temps de reporting de 60%. Le générateur WBS avec l\'IA est bluffant.', avatar: 'SM', color: '#1e40af' },
-  { name: 'Karim B.', role: 'PMO Manager, Orange', text: 'Enfin un outil qui combine la gestion de projet et l\'IA. Le simulateur de certifications m\'a aidé à décrocher ma PMP®.', avatar: 'KB', color: '#7B5EFF' },
-  { name: 'Marie L.', role: 'Directrice de projet, Thales', text: 'L\'EVM automatisé nous fait gagner un temps précieux. Le dashboard de suivi est exactement ce dont notre équipe avait besoin.', avatar: 'ML', color: '#059669' },
-]
-
 // ── COMPOSANT CARROUSEL ──────────────────────────────────────────────────
 
 function AppCarousel() {
@@ -270,7 +237,7 @@ export default function LandingPage() {
               Connexion
             </Link>
             <Link href="/auth/register" style={{ padding: '9px 22px', borderRadius: 9, fontSize: 13, fontWeight: 700, background: 'linear-gradient(135deg,#1e40af,#3b82f6)', color: '#fff', textDecoration: 'none' }}>
-              Essai gratuit →
+              Créer un compte
             </Link>
           </div>
         </div>
@@ -292,6 +259,9 @@ export default function LandingPage() {
         <div style={{ position: 'absolute', top: '-20%', left: '50%', transform: 'translateX(-50%)', width: 700, height: 400, borderRadius: '50%', background: 'radial-gradient(ellipse, rgba(123,94,255,0.1) 0%, transparent 70%)', pointerEvents: 'none' }} />
 
         <div style={{ maxWidth: 820, margin: '0 auto', position: 'relative' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '6px 16px', borderRadius: 20, background: '#f0fdf4', border: '1px solid #bbf7d0', color: '#166534', fontSize: 13.5, fontWeight: 700, marginBottom: 18 }}>
+            🌱 Bêta ouverte · gratuite
+          </div>
           {/* Badge standards */}
           <div style={{ display: 'flex', justifyContent: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 28 }}>
             {STANDARDS.map(s => (
@@ -302,15 +272,14 @@ export default function LandingPage() {
           </div>
 
           <h1 style={{ fontSize: 'clamp(30px, 5.5vw, 56px)', fontWeight: 900, lineHeight: 1.1, margin: '0 0 22px', letterSpacing: '-1.5px' }}>
-            Pilotez vos projets selon les{' '}
+            Pilotez vos projets avec des outils PMO, de l&apos;IA et de la formation{' '}
             <span style={{ background: 'linear-gradient(135deg,#1e40af,#7B5EFF,#06b6d4)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-              standards internationaux
+              au même endroit
             </span>
-            {' '}— tous secteurs, tous types
           </h1>
 
           <p style={{ fontSize: 'clamp(15px, 2vw, 19px)', color: '#64748b', lineHeight: 1.75, margin: '0 0 36px', maxWidth: 620, marginLeft: 'auto', marginRight: 'auto' }}>
-            PMO AI Studio réunit les outils PMO professionnels (PMBOK® 8, PRINCE2®, SAFe®), la puissance de l'IA Claude et la préparation aux certifications dans une seule plateforme. Pour les managers qui livrent avec excellence.
+            PMO AI Studio aide les chefs de projet à cadrer, planifier et suivre leurs projets selon les standards (PMBOK®, PRINCE2®, SAFe®, Agile), avec l&apos;IA Claude pour gagner du temps.
           </p>
 
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 16 }}>
@@ -320,7 +289,7 @@ export default function LandingPage() {
               background: 'linear-gradient(135deg,#1e40af,#3b82f6)', color: '#fff', textDecoration: 'none',
               boxShadow: '0 6px 28px rgba(59,130,246,0.4)',
             }}>
-              🚀 Commencer gratuitement
+              🚀 Créer mon compte gratuit (bêta)
             </Link>
             <Link href="/demo" style={{
               display: 'inline-flex', alignItems: 'center', gap: 8,
@@ -328,10 +297,10 @@ export default function LandingPage() {
               background: '#fff', color: '#1e293b', textDecoration: 'none',
               border: '1.5px solid #e2e8f0',
             }}>
-              👁️ Voir le projet démo
+              👁️ Voir la démo
             </Link>
           </div>
-          <p style={{ fontSize: 13, color: '#94a3b8' }}>✓ Sans carte bancaire &nbsp;·&nbsp; ✓ 7 jours d'essai gratuit &nbsp;·&nbsp; ✓ Annulation à tout moment</p>
+          <p style={{ fontSize: 13, color: '#94a3b8' }}>✓ Gratuit pendant la bêta &nbsp;·&nbsp; ✓ Aucun paiement demandé</p>
 
           {/* Dashboard hero screenshot */}
           <div style={{ marginTop: 52, position: 'relative' }}>
@@ -371,13 +340,11 @@ export default function LandingPage() {
 
       {/* ── STATS ── */}
       <section style={{ background: 'linear-gradient(135deg,#0f172a,#1e293b)', padding: '32px 5%' }}>
-        <div style={{ maxWidth: 960, margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(5,1fr)', gap: 16, textAlign: 'center' }}>
+        <div style={{ maxWidth: 720, margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 16, textAlign: 'center' }}>
           {[
             { v: '10+', l: 'Outils PMO', icon: '🛠️' },
-            { v: '45', l: 'Questions PMP®', icon: '🎓' },
             { v: '6', l: 'Standards PMO', icon: '📋' },
             { v: '5s', l: 'WBS par IA', icon: '⚡' },
-            { v: '7j', l: 'Essai gratuit', icon: '✅' },
           ].map(s => (
             <div key={s.l}>
               <div style={{ fontSize: 22, marginBottom: 6 }}>{s.icon}</div>
@@ -385,6 +352,31 @@ export default function LandingPage() {
               <div style={{ fontSize: 13, color: '#64748b', marginTop: 4 }}>{s.l}</div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* ── PILIERS ── */}
+      <section style={{ padding: '72px 5% 8px', background: '#fff' }}>
+        <div style={{ maxWidth: 1100, margin: '0 auto' }}>
+          <div style={{ textAlign: 'center', marginBottom: 40 }}>
+            <div style={{ fontSize: 13.5, fontWeight: 700, color: '#7B5EFF', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: 10 }}>Le site en trois mots</div>
+            <h2 style={{ fontSize: 'clamp(22px,4vw,36px)', fontWeight: 900, letterSpacing: '-0.5px', margin: 0 }}>
+              Piloter, gagner du temps, se former
+            </h2>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 18 }}>
+            {[
+              { icon: '🛠️', t: 'Piloter', d: "WBS, Gantt, RACI, EVM, risques : les outils du chef de projet, prêts à l'emploi.", c: '#1e40af', bg: '#eff6ff' },
+              { icon: '🤖', t: 'Gagner du temps', d: "L'IA Claude génère un WBS, analyse les risques et rédige un RETEX.", c: '#7B5EFF', bg: '#faf5ff' },
+              { icon: '🎓', t: 'Se former', d: 'Articles, vidéos et guides : Agile, DevOps, chaîne critique, certifications.', c: '#059669', bg: '#f0fdf4' },
+            ].map(x => (
+              <div key={x.t} style={{ background: x.bg, border: `1px solid ${x.c}22`, borderRadius: 16, padding: '28px 24px' }}>
+                <div style={{ fontSize: 30, marginBottom: 12 }}>{x.icon}</div>
+                <div style={{ fontSize: 18, fontWeight: 800, color: x.c, marginBottom: 8 }}>{x.t}</div>
+                <div style={{ fontSize: 14.5, color: '#475569', lineHeight: 1.7 }}>{x.d}</div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -520,7 +512,7 @@ export default function LandingPage() {
               { icon: '💰', title: 'Maîtriser l\'EVM', sub: 'CPI, SPI, EAC expliqués', color: '#3b82f6', bg: '#eff6ff' },
               { icon: '🗂️', title: 'WBS & Dictionnaire WBS', sub: 'Décomposer n\'importe quel projet', color: '#7B5EFF', bg: '#faf5ff' },
               { icon: '⚠️', title: 'Gestion des risques', sub: 'RAID register en pratique', color: '#ef4444', bg: '#fef2f2' },
-              { icon: '🎓', title: 'Préparer la PMP®®', sub: '45 questions & stratégies', color: '#059669', bg: '#f0fdf4' },
+              { icon: '🎓', title: 'Préparer la PMP®', sub: 'Stratégies & conseils', color: '#059669', bg: '#f0fdf4' },
             ].map(v => (
               <div key={v.title} style={{ background: v.bg, border: `1px solid ${v.color}33`, borderRadius: 12, padding: '14px 16px' }}>
                 <div style={{ fontSize: 22, marginBottom: 8 }}>{v.icon}</div>
@@ -564,7 +556,7 @@ export default function LandingPage() {
               {[
                 { icon: '🗂️', tag: 'Gestion de projet', color: '#3b82f6', bg: '#eff6ff', title: 'Structurer un projet complexe avec le WBS', time: '5 min' },
                 { icon: '⚠️', tag: 'RAID & Risques', color: '#ef4444', bg: '#fef2f2', title: 'Les 10 erreurs fatales en gestion de risques', time: '6 min' },
-                { icon: '🎓', tag: 'Certification', color: '#7B5EFF', bg: '#faf5ff', title: 'Comment décrocher la PMP®® en 3 mois', time: '8 min' },
+                { icon: '🎓', tag: 'Certification', color: '#7B5EFF', bg: '#faf5ff', title: 'Comment décrocher la PMP® en 3 mois', time: '8 min' },
               ].map(post => (
                 <a key={post.title} href="/blog" style={{ textDecoration: 'none', display: 'flex', gap: 14, alignItems: 'flex-start', padding: '14px', background: '#f8fafc', borderRadius: 14, border: '1px solid #f1f5f9', transition: 'border-color 0.2s' }}
                   onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = post.color + '44' }}
@@ -581,93 +573,19 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ── PRICING ── */}
-      <section id="pricing" style={{ padding: '72px 5%', background: '#f8fafc' }}>
-        <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: 48 }}>
-            <div style={{ fontSize: 13.5, fontWeight: 700, color: '#3b82f6', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: 10 }}>Tarifs</div>
-            <h2 style={{ fontSize: 'clamp(22px,4vw,36px)', fontWeight: 900, letterSpacing: '-0.5px', margin: '0 0 12px' }}>Commencez gratuitement, évoluez à votre rythme</h2>
-            <p style={{ fontSize: 15, color: '#64748b' }}>7 jours d'essai gratuit sur tous les plans payants. Annulation à tout moment.</p>
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16, alignItems: 'start' }}>
-            {PLANS.map(plan => (
-              <div key={plan.name} style={{ padding: '28px 22px', background: plan.bg, border: `2px solid ${plan.name === 'Pro' ? plan.color : plan.border}`, borderRadius: 20, position: 'relative', boxShadow: plan.name === 'Pro' ? `0 8px 40px ${plan.color}22` : 'none', transition: 'transform 0.2s' }}
-                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = 'translateY(-4px)' }}
-                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = '' }}>
-                {plan.tag && (
-                  <div style={{ position: 'absolute', top: -12, left: '50%', transform: 'translateX(-50%)', background: plan.color, color: '#fff', fontSize: 13, fontWeight: 800, padding: '4px 14px', borderRadius: 20, whiteSpace: 'nowrap' }}>
-                    {plan.tag}
-                  </div>
-                )}
-                <h3 style={{ fontSize: 17, fontWeight: 800, color: plan.color, margin: '0 0 8px' }}>{plan.name}</h3>
-                <div style={{ margin: '0 0 20px' }}>
-                  <span style={{ fontSize: 38, fontWeight: 900, color: '#0f172a' }}>{plan.price === 0 ? '0' : `${plan.price}€`}</span>
-                  <span style={{ fontSize: 13, color: '#94a3b8' }}>{plan.period}</span>
-                </div>
-                <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 24px', display: 'flex', flexDirection: 'column', gap: 8 }}>
-                  {plan.features.map(f => (
-                    <li key={f} style={{ display: 'flex', gap: 8, fontSize: 13, color: '#374151' }}>
-                      <span style={{ color: plan.color, fontWeight: 700, flexShrink: 0 }}>✓</span>{f}
-                    </li>
-                  ))}
-                </ul>
-                <Link href="/auth/register" style={{ display: 'block', textAlign: 'center', padding: '12px', borderRadius: 10, fontSize: 13, fontWeight: 700, textDecoration: 'none', background: plan.ctaBg, color: plan.ctaColor }}>
-                  {plan.cta}
-                </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-
-          {/* Note quota IA */}
-          <div style={{ maxWidth: 1100, margin: '16px auto 0', background: 'rgba(59,130,246,0.06)', border: '1px solid rgba(59,130,246,0.2)', borderRadius: 12, padding: '14px 20px', fontSize: 13, color: '#475569', lineHeight: 1.7 }}>
-            💡 <strong>Comment fonctionne le quota IA ?</strong> Une génération = créer un outil PMO (WBS, Gantt, RAID, EVM...) depuis zéro avec l&apos;IA. Une fois créé, votre outil est <strong>sauvegardé et modifiable à tout moment</strong> sans consommer de quota. Le quota ne s&apos;applique qu&apos;aux nouvelles créations.
-          </div>
-
-          {/* FAQ pricing */}
-          <div style={{ maxWidth: 1100, margin: '16px auto 0', background: '#fff', border: '1px solid #e2e8f0', borderRadius: 14, padding: '20px 24px' }}>
-            <h3 style={{ fontSize: 14, fontWeight: 700, color: '#1e293b', margin: '0 0 16px' }}>❓ Questions fréquentes</h3>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-              {[
-                ["L'essai est-il gratuit ?", "Oui, 7 jours sans carte bancaire. Annulation libre avant la fin."],
-                ["Puis-je annuler à tout moment ?", "Oui, sans pénalités. Votre accès reste actif jusqu'à la fin de la période."],
-                ["La TVA est-elle incluse ?", "Prix HT. TVA appliquée selon votre pays au moment du paiement."],
-                ["Qu'est-ce qu'une génération IA ?", "Créer un outil PMO depuis zéro avec l'IA. La modification ne consomme pas de quota."],
-                ["Mes données sont-elles sécurisées ?", "Oui, hébergées sur Supabase (EU) avec chiffrement complet."],
-              ].map(([q, a]) => (
-                <div key={q} style={{ padding: '12px 16px', background: '#f8fafc', borderRadius: 10, border: '1px solid #f1f5f9' }}>
-                  <p style={{ fontSize: 13, fontWeight: 700, color: '#1e293b', margin: '0 0 4px' }}>{q}</p>
-                  <p style={{ fontSize: 13, color: '#64748b', margin: 0, lineHeight: 1.6 }}>{a}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-      </section>
-
-      {/* ── TÉMOIGNAGES ── */}
-      <section style={{ padding: '72px 5%', background: '#fff' }}>
-        <div style={{ maxWidth: 1000, margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: 48 }}>
-            <h2 style={{ fontSize: 'clamp(22px,4vw,34px)', fontWeight: 900, letterSpacing: '-0.5px', margin: '0 0 12px' }}>Ce que disent nos utilisateurs</h2>
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 20 }}>
-            {TESTIMONIALS.map(t => (
-              <div key={t.name} style={{ padding: '24px', background: '#f8fafc', borderRadius: 18, border: '1px solid #f1f5f9', transition: 'transform 0.2s, box-shadow 0.2s' }}
-                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = 'translateY(-4px)'; (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 30px rgba(0,0,0,0.07)' }}
-                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = ''; (e.currentTarget as HTMLElement).style.boxShadow = '' }}>
-                <div style={{ color: '#f59e0b', fontSize: 14, letterSpacing: 2, marginBottom: 14 }}>★★★★★</div>
-                <p style={{ fontSize: 13, color: '#374151', lineHeight: 1.75, margin: '0 0 18px', fontStyle: 'italic' }}>&ldquo;{t.text}&rdquo;</p>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <div style={{ width: 38, height: 38, borderRadius: '50%', background: `linear-gradient(135deg,${t.color},#7B5EFF)`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 700, color: '#fff', flexShrink: 0 }}>{t.avatar}</div>
-                  <div>
-                    <p style={{ fontSize: 13, fontWeight: 700, margin: 0, color: '#1e293b' }}>{t.name}</p>
-                    <p style={{ fontSize: 13.5, color: '#94a3b8', margin: '2px 0 0' }}>{t.role}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+      {/* ── BÊTA ── */}
+      <section style={{ padding: '72px 5%', background: '#f8fafc' }}>
+        <div style={{ maxWidth: 760, margin: '0 auto', textAlign: 'center', background: '#fff', border: '1px solid #bbf7d0', borderRadius: 20, padding: '40px 32px' }}>
+          <div style={{ fontSize: 34, marginBottom: 10 }}>🌱</div>
+          <h2 style={{ fontSize: 'clamp(22px,3.5vw,30px)', fontWeight: 900, letterSpacing: '-0.5px', margin: '0 0 12px' }}>
+            La bêta est gratuite
+          </h2>
+          <p style={{ fontSize: 15.5, color: '#64748b', lineHeight: 1.75, margin: '0 0 22px' }}>
+            Vous testez PMO AI Studio sans rien payer pendant la bêta. Les offres arriveront plus tard, et vos retours nous aident à les construire.
+          </p>
+          <Link href="/contact" style={{ display: 'inline-block', padding: '11px 24px', borderRadius: 10, fontSize: 14, fontWeight: 700, color: '#1e40af', border: '1.5px solid #bfdbfe', textDecoration: 'none' }}>
+            Une question ? Écrivez-nous
+          </Link>
         </div>
       </section>
 
@@ -679,12 +597,12 @@ export default function LandingPage() {
             Prêt à piloter vos projets avec excellence ?
           </h2>
           <p style={{ fontSize: 17, color: 'rgba(255,255,255,0.8)', margin: '0 0 36px', lineHeight: 1.7, maxWidth: 560, marginLeft: 'auto', marginRight: 'auto' }}>
-            Rejoignez les chefs de projet qui utilisent les standards internationaux et l'IA pour livrer plus vite, mieux et sans stress.
+            Cadrez, planifiez et suivez vos projets avec des outils PMO, l&apos;IA Claude et des contenus pour progresser.
           </p>
           <Link href="/auth/register" style={{ display: 'inline-block', padding: '16px 40px', borderRadius: 12, fontSize: 16, fontWeight: 800, background: '#fff', color: '#1e40af', textDecoration: 'none', boxShadow: '0 8px 30px rgba(0,0,0,0.2)' }}>
-            Commencer gratuitement →
+            Créer mon compte gratuit (bêta) →
           </Link>
-          <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.6)', marginTop: 16 }}>✓ Sans carte bancaire &nbsp;·&nbsp; ✓ Accès immédiat &nbsp;·&nbsp; ✓ Support inclus</p>
+          <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.6)', marginTop: 16 }}>✓ Gratuit pendant la bêta &nbsp;·&nbsp; ✓ Accès immédiat &nbsp;·&nbsp; ✓ Aucun paiement demandé</p>
         </div>
       </section>
 
@@ -696,7 +614,6 @@ export default function LandingPage() {
             <span style={{ fontSize: 15, fontWeight: 700, color: '#fff' }}>PMO AI Studio</span>
           </div>
           <div style={{ display: 'flex', gap: 24, fontSize: 13 }}>
-            <Link href="/pricing" style={{ color: '#64748b', textDecoration: 'none' }}>Tarifs</Link>
             <Link href="/demo" style={{ color: '#64748b', textDecoration: 'none' }}>Démo</Link>
             <Link href="/auth/login" style={{ color: '#64748b', textDecoration: 'none' }}>Connexion</Link>
             <a href="https://www.youtube.com/@PMOAIStudio" target="_blank" rel="noopener noreferrer" style={{ color: '#64748b', textDecoration: 'none' }}>YouTube</a>
