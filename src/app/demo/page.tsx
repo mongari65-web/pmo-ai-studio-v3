@@ -119,7 +119,7 @@ export default function DemoPage() {
       <div style={{ background:'linear-gradient(135deg,var(--primary),#3b82f6)', padding:'10px 5%', textAlign:'center', position:'sticky', top:0, zIndex:100 }}>
         <p style={{ margin:0, fontSize:13, color:'#fff', fontWeight:600 }}>
           👁️ Mode lecture seule — Projet démo &nbsp;·&nbsp;
-          <Link href="/auth/inscription" style={{ color:'#fde68a', fontWeight:800, textDecoration:'none' }}>Créez votre projet gratuitement →</Link>
+          <Link href="/auth/register" style={{ color:'#fde68a', fontWeight:800, textDecoration:'none' }}>Créez votre projet gratuitement →</Link>
         </p>
       </div>
 
@@ -457,7 +457,7 @@ export default function DemoPage() {
           <h2 style={{ fontSize:26, fontWeight:900, color:'#f1f5f9', margin:'0 0 12px' }}>Créez votre projet en 2 minutes</h2>
           <p style={{ fontSize:15, color:'#94a3b8', margin:'0 0 32px' }}>Gantt · EVM · RAID · WBS · RACI · Ressources · IA Claude intégrée</p>
           <div style={{ display:'flex', gap:12, justifyContent:'center', flexWrap:'wrap' }}>
-            <Link href="/auth/inscription" style={{ display:'inline-block', padding:'14px 32px', borderRadius:12, fontSize:16, fontWeight:800, background:'linear-gradient(135deg,var(--primary),#3b82f6)', color:'#fff', textDecoration:'none', boxShadow:'0 4px 20px rgba(47,111,237,0.4)' }}>Commencer gratuitement →</Link>
+            <Link href="/auth/register" style={{ display:'inline-block', padding:'14px 32px', borderRadius:12, fontSize:16, fontWeight:800, background:'linear-gradient(135deg,var(--primary),#3b82f6)', color:'#fff', textDecoration:'none', boxShadow:'0 4px 20px rgba(47,111,237,0.4)' }}>Commencer gratuitement →</Link>
             <Link href="/pricing" style={{ display:'inline-block', padding:'14px 32px', borderRadius:12, fontSize:15, fontWeight:600, background:'rgba(255,255,255,0.05)', color:'#e2e8f0', textDecoration:'none', border:'1px solid rgba(255,255,255,0.12)' }}>Voir les plans →</Link>
           </div>
           <p style={{ fontSize:13, color:'#475569', marginTop:14 }}>✓ Sans carte bancaire · ✓ Accès immédiat · ✓ Support inclus</p>
