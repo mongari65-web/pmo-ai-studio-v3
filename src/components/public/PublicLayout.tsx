@@ -19,7 +19,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
             <Link href="/pricing" style={{ padding: '7px 16px', borderRadius: 8, fontSize: 13, fontWeight: 600, color: '#64748b', textDecoration: 'none' }}>Tarifs</Link>
             <Link href="/demo" style={{ padding: '7px 16px', borderRadius: 8, fontSize: 13, fontWeight: 600, color: 'var(--primary)', textDecoration: 'none', border: '1px solid rgba(47,111,237,0.3)' }}>👁️ Démo</Link>
             <Link href="/auth/connexion" style={{ padding: '7px 16px', borderRadius: 8, fontSize: 13, fontWeight: 600, color: '#64748b', textDecoration: 'none' }}>Connexion</Link>
-            <Link href="/auth/inscription" style={{ padding: '8px 20px', borderRadius: 9, fontSize: 13, fontWeight: 700, background: 'linear-gradient(135deg,#1e40af,#3b82f6)', color: '#fff', textDecoration: 'none' }}>Essai gratuit →</Link>
+            <Link href="/auth/inscription" style={{ padding: '8px 20px', borderRadius: 9, fontSize: 13, fontWeight: 700, background: 'linear-gradient(135deg,#1e40af,#3b82f6)', color: '#fff', textDecoration: 'none' }}>Créer un compte</Link>
           </div>
         </div>
       </header>
