@@ -35,7 +35,9 @@ export default function PublicBlogLayout({ children }: { children: React.ReactNo
           <span style={{ fontSize:13, padding:"2px 7px", borderRadius:20, background:"rgba(47,111,237,0.2)", color:"var(--primary-light)", fontWeight:700 }}>Blog</span>
         </Link>
         <div style={{ display:"flex", alignItems:"center", gap:10 }}>
-          <Link href="/blog" style={{ fontSize:13, color:"var(--text-3)", textDecoration:"none" }}>Articles</Link>
+          {[["Thématiques","/blog#themes"],["Se former","/blog"],["Outils","/demo"],["Tarifs","/pricing"]].map(([label,href]) => (
+            <Link key={label} href={href} style={{ fontSize:13, color:"var(--text-3)", textDecoration:"none" }}>{label}</Link>
+          ))}
           {user ? (
             <Link href="/dashboard" style={{ padding:"6px 16px", background:"var(--primary)", color:"#fff", borderRadius:8, fontSize:13, fontWeight:600, textDecoration:"none" }}>
               Mon Dashboard →
@@ -44,7 +46,7 @@ export default function PublicBlogLayout({ children }: { children: React.ReactNo
             <>
               <Link href="/auth/login" style={{ fontSize:13, color:"var(--text-2)", textDecoration:"none" }}>Connexion</Link>
               <Link href="/auth/register" style={{ padding:"6px 16px", background:"var(--primary)", color:"#fff", borderRadius:8, fontSize:13, fontWeight:700, textDecoration:"none" }}>
-                Essai gratuit →
+                Créer un compte
               </Link>
             </>
           )}
@@ -70,7 +72,7 @@ export default function PublicBlogLayout({ children }: { children: React.ReactNo
           © 2026 PMO AI Studio · Propulsé par Claude AI · standards de gestion de projet
         </div>
         <div style={{ display:"flex", gap:16, justifyContent:"center", flexWrap:"wrap" }}>
-          {[["Blog","/blog"],["Dashboard","/dashboard"],["Tarifs","/#pricing"],["Contact","mailto:contact@pmoai.studio"]].map(([label,href]) => (
+          {[["Blog","/blog"],["Dashboard","/dashboard"],["Tarifs","/pricing"],["Contact","mailto:contact@pmoai.studio"]].map(([label,href]) => (
             <Link key={label} href={href} style={{ fontSize:13.5, color:"var(--text-3)", textDecoration:"none" }}>{label}</Link>
           ))}
         </div>

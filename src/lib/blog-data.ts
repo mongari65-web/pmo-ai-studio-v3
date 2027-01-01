@@ -15,7 +15,10 @@ export interface Article {
 
 export const CATEGORIES = [
   { id:"all",          label:"Tous",           emoji:"📚", color:"#7B5EFF" },
+  { id:"fondamentaux", label:"Fondamentaux",   emoji:"📘", color:"#3b82f6" },
+  { id:"cadrage",      label:"Cadrage et planification", emoji:"🗺️", color:"#22c55e" },
   { id:"pmo",          label:"PMO & PMBOK",    emoji:"📊", color:"#7B5EFF" },
+  { id:"programmes",   label:"Programmes et portefeuille", emoji:"🗂️", color:"#8b5cf6" },
   { id:"agile",        label:"Agile",          emoji:"🔄", color:"#22c55e" },
   { id:"devops",       label:"DevOps",         emoji:"⚙️", color:"#3b82f6" },
   { id:"toc",          label:"TOC et chaîne critique", emoji:"⛓️", color:"#14b8a6" },
