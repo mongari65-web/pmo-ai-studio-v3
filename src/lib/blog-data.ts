@@ -29,6 +29,38 @@ export const CATEGORIES = [
 
 export const ARTICLES: Article[] = [
   {
+    slug: "cadrer-projet-en-une-page",
+    title: "Cadrer un projet en une page : les 8 questions à poser avant de planifier",
+    excerpt: "Objectifs, périmètre, risques, critères de succès : la fiche de cadrage d’une page qui évite la moitié des conflits de projet, avec un exemple complet et un prompt prêt à l’emploi.",
+    category: "cadrage", tags: ["Cadrage","Fiche de cadrage","Périmètre","Objectifs"],
+    readTime: 9, date: "2027-01-02", author: "Abdelhafid TOUIL, PMP",
+    color: "#22c55e", emoji: "🗺️"
+  },
+  {
+    slug: "multitache-tue-vos-projets",
+    title: "Le multitâche tue vos projets : la loi de Little expliquée avec des chiffres",
+    excerpt: "À 20 % sur cinq projets, vous livrez cinq retards. Voici pourquoi travailler sur moins de sujets à la fois fait sortir les projets plus vite, et comment le mettre en place lundi.",
+    category: "toc", tags: ["Multitâche","Loi de Little","WIP","Kanban","Délais"],
+    readTime: 8, date: "2027-01-02", author: "Abdelhafid TOUIL, PMP",
+    color: "#14b8a6", emoji: "⛓️"
+  },
+  {
+    slug: "prioriser-portefeuille-projets",
+    title: "Prioriser son portefeuille de projets : une méthode simple en 5 critères",
+    excerpt: "Valeur, alignement, urgence, risque, capacité : comment classer vos projets sans querelle, avec un exemple chiffré, une matrice valeur/effort et la règle d’or pour arrêter un projet.",
+    category: "programmes", tags: ["Portefeuille","Priorisation","Arbitrage","PMO"],
+    readTime: 9, date: "2027-01-02", author: "Abdelhafid TOUIL, PMP",
+    color: "#8b5cf6", emoji: "🗂️"
+  },
+  {
+    slug: "scrum-kanban-safe-choisir",
+    title: "Scrum, Kanban ou SAFe : comment choisir selon votre contexte",
+    excerpt: "Trois cadres, trois situations. Un arbre de décision en deux questions pour orienter votre choix, les limites de chacun et comment les mélanger sans vous perdre.",
+    category: "agile", tags: ["Scrum","Kanban","SAFe","Agile","Choix"],
+    readTime: 8, date: "2027-01-02", author: "Abdelhafid TOUIL, PMP",
+    color: "#22c55e", emoji: "🔄"
+  },
+  {
     slug: "projet-programme-portefeuille-pmo",
     title: "Projet, programme, portefeuille, PMO : la différence, enfin expliquée simplement",
     excerpt: "Quatre mots que tout le monde mélange en réunion. Voici ce que chacun signifie, à quelle question il répond, et comment s’y retrouver sans jargon.",

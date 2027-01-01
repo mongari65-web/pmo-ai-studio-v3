@@ -2,6 +2,10 @@ import type { ComponentType } from "react"
 import { Content as CcpmContent, toc as ccpmToc } from "./chaine-critique-ccpm"
 import { Content as PppContent, toc as pppToc } from "./projet-programme-portefeuille-pmo"
 import { Content as IaContent, toc as iaToc } from "./ia-chef-de-projet-5-usages"
+import { Content as CadContent, toc as cadToc } from "./cadrer-projet-en-une-page"
+import { Content as MtContent, toc as mtToc } from "./multitache-tue-vos-projets"
+import { Content as PrioContent, toc as prioToc } from "./prioriser-portefeuille-projets"
+import { Content as ChoixContent, toc as choixToc } from "./scrum-kanban-safe-choisir"
 
 /**
  * Registre des nouveaux articles (un fichier .tsx par article dans ce dossier).
@@ -16,4 +20,8 @@ export const ARTICLE_CONTENT: Record<string, { Content: ComponentType; toc: stri
   "chaine-critique-ccpm": { Content: CcpmContent, toc: ccpmToc },
   "projet-programme-portefeuille-pmo": { Content: PppContent, toc: pppToc },
   "ia-chef-de-projet-5-usages": { Content: IaContent, toc: iaToc },
+  "cadrer-projet-en-une-page": { Content: CadContent, toc: cadToc },
+  "multitache-tue-vos-projets": { Content: MtContent, toc: mtToc },
+  "prioriser-portefeuille-projets": { Content: PrioContent, toc: prioToc },
+  "scrum-kanban-safe-choisir": { Content: ChoixContent, toc: choixToc },
 }
