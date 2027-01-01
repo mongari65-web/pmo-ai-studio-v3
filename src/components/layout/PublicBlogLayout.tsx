@@ -1,11 +1,14 @@
 "use client"
 import Link from "next/link"
 import { useEffect, useState } from "react"
+import { Sun, Moon } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
+import { useTheme } from "@/hooks/useTheme"
 
 export default function PublicBlogLayout({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<any>(null)
   const supabase = createClient()
+  const { theme, toggle: toggleTheme } = useTheme()
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => setUser(data.user))
@@ -14,7 +17,7 @@ export default function PublicBlogLayout({ children }: { children: React.ReactNo
   return (
     <div style={{ minHeight:"100vh", background:"var(--bg)", color:"var(--text-1)" }}>
       {/* Navbar publique */}
-      <nav style={{ position:"sticky", top:0, zIndex:100, background:"rgba(15,23,42,0.95)", backdropFilter:"blur(12px)", borderBottom:"1px solid var(--border)", padding:"0 24px", height:56, display:"flex", alignItems:"center", justifyContent:"space-between" }}>
+      <nav className="pub-nav" style={{ position:"sticky", top:0, zIndex:100, background:"rgba(15,23,42,0.95)", backdropFilter:"blur(12px)", borderBottom:"1px solid var(--border)", padding:"0 14px", height:56, display:"flex", alignItems:"center", justifyContent:"space-between" }}>
         <Link href="/" style={{ display:"flex", alignItems:"center", gap:10, textDecoration:"none" }}>
           <svg viewBox="0 0 32 32" width="32" height="32">
             <rect width="32" height="32" rx="7" fill="#0F172A"/>
@@ -35,9 +38,16 @@ export default function PublicBlogLayout({ children }: { children: React.ReactNo
           <span style={{ fontSize:13, padding:"2px 7px", borderRadius:20, background:"rgba(47,111,237,0.2)", color:"var(--primary-light)", fontWeight:700 }}>Blog</span>
         </Link>
         <div style={{ display:"flex", alignItems:"center", gap:10 }}>
-          {[["Thématiques","/blog#themes"],["Se former","/blog"],["Outils","/demo"],["Tarifs","/pricing"]].map(([label,href]) => (
-            <Link key={label} href={href} style={{ fontSize:13, color:"var(--text-3)", textDecoration:"none" }}>{label}</Link>
-          ))}
+          <div className="pub-links" style={{ display:"flex", alignItems:"center", gap:10 }}>
+            {[["Thématiques","/blog#themes"],["Se former","/blog"],["Outils","/demo"],["Tarifs","/pricing"]].map(([label,href]) => (
+              <Link key={label} href={href} style={{ fontSize:13, color:"var(--text-3)", textDecoration:"none" }}>{label}</Link>
+            ))}
+          </div>
+          <button onClick={toggleTheme} aria-label="Changer de thème" title={theme==="light"?"Passer en thème sombre":"Passer en thème clair"}
+            style={{ display:"flex", alignItems:"center", gap:6, height:32, padding:"0 12px", borderRadius:16, background:"rgba(232,194,106,0.2)", border:"1.5px solid #E8C26A", color:"var(--text-1)", fontSize:12, fontWeight:600, cursor:"pointer", fontFamily:"inherit" }}>
+            {theme==="light" ? <Moon size={15}/> : <Sun size={15}/>}
+            <span className="pub-theme-label">{theme==="light" ? "Sombre" : "Clair"}</span>
+          </button>
           {user ? (
             <Link href="/dashboard" style={{ padding:"6px 16px", background:"var(--primary)", color:"#fff", borderRadius:8, fontSize:13, fontWeight:600, textDecoration:"none" }}>
               Mon Dashboard →

@@ -55,7 +55,7 @@ export default function BlogPage() {
       <div style={{ background:"var(--bg)", minHeight:"100%" }}>
 
         {/* Hero */}
-        <div style={{ background:"linear-gradient(135deg,#0F172A 0%,#1e1b4b 50%,#0F172A 100%)", padding:"48px 24px 40px", position:"relative", overflow:"hidden" }}>
+        <div className="blog-hero" style={{ background:"linear-gradient(135deg,#0F172A 0%,#1e1b4b 50%,#0F172A 100%)", padding:"48px 24px 40px", position:"relative", overflow:"hidden" }}>
           {/* Cercles décoratifs */}
           <div style={{ position:"absolute", top:-80, right:-80, width:300, height:300, borderRadius:"50%", background:"rgba(47,111,237,0.08)", border:"1px solid rgba(47,111,237,0.15)" }}/>
           <div style={{ position:"absolute", bottom:-60, left:-60, width:200, height:200, borderRadius:"50%", background:"rgba(34,197,94,0.06)", border:"1px solid rgba(34,197,94,0.1)" }}/>
@@ -63,17 +63,17 @@ export default function BlogPage() {
             <div style={{ display:"inline-flex", alignItems:"center", gap:6, padding:"4px 14px", background:"rgba(47,111,237,0.15)", border:"1px solid rgba(47,111,237,0.3)", borderRadius:20, fontSize:13.5, fontWeight:700, color:"var(--primary-light)", marginBottom:16, letterSpacing:"1px" }}>
               <Zap size={11}/> BLOG PMO AI STUDIO
             </div>
-            <h1 style={{ fontSize:36, fontWeight:900, color:"#f1f5f9", margin:"0 0 12px", lineHeight:1.2 }}>
+            <h1 className="blog-hero-title" style={{ fontSize:36, fontWeight:900, color:"#f1f5f9", margin:"0 0 12px", lineHeight:1.2 }}>
               Maîtrisez la gestion de projet<br/>
               <span style={{ background:"linear-gradient(135deg,var(--primary),#22c55e)", WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent" }}>à l'ère de l'IA</span>
             </h1>
-            <p style={{ fontSize:15, color:"#94a3b8", margin:"0 0 28px", lineHeight:1.7 }}>
+            <p className="blog-hero-sub" style={{ fontSize:15, color:"#94a3b8", margin:"0 0 28px", lineHeight:1.7 }}>
               Pratiques PMO, Agile, DevOps, EVM, PMP — Articles experts avec exemples réels
             </p>
             {/* Barre recherche */}
             <div style={{ position:"relative", maxWidth:480, margin:"0 auto" }}>
               <Search size={16} style={{ position:"absolute", left:14, top:"50%", transform:"translateY(-50%)", color:"#64748b" }}/>
-              <input value={search} onChange={e=>setSearch(e.target.value)}
+              <input className="blog-hero-input" value={search} onChange={e=>setSearch(e.target.value)}
                 placeholder="Rechercher un article, tag, sujet..."
                 style={{ width:"100%", padding:"12px 16px 12px 42px", background:"rgba(255,255,255,0.06)", border:"1px solid rgba(255,255,255,0.12)", borderRadius:12, fontSize:14, color:"#f1f5f9", outline:"none", boxSizing:"border-box" }}/>
             </div>
