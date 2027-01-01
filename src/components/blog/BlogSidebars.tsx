@@ -108,8 +108,8 @@ export function BlogRightSidebar() {
   return (
     <aside className="blog-side" aria-label="Autour du blog">
       <Panel title="Vidéo du moment" color="#ef4444" Icon={Play}>
-        <p style={{ fontSize:13, color:"var(--text-3)", margin:"0 0 12px", lineHeight:1.5 }}>Retrouvez les vidéos de la chaîne « PMP en Action » : une histoire de projet, puis l&apos;outil pour la résoudre.</p>
-        <a href="https://youtube.com/@pmp-en-action" target="_blank" rel="noopener noreferrer"
+        <p style={{ fontSize:13, color:"var(--text-3)", margin:"0 0 12px", lineHeight:1.5 }}>Retrouvez les vidéos de la chaîne « PMO AI Studio » : une histoire de projet, puis l&apos;outil pour la résoudre.</p>
+        <a href="https://youtube.com/@pmoaistudio" target="_blank" rel="noopener noreferrer"
           style={{ display:"block", textAlign:"center", padding:"9px 12px", borderRadius:10, background:"#ef4444", color:"#fff", fontSize:13, fontWeight:700, textDecoration:"none" }}>
           Voir la chaîne et s&apos;abonner
         </a>

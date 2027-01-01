@@ -30,7 +30,7 @@ export function VideoBlock({ youtubeId, title }: { youtubeId: string; title: str
         )}
       </div>
       <div style={{ fontSize:13, color:"var(--text-3)", marginTop:8, display:"flex", alignItems:"center", gap:6 }}>
-        <Play size={12}/> Vidéo de l&apos;article · chaîne « PMP en Action »
+        <Play size={12}/> Vidéo de l&apos;article · chaîne « PMO AI Studio »
       </div>
     </div>
   )

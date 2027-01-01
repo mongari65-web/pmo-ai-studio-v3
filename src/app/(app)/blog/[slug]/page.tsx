@@ -20,8 +20,8 @@ const AUTHOR_PROFILE = {
   company: "Atos France",
   linkedin: "https://www.linkedin.com/in/abdelhafid-touil",
   twitter: "https://twitter.com/AbdelhafidTouil",
-  youtube: "https://youtube.com/@pmp-en-action",
-  bio: "22 ans d'expérience en gestion de projets IT dans des organisations critiques (CEA, BNP Paribas, SNCF, Orange). Certifié PMP, Framework Agile Scalable, PRINCE2, DevOps Leader. Créateur de PMO AI Studio et de la chaîne YouTube 'PMP en Action'.",
+  youtube: "https://youtube.com/@pmoaistudio",
+  bio: "22 ans d'expérience en gestion de projets IT dans des organisations critiques (CEA, BNP Paribas, SNCF, Orange). Certifié PMP, Framework Agile Scalable, PRINCE2, DevOps Leader. Créateur de PMO AI Studio et de la chaîne YouTube 'PMO AI Studio'.",
   avatar: "AT",
   color: "var(--primary)"
 }
@@ -989,7 +989,7 @@ export default function ArticlePage() {
             {/* YouTube */}
             <div style={{ background:"rgba(239,68,68,0.08)", border:"1px solid rgba(239,68,68,0.25)", borderRadius:12, padding:"14px 16px", textAlign:"center" }}>
               <div style={{ fontSize:24, marginBottom:6 }}>▶️</div>
-              <div style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", marginBottom:4 }}>PMP en Action</div>
+              <div style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", marginBottom:4 }}>PMO AI Studio</div>
               <div style={{ fontSize:13.5, color:"var(--text-3)", marginBottom:10 }}>Tutoriels, Quiz PMP, Tips Agile</div>
               <a href={AUTHOR_PROFILE.youtube} target="_blank" rel="noopener noreferrer"
                 style={{ display:"inline-flex", alignItems:"center", gap:5, padding:"6px 14px", background:"#ef4444", color:"#fff", borderRadius:7, textDecoration:"none", fontSize:13.5, fontWeight:600 }}>
