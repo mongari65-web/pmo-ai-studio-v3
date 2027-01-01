@@ -11,8 +11,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Adresse e-mail invalide." }, { status: 400 })
   }
 
+  const source = body?.source === "blog" ? "blog" : "pricing"
   const supabase = await createClient()
-  const { error } = await supabase.from("waitlist").insert({ email, source: "pricing" })
+  const { error } = await supabase.from("waitlist").insert({ email, source })
 
   // 23505 = adresse déjà inscrite : on répond « ok » pour ne rien révéler.
   if (error && error.code !== "23505") {

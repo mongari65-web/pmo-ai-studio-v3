@@ -5,6 +5,7 @@ import { useParams } from "next/navigation"
 import { useState, useRef, useEffect } from "react"
 import { Clock, ArrowLeft, ArrowRight, BookOpen, Tag, Edit3, Save, X, Check, Upload, Share2, Copy, ExternalLink } from "lucide-react"
 import { ARTICLES, CATEGORIES } from "@/lib/blog-data"
+import { recordRead } from "@/lib/blog-local"
 import SocialShareBar from "@/components/ui/SocialShareBar"
 import ArticleFeedback from "@/components/ui/ArticleFeedback"
 import { createClient } from "@/lib/supabase/client"
@@ -740,6 +741,8 @@ export default function ArticlePage() {
   const [saved, setSaved] = useState(false)
   const [isAdmin, setIsAdmin] = useState(false)
   const supabase = createClient()
+
+  useEffect(() => { recordRead(slug) }, [slug])
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => {
