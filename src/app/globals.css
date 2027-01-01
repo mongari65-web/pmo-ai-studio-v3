@@ -309,7 +309,9 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
 
 /* ── Blog public : thème clair (mêmes motifs en arrière-plan, couleurs adaptées) ── */
 html[data-theme="light"] .pub-nav{background:rgba(245,243,238,0.95) !important}
-html[data-theme="light"] .blog-hero{background:linear-gradient(135deg,#E3F0EE 0%,#F5F3EE 50%,#FBF1DC 100%) !important}
+/* Photo d'en-tête du blog + voile pour garder le titre lisible (sombre par défaut, clair en thème clair) */
+.blog-hero{background:linear-gradient(180deg,rgba(11,18,32,0.78) 0%,rgba(11,18,32,0.66) 100%),url(/blog/blog-entete.jpg) center/cover no-repeat !important}
+html[data-theme="light"] .blog-hero{background:linear-gradient(180deg,rgba(245,243,238,0.86) 0%,rgba(245,243,238,0.74) 100%),url(/blog/blog-entete.jpg) center/cover no-repeat !important}
 html[data-theme="light"] .blog-hero-title{color:#1B2433 !important}
 html[data-theme="light"] .blog-hero-sub{color:#46526A !important}
 html[data-theme="light"] .blog-hero-input{background:#FFFFFF !important;border-color:#E6E1D6 !important;color:#1B2433 !important}
