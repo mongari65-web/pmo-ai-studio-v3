@@ -29,6 +29,22 @@ export const CATEGORIES = [
 
 export const ARTICLES: Article[] = [
   {
+    slug: "projet-programme-portefeuille-pmo",
+    title: "Projet, programme, portefeuille, PMO : la différence, enfin expliquée simplement",
+    excerpt: "Quatre mots que tout le monde mélange en réunion. Voici ce que chacun signifie, à quelle question il répond, et comment s’y retrouver sans jargon.",
+    category: "fondamentaux", tags: ["Projet","Programme","Portefeuille","PMO","Fondamentaux"],
+    readTime: 9, date: "2027-01-02", author: "Abdelhafid TOUIL, PMP",
+    featured: true, color: "#3b82f6", emoji: "📘"
+  },
+  {
+    slug: "ia-chef-de-projet-5-usages",
+    title: "L’IA pour le chef de projet : 5 usages concrets avec les prompts à copier",
+    excerpt: "Compte rendu, risques, découpage en tâches, message délicat, point d’avancement : cinq usages rentables dès demain, avec les prompts prêts à l’emploi et les garde-fous.",
+    category: "ia", tags: ["IA","Prompts","Chef de projet","Productivité","Claude"],
+    readTime: 10, date: "2027-01-02", author: "Abdelhafid TOUIL, PMP",
+    featured: true, color: "#f97316", emoji: "🤖"
+  },
+  {
     slug: "chaine-critique-ccpm",
     title: "Chaîne critique : comment tenir une date quand tous les chantiers se partagent la même équipe",
     excerpt: "Trois histoires d’IT que vous connaissez, quatre pièges qui font glisser les dates et cinq outils de la chaîne critique (Goldratt) pour y répondre, sans logiciel dédié.",

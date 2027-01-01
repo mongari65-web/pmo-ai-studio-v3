@@ -1,5 +1,7 @@
 import type { ComponentType } from "react"
 import { Content as CcpmContent, toc as ccpmToc } from "./chaine-critique-ccpm"
+import { Content as PppContent, toc as pppToc } from "./projet-programme-portefeuille-pmo"
+import { Content as IaContent, toc as iaToc } from "./ia-chef-de-projet-5-usages"
 
 /**
  * Registre des nouveaux articles (un fichier .tsx par article dans ce dossier).
@@ -12,4 +14,6 @@ import { Content as CcpmContent, toc as ccpmToc } from "./chaine-critique-ccpm"
  */
 export const ARTICLE_CONTENT: Record<string, { Content: ComponentType; toc: string[] }> = {
   "chaine-critique-ccpm": { Content: CcpmContent, toc: ccpmToc },
+  "projet-programme-portefeuille-pmo": { Content: PppContent, toc: pppToc },
+  "ia-chef-de-projet-5-usages": { Content: IaContent, toc: iaToc },
 }
