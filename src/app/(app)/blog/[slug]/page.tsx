@@ -6,6 +6,8 @@ import { useState, useRef, useEffect } from "react"
 import { Clock, ArrowLeft, ArrowRight, BookOpen, Tag, Edit3, Save, X, Check, Upload, Share2, Copy, ExternalLink } from "lucide-react"
 import { ARTICLES, CATEGORIES } from "@/lib/blog-data"
 import { recordRead } from "@/lib/blog-local"
+import { ARTICLE_CONTENT } from "@/content/articles"
+import { VideoBlock } from "@/components/blog/ArticleKit"
 import SocialShareBar from "@/components/ui/SocialShareBar"
 import ArticleFeedback from "@/components/ui/ArticleFeedback"
 import { createClient } from "@/lib/supabase/client"
@@ -778,6 +780,8 @@ export default function ArticlePage() {
   }
 
   const renderContent = () => {
+    const Doc = ARTICLE_CONTENT[slug]?.Content
+    if (Doc) return <Doc/>
     switch(slug) {
       case "evm-5-minutes-cpi-spi-eac-tcpi":    return <ArticleEVM editMode={editMode} images={images} onImageUpdate={onImageUpdate}/>
       case "cpi-inferieur-1-sauver-projet":      return <ArticleCPI editMode={editMode} images={images} onImageUpdate={onImageUpdate}/>
@@ -896,6 +900,7 @@ export default function ArticlePage() {
         <div style={{ maxWidth:1100, margin:"0 auto", padding:"32px 24px", display:"grid", gridTemplateColumns:"1fr 280px", gap:32 }}>
 
           <article>
+            {article.youtubeId && <VideoBlock youtubeId={article.youtubeId} title={article.title}/>}
             {renderContent()}
 
             {/* Feedback */}
@@ -937,7 +942,7 @@ export default function ArticlePage() {
               <h4 style={{ fontSize:13, fontWeight:700, color:"var(--text-1)", margin:"0 0 10px", display:"flex", alignItems:"center", gap:6 }}>
                 <BookOpen size={13}/> Sommaire
               </h4>
-              {(({
+              {(ARTICLE_CONTENT[slug]?.toc || ({
                 "evm-5-minutes-cpi-spi-eac-tcpi":  ["Les 6 indicateurs EVM","La Courbe S","Seuils d'alerte","Cas réel Hôtel Atlantis","5 actions concrètes","PMO AI Studio"],
                 "cpi-inferieur-1-sauver-projet":    ["Comprendre votre CPI","Plan d'action 48h","5 erreurs fatales","Formules EVM clés","PMO AI Studio"],
                 "raid-register-guide-complet":      ["RAID — 4 lettres","3 risques critiques","Bonnes pratiques","Template RAID","PMO AI Studio"],
