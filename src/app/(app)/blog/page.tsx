@@ -2,8 +2,28 @@
 import { useState, useEffect } from "react"
 import PublicBlogLayout from "@/components/layout/PublicBlogLayout"
 import Link from "next/link"
-import { Search, Clock, ArrowRight, Star, Zap } from "lucide-react"
+import { Search, Clock, ArrowRight, Star, Zap, Compass, Award, TrendingUp, Sparkles, BookOpen, Map, Gauge, Layers, RefreshCw, Settings, Link2, Users, Bot } from "lucide-react"
 import { ARTICLES, CATEGORIES } from "@/lib/blog-data"
+
+const PARCOURS = [
+  { label:"Démarrer un projet", sub:"Cadrage, planning, budget", cat:"cadrage", color:"#3b82f6", Icon:Compass },
+  { label:"Me certifier", sub:"PMP, PRINCE2, SAFe", cat:"certification", color:"#f59e0b", Icon:Award },
+  { label:"Piloter mieux", sub:"EVM, risques, suivi", cat:"pmo", color:"#22c55e", Icon:TrendingUp },
+  { label:"Gagner du temps avec l'IA", sub:"Outils et prompts", cat:"ia", color:"#7B5EFF", Icon:Sparkles },
+]
+
+const THEMES = [
+  { label:"Fondamentaux", cat:"fondamentaux", color:"#3b82f6", Icon:BookOpen },
+  { label:"Cadrage et planification", cat:"cadrage", color:"#22c55e", Icon:Map },
+  { label:"Pilotage et suivi", cat:"pmo", color:"#f59e0b", Icon:Gauge },
+  { label:"Programmes et portefeuille", cat:"programmes", color:"#8b5cf6", Icon:Layers },
+  { label:"Agile", cat:"agile", color:"#22c55e", Icon:RefreshCw },
+  { label:"DevOps", cat:"devops", color:"#3b82f6", Icon:Settings },
+  { label:"TOC et chaîne critique", cat:"toc", color:"#14b8a6", Icon:Link2 },
+  { label:"Leadership et équipe", cat:"leadership", color:"#ef4444", Icon:Users },
+  { label:"Certifications", cat:"certification", color:"#f59e0b", Icon:Award },
+  { label:"IA et outils", cat:"ia", color:"#f97316", Icon:Bot },
+]
 
 export default function BlogPage() {
   const [search, setSearch]   = useState("")
@@ -22,6 +42,11 @@ export default function BlogPage() {
     (cat === "all" || a.category === cat) &&
     (search === "" || a.title.toLowerCase().includes(search.toLowerCase()) || a.tags.some(t => t.toLowerCase().includes(search.toLowerCase())))
   )
+
+  const goCat = (c: string) => {
+    setCat(c); setSearch("")
+    setTimeout(() => document.getElementById("articles")?.scrollIntoView({ behavior:"smooth", block:"start" }), 50)
+  }
 
   const featured = ARTICLES.filter(a => a.featured).slice(0, 3)
 
@@ -56,6 +81,24 @@ export default function BlogPage() {
         </div>
 
         <div style={{ maxWidth:1200, margin:"0 auto", padding:"32px 24px" }}>
+
+          {/* Parcours : le visiteur choisit son objectif */}
+          {!search && cat === "all" && (
+            <div style={{ marginBottom:40, textAlign:"center" }}>
+              <h2 style={{ fontSize:22, fontWeight:800, color:"var(--text-1)", margin:"0 0 6px" }}>Que voulez-vous accomplir ?</h2>
+              <p style={{ fontSize:14, color:"var(--text-3)", margin:"0 0 20px" }}>Choisissez votre parcours, on vous guide</p>
+              <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(200px,1fr))", gap:14, textAlign:"left" }}>
+                {PARCOURS.map(p => (
+                  <button key={p.label} onClick={() => goCat(p.cat)}
+                    style={{ background:p.color+"18", border:"1px solid "+p.color+"44", borderRadius:14, padding:"18px 16px", cursor:"pointer", textAlign:"left", color:"var(--text-1)" }}>
+                    <p.Icon size={26} style={{ color:p.color, marginBottom:10 }}/>
+                    <div style={{ fontSize:15, fontWeight:800, marginBottom:3 }}>{p.label}</div>
+                    <div style={{ fontSize:13, color:"var(--text-3)" }}>{p.sub}</div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Articles à la une */}
           {!search && cat === "all" && (
@@ -94,7 +137,23 @@ export default function BlogPage() {
             </div>
           )}
 
+          {/* Mosaïque des thématiques */}
+          {!search && cat === "all" && (
+            <div id="themes" style={{ marginBottom:36, scrollMarginTop:70 }}>
+              <h2 style={{ fontSize:18, fontWeight:800, color:"var(--text-1)", margin:"0 0 16px" }}>Les thématiques</h2>
+              <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(170px,1fr))", gap:10 }}>
+                {THEMES.map(t => (
+                  <button key={t.label} onClick={() => goCat(t.cat)}
+                    style={{ display:"flex", alignItems:"center", gap:10, background:t.color+"18", border:"1px solid "+t.color+"44", borderRadius:12, padding:"12px 14px", cursor:"pointer", fontSize:13.5, fontWeight:700, color:"var(--text-1)", textAlign:"left" }}>
+                    <t.Icon size={18} style={{ color:t.color, flexShrink:0 }}/> {t.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Filtres catégories */}
+          <div id="articles" style={{ scrollMarginTop:70 }}/>
           <div style={{ display:"flex", gap:8, marginBottom:28, flexWrap:"wrap" }}>
             {CATEGORIES.map(c => (
               <button key={c.id} onClick={() => setCat(c.id)}
