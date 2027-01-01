@@ -52,7 +52,7 @@ export default function QuotaBadge() {
       {pct >= 90 && quota.plan !== "team" && (
         <Link href="/pricing" style={{ fontSize:13, color, fontWeight:700, textDecoration:"none",
           background:"rgba(255,255,255,0.5)", padding:"1px 6px", borderRadius:10 }}>
-          ↑ Upgrade
+          Avec Pro
         </Link>
       )}
     </div>

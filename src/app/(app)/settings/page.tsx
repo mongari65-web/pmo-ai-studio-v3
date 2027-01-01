@@ -283,13 +283,13 @@ export default function SettingsPage() {
                     <div style={{ fontSize:13.5, color:"var(--c-amber)", marginTop:4 }}>🎁 Essai jusqu'au {formatDate(sub.trial_end)}</div>
                   )}
                   {planId==="free" && (
-                    <div style={{ fontSize:13.5, color:"var(--text-3)", marginTop:4 }}>1 projet · Export basique · 5 génération IA/mois</div>
+                    <div style={{ fontSize:13.5, color:"var(--text-3)", marginTop:4 }}>Bêta gratuite · quota IA réduit</div>
                   )}
                 </div>
                 <div>
                   {planId==="free" ? (
                     <a href="/pricing" style={{ display:"flex", alignItems:"center", gap:6, padding:"10px 20px", background:"var(--primary)", color:"#fff", borderRadius:9, fontSize:13, fontWeight:700, textDecoration:"none" }}>
-                      Passer au Pro →
+                      Voir les offres →
                     </a>
                   ) : (
                     <button onClick={openPortal} disabled={portalLoading}
@@ -317,9 +317,9 @@ export default function SettingsPage() {
 
             {planId==="free" && (
               <div style={{ background:"rgba(47,111,237,0.06)", border:"1px solid rgba(47,111,237,0.2)", borderRadius:10, padding:"12px 16px", textAlign:"center" }}>
-                <p style={{ fontSize:13, color:"var(--primary-light)", margin:"0 0 8px", fontWeight:600 }}>🚀 Passez au plan Pro</p>
-                <p style={{ fontSize:13.5, color:"var(--text-3)", margin:"0 0 10px" }}>150 générations IA/mois · 20 projets · Tous les outils PMO · Export PDF/Word</p>
-                <a href="/pricing" style={{ fontSize:13, color:"var(--primary-light)", textDecoration:"none", fontWeight:600 }}>Voir les plans →</a>
+                <p style={{ fontSize:13, color:"var(--primary-light)", margin:"0 0 8px", fontWeight:600 }}>🌱 Vous êtes en bêta gratuite</p>
+                <p style={{ fontSize:13.5, color:"var(--text-3)", margin:"0 0 10px" }}>Les offres Pro ne sont pas encore ouvertes. Laissez votre e-mail pour être prévenu à l&apos;ouverture.</p>
+                <a href="/pricing" style={{ fontSize:13, color:"var(--primary-light)", textDecoration:"none", fontWeight:600 }}>Voir les offres →</a>
               </div>
             )}
           </div>
