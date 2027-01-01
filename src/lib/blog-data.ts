@@ -29,6 +29,14 @@ export const CATEGORIES = [
 
 export const ARTICLES: Article[] = [
   {
+    slug: "chaine-critique-ccpm",
+    title: "Chaîne critique : comment tenir une date quand tous les chantiers se partagent la même équipe",
+    excerpt: "Trois histoires d’IT que vous connaissez, quatre pièges qui font glisser les dates et cinq outils de la chaîne critique (Goldratt) pour y répondre, sans logiciel dédié.",
+    category: "toc", tags: ["Chaîne critique","CCPM","Goldratt","TOC","Planning","Cloud"],
+    readTime: 13, date: "2027-01-01", author: "Abdelhafid TOUIL, PMP",
+    youtubeId: "zUfjVganOCE", featured: true, color: "#14b8a6", emoji: "⛓️"
+  },
+  {
     slug: "cpi-inferieur-1-sauver-projet",
     title: "CPI < 1 : Comment sauver votre projet avant qu'il soit trop tard",
     excerpt: "Votre CPI est à 0.83. Le client s'impatiente. Le budget s'envole. Voici le guide complet pour analyser, communiquer et reprendre le contrôle de votre projet en dépassement.",
