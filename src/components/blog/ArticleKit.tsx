@@ -104,3 +104,20 @@ export function Quote({ children, who }: { children: React.ReactNode; who?: stri
     </blockquote>
   )
 }
+
+/** Bloc « prompt » prêt à copier (pour les articles sur l'IA) */
+export function Prompt({ title, children }: { title?: string; children: string }) {
+  const [ok, setOk] = useState(false)
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(children); setOk(true); setTimeout(() => setOk(false), 1800) } catch { /* copie impossible */ }
+  }
+  return (
+    <div style={{ margin:"20px 0", borderRadius:12, border:"1px solid var(--border)", background:"var(--bg-card)", overflow:"hidden" }}>
+      <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", padding:"8px 14px", background:"#7B5EFF18", borderBottom:"1px solid var(--border)" }}>
+        <span style={{ fontSize:12.5, fontWeight:800, color:"#7B5EFF", textTransform:"uppercase", letterSpacing:0.6 }}>{title || "Prompt à copier"}</span>
+        <button onClick={copy} style={{ fontSize:12.5, fontWeight:700, padding:"4px 10px", borderRadius:7, border:"1px solid var(--border)", background:"var(--bg)", color:"var(--text-1)", cursor:"pointer" }}>{ok ? "Copié ✓" : "Copier"}</button>
+      </div>
+      <pre style={{ margin:0, padding:"14px 16px", whiteSpace:"pre-wrap", fontFamily:"ui-monospace, Menlo, monospace", fontSize:13.5, lineHeight:1.7, color:"var(--text-1)" }}>{children}</pre>
+    </div>
+  )
+}
