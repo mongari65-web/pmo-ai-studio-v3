@@ -306,3 +306,20 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
   /* champs date : ne dépassent plus de leur carte sur iPhone */
   main input[type="date"], main input[type="time"] { min-width: 0; max-width: 100%; width: 100%; }
 }
+
+/* ── Blog public : thème clair (mêmes motifs en arrière-plan, couleurs adaptées) ── */
+html[data-theme="light"] .pub-nav{background:rgba(245,243,238,0.95) !important}
+html[data-theme="light"] .blog-hero{background:linear-gradient(135deg,#E3F0EE 0%,#F5F3EE 50%,#FBF1DC 100%) !important}
+html[data-theme="light"] .blog-hero-title{color:#1B2433 !important}
+html[data-theme="light"] .blog-hero-sub{color:#46526A !important}
+html[data-theme="light"] .blog-hero-input{background:#FFFFFF !important;border-color:#E6E1D6 !important;color:#1B2433 !important}
+
+@media (max-width:760px){.pub-links{display:none !important}.pub-theme-label{display:none}}
+
+/* ── Blog : colonnes latérales sur grand écran (évite les bandes vides) ── */
+.blog-shell{max-width:1680px;margin:0 auto;padding:32px 24px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.blog-side{display:none}
+@media (min-width:1400px){
+  .blog-shell{grid-template-columns:230px minmax(0,1fr) 270px}
+  .blog-side{display:block;position:sticky;top:72px;align-self:start;max-height:calc(100vh - 90px);overflow:auto}
+}

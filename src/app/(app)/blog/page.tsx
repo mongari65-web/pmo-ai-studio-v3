@@ -2,8 +2,10 @@
 import { useState, useEffect } from "react"
 import PublicBlogLayout from "@/components/layout/PublicBlogLayout"
 import Link from "next/link"
-import { Search, Clock, ArrowRight, Star, Zap, Compass, Award, TrendingUp, Sparkles, BookOpen, Map, Gauge, Layers, RefreshCw, Settings, Link2, Users, Bot } from "lucide-react"
+import { Search, Clock, ArrowRight, Star, Zap, Heart, Compass, Award, TrendingUp, Sparkles, BookOpen, Map, Gauge, Layers, RefreshCw, Settings, Link2, Users, Bot } from "lucide-react"
 import { ARTICLES, CATEGORIES } from "@/lib/blog-data"
+import { useBlogLocal } from "@/lib/blog-local"
+import { BlogLeftSidebar, BlogRightSidebar, NewsletterForm } from "@/components/blog/BlogSidebars"
 
 const PARCOURS = [
   { label:"Démarrer un projet", sub:"Cadrage, planning, budget", cat:"cadrage", color:"#3b82f6", Icon:Compass },
@@ -28,6 +30,7 @@ const THEMES = [
 export default function BlogPage() {
   const [search, setSearch]   = useState("")
   const [cat, setCat]         = useState("all")
+  const { history, favs, toggleFav, clearHistory } = useBlogLocal()
 
   // Permet d'ouvrir le blog directement sur un thème : /blog?cat=devops
   useEffect(() => {
@@ -55,7 +58,7 @@ export default function BlogPage() {
       <div style={{ background:"var(--bg)", minHeight:"100%" }}>
 
         {/* Hero */}
-        <div style={{ background:"linear-gradient(135deg,#0F172A 0%,#1e1b4b 50%,#0F172A 100%)", padding:"48px 24px 40px", position:"relative", overflow:"hidden" }}>
+        <div className="blog-hero" style={{ background:"linear-gradient(135deg,#0F172A 0%,#1e1b4b 50%,#0F172A 100%)", padding:"48px 24px 40px", position:"relative", overflow:"hidden" }}>
           {/* Cercles décoratifs */}
           <div style={{ position:"absolute", top:-80, right:-80, width:300, height:300, borderRadius:"50%", background:"rgba(47,111,237,0.08)", border:"1px solid rgba(47,111,237,0.15)" }}/>
           <div style={{ position:"absolute", bottom:-60, left:-60, width:200, height:200, borderRadius:"50%", background:"rgba(34,197,94,0.06)", border:"1px solid rgba(34,197,94,0.1)" }}/>
@@ -63,24 +66,26 @@ export default function BlogPage() {
             <div style={{ display:"inline-flex", alignItems:"center", gap:6, padding:"4px 14px", background:"rgba(47,111,237,0.15)", border:"1px solid rgba(47,111,237,0.3)", borderRadius:20, fontSize:13.5, fontWeight:700, color:"var(--primary-light)", marginBottom:16, letterSpacing:"1px" }}>
               <Zap size={11}/> BLOG PMO AI STUDIO
             </div>
-            <h1 style={{ fontSize:36, fontWeight:900, color:"#f1f5f9", margin:"0 0 12px", lineHeight:1.2 }}>
+            <h1 className="blog-hero-title" style={{ fontSize:36, fontWeight:900, color:"#f1f5f9", margin:"0 0 12px", lineHeight:1.2 }}>
               Maîtrisez la gestion de projet<br/>
               <span style={{ background:"linear-gradient(135deg,var(--primary),#22c55e)", WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent" }}>à l'ère de l'IA</span>
             </h1>
-            <p style={{ fontSize:15, color:"#94a3b8", margin:"0 0 28px", lineHeight:1.7 }}>
+            <p className="blog-hero-sub" style={{ fontSize:15, color:"#94a3b8", margin:"0 0 28px", lineHeight:1.7 }}>
               Pratiques PMO, Agile, DevOps, EVM, PMP — Articles experts avec exemples réels
             </p>
             {/* Barre recherche */}
             <div style={{ position:"relative", maxWidth:480, margin:"0 auto" }}>
               <Search size={16} style={{ position:"absolute", left:14, top:"50%", transform:"translateY(-50%)", color:"#64748b" }}/>
-              <input value={search} onChange={e=>setSearch(e.target.value)}
+              <input className="blog-hero-input" value={search} onChange={e=>setSearch(e.target.value)}
                 placeholder="Rechercher un article, tag, sujet..."
                 style={{ width:"100%", padding:"12px 16px 12px 42px", background:"rgba(255,255,255,0.06)", border:"1px solid rgba(255,255,255,0.12)", borderRadius:12, fontSize:14, color:"#f1f5f9", outline:"none", boxSizing:"border-box" }}/>
             </div>
           </div>
         </div>
 
-        <div style={{ maxWidth:1200, margin:"0 auto", padding:"32px 24px" }}>
+        <div className="blog-shell">
+          <BlogLeftSidebar cat={cat} onCat={goCat} history={history} favs={favs} onClearHistory={clearHistory}/>
+          <div style={{ minWidth:0 }}>
 
           {/* Parcours : le visiteur choisit son objectif */}
           {!search && cat === "all" && (
@@ -167,9 +172,10 @@ export default function BlogPage() {
           </div>
 
           {/* Grille articles */}
-          <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:20 }}>
+          <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(250px,1fr))", gap:20 }}>
             {filtered.map(article => (
-              <Link key={article.slug} href={`/blog/${article.slug}`} style={{ textDecoration:"none" }}>
+              <div key={article.slug} style={{ position:"relative" }}>
+              <Link href={`/blog/${article.slug}`} style={{ textDecoration:"none", display:"block", height:"100%" }}>
                 <article style={{ background:"var(--bg-card)", border:"1px solid var(--border)", borderRadius:14, overflow:"hidden", height:"100%", display:"flex", flexDirection:"column", transition:"all 0.15s", cursor:"pointer" }}
                   onMouseEnter={e=>{(e.currentTarget as any).style.transform="translateY(-4px)";(e.currentTarget as any).style.borderColor=article.color;(e.currentTarget as any).style.boxShadow=`0 8px 32px ${article.color}22`}}
                   onMouseLeave={e=>{(e.currentTarget as any).style.transform="translateY(0)";(e.currentTarget as any).style.borderColor="var(--border)";(e.currentTarget as any).style.boxShadow="none"}}>
@@ -216,6 +222,11 @@ export default function BlogPage() {
                   </div>
                 </article>
               </Link>
+              <button onClick={() => toggleFav(article.slug)} aria-label={favs.includes(article.slug) ? "Retirer des favoris" : "Ajouter aux favoris"} aria-pressed={favs.includes(article.slug)}
+                style={{ position:"absolute", top:6, right:6, width:28, height:28, borderRadius:"50%", border:"none", cursor:"pointer", background:"var(--bg-card)", display:"flex", alignItems:"center", justifyContent:"center", zIndex:2 }}>
+                <Heart size={15} style={{ color:"#ef4444" }} fill={favs.includes(article.slug) ? "#ef4444" : "none"}/>
+              </button>
+              </div>
             ))}
           </div>
 
@@ -231,11 +242,10 @@ export default function BlogPage() {
             <div style={{ fontSize:32, marginBottom:12 }}>📧</div>
             <h3 style={{ fontSize:20, fontWeight:800, color:"var(--text-1)", margin:"0 0 8px" }}>Restez à jour sur les pratiques PMO</h3>
             <p style={{ fontSize:13, color:"var(--text-3)", margin:"0 0 20px" }}>Nouveaux articles chaque semaine · Formation Gestion de Projet · Tips Agile · Tutoriels IA</p>
-            <div style={{ display:"flex", gap:8, maxWidth:400, margin:"0 auto" }}>
-              <input placeholder="votre@email.com" style={{ flex:1, padding:"10px 14px", background:"var(--bg)", border:"1px solid var(--border)", borderRadius:8, fontSize:13, color:"var(--text-1)", outline:"none" }}/>
-              <button style={{ padding:"10px 20px", background:"var(--primary)", color:"#fff", border:"none", borderRadius:8, fontSize:13, fontWeight:700, cursor:"pointer" }}>S'abonner</button>
-            </div>
+            <div style={{ maxWidth:400, margin:"0 auto" }}><NewsletterForm/></div>
           </div>
+          </div>
+          <BlogRightSidebar/>
         </div>
       </div>
     </PublicBlogLayout>
