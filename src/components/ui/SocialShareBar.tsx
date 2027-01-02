@@ -3,7 +3,8 @@ import { Copy, Check } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 
-const BASE = "https://pmo-ai-studio-v3.vercel.app"
+import { SITE_URL } from "@/lib/site"
+const BASE = SITE_URL
 
 export default function SocialShareBar({ slug, title, excerpt }: { slug:string; title:string; excerpt:string }) {
   const [copied, setCopied] = useState(false)
