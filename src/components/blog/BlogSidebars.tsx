@@ -104,7 +104,9 @@ export function NewsletterForm() {
 }
 
 export function BlogRightSidebar() {
-  const recent = [...ARTICLES].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5)
+  // Un article mis à jour remonte dans la liste : on trie sur la date la plus récente (publication ou mise à jour)
+  const last = (a: typeof ARTICLES[number]) => (a.updated && a.updated > a.date ? a.updated : a.date)
+  const recent = [...ARTICLES].sort((a, b) => last(b).localeCompare(last(a))).slice(0, 12)
   return (
     <aside className="blog-side" aria-label="Autour du blog">
       <Panel title="Vidéo du moment" color="#ef4444" Icon={Play}>
@@ -115,12 +117,16 @@ export function BlogRightSidebar() {
         </a>
       </Panel>
       <Panel title="Articles récents" color="#3b82f6" Icon={Clock}>
+        <div style={{ maxHeight:520, overflowY:"auto", margin:"-4px -6px -4px -4px", padding:"4px 6px 4px 4px" }}>
         {recent.map(a => (
           <Link key={a.slug} href={`/blog/${a.slug}`} style={{ display:"block", textDecoration:"none", padding:"8px 10px", marginBottom:6, borderRadius:10, background:a.color+"14", borderLeft:"3px solid "+a.color }}>
             <div style={{ fontSize:13, lineHeight:1.4, color:"var(--text-1)" }}>{a.title}</div>
-            <div style={{ fontSize:12, color:"var(--text-3)", marginTop:2 }}>{new Date(a.date).toLocaleDateString("fr-FR", { day:"numeric", month:"short", year:"numeric" })}</div>
+            <div style={{ fontSize:12, color:"var(--text-3)", marginTop:2 }}>{a.updated && a.updated > a.date
+              ? "Mis à jour le " + new Date(last(a)).toLocaleDateString("fr-FR", { day:"numeric", month:"short", year:"numeric" })
+              : new Date(a.date).toLocaleDateString("fr-FR", { day:"numeric", month:"short", year:"numeric" })}</div>
           </Link>
         ))}
+        </div>
       </Panel>
       <Panel title="Créer un compte gratuit" color="#8b5cf6" Icon={Sparkles} tint>
         <ul style={{ margin:"0 0 14px", paddingLeft:18, fontSize:13, color:"var(--text-2)", lineHeight:1.7 }}>

@@ -6,6 +6,8 @@ export interface Article {
   tags: string[]
   readTime: number
   date: string
+  /** Date de dernière mise à jour (AAAA-MM-JJ), si l’article a été modifié après sa publication */
+  updated?: string
   author: string
   youtubeId?: string
   featured?: boolean
@@ -97,7 +99,7 @@ export const ARTICLES: Article[] = [
     title: "L’EVM expliqué simplement : de la peinture d’une pièce à un projet à 100 000 €",
     excerpt: "PV, EV, AC, CPI, SPI, EAC, TCPI : la méthode de la valeur acquise construite pas à pas, d’une pièce à peindre jusqu’à un projet suivi semaine par semaine, avec les courbes et les prévisions.",
     category: "pmo", tags: ["EVM","CPI","SPI","EAC","TCPI","Budget"],
-    readTime: 11, date: "2026-05-18", author: "Abdelhafid TOUIL, PMP", youtubeId: "mEbzZ6OmGOA",
+    readTime: 11, date: "2026-05-18", updated: "2027-01-02", author: "Abdelhafid TOUIL, PMP", youtubeId: "mEbzZ6OmGOA",
     featured: true, color: "#7B5EFF", emoji: "📈"
   },
   {
