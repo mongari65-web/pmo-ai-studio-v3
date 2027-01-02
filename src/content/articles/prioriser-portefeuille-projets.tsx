@@ -68,10 +68,10 @@ export function Content() {
       <UL>
         <li><strong>A, conformité réglementaire</strong> : valeur 4, alignement 5, urgence 5, risque 4, capacité 3. Note : 4,3.</li>
         <li><strong>B, automatisation du reporting</strong> : valeur 4, alignement 4, urgence 3, risque 4, capacité 4. Note : 3,8.</li>
-        <li><strong>C, refonte du site interne</strong> : valeur 3, alignement 3, urgence 2, risque 3, capacité 2. Note : 2,7.</li>
-        <li><strong>D, migration d’une application</strong> : valeur 3, alignement 4, urgence 3, risque 2, capacité 3. Note : 3,2.</li>
-        <li><strong>E, nouveau tableau de bord</strong> : valeur 2, alignement 2, urgence 1, risque 3, capacité 3. Note : 2,0.</li>
-        <li><strong>F, formation des équipes</strong> : valeur 3, alignement 4, urgence 2, risque 5, capacité 4. Note : 3,5.</li>
+        <li><strong>C, refonte du site interne</strong> : valeur 3, alignement 3, urgence 2, risque 3, capacité 2. Note : 2,65.</li>
+        <li><strong>D, migration d’une application</strong> : valeur 3, alignement 4, urgence 3, risque 2, capacité 3. Note : 3,15.</li>
+        <li><strong>E, nouveau tableau de bord</strong> : valeur 2, alignement 2, urgence 1, risque 3, capacité 3. Note : 2,05.</li>
+        <li><strong>F, formation des équipes</strong> : valeur 3, alignement 4, urgence 2, risque 5, capacité 4. Note : 3,4.</li>
       </UL>
       <P>Classement : A, B, F, D, C, E. Mais la note ne remplace pas la discussion : elle la <strong>structure</strong>. Si un comité conteste le rang de D, on regarde les notes critère par critère au lieu d’échanger des opinions.</P>
 
