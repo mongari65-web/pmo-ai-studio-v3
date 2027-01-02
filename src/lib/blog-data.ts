@@ -50,7 +50,7 @@ export const ARTICLES: Article[] = [
     excerpt: "Valeur, alignement, urgence, risque, capacité : comment classer vos projets sans querelle, avec un exemple chiffré, une matrice valeur/effort et la règle d’or pour arrêter un projet.",
     category: "programmes", tags: ["Portefeuille","Priorisation","Arbitrage","PMO"],
     readTime: 9, date: "2027-01-02", author: "Abdelhafid TOUIL, PMP",
-    color: "#8b5cf6", emoji: "🗂️"
+    youtubeId: "p8tmdeCtrcE", color: "#8b5cf6", emoji: "🗂️"
   },
   {
     slug: "scrum-kanban-safe-choisir",
