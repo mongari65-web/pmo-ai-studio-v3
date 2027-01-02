@@ -105,7 +105,7 @@ export const ARTICLES: Article[] = [
     title: "EVM en 5 minutes : CPI, SPI, EAC, TCPI expliqués avec un exemple réel à 2.5M€",
     excerpt: "L'Earned Value Management démystifié. Toutes les formules avec l'exemple concret de la Rénovation Hôtel Atlantis Marrakech. Courbes S, indicateurs, prévisions.",
     category: "pmo", tags: ["EVM","CPI","SPI","EAC","TCPI","Cas réel"],
-    readTime: 12, date: "2027-01-02", author: "Abdelhafid TOUIL, PMP",
+    readTime: 12, date: "2027-01-02", author: "Abdelhafid TOUIL, PMP", youtubeId: "2sGwsQmusL8",
     color: "#7B5EFF", emoji: "🏨"
   },
   {
