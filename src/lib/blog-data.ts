@@ -34,7 +34,7 @@ export const ARTICLES: Article[] = [
     excerpt: "Objectifs, périmètre, risques, critères de succès : la fiche de cadrage d’une page qui évite la moitié des conflits de projet, avec un exemple complet et un prompt prêt à l’emploi.",
     category: "cadrage", tags: ["Cadrage","Fiche de cadrage","Périmètre","Objectifs"],
     readTime: 9, date: "2027-01-02", author: "Abdelhafid TOUIL, PMP",
-    color: "#22c55e", emoji: "🗺️"
+    youtubeId: "QU0MKvTV70A", color: "#22c55e", emoji: "🗺️"
   },
   {
     slug: "multitache-tue-vos-projets",
