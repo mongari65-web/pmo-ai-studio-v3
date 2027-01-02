@@ -58,7 +58,7 @@ export const ARTICLES: Article[] = [
     excerpt: "Trois cadres, trois situations. Un arbre de décision en deux questions pour orienter votre choix, les limites de chacun et comment les mélanger sans vous perdre.",
     category: "agile", tags: ["Scrum","Kanban","SAFe","Agile","Choix"],
     readTime: 8, date: "2027-01-02", author: "Abdelhafid TOUIL, PMP",
-    color: "#22c55e", emoji: "🔄"
+    youtubeId: "TB5MDSPufq8", color: "#22c55e", emoji: "🔄"
   },
   {
     slug: "projet-programme-portefeuille-pmo",
