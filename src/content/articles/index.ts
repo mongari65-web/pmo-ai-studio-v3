@@ -6,6 +6,7 @@ import { Content as CadContent, toc as cadToc } from "./cadrer-projet-en-une-pag
 import { Content as MtContent, toc as mtToc } from "./multitache-tue-vos-projets"
 import { Content as PrioContent, toc as prioToc } from "./prioriser-portefeuille-projets"
 import { Content as ChoixContent, toc as choixToc } from "./scrum-kanban-safe-choisir"
+import { Content as EvmContent, toc as evmToc } from "./evm-5-minutes-cpi-spi-eac-tcpi"
 
 /**
  * Registre des nouveaux articles (un fichier .tsx par article dans ce dossier).
@@ -24,4 +25,5 @@ export const ARTICLE_CONTENT: Record<string, { Content: ComponentType; toc: stri
   "multitache-tue-vos-projets": { Content: MtContent, toc: mtToc },
   "prioriser-portefeuille-projets": { Content: PrioContent, toc: prioToc },
   "scrum-kanban-safe-choisir": { Content: ChoixContent, toc: choixToc },
+  "evm-5-minutes-cpi-spi-eac-tcpi": { Content: EvmContent, toc: evmToc },
 }
