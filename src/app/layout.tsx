@@ -4,6 +4,7 @@ import "./globals.css"
 import { Toaster } from "sonner"
 import PwaRegister from "@/components/PwaRegister"
 export const metadata: Metadata = {
+  metadataBase: new URL("https://pmoai.studio"),
   title: "PMO AI Studio — Le copilote IA des Chefs de Projet",
   description: "15 outils PMO générés par Claude AI en 30 secondes. Gantt, RAID, Budget EVM, OKR, Sprint Review. Aligné standards de gestion de projet. Préparation certification intégrée.",
   keywords: ["PMO","Chef de Projet","PMP","PMBOK","Agile","Scrum","EVM","RAID","Gantt","IA","Claude AI"],
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "PMO AI Studio — Le copilote IA des Chefs de Projet",
     description: "15 outils PMO générés par Claude AI en 30 secondes. standards de gestion de projet aligné.",
-    url: "https://pmo-ai-studio-v3.vercel.app",
+    url: "https://pmoai.studio",
     siteName: "PMO AI Studio",
     locale: "fr_FR",
     type: "website",
