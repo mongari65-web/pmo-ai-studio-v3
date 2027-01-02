@@ -784,7 +784,7 @@ export default function ArticlePage() {
     const Doc = ARTICLE_CONTENT[slug]?.Content
     if (Doc) return <Doc/>
     switch(slug) {
-      case "evm-5-minutes-cpi-spi-eac-tcpi":    return <ArticleEVM editMode={editMode} images={images} onImageUpdate={onImageUpdate}/>
+      case "evm-cas-reel-hotel-atlantis-marrakech": return <ArticleEVM editMode={editMode} images={images} onImageUpdate={onImageUpdate}/>
       case "cpi-inferieur-1-sauver-projet":      return <ArticleCPI editMode={editMode} images={images} onImageUpdate={onImageUpdate}/>
       case "raid-register-guide-complet":         return <ArticleRAID editMode={editMode} images={images} onImageUpdate={onImageUpdate}/>
       case "sprint-planning-guide-8-etapes":      return <ArticleSprint editMode={editMode} images={images} onImageUpdate={onImageUpdate}/>
@@ -944,7 +944,7 @@ export default function ArticlePage() {
                 <BookOpen size={13}/> Sommaire
               </h4>
               {(ARTICLE_CONTENT[slug]?.toc || ({
-                "evm-5-minutes-cpi-spi-eac-tcpi":  ["Les 6 indicateurs EVM","La Courbe S","Seuils d'alerte","Cas réel Hôtel Atlantis","5 actions concrètes","PMO AI Studio"],
+                "evm-cas-reel-hotel-atlantis-marrakech":  ["Les 6 indicateurs EVM","La Courbe S","Seuils d'alerte","Cas réel Hôtel Atlantis","5 actions concrètes","PMO AI Studio"],
                 "cpi-inferieur-1-sauver-projet":    ["Comprendre votre CPI","Plan d'action 48h","5 erreurs fatales","Formules EVM clés","PMO AI Studio"],
                 "raid-register-guide-complet":      ["RAID — 4 lettres","3 risques critiques","Bonnes pratiques","Template RAID","PMO AI Studio"],
                 "sprint-planning-guide-8-etapes":   ["8 étapes Sprint Planning","Calcul vélocité","Sprint Goal","Gestion dépendances","PMO AI Studio"],

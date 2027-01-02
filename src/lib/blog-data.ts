@@ -94,11 +94,19 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "evm-5-minutes-cpi-spi-eac-tcpi",
+    title: "L’EVM expliqué simplement : de la peinture d’une pièce à un projet à 100 000 €",
+    excerpt: "PV, EV, AC, CPI, SPI, EAC, TCPI : la méthode de la valeur acquise construite pas à pas, d’une pièce à peindre jusqu’à un projet suivi semaine par semaine, avec les courbes et les prévisions.",
+    category: "pmo", tags: ["EVM","CPI","SPI","EAC","TCPI","Budget"],
+    readTime: 11, date: "2026-05-18", author: "Abdelhafid TOUIL, PMP", youtubeId: "mEbzZ6OmGOA",
+    featured: true, color: "#7B5EFF", emoji: "📈"
+  },
+  {
+    slug: "evm-cas-reel-hotel-atlantis-marrakech",
     title: "EVM en 5 minutes : CPI, SPI, EAC, TCPI expliqués avec un exemple réel à 2.5M€",
     excerpt: "L'Earned Value Management démystifié. Toutes les formules avec l'exemple concret de la Rénovation Hôtel Atlantis Marrakech. Courbes S, indicateurs, prévisions.",
-    category: "pmo", tags: ["EVM","CPI","SPI","EAC","TCPI","PMBOK7"],
-    readTime: 12, date: "2026-05-18", author: "Abdelhafid TOUIL, PMP", youtubeId: "mEbzZ6OmGOA",
-    featured: true, color: "#7B5EFF", emoji: "📈"
+    category: "pmo", tags: ["EVM","CPI","SPI","EAC","TCPI","Cas réel"],
+    readTime: 12, date: "2027-01-02", author: "Abdelhafid TOUIL, PMP",
+    color: "#7B5EFF", emoji: "🏨"
   },
   {
     slug: "raid-register-guide-complet",
