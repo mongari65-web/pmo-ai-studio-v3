@@ -66,7 +66,7 @@ export const ARTICLES: Article[] = [
     excerpt: "Quatre mots que tout le monde mélange en réunion. Voici ce que chacun signifie, à quelle question il répond, et comment s’y retrouver sans jargon.",
     category: "fondamentaux", tags: ["Projet","Programme","Portefeuille","PMO","Fondamentaux"],
     readTime: 9, date: "2027-01-02", author: "Abdelhafid TOUIL, PMP",
-    featured: true, color: "#3b82f6", emoji: "📘"
+    youtubeId: "PWzmIa74KMI", featured: true, color: "#3b82f6", emoji: "📘"
   },
   {
     slug: "ia-chef-de-projet-5-usages",
