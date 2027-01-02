@@ -74,7 +74,7 @@ export const ARTICLES: Article[] = [
     excerpt: "Compte rendu, risques, découpage en tâches, message délicat, point d’avancement : cinq usages rentables dès demain, avec les prompts prêts à l’emploi et les garde-fous.",
     category: "ia", tags: ["IA","Prompts","Chef de projet","Productivité","Claude"],
     readTime: 10, date: "2027-01-02", author: "Abdelhafid TOUIL, PMP",
-    featured: true, color: "#f97316", emoji: "🤖"
+    youtubeId: "8VotwLAvlR8", featured: true, color: "#f97316", emoji: "🤖"
   },
   {
     slug: "chaine-critique-ccpm",
