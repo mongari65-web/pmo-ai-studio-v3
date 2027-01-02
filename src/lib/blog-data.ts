@@ -42,7 +42,7 @@ export const ARTICLES: Article[] = [
     excerpt: "À 20 % sur cinq projets, vous livrez cinq retards. Voici pourquoi travailler sur moins de sujets à la fois fait sortir les projets plus vite, et comment le mettre en place lundi.",
     category: "toc", tags: ["Multitâche","Loi de Little","WIP","Kanban","Délais"],
     readTime: 8, date: "2027-01-02", author: "Abdelhafid TOUIL, PMP",
-    color: "#14b8a6", emoji: "⛓️"
+    youtubeId: "PkAHfHvRrHc", color: "#14b8a6", emoji: "⛓️"
   },
   {
     slug: "prioriser-portefeuille-projets",
